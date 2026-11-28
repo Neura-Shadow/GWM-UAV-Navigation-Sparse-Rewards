@@ -183,6 +183,8 @@ Each trigger is evaluated per run at classification time and again at execution:
 |---|---|
 | `retention.py` | `prepare`, `execute`, `rehearse` (generic executor) |
 | `p7e_v3_lineage.py` | one lineage: manifest v3, the frozen v3 classifier, C-1 to C-4, C-11, the manifests to verify, the after-check |
+| `triggers.py` | the §3.4 triggers, shared by every lineage (added after P8) |
+| `p8_lineage.py` | the accepted P8 batch: R-2, decision D1, the record checks, the after-check ([spec](v3_sim_evidence_recorder_v2_spec.md) §3) |
 | `record_only_check.py` | the C-11 proof harness |
 | `depth_codec_study.py`, `storage_measurements.py` | the measurements of §2 and §4 |
 | `test_retention.py` | 29 offline tests |

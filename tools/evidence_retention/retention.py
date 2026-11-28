@@ -27,7 +27,8 @@ evaluations, the flight records, the depth index and every other record. Directo
 
 It never follows a symlink, never compresses or moves anything, never retries, and never touches `state/`, `logs/`,
 the repository or build trees. A lineage module supplies the classification, the manifest checks and the after-check
-(`p7e_v3_lineage.py` for the P7-E cleanup manifest v3).
+(`p7e_v3_lineage.py` for the P7-E cleanup manifest v3; `p8_lineage.py` for the accepted P8 batch). A lineage may name
+its records (`RECORD_PREFIX`); every lineage shares the one cleanup lock.
 """
 import argparse
 import hashlib
@@ -257,13 +258,18 @@ def fsync_dir(path):
 
 
 # ---- execution ----------------------------------------------------------------------------------------------------
-PREFIX = "p7e-cleanup"
+PREFIX = "p7e-cleanup"  # the default record prefix, and the name of the one cleanup lock shared by every lineage
 
 
-def record_paths(records_dir, set_name, auth_sha):
+def record_prefix(lineage):
+    """A lineage may name its records (for example `p8-cleanup`); the default keeps the P7-E names."""
+    return getattr(lineage, "RECORD_PREFIX", PREFIX)
+
+
+def record_paths(records_dir, set_name, auth_sha, prefix=PREFIX):
     base = Path(records_dir)
     tag = "%s-%s" % (set_name, auth_sha[:12])
-    return (base / ("%s-receipt-%s.json" % (PREFIX, tag)), base / ("%s-ledger-%s.jsonl" % (PREFIX, tag)),
+    return (base / ("%s-receipt-%s.json" % (prefix, tag)), base / ("%s-ledger-%s.jsonl" % (prefix, tag)),
             base / ("%s.lock" % PREFIX))
 
 
@@ -277,7 +283,7 @@ def execute(lineage, authorization, confirm, operator, runs_root, records_dir, u
     `stopped`, and the authorization can never be executed again."""
     value, auth_sha = load_authorization(authorization, lineage)
     set_name, files = value["set"], value["files"]
-    receipt_path, ledger_path, lock_path = record_paths(records_dir, set_name, auth_sha)
+    receipt_path, ledger_path, lock_path = record_paths(records_dir, set_name, auth_sha, record_prefix(lineage))
     if receipt_path.exists() or ledger_path.exists():
         raise Refused("this authorization was already executed (receipt or ledger exists)")
     expected = phrase(set_name, auth_sha, len(files), value["totals"]["bytes"])
@@ -401,7 +407,7 @@ def rehearse(lineage, set_name, runs, copy_root, operator, source_runs_root):
             raise Refused("not a run directory: %s" % source)
         shutil.copytree(source, copy_root / "runs" / run, symlinks=True, copy_function=shutil.copy2)
     records = copy_root / "state"
-    auth = records / ("%s-authorization-%s-rehearsal.json" % (PREFIX, set_name))
+    auth = records / ("%s-authorization-%s-rehearsal.json" % (record_prefix(lineage), set_name))
     sha, words = prepare(lineage, set_name, copy_root / "runs", auth, operator, only=runs, rehearsal=True)
     return execute(lineage, auth, words, operator, copy_root / "runs", records)
 
