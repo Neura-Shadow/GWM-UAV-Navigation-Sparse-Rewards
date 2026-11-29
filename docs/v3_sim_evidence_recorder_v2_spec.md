@@ -1,7 +1,9 @@
 # v3-SIM Evidence Recorder V2 and retention integration: implementation specification
 
 **Status (2026-11-28, operator request "Post-P8 Engineering Maintenance and Storage Optimization"):**
-* **Recorder V2 (§1): SPECIFICATION, not implemented.** Each implementation step needs its own authorization.
+* **Recorder V2 (§1):**
+  * **R2-1 DONE** ("Start R2-1"): the format, the codecs and V1 compatibility, with 31 tests (§1.10).
+  * R2-2 and R2-3 are not started. Each needs its own authorization. The §1.7 thresholds need approval before R2-2.
 * **The P8 lineage (§2, §3): IMPLEMENTED, rehearsed and EXECUTED** ("Implement P8 lineage", "Execute P8 set"):
   29.58 GB reclaimed. Closure criteria C1, C2 and C4 are met (§4).
 * **It builds on** the [retention design](v3_sim_evidence_retention_design.md): profiles §3.2, artifact classes
@@ -140,7 +142,7 @@ before any embedded use.
 | File | Role |
 |---|---|
 | `gws_format.py` | header, frame header, segment I/O |
-| `codecs.py` | `raw`, `zlib1`, `hds-zlib1` |
+| `gws_codecs.py` | `raw`, `zlib1`, `hds-zlib1`. It is not named `codecs.py`, which would shadow Python's standard `codecs` module. |
 | `recorder.py` | the bounded asynchronous pipeline and the profiles |
 | `stream_eval_v2.py` | the independent evaluator |
 | `v1_compat.py` | `v1_read`, `v1_to_v2`, `v2_to_v1` |
@@ -166,6 +168,43 @@ before any embedded use.
 | R2-2 | recorder pipeline, profiles, bench, and the §1.7 thresholds measured |
 | R2-3 | `stream_eval_v2` and its tests |
 | R2-4 | optional (R-4): the archive action in the executor |
+
+### 1.10 R2-1 result (2026-11-29, operator "Start R2-1")
+
+**Code:** `tools/evidence_recorder/` holds `gws_codecs.py`, `gws_format.py` and `v1_compat.py`. The format, the
+codecs, the verifying reader, `v1_read`, `v1_to_v2` and `v2_to_v1` are as specified. The writer is synchronous; the
+asynchronous pipeline is R2-2.
+
+**Offline tests:** 31 pass (`test_recorder_v2.py`).
+* Every codec round-trips byte-exactly on the edge cases: random bits, NaN payloads, ±inf, −0.0, denormals, constant
+  frames, a rendered-depth pattern, and shapes 1×1, 1×641, 3×641 and 480×640.
+* The reader rejects:
+  * a flipped payload byte (by the segment hash, and by the CRC with the hash forged);
+  * a truncated segment, a missing index row and a duplicate `seq`;
+  * a hidden drop, trailing bytes, an incomplete close marker and another format version.
+* V1 compatibility:
+  * the V1 reader applies the frozen reader's five checks;
+  * `zlib-1` and `none` recordings restore byte-identically, and the V1 rows are kept;
+  * the restore refuses another zlib or an existing output, and leaves nothing behind when the archive is damaged.
+* 300 frames of a real recording round-trip, each `raw_sha256` equal to V1's.
+
+**The full round trip on real recordings**
+([`v3_sim_recorder_v2_r21_roundtrip.json`](evidence/v3_sim_recorder_v2_r21_roundtrip.json), `d0038112…`; read-only
+on the runs, in temporary directories):
+
+| Recording | Frames | V2 / V1 | Encode (one core) | Restored `depth.bin` |
+|---|---:|---:|---:|---|
+| P8 V5 slot 21 P8-P4R (regression reference) | 4,023 | 0.246 | 375 MB/s | SHA-256 identical |
+| P8 V3 slot 3 P8-P4R (hover-timeout failure) | 3,570 | 0.270 | 365 MB/s | SHA-256 identical |
+| P7-E `e9561f05` slot 3 P4 (same layout) | 3,558 | 0.269 | 358 MB/s | SHA-256 identical |
+| **All** | **11,151** | **0.261** | | **3 of 3** |
+
+* All 11,151 frames decode byte-exactly; the reader verified each `raw_sha256` and CRC.
+* The source recordings are unchanged.
+* At 30 Hz, the raw stream is 36.9 MB/s, so encoding takes about 10 % of one core (environment: Python 3.12,
+  numpy 1.26.4, zlib 1.3, x86-64).
+* **C3 so far:** the round-trip parts (≥ 10,000 real frames; `v2_to_v1` exact on 3 recordings) are met. The
+  pipeline thresholds (R2-2) and the evaluator negative tests (R2-3) are still open.
 
 ## 2. Retention lifecycle integration (M4)
 
@@ -271,7 +310,7 @@ The maintenance milestone closes when all of these hold. P9 then starts.
 |---|---|---|---|
 | C1 | P8 cleanup executed | receipt `completed`; removed = authorized; 0 not removed; after-checks passed; manifests verify; P8, addendum and retention tests pass | **met** (receipt `28fb8333…`) |
 | C2 | Storage reclaimed | WSL free space grows by the receipt's bytes (± 1 %); runs/ re-measured | **met**: +29.585 GB for 29.585 GB removed |
-| C3 | Recorder V2 R2-1 to R2-3 | §1.7 thresholds met on this host; ≥ 10,000 real frames round-trip byte-exact; `v2_to_v1` exact on 3 recordings; evaluator negative tests pass | open |
+| C3 | Recorder V2 R2-1 to R2-3 | §1.7 thresholds met on this host; ≥ 10,000 real frames round-trip byte-exact; `v2_to_v1` exact on 3 recordings; evaluator negative tests pass | partly met: the round trip is met by R2-1 (11,151 frames, 3 of 3 restores); the thresholds (R2-2) and `stream_eval_v2` (R2-3) are open |
 | C4 | Lifecycle | `triggers.py` + `p8_lineage.py` tested; retention tests pass | **met** (46 tests) |
 | C5 | Records | this spec and the retention design updated in the same commits as the code | met so far |
 
