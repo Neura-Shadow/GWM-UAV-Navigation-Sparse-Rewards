@@ -135,19 +135,21 @@ def ranges_for(decl, info, origin=(0.0, 0.0)):
 
 
 def make_run(tmp, config="C1", index=1, rtf=1.0, stall_at=None, slow=None, renderer=None, forced=False, self_hit=False,
-             drop_frames=(), end_sim=34.0, truth_xy=(0.0, 0.0), ranges_xy=None, scan_pose=None, poses=True, tamper=None):
+             drop_frames=(), end_sim=34.0, truth_xy=(0.0, 0.0), ranges_xy=None, scan_pose=None, poses=True, tamper=None,
+             plan=None):
+    plan = plan or PLAN
     run = tmp / ("run-%s-%d" % (config, index))
     run.mkdir()
-    hz = PLAN["configurations"][config]["lidar_hz"]
-    (run / "p9_v0_plan.json").write_text(json.dumps(PLAN))
-    text, decl = A.world(PLAN, BASE_WORLD, config)
+    hz = plan["configurations"][config]["lidar_hz"]
+    (run / "p9_v0_plan.json").write_text(json.dumps(plan))
+    text, decl = A.world(plan, BASE_WORLD, config)
     if tamper == "box":
         assert text.count("4.0 0.0 2.0 0.0 0.0 0.0") == 1
         text = text.replace("4.0 0.0 2.0 0.0 0.0 0.0", "4.2 0.0 2.0 0.0 0.0 0.0")
     (run / "world").mkdir()
-    (run / "world" / (PLAN["world"]["name"] + ".sdf")).write_text(text)
+    (run / "world" / (plan["world"]["name"] + ".sdf")).write_text(text)
     (run / "world/declaration.json").write_text(json.dumps(decl))
-    model, files = A.lidar_model(PLAN, config)
+    model, files = A.lidar_model(plan, config)
     for rel, body in files.items():
         if tamper == "mount" and rel.endswith("model.sdf"):
             assert body.count("<pose>0.0 0.0 0.26 0.0 0.0 0.0</pose>") == 1
@@ -183,7 +185,7 @@ def make_run(tmp, config="C1", index=1, rtf=1.0, stall_at=None, slow=None, rende
     closed = {"error": None, "lidar_info_changed": 0, "lidar_topic_advertised": bool(hz), "recorder_closed": None,
               "recorder_health": None}
     if hz:
-        lidar = PLAN["lidar"]
+        lidar = A.lidar_spec(plan, config)
         step = (lidar["max_angle_rad"] - lidar["min_angle_rad"]) / (lidar["samples"] - 1)
         info = {"angle_min": lidar["min_angle_rad"], "angle_max": lidar["max_angle_rad"], "angle_step": step,
                 "range_min": 0.1, "range_max": 30.0, "count": lidar["samples"], "vertical_count": 1}
@@ -191,7 +193,7 @@ def make_run(tmp, config="C1", index=1, rtf=1.0, stall_at=None, slow=None, rende
         base = ranges_for(decl, info, ranges_xy if ranges_xy is not None else truth_xy)
         if self_hit:
             base = base.copy()
-            base[540] = 0.2
+            base[len(base) // 2] = 0.2
         rec = R.Recorder(run / "lidar-stream", "test", "lidar_ranges_f32", (1, lidar["samples"]), hz, queue_seconds=60)
         rows = []
         for n, s in enumerate(stamps(hz), start=1):
@@ -309,8 +311,8 @@ def test_record_written_once(tmp_path):
 
 
 # ---- the decision rule ---------------------------------------------------------------------------------------------
-def fake(config, idx, rtf=0.999, stalls=0, rss=900_000, valid=True, limits=None):
-    hz = PLAN["configurations"][config]["lidar_hz"]
+def fake(config, idx, rtf=0.999, stalls=0, rss=900_000, valid=True, limits=None, plan=None):
+    hz = (plan or PLAN)["configurations"][config]["lidar_hz"]
     lim = limits or ({"L-1": True, "L-2": True, "L-3": True} if not hz else
                      {k: True for k in ("L-1", "L-2", "L-3", "L-4", "L-5", "L-6")})
     return {"run": "%s-%d" % (config, idx), "configuration": config, "valid": valid, "limits": lim if valid else None,
@@ -318,11 +320,10 @@ def fake(config, idx, rtf=0.999, stalls=0, rss=900_000, valid=True, limits=None)
                         "resources": {"rss_kb_max": {"gazebo": rss}, "cpu_fraction": {"gazebo": 0.8}}}}
 
 
-def nine(**over):
-    out = []
-    for i, c in enumerate(PLAN["order"]):
-        out.append(fake(c, i, **over.get(c, {})))
-    return out
+def nine(plan=None, **over):
+    """One fake record per run of the plan's order (nine for V0, twelve for V0b)."""
+    plan = plan or PLAN
+    return [fake(c, i, plan=plan, **over.get(c, {})) for i, c in enumerate(plan["order"])]
 
 
 def test_decision_prefers_30_hz():
@@ -396,7 +397,7 @@ def test_sequence_refuses_wrong_phrase_and_changed_harness(seq, monkeypatch):
     path, data = S.prepare(base)
     with pytest.raises(PermissionError):
         S.verify(path, data["phrase"] + "x")
-    monkeypatch.setattr(S, "harness_digests", lambda: {**data["harness_sha256"], S.HARNESS[0]: "0" * 64})
+    monkeypatch.setattr(S, "harness_digests", lambda *a, **k: {**data["harness_sha256"], S.HARNESS[0]: "0" * 64})
     with pytest.raises(PermissionError):
         S.verify(path, data["phrase"])
 

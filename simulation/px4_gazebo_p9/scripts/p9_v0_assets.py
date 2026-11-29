@@ -128,17 +128,24 @@ def configuration(plan, name):
     return plan["configurations"][name]
 
 
+def lidar_spec(plan, name):
+    """The plan's lidar parameters with the configuration's own overrides (V0b: samples, angles)."""
+    return dict(plan["lidar"], **configuration(plan, name).get("lidar", {}))
+
+
 def lidar_model(plan, name):
-    """(model_name, {relative path: text}) for C1/C2; ({...}) is empty for C0, which uses PX4's x500_depth."""
+    """(model_name, {relative path: text}) for a lidar configuration; ({...}) is empty for one without lidar, which
+    uses PX4's x500_depth."""
     config = configuration(plan, name)
     if config["lidar_hz"] is None:
         if config["model"] != "x500_depth":
             raise ValueError("a configuration without lidar must use PX4's x500_depth")
         return config["model"], {}
     hz = int(config["lidar_hz"])
-    if config["model"] != "p9_x500_depth_lidar_%dhz" % hz:
+    stem = "p9_x500_depth_lidar_%dhz" % hz
+    if config["model"] != stem and not config["model"].startswith(stem + "_"):
         raise ValueError("model name must state the lidar rate")
-    lidar = plan["lidar"]
+    lidar = lidar_spec(plan, name)
     text = LIDAR_TEMPLATE.format(
         name=config["model"], link=lidar["link"], link_pose=_pose(lidar["link_pose_model"]), sensor=lidar["sensor"],
         sensor_pose=_pose(lidar["sensor_pose_link"]), topic=lidar["gz_topic"], samples=int(lidar["samples"]),
@@ -190,7 +197,7 @@ def bridge(plan, name):
     text = BRIDGE_ENTRY.format(ros=depth["ros_topic"], gz=depth["gz_topic"], ros_type="sensor_msgs/msg/Image",
                                gz_type="gz.msgs.Image")
     if config["lidar_hz"] is not None:
-        lidar = plan["lidar"]
+        lidar = lidar_spec(plan, name)
         text += BRIDGE_ENTRY.format(ros=lidar["ros_topic"], gz=lidar["gz_topic"], ros_type="sensor_msgs/msg/LaserScan",
                                     gz_type="gz.msgs.LaserScan")
     return text

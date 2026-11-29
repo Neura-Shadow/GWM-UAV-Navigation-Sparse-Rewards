@@ -65,6 +65,7 @@ def main(argv=None):
     parser.add_argument("world")
     parser.add_argument("model")
     parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--config", default=None)  # its lidar overrides (V0b: samples, angles) apply
     parser.add_argument("--lidar-hz", type=int, required=True)
     args = parser.parse_args(argv)
     if os.environ.get("GZ_PARTITION") != args.run.name:
@@ -73,7 +74,8 @@ def main(argv=None):
         if not re.fullmatch(r"[A-Za-z0-9_]+", value):
             raise ValueError("probe_identity")
     plan = json.loads(args.plan.read_text())
-    depth, lidar, rec = plan["depth"], plan["lidar"], plan["recorder"]
+    depth, rec = plan["depth"], plan["recorder"]
+    lidar = dict(plan["lidar"], **(plan["configurations"][args.config].get("lidar", {}) if args.config else {}))
     from gz.msgs10.clock_pb2 import Clock
     from gz.msgs10.laserscan_pb2 import LaserScan
     from gz.msgs10.pose_v_pb2 import Pose_V

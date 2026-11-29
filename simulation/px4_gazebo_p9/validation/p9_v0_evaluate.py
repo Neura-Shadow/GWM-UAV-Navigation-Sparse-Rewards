@@ -238,9 +238,14 @@ def lidar_mount(text, link_name, sensor_name):
             "vertical": sensor.find("ray/scan/vertical") is not None}
 
 
-def geometry_consistency(run, plan, config):
+def lidar_spec(plan, name):
+    """The plan's lidar parameters with the configuration's own overrides (V0b: samples, angles)."""
+    return dict(plan["lidar"], **plan["configurations"][name].get("lidar", {}))
+
+
+def geometry_consistency(run, plan, config, lidar=None):
     """V-7 geometry: the loaded world and model SDF state exactly the plan's boxes, vehicle, mount and scan."""
-    spec, lidar, failures = plan["world"], plan["lidar"], []
+    spec, lidar, failures = plan["world"], lidar or plan["lidar"], []
     path = run / "world" / (spec["name"] + ".sdf")
     if not path.exists():
         return {"passed": False, "failures": ["world_sdf_missing"]}
@@ -384,6 +389,10 @@ def lidar_metrics(run, plan, rows, begin, end, geometry, poses):
         if row is None or not begin <= row["stamp_ns"] / 1e9 <= end:
             continue
         ranges = np.frombuffer(raw, dtype="<f4")
+        if ranges.size != int(info["count"]):  # the scan does not match its own info: no geometry check on it
+            out["frame_size_mismatch"] = out.get("frame_size_mismatch", 0) + 1
+            out["boxes_not_seen"] += len(names)
+            continue
         finite = np.isfinite(ranges)
         self_hit += int(np.count_nonzero(finite & (ranges < lim["self_hit_range_m"])))
         t = row["stamp_ns"] / 1e9
@@ -413,7 +422,7 @@ def lidar_metrics(run, plan, rows, begin, end, geometry, poses):
     out.update(self_hit_beams=self_hit, box_error_m_max=max(errors, default=None), in_field=sorted(in_field),
                pose_offset_sim_s_max=max(offsets, default=None),
                scan_world_pose_vs_truth={"position_m_max": max(scan_pos, default=None), "yaw_rad_max": max(scan_yaw, default=None)},
-               codecs=codec_metrics(frames, int(info["count"])))
+               codecs=codec_metrics(frames, len(frames[0]) // 4 if frames else int(info["count"])))
     return out
 
 
@@ -472,7 +481,8 @@ def run_record(run):
         bounds = metrics["clock"].get("wall_bounds_monotonic_s")
         metrics["resources"] = resource_metrics(resources, bounds) if bounds else None
         metrics["gpu"] = gpu_metrics(run / "gpu.csv")
-    geometry = geometry_consistency(run, plan, config)
+    lidar = lidar_spec(plan, s["configuration"])
+    geometry = geometry_consistency(run, plan, config, lidar)
     poses = jsonl(run / "source/poses.jsonl") or []
     if begin is not None:
         metrics["vehicle"] = vehicle_motion(poses, begin, end)
@@ -489,7 +499,6 @@ def run_record(run):
         closed = (probe or {}).get("recorder_closed") or {}
         v["V-6"] = closed.get("complete") is True and (metrics.get("lidar_data") or {}).get("stream_eval", {}).get("status") == "passed"
         info = load(run / "source/lidar-info.json") or {}
-        lidar = plan["lidar"]
         step = (lidar["max_angle_rad"] - lidar["min_angle_rad"]) / (lidar["samples"] - 1)
         v["V-7"] = (geometry["passed"] and covered
                     and (probe or {}).get("lidar_topic_advertised") is True and info.get("count") == lidar["samples"]
@@ -574,7 +583,8 @@ def report(records, plan):
     c0_ok = (complete and c0["valid"] == expected["C0"] and len(c0["per_run_limits"]) == expected["C0"]
              and all(lim and lim["L-1"] and lim["L-2"] and lim["L-3"] for lim in c0["per_run_limits"].values()))
     verdicts = {}
-    for c in ("C1", "C2"):
+    preference = plan.get("decision_preference", ["C1", "C2"])  # V0: 30 Hz, then 10 Hz; V0b: the plan's order
+    for c in preference:
         s = summary[c]
         config = {}
         if c0_ok and s["valid"] == expected[c]:
@@ -588,17 +598,20 @@ def report(records, plan):
                        "meets_all": bool(c0_ok and runs_ok and config and all(config.values()))}
         if c0_ok and c0["gazebo_cpu_fraction_median"] is not None and s["gazebo_cpu_fraction_median"] is not None:
             verdicts[c]["gazebo_cpu_increase_vs_C0"] = s["gazebo_cpu_fraction_median"] - c0["gazebo_cpu_fraction_median"]
+    adopted = None
     if not complete:
         decision = "undecided: the sequence is incomplete"
     elif not c0_ok:
         decision = "undecided: the C0 baseline is unsuitable (a C0 run is invalid or misses L-1, L-2 or L-3)"
-    elif verdicts["C1"]["meets_all"]:
-        decision = "lidar at 30 Hz"
-    elif verdicts["C2"]["meets_all"]:
-        decision = "lidar at 10 Hz"
     else:
-        decision = "neither rate: D3 returns to the operator"
+        adopted = next((c for c in preference if verdicts[c]["meets_all"]), None)
+        if adopted is not None:
+            cfg = plan["configurations"][adopted]
+            decision = cfg.get("decision_label") or "lidar at %d Hz" % cfg["lidar_hz"]
+        else:
+            decision = plan.get("decision_none", "neither rate: D3 returns to the operator")
     return {"contract": REPORT_CONTRACT, "plan_contract": plan["contract"], "complete": complete, "c0_baseline_ok": c0_ok,
+            "preference": preference, "adopted": adopted,
             "configurations": summary, "verdicts": verdicts, "decision": decision,
             "records": [{"run": r["run"], "configuration": r["configuration"], "valid": r["valid"]} for r in records]}
 

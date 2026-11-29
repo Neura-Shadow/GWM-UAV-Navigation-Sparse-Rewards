@@ -5,8 +5,10 @@
 * Nothing of the P9 stack is implemented. No candidate exists, and no P2–P8 file has changed.
 * The operator authorized M0/V0 preparation, then the V0 run itself; not the full P9 stack, not formal validation.
   The V0 plan is `docs/v3_sim_p9_v0_plan.md`.
-* **V0 executed on 2026-11-29:** 9 Gazebo-only ground runs, all valid. **D3 is not decided: neither 30 Hz nor 10 Hz
-  met L-1, and D3 returns to the operator** (V0 plan §12).
+* **V0 executed on 2026-11-29:** 9 Gazebo-only ground runs, all valid. Neither 30 Hz nor 10 Hz met L-1, and D3
+  returned to the operator (V0 plan §12).
+* **V0b executed on 2026-11-29:** 12 runs, all valid. **D3 lidar configuration: lidar_2d_v2 at 30 Hz, 1,080 beams,
+  ±134.5°** (V0b plan §9; options in `docs/v3_sim_p9_d3_options.md`).
 * Every step below needs its own explicit authorization. Thresholds are set in the P9 contract before any flight, and
   are never relaxed afterwards.
 

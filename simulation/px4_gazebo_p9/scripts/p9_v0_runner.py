@@ -1,4 +1,5 @@
-"""P9 V0 ground measurement: one run of one configuration (plan `configs/p9_v0_plan.json`).
+"""P9 V0 ground measurement: one run of one configuration (plan `configs/p9_v0_plan.json`, or a V0-family plan such
+as `configs/p9_v0b_plan.json` given with --plan; the plan's own `runtime_gate`, if any, is required too).
 
 It runs as PID 1 of the private PID/network namespace that `run_p9_v0.sh` creates, holding the workspace lock (fd 9),
 and only after `p9_v0_sequence.py execute` consumed the authorization. It launches only:
@@ -32,12 +33,12 @@ from p3_provenance import atomic_json, digest, strict_json  # noqa: E402
 from p3_runner import PARAMETER_BRIDGE, Owned, SOFTWARE_RENDERERS, Tail  # noqa: E402  (frozen P3, read-only)
 import p9_v0_assets as A  # noqa: E402
 
-PLAN = P9 / "configs/p9_v0_plan.json"
+PLAN = P9 / "configs/p9_v0_plan.json"  # the default plan; V0b passes its own with --plan
 GATES = ("GWM_ALLOW_OPTIONAL_RUNTIME", "GWM_ALLOW_P9_V0")
 NVIDIA_SMI = "/usr/lib/wsl/lib/nvidia-smi"
 STOP_FILE = "state/p9-v0.stop"  # S-7: the operator creates it; the current run stops in order, the sequence stops
-HARNESS = ("simulation/px4_gazebo_p9/configs/p9_v0_plan.json", "simulation/px4_gazebo_p9/scripts/p9_v0_assets.py",
-           "simulation/px4_gazebo_p9/scripts/p9_v0_runner.py", "simulation/px4_gazebo_p9/scripts/run_p9_v0.sh",
+COMMON = ("simulation/px4_gazebo_p9/scripts/p9_v0_assets.py",
+          "simulation/px4_gazebo_p9/scripts/p9_v0_runner.py", "simulation/px4_gazebo_p9/scripts/run_p9_v0.sh",
            "simulation/px4_gazebo_p9/scripts/p9_v0_sequence.py", "simulation/px4_gazebo_p9/validation/p9_v0_probe.py",
            "simulation/px4_gazebo_p9/validation/p9_v0_ros_counter.py",
            "simulation/px4_gazebo_p9/validation/p9_v0_evaluate.py", "simulation/px4_gazebo_p9/validation/p9_v0_geometry.py",
@@ -53,8 +54,28 @@ class Abort(RuntimeError):
     pass
 
 
-def harness_digests():
-    return {name: digest(REPO / name) for name in HARNESS}
+def plan_path(path=None):
+    """The plan to run: the V0 default, or another plan file in this phase's configs (V0b)."""
+    path = Path(path).resolve() if path else PLAN
+    if path.parent != P9 / "configs" or path.suffix != ".json":
+        raise PermissionError("a P9 V0-family plan must be a JSON file in simulation/px4_gazebo_p9/configs")
+    return path
+
+
+def harness(plan=None):
+    """The bound files: the plan itself, then the common harness (for V0 this is the 20-file set it was run with)."""
+    return (str(plan_path(plan).relative_to(REPO)),) + COMMON
+
+
+HARNESS = harness()
+
+
+def gates(plan_data):
+    return GATES + ((plan_data["runtime_gate"],) if plan_data.get("runtime_gate") else ())
+
+
+def harness_digests(plan=None):
+    return {name: digest(REPO / name) for name in harness(plan)}
 
 
 def d3d12_environment(path):
@@ -114,7 +135,8 @@ class Runner:
     def __init__(self, args):
         self.args = args
         self.root = Path(os.environ.get("GWM_SIM_ROOT", str(Path.home() / "uav_autonomy")))
-        self.plan = strict_json(PLAN)
+        self.plan_file = plan_path(args.plan)
+        self.plan = strict_json(self.plan_file)
         self.config = A.configuration(self.plan, args.config)
         self.timing = self.plan["timing"]
         self.owned, self.streams, self.required = [], [], set()
@@ -123,7 +145,7 @@ class Runner:
 
     # ---- preconditions (nothing is launched if one fails) -------------------------------------------------------
     def preconditions(self):
-        missing = [key for key in GATES if os.environ.get(key) != "1"]
+        missing = [key for key in gates(self.plan) if os.environ.get(key) != "1"]
         if missing:
             raise ValueError("Missing explicit gates: " + ", ".join(missing))
         if os.getpid() != 1:
@@ -140,10 +162,10 @@ class Runner:
         finally:
             os.close(probe)
         consumed = strict_json(self.args.consumed)
-        plan_sha = digest(PLAN)
+        plan_sha = digest(self.plan_file)
         if consumed.get("contract") != "p9-v0-consumed-v1" or consumed.get("plan_sha256") != plan_sha:
             raise PermissionError("the V0 authorization was not consumed for this plan")
-        if consumed.get("harness_sha256") != harness_digests():
+        if consumed.get("harness_sha256") != harness_digests(self.plan_file):
             raise PermissionError("the V0 harness differs from the consumed authorization")
         order = self.plan["order"]
         if not 0 <= self.args.index < len(order) or order[self.args.index] != self.args.config:
@@ -236,7 +258,7 @@ class Runner:
         atomic_json(self.run / "world/declaration.json", declaration)
         (self.run / "bridge.yaml").write_text(A.bridge(self.plan, self.args.config))
         shutil.copyfile(P3 / "configs/p3_fastdds.xml", self.run / "p3_fastdds.xml")
-        shutil.copyfile(PLAN, self.run / "p9_v0_plan.json")
+        shutil.copyfile(self.plan_file, self.run / "p9_v0_plan.json")  # the evaluator reads the run's own copy
         self.summary["identity"].update(
             pinned_assets_sha256=assets_sha, world_sha256=digest(world_path), bridge_sha256=digest(self.run / "bridge.yaml"),
             model=model, model_files_sha256={rel: digest(models / rel) for rel in files})
@@ -250,7 +272,8 @@ class Runner:
         lidar_hz = self.config["lidar_hz"] or 0
         self.summary = {"contract": "p9-v0-run-v1", "run_id": self.run.name, "plan_sha256": plan_sha,
                         "configuration": self.args.config, "index": self.args.index, "lidar_hz": lidar_hz or None,
-                        "started_unix_ns": time.time_ns(), "identity": {"harness_sha256": harness_digests(),
+                        "plan": str(self.plan_file.relative_to(REPO)),
+                        "started_unix_ns": time.time_ns(), "identity": {"harness_sha256": harness_digests(self.plan_file),
                                                                        "d3d12_pins": pins},
                         "processes": [], "milestones": [], "status": "running", "abort_reason": None}
         self.save()
@@ -267,7 +290,7 @@ class Runner:
             env = self.environment()
             self.launch("source-probe", ["/usr/bin/python3", "-s", "-P", str(P9 / "validation/p9_v0_probe.py"),
                                          str(self.run), world, model, "--plan", str(self.run / "p9_v0_plan.json"),
-                                         "--lidar-hz", str(lidar_hz)], env)
+                                         "--config", self.args.config, "--lidar-hz", str(lidar_hz)], env)
             self.launch("sensor-bridge", [PARAMETER_BRIDGE, "--ros-args", "-p",
                                           "config_file:=" + str(self.run / "bridge.yaml")], env)
             self.launch("ros-counter", ["/usr/bin/python3", "-s", "-P", str(P9 / "validation/p9_v0_ros_counter.py"),
@@ -357,7 +380,8 @@ class Runner:
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", action="store_true", required=True)
-    parser.add_argument("--config", required=True, choices=("C0", "C1", "C2"))
+    parser.add_argument("--plan", type=Path, default=None)
+    parser.add_argument("--config", required=True)  # must name a configuration of the plan (A.configuration)
     parser.add_argument("--index", type=int, required=True)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--consumed", type=Path, required=True)
