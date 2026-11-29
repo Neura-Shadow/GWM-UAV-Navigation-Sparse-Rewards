@@ -1,0 +1,2 @@
+# P9 records are bound by SHA-256 in the P9 specs: keep their bytes identical (LF) on every checkout.
+v3_sim_p9_*.json text eol=lf

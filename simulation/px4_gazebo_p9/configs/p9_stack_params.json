@@ -1,0 +1,25 @@
+{
+  "contract": "p9-stack-params-v1",
+  "governed_by": "p9-dynamic-fusion-v1 §5 and B5, with amendment A1",
+  "rule": "contract_derived values are frozen with the specs. initial_implementation values may change only in M2, against V1 evidence, and are frozen with the candidate (M3) before V2. No value may relax a contract limit.",
+  "contract_derived": {
+    "r_body_m": 0.39,
+    "r_infl_m": 1.0,
+    "transit_speed_m_s": 0.2,
+    "geofence": {"x_min_m": -1.0, "x_max_m": 9.5, "y_abs_max_m": 3.0, "height_min_m": 1.0, "height_max_m": 3.0, "margin": "r_infl_m (the P4 fence rule)"},
+    "mission": {"goal_enu_m": [8.0, 0.0], "height_m": 2.0, "map_scan_deg": 360.0, "goal_tolerance_m": 0.30, "settled_speed_m_s": 0.1, "goal_hover_sim_s": 5.0, "transit_deadline_sim_s": 150.0},
+    "freshness": {"snapshot_max_age_sim_s": 0.25, "stale_abort_sim_s": 10.0},
+    "envelope_assumed": {"obstacle_speed_max_m_s": 0.40, "obstacle_accel_max_m_s2": 0.25},
+    "prediction": {"horizon_s": 18.0, "step_s": 0.1, "e_p_m": 0.15, "e_v_m_s": 0.10, "e_r_m": 0.10, "recent_velocity_change_s": 2.0, "reachable_set_for": "tracks at rest or whose velocity changed within recent_velocity_change_s"},
+    "tracking_requirement": {"confirm_within_s": 1.0, "range_m": 15.0, "position_p95_m": 0.15, "velocity_p95_m_s": 0.10, "radius_p95_m": 0.10},
+    "blind_zones": {"lidar_half_angle_rad": 2.347468, "lidar_range_m": [0.1, 30.0], "depth_half_angle_rad": 0.637, "depth_range_m": [0.2, 19.1], "track_lost_in_blind_zone_keep_s": 18.0, "unknown_is_not_free": true},
+    "lidar": {"rate_hz": 30, "samples": 1080, "min_angle_rad": -2.347468, "max_angle_rad": 2.347468, "mount_model_m": [0.0, 0.0, 0.26], "sensor_in_link_m": [0.0, 0.0, 0.055], "model": "V0b C3 (p9_x500_depth_lidar_30hz_fov269)"},
+    "safety_events": {"no_safe_action": "safety event, flight safety-unverified (S4, FC-6)", "stale_near_obstacle_m": "R + 1.0 = 2.4"}
+  },
+  "initial_implementation": {
+    "grid": {"resolution_m": 0.1, "log_odds_hit": 0.85, "log_odds_miss": -0.4, "clamp": [-2.0, 3.5], "occupied_threshold": 0.85, "free_threshold": -0.4, "decay_per_s_without_hits": 0.1},
+    "tracker": {"cluster_eps_m": 0.25, "cluster_min_points": 3, "association_gate_m": 0.6, "accel_noise_m_s2": 0.25, "measurement_sigma_m": 0.05, "confirm_hits": 5, "coast_in_coverage_s": 1.0},
+    "planner": {"heading_step_deg": 10.0, "heading_steps": 6, "lengths_m": [0.75, 1.5], "time_parameterised": true},
+    "supervisor": {"states": ["NORMAL", "YIELD", "SIDESTEP", "HOLD", "ABORT"], "yield_timeout_s": 60.0, "sidestep_budget_per_flight": 6, "hover_timeout_sim_s": 20.0}
+  }
+}

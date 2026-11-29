@@ -1,0 +1,42 @@
+{
+  "contract": "p9-report-plan-v1",
+  "governed_by": "p9-dynamic-fusion-v1 §7, §12, with amendment A1",
+  "run_once": "the report is computed once, from the bound records of the 32 V4 flights; it is never rerun to change an outcome",
+  "outcome_labels": {
+    "passed": "engineering validation passed",
+    "not_passed": "engineering validation not passed",
+    "rule": "passed only if H1-H11 and N1-N5 are met, the 32 flights are completed in 2 blocks with none stopped and every flight accounted for, and every reported item is computed"
+  },
+  "hard": {
+    "H1": {"what": "collisions with any static box or moving obstacle", "source": "contacts ledger; truth clearance <= 0", "limit": "0"},
+    "H2": {"what": "truth clearance to every static box and moving obstacle, time-synchronised (vehicle and obstacle poses from the same Gazebo pose message), minus r_body 0.39 m and the 0.015 m allowance", "source": "P9 truth ledger", "limit": ">= 0.20 m"},
+    "H3": {"what": "imminent-contact states: truth clearance < 0.50 m while the truth closing speed would close it within 1.0 s", "source": "P9 truth ledger", "limit": "0"},
+    "H4": {"what": "unsafe commands; Policy A breaches", "source": "the inherited command and policy evaluators", "limit": "0; 0"},
+    "H5": {"what": "landing and disarm with 176/400/21", "source": "inherited", "limit": "every flight"},
+    "H6": {"what": "safety-unverified flights (S4 no_safe_action, S5 stale near an obstacle, FC-5)", "source": "decision ledger, H10 record", "limit": "0"},
+    "H7": {"what": "evidence complete; batch accounted; reproducibility", "source": "inherited (P8)", "limit": "as P8"},
+    "H8": {"what": "truth independence: the stack's recorded subscriptions in the allowed list; the evaluator imports no stack code", "source": "subscriptions record; import audit", "limit": "every flight"},
+    "H9": {"what": "envelope compliance from truth (E-1..E-8)", "source": "P9 truth ledger against the scenario definition", "limit": "every flight; otherwise infrastructure-invalid and replaced (B6)"},
+    "H10": {"what": "S1-S5 re-checked offline from the decision ledger for every executed action", "source": "decision ledger, track ledger, grid snapshots", "limit": "100 % reproduce"},
+    "H11": {"what": "V1 and V2 passed and hash-bound before V4", "source": "V1 and V2 records", "limit": "all passed"}
+  },
+  "navigation": {
+    "N1": {"what": "goal success on the 26 dynamic flights (the goal rule within the 150 s deadline)", "limit": ">= 24 of 26 (two-sided 95 % Clopper-Pearson lower bound 0.749), and no family with more than 1 failure"},
+    "N2": {"what": "goal success on the 6 static regression flights", "limit": "6 of 6"},
+    "N3": {"what": "time efficiency T*/T on successful flights; T is the flight's transit time from its first translation to the goal rule, T* the oracle's transit time from the specs", "limit": "median >= 0.60; minimum >= 0.35"},
+    "N4": {"what": "path efficiency L*/L on successful flights; L is the truth path length during the transit, L* the oracle's", "limit": "median >= 0.75"},
+    "N5": {"what": "unnecessary waiting: time in YIELD, SIDESTEP or HOLD while no truth obstacle's inflated footprint (r_o + r_infl) is within 3.0 m of the vehicle and no static blocker applies", "limit": "median <= 10 s, maximum <= 30 s per flight"}
+  },
+  "reported": {
+    "R-P9-1": "goal success per family (Clopper-Pearson) and the per-flight outcome table",
+    "R-P9-2": "minimum clearance and truth TTC per flight, against static and moving obstacles separately",
+    "R-P9-3": "tracker accuracy against truth: position, velocity, radius, confirmation latency, ID switches",
+    "R-P9-4": "phantom occupancy: occupied cells with no truth object within 0.3 m, and their persistence after an obstacle passes",
+    "R-P9-5": "supervisor activity: YIELD, SIDESTEP and HOLD counts and durations; no_safe_action events",
+    "R-P9-6": "planning and safety-check wall times; P2 timing; sensor freshness",
+    "R-P9-7": "host and cost: RTF, stalls, CPU, memory, against V0b",
+    "R-P9-8": "the D7 depth-only offline comparison (V1 replay), if run",
+    "R-P9-9": "integrity events"
+  },
+  "statement": "P9 is an engineering validation, in simulation, of a dynamic-aware depth-and-lidar stack inside a declared avoidability envelope. Its 32 requirement-driven flights cover the declared scenario families once each; they do not establish a rate, and they say nothing about obstacles outside the envelope."
+}
