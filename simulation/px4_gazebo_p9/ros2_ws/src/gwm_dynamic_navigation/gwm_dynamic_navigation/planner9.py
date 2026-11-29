@@ -32,7 +32,7 @@ def best_progress(rows, ctx, tracks, tau, params, p4_planner, resolution, now, s
     for r in rows:
         if not authorised(r["heading"], ctx.vehicle_yaw, params["impl"]):
             continue
-        res = safety.segment_check(ctx.target, r["end"], tau, tracks, params, now, *(s2 or ("contract", 4.0)))
+        res = safety.segment_check(ctx.target, r["end"], tau, tracks, params, now, *(s2 or ("contract", 4.0, None)))
         records.append((r, res))
         if res["clear"]:
             clear.append(r)
@@ -56,7 +56,7 @@ def evasive(grid, traversed, ctx, tracks, tau, params, p4_planner, max_age, now,
             valid, reason, _, _ = P4.collision_check(grid, traversed, ctx.target, end, ctx, p4_planner, max_age)
             if not valid:
                 continue
-            res = safety.segment_check(ctx.target, end, tau, tracks, params, now, *(s2 or ("contract", 4.0)))
+            res = safety.segment_check(ctx.target, end, tau, tracks, params, now, *(s2 or ("contract", 4.0, None)))
             if not res["clear"]:
                 continue
             progress = math.dist(ctx.target, ctx.goal) - math.dist(end, ctx.goal)

@@ -8,10 +8,12 @@ Per scan:
 2. The remaining returns are clustered: connected within `cluster_eps_m`, in a deterministic order, with at least
    `cluster_min_points` points.
 3. Each cluster gives a centre and a radius. The radius comes from a circle fit (Kasa, refined by Gauss–Newton) when
-   the arc supports it, otherwise the default; the centre is then pushed away from the sensor by the radius.
+   the arc supports it and the radius is one of the envelope's declared radii (E-1, within `radius_tolerance_m`),
+   otherwise the default; the centre is then pushed away from the sensor by the radius.
 4. Clusters are associated with tracks, greedily in increasing distance within `association_gate_m`, and the
    filters are updated. An unassociated cluster starts a tentative track only if its circle fit succeeded: the
-   envelope's obstacles are cylinders (E-1), and a wall or a box corner is structure.
+   envelope's obstacles are cylinders of the declared radii (E-1), and a wall or a box corner is structure. A track
+   counts as moved only if most of its recent updates were such fits (`moved_fit_ratio_min`).
 5. Confirmation: `confirm_hits` within `confirm_window_s`. A confirmed track predicted inside lidar coverage but
    unseen for `coast_in_coverage_s` is deleted. One predicted in a blind zone is kept as BLIND for
    `track_lost_in_blind_zone_keep_s` (S3).
@@ -83,7 +85,8 @@ def fit_circle(points, sensor, impl):
                 c, r = c + step[:2], r + step[2]
             rms = float(np.sqrt(np.mean((np.hypot(p[:, 0] - c[0], p[:, 1] - c[1]) - r) ** 2)))
             # the centre must lie beyond the arc, seen from the sensor
-            if lo <= r <= hi and rms <= t["fit_max_rms_m"] and (c - centroid) @ away > 0:
+            declared = any(abs(r - r_o) <= t["radius_tolerance_m"] for r_o in t["obstacle_radii_m"])
+            if lo <= r <= hi and declared and rms <= t["fit_max_rms_m"] and (c - centroid) @ away > 0:
                 return c, float(r), True
         except np.linalg.LinAlgError:
             pass
@@ -123,6 +126,7 @@ class Track:
         self.first_position = np.array(centre, dtype=float)
         self.moved = False
         self.motion_direction = None  # the last direction of motion while moving (E-5)
+        self.fits = []  # (sim, fitted) of the last updates: a ghost on structure fits a cylinder only now and then
 
     def predict(self, sim, accel_noise):
         dt = sim - self.last_predict
@@ -136,7 +140,8 @@ class Track:
         self.P = F @ self.P @ F.T + G @ (q * np.eye(2)) @ G.T
         self.last_predict = sim
 
-    def update(self, sim, centre, radius, sigma):
+    def update(self, sim, centre, radius, sigma, fitted=True):
+        self.fits = [f for f in self.fits if sim - f[0] <= 3.0] + [(sim, bool(fitted))]
         H = np.zeros((2, 4))
         H[0, 0] = H[1, 1] = 1.0
         R = sigma * sigma * np.eye(2)
@@ -219,7 +224,7 @@ class Tracker:
             centre = meas[k][0]
             if tr.status != TENTATIVE:  # a confirmed track's radius is known: refit the centre with it (partial arcs)
                 centre = fit_centre_fixed_radius(meas[k][3], sensor_xy, tr.radius, tr.position())
-            tr.update(sim, centre, meas[k][1] if meas[k][2] else tr.radius, t["measurement_sigma_m"])
+            tr.update(sim, centre, meas[k][1] if meas[k][2] else tr.radius, t["measurement_sigma_m"], meas[k][2])
         for k, (c, r, fitted, _) in enumerate(meas):
             if k not in used_m and fitted:  # only cylinder-shaped clusters (E-1) start tracks; the rest is structure
                 self.tracks.append(Track(self.next_id, sim, c, r, self.p))
@@ -232,7 +237,8 @@ class Tracker:
             if not tr.moved and np.hypot(*(tr.position() - tr.first_position)) > t["static_demote_displacement_m"]:
                 # moving means displaced AND a sustained mean speed: a box whose fitted centre jumps is not moving
                 recent = [h for h in tr.history if sim - h[0] <= t["moved_speed_window_s"]]
-                if len(recent) >= 3 and sim - recent[0][0] >= 0.8 * t["moved_speed_window_s"]:
+                fit_ratio = np.mean([f for _, f in tr.fits]) if len(tr.fits) >= t["moved_min_fits"] else 0.0
+                if len(recent) >= 3 and sim - recent[0][0] >= 0.8 * t["moved_speed_window_s"]                         and fit_ratio >= t["moved_fit_ratio_min"]:
                     mean_v = np.mean([h[1:] for h in recent], axis=0)
                     tr.moved = float(np.hypot(*mean_v)) >= t["moved_speed_min_m_s"]
             if tr.status == CONFIRMED and not tr.moved and sim - tr.created >= t["static_persistence_s"]:

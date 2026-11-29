@@ -44,7 +44,7 @@ def truth_clearance(scenario, vehicle, sim, r_body):
     return static, dyn
 
 
-def run(scenario, s2_mode="contract", s2_cap_s=4.0, dt=0.05, scan_dt=0.1, tau_v=1.0, seed=7):
+def run(scenario, s2_mode="contract", s2_cap_s=4.0, s2_ev_cap_s=None, dt=0.05, scan_dt=0.1, tau_v=1.0, seed=7):
     params = PR.load()
     p4 = json.loads(P4_CONFIG.read_text())
     impl, contract = params["impl"], params["contract"]
@@ -84,7 +84,7 @@ def run(scenario, s2_mode="contract", s2_cap_s=4.0, dt=0.05, scan_dt=0.1, tau_v=
         perceive(round(t, 6))
         t += scan_dt
     state["yaw"] = 0.0
-    sup = S9.Supervisor9(p4, params, t_ts, s2_mode, s2_cap_s)
+    sup = S9.Supervisor9(p4, params, t_ts, s2_mode, s2_cap_s, s2_ev_cap_s)
     out = {"id": scenario["id"], "family": scenario["family"], "s2_mode": s2_mode, "s2_cap_s": s2_cap_s,
            "success": False, "abort": None, "events": [], "min_static_clearance_m": math.inf,
            "min_dynamic_clearance_m": math.inf, "time_by_state": {}, "transit_s": None, "path_m": 0.0, "decisions": 0}
@@ -150,8 +150,9 @@ def run(scenario, s2_mode="contract", s2_cap_s=4.0, dt=0.05, scan_dt=0.1, tau_v=
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--ids", nargs="*")
-    parser.add_argument("--s2-mode", choices=("contract", "capped", "directional"), default="contract")
+    parser.add_argument("--s2-mode", choices=("contract", "capped", "directional", "a2"), default="contract")
     parser.add_argument("--s2-cap", type=float, default=4.0)
+    parser.add_argument("--ev-cap", type=float, default=None)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
     scen = json.loads((P9 / "configs/p9_scenarios.json").read_text())["scenarios"]
@@ -161,7 +162,7 @@ def main(argv=None):
         if s["kind"] != "v4" or (args.ids and s["id"] not in args.ids):
             continue
         t0 = time.time()
-        r = run(s, args.s2_mode, args.s2_cap)
+        r = run(s, args.s2_mode, args.s2_cap, args.ev_cap)
         o = adm[s["id"]]["oracle"]
         r["oracle_transit_s"], r["oracle_length_m"] = o["transit_s"], o["length_m"]
         r["wall_s"] = time.time() - t0

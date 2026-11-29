@@ -60,3 +60,37 @@ in two static ones. **The stack is not ready for SITL.**
 
   An amendment A2 would be proposed only with that evidence, and only by the operator's decision. No threshold is
   relaxed here, and the stack's default is the contract's S2.
+
+## 5. Checkpoint 2 (F-M2-1 fixed; the contract-caused events isolated)
+
+* **F-M2-1 fixed:**
+  * A track now needs a circle fit with one of the envelope's declared radii (E-1: 0.20 or 0.40 m, within 0.08 m).
+  * It counts as moved only if at least 70 % of its recent updates were such fits.
+  * The static layouts S-3 and S-5 now finish without any `no_safe_action`, at T ≈ T*.
+* **F-M2-5 is contract-caused, like F-M2-3.** In D5-3 at the transit start, the track matches truth, but holding,
+  every progress plan and every evasion fail S2. The `e_v`·τ term gives a 3.1 m footprint at τ = 15.5 s, while the
+  start sits at the fence margin (x ≥ 0) and the band is 4 m wide. By truth, an escape exists: E-9 passed.
+* **The rerun** is `docs/evidence/v3_sim_p9_m2_closed_loop_study_2.json`. It compares S2 as the contract writes it
+  (the only flight mode) with the study candidate "a2": reachable growth to 4 s and directional (E-5), `e_v` growth
+  to 11 s.
+
+| | Contract S2 | A2 candidate |
+|---|---:|---:|
+| goal success | 31 / 32 (D2-3 hover timeout) | 32 / 32 |
+| flights with `no_safe_action` | 19 (1,527 decisions) | 12 (930) |
+| by family (flights with events) | D1 2, D2 5, D3 4, D4 4, D5 4, S 0 | D1 0, D2 3, D3 2, D4 4, D5 3, S 0 |
+| minimum truth clearance, dynamic / static | 0.71 / 0.57 m | 0.71 / 0.57 m |
+| T*/T median (minimum); L*/L median | 0.92 (0.63); 1.00 | 0.94 (0.74); 1.00 |
+
+**What remains under the A2 candidate:**
+* **D4, BLIND growth (S3).** The candidate caps growth after the lag but not the lag itself. A track behind the
+  vehicle grows for as long as it stays unseen.
+* **D3-3/4, a stopped obstacle near the vehicle.** The reachable set at rest stays isotropic, because the half-disc
+  needs a direction of motion and the stop erases it from the smoothed velocity.
+* **D2-4..6, D5-1, D5-3/4: fast or double oncoming encounters.** The `e_v` growth to 11 s (1.1 m) still exceeds the
+  room the 4 m band leaves.
+
+**Reading:** with S2 and S3 as written, the 0.2 m/s vehicle in the 4 m band cannot avoid `no_safe_action` in most
+dynamic families, although truth never comes closer than 0.71 m. Implementation can still remove some events (the
+BLIND lag, the lost direction at a stop). The rest needs a contract decision: S2/S3 terms, the vehicle speed (D6) or
+the band (the inherited P4 fence margin). That decision is the operator's.

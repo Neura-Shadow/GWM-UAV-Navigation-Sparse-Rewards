@@ -154,6 +154,22 @@ def test_reachable_growth_modes():
     assert directional[-1] == pytest.approx(6.0 - (0.55 + 1.8))
 
 
+def test_a2_study_mode_caps_the_velocity_uncertainty_growth():
+    tau = SA.taus(PARAMS)
+    q = np.zeros((len(tau), 2))
+    tr = track((6.0, 0.0), (0.0, 0.0))
+    contract = SA.distances(q, tau, [tr], PARAMS, "contract")[0]
+    a2 = SA.distances(q, tau, [tr], PARAMS, "a2", 4.0, 11.0)[0]
+    assert contract[-1] == pytest.approx(6.0 - (0.55 + 1.8)) and a2[-1] == pytest.approx(6.0 - (0.55 + 1.1))
+    assert np.allclose(contract[tau <= 11.0], a2[tau <= 11.0])
+
+
+def test_the_flight_default_is_the_contract_s2():
+    import inspect
+    assert inspect.signature(SA.check).parameters["mode"].default == "contract"
+    assert S9.Supervisor9(P4C, PARAMS, 75.0).s2[0] == "contract"
+
+
 def test_hold_is_checked_like_any_plan():
     tau = SA.taus(PARAMS)
     head_on = [track((4.0, 0.0), (-0.3, 0.0))]

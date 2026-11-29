@@ -30,7 +30,7 @@ NORMAL, YIELD, SIDESTEP, HOLD, ABORT = "NORMAL", "YIELD", "SIDESTEP", "HOLD", "A
 
 
 class Supervisor9:
-    def __init__(self, p4_config, params, start_sim, s2_mode="contract", s2_cap_s=4.0):
+    def __init__(self, p4_config, params, start_sim, s2_mode="contract", s2_cap_s=4.0, s2_ev_cap_s=None):
         self.p4 = p4_config
         self.params = params
         self.p4gate = P4S.Supervisor(p4_config, start_sim)  # only for its stale_reason (frozen)
@@ -44,7 +44,7 @@ class Supervisor9:
         self.abort_reason = None
         self.max_age = p4_config["perception"]["snapshot_max_age_sim_s"]
         self.tau = safety.taus(params)
-        self.s2 = (s2_mode, s2_cap_s)  # ("contract", _) unless an amendment study says otherwise
+        self.s2 = (s2_mode, s2_cap_s, s2_ev_cap_s)  # ("contract", ...) unless an amendment study says otherwise
 
     def _go(self, state, sim, reason, **evidence):
         if state == self.state:
