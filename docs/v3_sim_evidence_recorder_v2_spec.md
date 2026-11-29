@@ -2,8 +2,8 @@
 
 **Status (2026-11-28, operator request "Post-P8 Engineering Maintenance and Storage Optimization"):**
 * **Recorder V2 (§1): SPECIFICATION, not implemented.** Each implementation step needs its own authorization.
-* **The P8 lineage (§2, §3): IMPLEMENTED and rehearsed** ("Implement P8 lineage"). The P8 cleanup authorization is
-  prepared, and its execution is a separate authorization.
+* **The P8 lineage (§2, §3): IMPLEMENTED, rehearsed and EXECUTED** ("Implement P8 lineage", "Execute P8 set"):
+  29.58 GB reclaimed. Closure criteria C1, C2 and C4 are met (§4).
 * **It builds on** the [retention design](v3_sim_evidence_retention_design.md): profiles §3.2, artifact classes
   §3.3, triggers §3.4, lifecycle §3.5, the executor §3.6, and the measurements §2 and §4. It does not repeat them.
 * **Frozen and untouched:** every P2–P8 source, recorder, evaluator, manifest and acceptance record. V1 recordings
@@ -243,23 +243,37 @@ files and bytes, and the same 25/37 split. The two reference runs also show "nam
   reproduce on both copies.
 * The originals are untouched.
 
-**The real authorization: PREPARED, not executed.**
-* The file is `state/p8-cleanup-authorization-p8-depth-c2b7f21a7aef.json` (`649692e0e2664dc4d80aaef6cdae9a5b6de3b3628daae06884da80c0434341c7`).
-* It covers 25 runs, 200 files and 29,584,723,722 bytes, every frame re-verified.
-* Execution needs the operator's exact phrase:
-  "authorize cleanup p8-depth 649692e0e2664dc4d80aaef6cdae9a5b6de3b3628daae06884da80c0434341c7 removing 200 files 29584723722 bytes"
+**The real set: EXECUTED** (2026-11-29, operator "Execute P8 set", with the exact phrase).
+* The authorization `state/p8-cleanup-authorization-p8-depth-c2b7f21a7aef.json`
+  (`649692e0e2664dc4d80aaef6cdae9a5b6de3b3628daae06884da80c0434341c7`) covered 25 runs, 200 files and
+  29,584,723,722 bytes.
+* The receipt `state/p8-cleanup-receipt-p8-depth-649692e0e266.json` (`28fb8333…`; copy
+  [`v3_sim_retention_p8_receipt.json`](evidence/v3_sim_retention_p8_receipt.json)) reads `completed`:
+  * 200 of 200 removed, equal to the authorized set, each frame verified; the ledger has 200 intents and 200 dones;
+  * the classification re-derived unchanged; manifests P8 `fe2a0c6e` and P7-E `38e23bad` verify before and after;
+  * the retained records of the 25 runs are unchanged; the classifier, FC-3 rule C and H10 reproduced 3 of 3 sampled
+    flights;
+  * the run took 2 min 22 s.
+* **Checked afterwards:**
+  * none of the 200 files is left;
+  * all 37 protected flights keep their `depth.bin`;
+  * all 25 cleaned flights keep every key record;
+  * the report and the addendum are unchanged, and the addendum re-derives "explained" on all 60 flights;
+  * the 210 acceptance records are unchanged, and 148 tests pass (P8 74, addendum 28, retention 46).
+* **Storage:** WSL free space went from 649.59 to 679.17 GB; `runs/` from 291.17 to 261.58 GB. The WSL disk file
+  keeps its size until compaction (C-9).
 
 ## 4. Closure criteria (M5)
 
 The maintenance milestone closes when all of these hold. P9 then starts.
 
-| # | Criterion | Measure |
-|---|---|---|
-| C1 | P8 cleanup executed | receipt `completed`; removed = authorized; 0 not removed; after-checks passed; manifests verify; P8, addendum and retention tests pass |
-| C2 | Storage reclaimed | WSL free space grows by the receipt's bytes (± 1 %); runs/ re-measured |
-| C3 | Recorder V2 R2-1 to R2-3 | §1.7 thresholds met on this host; ≥ 10,000 real frames round-trip byte-exact; `v2_to_v1` exact on 3 recordings; evaluator negative tests pass |
-| C4 | Lifecycle | `triggers.py` + `p8_lineage.py` tested; retention tests pass |
-| C5 | Records | this spec and the retention design updated in the same commits as the code |
+| # | Criterion | Measure | Status |
+|---|---|---|---|
+| C1 | P8 cleanup executed | receipt `completed`; removed = authorized; 0 not removed; after-checks passed; manifests verify; P8, addendum and retention tests pass | **met** (receipt `28fb8333…`) |
+| C2 | Storage reclaimed | WSL free space grows by the receipt's bytes (± 1 %); runs/ re-measured | **met**: +29.585 GB for 29.585 GB removed |
+| C3 | Recorder V2 R2-1 to R2-3 | §1.7 thresholds met on this host; ≥ 10,000 real frames round-trip byte-exact; `v2_to_v1` exact on 3 recordings; evaluator negative tests pass | open |
+| C4 | Lifecycle | `triggers.py` + `p8_lineage.py` tested; retention tests pass | **met** (46 tests) |
+| C5 | Records | this spec and the retention design updated in the same commits as the code | met so far |
 
 **Not blocking P9:**
 * R-4/C-8, the archive of protected evidence;
