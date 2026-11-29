@@ -1,0 +1,14 @@
+{
+  "contract": "p9-impl-params-v1",
+  "governed_by": "p9-dynamic-fusion-v1 §5, B5; the approved specs 3a166c5c (p9_stack_params.json stays unchanged)",
+  "rule": "M2-owned implementation parameters that p9_stack_params.json does not name, plus any M2 override of its initial_implementation values (none so far). They may change only in M2 against V1 evidence, are frozen with the candidate in M3 before V2, and may never relax a contract limit.",
+  "overrides_of_initial_implementation": {},
+  "fusion": {"free_cap_m": 6.0, "lidar_unknown_below_range_min": true},
+  "tracker": {"static_persistence_s": 3.0, "radius_bounds_m": [0.10, 0.60], "radius_default_m": 0.30, "fit_min_points": 5,
+              "fit_max_rms_m": 0.03, "velocity_change_window_s": 2.0, "velocity_change_threshold_m_s": 0.10,
+              "at_rest_speed_m_s": 0.05, "confirm_window_s": 0.5, "tentative_drop_s": 0.3,
+              "static_demote_displacement_m": 0.15, "velocity_change_smoothing_s": 0.5,
+              "moved_speed_window_s": 1.0, "moved_speed_min_m_s": 0.06, "structure_hold_s": 5.0},
+  "planner": {"translation_authority_half_angle_deg": 120.0, "evasive_heading_step_deg": 15.0,
+              "evasive_lengths_m": [0.5, 1.0, 1.5, 2.0], "plan_step_s": 0.1}
+}

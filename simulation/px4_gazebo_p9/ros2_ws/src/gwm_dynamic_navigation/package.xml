@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>gwm_dynamic_navigation</name>
+  <version>0.9.0</version>
+  <description>P9-F dynamic-aware depth and lidar navigation over the frozen P2 control path (SITL only). Disabled unless an authorized P9 run enables it.</description>
+  <maintainer email="maintainer@example.invalid">GWM project</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
