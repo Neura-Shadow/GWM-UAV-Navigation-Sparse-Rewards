@@ -5,7 +5,9 @@
   * **R2-1 DONE** ("Start R2-1"): the format, the codecs and V1 compatibility, with 31 tests (§1.10).
   * **R2-2 DONE** ("Approve, start R2-2"; the §1.7 thresholds were approved as written): the asynchronous pipeline
     and the benchmark. Every threshold is met on 3 recordings (§1.11).
-  * R2-3 (`stream_eval_v2`) is not started and needs its own authorization.
+  * **R2-3 DONE** ("Start R2-3"): the independent `stream_eval_v2` (§1.12).
+* **The maintenance milestone is CLOSED (2026-11-29):** closure criteria C1–C5 are all met (§4). P9 is next, under
+  its own request and authorizations.
 * **The P8 lineage (§2, §3): IMPLEMENTED, rehearsed and EXECUTED** ("Implement P8 lineage", "Execute P8 set"):
   29.58 GB reclaimed. Closure criteria C1, C2 and C4 are met (§4).
 * **It builds on** the [retention design](v3_sim_evidence_retention_design.md): profiles §3.2, artifact classes
@@ -263,6 +265,39 @@ fresh process. The runs were only read, and their `depth.bin` is unchanged.
 
 **C3:** the thresholds and the round trip are met. Only `stream_eval_v2` (R2-3) is open.
 
+### 1.12 R2-3 result (2026-11-29, operator "Start R2-3")
+
+**Code:** `stream_eval_v2.py`, contract `gwm-stream-eval-v2`, evaluator version 2.0.0.
+* It implements §1.5.
+* It parses the format from the specification and decodes with its own decoder. It imports neither the writer and
+  reader (`gws_format`) nor the codecs module; a test checks this.
+* It recomputes every count from the bytes and streams the segments (one frame in memory).
+* Its verdict lists failures by code (`stream:`, `closed:`, `index:`, `segment:`, `frame:`, `order:`, `accounting:`,
+  `profile:`) and is written once.
+* FULL_VALIDATION, SELECTIVE_RETENTION and ARCHIVE_OF_V1 allow no drop and no unstored frame. OPERATIONAL_MONITORING
+  applies the phase's drop budget.
+
+**Tests:** 21 (`test_stream_eval_v2.py`), so 61 recorder tests in all.
+* **Valid streams pass:** a recorder stream, a V1 archive, and OPERATIONAL_MONITORING within its budget.
+* **Each defect fails with its code:**
+  * a payload byte flipped under a forged segment hash, a truncated segment, a missing index row, a duplicate
+    `seq`;
+  * a hidden drop, an incomplete close marker, trailing bytes, another format version, a changed index, an extra
+    segment;
+  * a drop or an unstored frame under FULL_VALIDATION.
+* **The R2-1 reader agrees** on every defect it also checks.
+* **Stricter than the reader:** it also catches a sensor clock going backwards and a drop row without its hash.
+* **Decoder:** the evaluator's own decoder equals the codecs module on every edge case.
+
+**Real data** ([`v3_sim_recorder_v2_r23_eval.json`](evidence/v3_sim_recorder_v2_r23_eval.json), `d4772e6c…`):
+* For each of the 3 retained recordings, two streams were evaluated: a pipeline stream (FULL_VALIDATION) and a V1
+  archive.
+* **6 of 6 passed**, and the reader agrees on all 6. Each stream's `raw_sha256` sequence equals V1's.
+* 22,302 frames were evaluated, about 12–13 s per stream of 3,600–4,000 frames.
+* The source recordings are unchanged.
+
+**C3 is met:** the round trip (R2-1), every §1.7 threshold (R2-2) and the evaluator's negative tests (R2-3).
+
 ## 2. Retention lifecycle integration (M4)
 
 `Record → Evaluate → Verify → Classify → Retain or Approved Cleanup → Permanent Receipt`
@@ -367,9 +402,16 @@ The maintenance milestone closes when all of these hold. P9 then starts.
 |---|---|---|---|
 | C1 | P8 cleanup executed | receipt `completed`; removed = authorized; 0 not removed; after-checks passed; manifests verify; P8, addendum and retention tests pass | **met** (receipt `28fb8333…`) |
 | C2 | Storage reclaimed | WSL free space grows by the receipt's bytes (± 1 %); runs/ re-measured | **met**: +29.585 GB for 29.585 GB removed |
-| C3 | Recorder V2 R2-1 to R2-3 | §1.7 thresholds met on this host; ≥ 10,000 real frames round-trip byte-exact; `v2_to_v1` exact on 3 recordings; evaluator negative tests pass | partly met: the round trip (R2-1: 11,151 frames, 3 of 3 restores) and every §1.7 threshold (R2-2, on 3 recordings) are met; only `stream_eval_v2` (R2-3) is open |
+| C3 | Recorder V2 R2-1 to R2-3 | §1.7 thresholds met on this host; ≥ 10,000 real frames round-trip byte-exact; `v2_to_v1` exact on 3 recordings; evaluator negative tests pass | **met**: the round trip (R2-1: 11,151 frames, 3 of 3 restores), every §1.7 threshold (R2-2, on 3 recordings), and `stream_eval_v2`'s negative tests with 6 of 6 real streams passing (R2-3) |
 | C4 | Lifecycle | `triggers.py` + `p8_lineage.py` tested; retention tests pass | **met** (46 tests) |
-| C5 | Records | this spec and the retention design updated in the same commits as the code | met so far |
+| C5 | Records | this spec and the retention design updated in the same commits as the code | **met** |
+
+**The maintenance milestone is CLOSED (2026-11-29).** C1–C5 are met.
+* **Storage:** 29.58 GB of P8 raw depth was reclaimed under a permanent receipt, and the original report and the H9
+  addendum still re-derive.
+* **Recorder V2:** the recorder, the benchmark and the independent evaluator are ready for P9–P12. They store 26 % of
+  V1's bytes, with no drop at 30 Hz.
+* **Tests:** 209 pass (recorder 61, retention 46, addendum 28, P8 74). No frozen P2–P8 file changed.
 
 **Not blocking P9:**
 * R-4/C-8, the archive of protected evidence;
