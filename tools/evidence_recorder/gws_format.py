@@ -32,6 +32,7 @@ SEGMENT_MAGIC, FRAME_MAGIC = b"GWS2SEG\x00", b"GWSF"
 SEGMENT_HEADER = struct.Struct("<8sHH16sI")          # magic, version, header length, stream-id hash, segment number
 FRAME_HEADER = struct.Struct("<4sHHQqqHHIII16s")     # 64 bytes
 FLAG_ACCEPTED, FLAG_PROCESSED = 1, 2
+NO_SIM = -1  # frame header value when a frame has no simulation stamp (the index row holds null)
 STATUSES = ("stored", "dropped", "not_stored_by_profile")
 assert FRAME_HEADER.size == 64 and SEGMENT_HEADER.size == 32
 
@@ -109,22 +110,28 @@ class StreamWriter:
 
     def write(self, seq, raw, sensor_stamp_ns, sim_ns, receipt_wall_ns, accepted=True, processed=None, extra=None, enc=None):
         """Encode (unless `enc` is given, already encoded with this stream's codec) and store one frame."""
-        self._seq_check(seq)
-        raw_sha = sha256(raw)
         enc = C.encode(self.codec, raw, self.width) if enc is None else enc
+        return self.write_encoded(seq, enc, len(raw), sha256(raw), sensor_stamp_ns, sim_ns, receipt_wall_ns, accepted,
+                                  processed, extra)
+
+    def write_encoded(self, seq, enc, raw_len, raw_sha, sensor_stamp_ns, sim_ns, receipt_wall_ns, accepted=True,
+                      processed=None, extra=None):
+        """Store a frame already encoded with this stream's codec (the pipeline's encoders produce these)."""
+        self._seq_check(seq)
         if self.segment is None or self.seg_frames >= self.limits[0] or self.seg_bytes + FRAME_HEADER.size + len(enc) > self.limits[1]:
             self._roll()
         flags = (FLAG_ACCEPTED if accepted else 0) | (FLAG_PROCESSED if processed else 0)
         crc = zlib.crc32(enc) & 0xFFFFFFFF
         offset = self.seg_bytes
-        self.segment.write(FRAME_HEADER.pack(FRAME_MAGIC, FORMAT_VERSION, flags, seq, sensor_stamp_ns, sim_ns,
-                                             C.CODEC_IDS[self.codec], 0, len(raw), len(enc), crc, bytes.fromhex(raw_sha)[:16]))
+        self.segment.write(FRAME_HEADER.pack(FRAME_MAGIC, FORMAT_VERSION, flags, seq, sensor_stamp_ns,
+                                             NO_SIM if sim_ns is None else sim_ns, C.CODEC_IDS[self.codec], 0, raw_len, len(enc),
+                                             crc, bytes.fromhex(raw_sha)[:16]))
         self.segment.write(enc)
         self.seg_frames += 1
         self.seg_bytes += FRAME_HEADER.size + len(enc)
         row = {"seq": seq, "sensor_stamp_ns": sensor_stamp_ns, "sim_ns": sim_ns, "receipt_wall_ns": receipt_wall_ns,
                "status": "stored", "drop_reason": None, "segment": self.segments[-1]["name"], "offset": offset,
-               "enc_len": len(enc), "enc_crc32": crc, "raw_len": len(raw), "raw_sha256": raw_sha, "codec": self.codec,
+               "enc_len": len(enc), "enc_crc32": crc, "raw_len": raw_len, "raw_sha256": raw_sha, "codec": self.codec,
                "accepted": bool(accepted), "processed": processed}
         if extra:
             row["extra"] = extra
@@ -148,7 +155,15 @@ class StreamWriter:
         self.first = self.first or (seq, stamp)
         self.last = (seq, stamp)
 
-    def close(self, extra=None):
+    def sync(self):
+        """Flush and fsync the open segment and the index (the pipeline calls this every few seconds)."""
+        self.index.flush()
+        os.fsync(self.index.fileno())
+        if self.segment is not None:
+            self.segment.flush()
+            os.fsync(self.segment.fileno())
+
+    def close(self, extra=None, complete=True, error=None):
         if self.segment is not None:
             self._close_segment()
         self.index.flush()
@@ -160,7 +175,8 @@ class StreamWriter:
                   "segments": self.segments, "index_sha256": file_sha(self.dir / "index.jsonl"),
                   "first_seq": self.first[0] if self.first else None, "last_seq": self.last[0] if self.last else None,
                   "first_stamp_ns": self.first[1] if self.first else None, "last_stamp_ns": self.last[1] if self.last else None,
-                  "zlib_version": zlib.ZLIB_RUNTIME_VERSION, "complete": True, "extra": extra or {}}
+                  "zlib_version": zlib.ZLIB_RUNTIME_VERSION, "complete": bool(complete) and error is None, "error": error,
+                  "extra": extra or {}}
         _fsync_write(self.dir / "closed.json", json.dumps(closed, indent=1, sort_keys=True) + "\n")
         return closed
 
@@ -217,7 +233,8 @@ def read_stream(directory, decode=True):
                 raise FormatError("truncated frame header at seq %s" % seq)
             magic, version, flags, fseq, stamp, sim, cid, _r, raw_len, enc_len, crc, prefix = FRAME_HEADER.unpack(hdr)
             if (magic != FRAME_MAGIC or version != FORMAT_VERSION or fseq != seq or stamp != row["sensor_stamp_ns"]
-                    or sim != row["sim_ns"] or cid != C.CODEC_IDS.get(row["codec"]) or row["codec"] != codec
+                    or sim != (NO_SIM if row["sim_ns"] is None else row["sim_ns"])
+                    or cid != C.CODEC_IDS.get(row["codec"]) or row["codec"] != codec
                     or raw_len != row["raw_len"] or enc_len != row["enc_len"] or crc != row["enc_crc32"]
                     or prefix != bytes.fromhex(row["raw_sha256"])[:16] or bool(flags & FLAG_ACCEPTED) != row["accepted"]):
                 raise FormatError("frame header differs from the index at seq %s" % seq)
