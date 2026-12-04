@@ -3,18 +3,19 @@
  "bound_sha256": {
   "braking_record": "e17e33eef2c861a649f5996234e1851569101d50ee04eae5fcf9a33fc7e16531",
   "braking_record_original": "a8f58cb5dd045855e2057883732dbde2c737985c933cc12bf4cd7f6dbd3a6507",
-  "report_plan": "843127213bbceab8afef57f1453334e28ada26c899ae06328589a4a56fe2401f",
-  "stack_params": "e251cf9cf4f6a61236008fceec747f4c3b52dcae1283612776c5ae35a71cb98a"
+  "hold_error_record_a2": "d1e902ed9145d2fd8a2c17a1e6284b71d26ec2eb72371ea44d13eb20ca416234",
+  "report_plan": "f6ff58112151bb2b3024669b9f4420f0d3e4d2bdae469a62836900ec4d382039",
+  "stack_params": "9ce88ae73b488884ebcd1db13424e8185791117caacd40e58a80d5c071681150"
  },
  "braking_e11_met": true,
- "canonical_sha256": "3a166c5c9ffcd69c87f7703f4083dcc88ec2f6beb441872ae31d69ed48eabbde",
+ "canonical_sha256": "0c555c8d0d27416d8a36d66ae95ecc733707c31f6eed77f16db823f1f9a4bb22",
  "code_sha256": {
   "simulation/px4_gazebo_p8/configs/p8_layouts.json": "859e54abb40a80e1d7dc115a33ead0af895a911032df3084ec134f2adbea3b49",
   "simulation/px4_gazebo_p9/specs/p9_braking.py": "bf61a849056ad27121eba0c0808d01b44060e6fe3f57e2b6bff20c61d14b6f0f",
-  "simulation/px4_gazebo_p9/specs/p9_envelope.py": "52be832f6b3bbea6f7b0a415fe39838691e3eee32521929f8e36289e7fae3dd3",
+  "simulation/px4_gazebo_p9/specs/p9_envelope.py": "b308726ac10dcb85c9d19d619352f2d20d0931660082a1cfdd3695d2c6d1a535",
   "simulation/px4_gazebo_p9/specs/p9_oracle.py": "63906e161d5e8cfe0cbc2dbd815667dbbb146040f0574decccfbbb05993179c0",
-  "simulation/px4_gazebo_p9/specs/p9_scenarios.py": "787e7dac17dddaa220e7b7a8a2e4dc7d4e587b9bdc6dad0c24a71aedaa9a93ed",
-  "simulation/px4_gazebo_p9/specs/p9_specs.py": "5766f5ab97a7bdab5ed082155f6b0f092ae5dc46b2f3d15746f456cf725ebdb8"
+  "simulation/px4_gazebo_p9/specs/p9_scenarios.py": "8edced565a4c78bc1daa367635a3192071563746dc112926a43592a561d00cc0",
+  "simulation/px4_gazebo_p9/specs/p9_specs.py": "cedd397b19b740c571b7a82891f6edbe51485d773fb15c9a35f91af1ca6132b5"
  },
  "contract": "p9-specs-v1",
  "counts": {
@@ -23,9 +24,9 @@
   "v4": 32
  },
  "files_sha256": {
-  "admissibility": "99abb7f0a39ef2b48d1960fb09dc94b352668902809d9088eb4c64082b2a0f9e",
-  "scenarios": "51bca3d4be31c062224dbb898fa89bcab6c081c5c98c7d5e7d89db0685baff8d",
-  "schedule": "8c4d65fce444ff430db7bae2533657c92ad85833fb6ef212161bf582f0dc340a"
+  "admissibility": "7a8bbec28eb329ad335cbed2edf2476f7f12da28569ae7847c915c66afc4ada3",
+  "scenarios": "fef089a334811febfe4ce0eec5d285e740a6d3fd417201de59991b53cb5a5677",
+  "schedule": "b33d1c258c6dcb25d97d2321c69a7bf3d77d37edcc95496a38fcd7f08693b2b2"
  },
- "governed_by": "p9-dynamic-fusion-v1 \u00a713 item 2, amendment A1"
+ "governed_by": "p9-dynamic-fusion-v1 \u00a713 item 2, amendments A1 and A2"
 }

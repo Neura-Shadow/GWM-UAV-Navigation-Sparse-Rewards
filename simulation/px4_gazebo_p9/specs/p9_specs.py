@@ -1,4 +1,4 @@
-"""P9-M1 specs generator (contract `p9-dynamic-fusion-v1` §13 item 2, amendment A1).
+"""P9-M1 specs generator (contract `p9-dynamic-fusion-v1` §13 item 2, amendments A1 and A2).
 
 It builds, deterministically, and writes:
 * `configs/p9_scenarios.json`: the 32 V4 scenarios, the 2 V3 dry-run scenarios and the 5 V2 worlds, each with its
@@ -29,7 +29,8 @@ OUT = {"scenarios": P9 / "configs/p9_scenarios.json", "schedule": P9 / "configs/
        "admissibility": REPO / "docs/evidence/v3_sim_p9_m1_admissibility.json", "specs": P9 / "configs/p9_specs.json"}
 BOUND = {"stack_params": P9 / "configs/p9_stack_params.json", "report_plan": P9 / "configs/p9_report_plan.json",
          "braking_record": REPO / "docs/evidence/v3_sim_p9_m1_braking_a1.json",
-         "braking_record_original": REPO / "docs/evidence/v3_sim_p9_m1_braking.json"}
+         "braking_record_original": REPO / "docs/evidence/v3_sim_p9_m1_braking.json",
+         "hold_error_record_a2": REPO / "docs/evidence/v3_sim_p9_a2_hold_error.json"}
 CODE = ["simulation/px4_gazebo_p9/specs/p9_envelope.py", "simulation/px4_gazebo_p9/specs/p9_oracle.py",
         "simulation/px4_gazebo_p9/specs/p9_scenarios.py", "simulation/px4_gazebo_p9/specs/p9_specs.py",
         "simulation/px4_gazebo_p9/specs/p9_braking.py", "simulation/px4_gazebo_p8/configs/p8_layouts.json"]
@@ -61,7 +62,7 @@ def build():
     scen = S.v4() + S.v3() + S.v2()
     for s in scen:
         s["sha256"] = sha({k: v for k, v in s.items() if k != "sha256"})
-    scenarios = {"contract": "p9-scenarios-v1", "governed_by": "p9-dynamic-fusion-v1 §3, §6, amendment A1",
+    scenarios = {"contract": "p9-scenarios-v1", "governed_by": "p9-dynamic-fusion-v1 §3, §6, amendments A1 and A2",
                  "transit_start_s": S.T_TS, "envelope": E.C, "scenarios": scen}
     records, summary = [], []
     for s in scen:
@@ -71,7 +72,7 @@ def build():
         records.append({"id": s["id"], "sha256": s["sha256"], "checks": checks, "oracle": oracle, "admissible": passed})
         summary.append({"id": s["id"], "admissible": passed,
                         "oracle_transit_s": oracle and oracle.get("transit_s"), "oracle_length_m": oracle and oracle.get("length_m")})
-    admissibility = {"contract": "p9-m1-admissibility-v1", "governed_by": "p9-dynamic-fusion-v1 E-1..E-9, amendment A1",
+    admissibility = {"contract": "p9-m1-admissibility-v1", "governed_by": "p9-dynamic-fusion-v1 E-1..E-9, amendments A1 and A2",
                      "interpretations": ["I-1 (E-7)", "I-4 (E-9)"], "records": records, "summary": summary,
                      "all_admissible": all(r["admissible"] for r in records)}
     v4 = [s["id"] for s in scen if s["kind"] == "v4"]
@@ -89,7 +90,7 @@ def build():
                 "replacement": "an infrastructure-invalid flight is replaced once, at its block's end, at most 2 per block (B6); a third stops the block (FC-9)"}
     files = {"scenarios": pretty(scenarios), "schedule": pretty(schedule), "admissibility": pretty(admissibility)}
     bound = {k: file_sha(p) for k, p in BOUND.items()}
-    specs = {"contract": "p9-specs-v1", "governed_by": "p9-dynamic-fusion-v1 §13 item 2, amendment A1",
+    specs = {"contract": "p9-specs-v1", "governed_by": "p9-dynamic-fusion-v1 §13 item 2, amendments A1 and A2",
              "files_sha256": {k: hashlib.sha256(v.encode()).hexdigest() for k, v in files.items()},
              "bound_sha256": bound, "code_sha256": {c: file_sha(REPO / c) for c in CODE},
              "counts": {"v4": len(v4), "v3": len(schedule["v3"]), "v2": len(schedule["v2"])},

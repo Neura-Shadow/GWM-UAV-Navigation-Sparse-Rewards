@@ -1,4 +1,4 @@
-"""P9-M1 scenario definitions (contract `p9-dynamic-fusion-v1` §6 matrix, amendment A1).
+"""P9-M1 scenario definitions (contract `p9-dynamic-fusion-v1` §6 matrix, amendments A1 and A2).
 
 A pure function of this file, the P8 layouts file (read-only, for block S) and the envelope constants: the same inputs
 always give the same scenarios. Every dynamic obstacle starts at rest, accelerates at the E-3 limit outside Z_c
@@ -119,9 +119,9 @@ def v4():
                                         "left" if from_left else "right", speed, phase, t_c),
                                     requirements=["side approach", "speed", "wait-or-go timing"]))
                 k += 1
-    # D2 oncoming (I-2): speed x {from left, from right, from left with the back-left escape narrowed}; the angle is
-    # the shallowest (from 50 deg in 5 deg steps, crossing y = 0 at x = 3.0 m) at which all three variants are
-    # admissible for that speed: 60 deg at 0.2 m/s, 50 deg at 0.4 m/s
+    # D2 oncoming (I-2): speed x {from left, from right, from left with the back-left escape narrowed}, crossing y = 0
+    # at x = 3.0 m: 60 deg at 0.2 m/s on the nominal schedule, 50 deg at 0.4 m/s and 2 s later. All three variants are
+    # admissible for each
     k = 0
     for speed, angle, dt in ((0.2, 60.0, 0.0), (0.4, 50.0, 2.0)):
         for variant in ("left", "right", "left_narrowed"):
@@ -166,12 +166,13 @@ def v4():
                         requirements=["static and dynamic interaction", "narrow passage"]))
     # two at once: of the admissible candidates of a bounded search (oncoming 60/70 deg, x_p in {2.5..4.0}, crossing
     # x_c in {1.5, 4.0, 4.6}, timing offsets), the one where both footprints reach the nominal vehicle position;
-    # D5-4 is its mirror image in y
+    # D5-4 is its mirror image in y. A2-6 moved the crossing from x = 1.5 to 1.6 m: at 1.5 m a vehicle held at the start
+    # kept only 0.10 m beyond r_o + r_infl, less than any error term of S2
     for sid, left in (("D5-3", False), ("D5-4", True)):
         out.append(scenario(sid, "D5", [oncoming("o1", 0.2, 4.0, left, 0.3, nominal_time_at(4.0) + 8.0, angle_deg=60.0),
-                                        crossing("o2", 0.4, 1.5, not left, 0.3, nominal_time_at(1.5) + 8.0)],
+                                        crossing("o2", 0.4, 1.6, not left, 0.3, nominal_time_at(1.6) + 8.0)],
                             note="two obstacles: an oncoming one at 60 deg from the %s crossing y = 0 at x = 4.0 m, and a "
-                                 "crossing from the %s at x = 1.5 m, both 8 s after the nominal vehicle" % (
+                                 "crossing from the %s at x = 1.6 m, both 8 s after the nominal vehicle" % (
                                      "left" if left else "right", "right" if left else "left"),
                             requirements=["multiple tracks", "HOLD unsafe"]))
     # S static regression: the first 6 P8 V5 layouts, in slot order

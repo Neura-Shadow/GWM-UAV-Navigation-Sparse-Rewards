@@ -1,0 +1,107 @@
+{
+ "limits": {
+  "confirm_within_s": 1.0,
+  "range_m": 15.0,
+  "position_p95_m": 0.15,
+  "velocity_p95_m_s": 0.1,
+  "radius_p95_m": 0.1
+ },
+ "by_family": {
+  "D1": {
+   "samples": 2994,
+   "latency_p95_s": 1.1,
+   "latency_max_s": 1.1000000000000014,
+   "acquisitions": 10,
+   "all": {
+    "position_p95_m": 0.0006,
+    "velocity_p95_m_s": 0.0009,
+    "radius_p95_m": 0.0003
+   },
+   "steady": {
+    "position_p95_m": 0.0005,
+    "velocity_p95_m_s": 0.0006,
+    "radius_p95_m": 0.0003
+   }
+  },
+  "D2": {
+   "samples": 1594,
+   "latency_p95_s": 1.59,
+   "latency_max_s": 1.7999999999999972,
+   "acquisitions": 7,
+   "all": {
+    "position_p95_m": 0.0021,
+    "velocity_p95_m_s": 0.0037,
+    "radius_p95_m": 0.0006
+   },
+   "steady": {
+    "position_p95_m": 0.0011,
+    "velocity_p95_m_s": 0.0014,
+    "radius_p95_m": 0.0006
+   }
+  },
+  "D3": {
+   "samples": 2854,
+   "latency_p95_s": 2.405,
+   "latency_max_s": 4.0,
+   "acquisitions": 12,
+   "all": {
+    "position_p95_m": 0.0109,
+    "velocity_p95_m_s": 0.0195,
+    "radius_p95_m": 0.0003
+   },
+   "steady": {
+    "position_p95_m": 0.0006,
+    "velocity_p95_m_s": 0.001,
+    "radius_p95_m": 0.0003
+   }
+  },
+  "D4": {
+   "samples": 1420,
+   "latency_p95_s": 1.15,
+   "latency_max_s": 1.1999999999999886,
+   "acquisitions": 6,
+   "all": {
+    "position_p95_m": 0.0007,
+    "velocity_p95_m_s": 0.0009,
+    "radius_p95_m": 0.0003
+   },
+   "steady": {
+    "position_p95_m": 0.0005,
+    "velocity_p95_m_s": 0.0006,
+    "radius_p95_m": 0.0003
+   }
+  },
+  "D5": {
+   "samples": 3327,
+   "latency_p95_s": 1.1,
+   "latency_max_s": 1.1000000000000085,
+   "acquisitions": 15,
+   "all": {
+    "position_p95_m": 0.0011,
+    "velocity_p95_m_s": 0.0019,
+    "radius_p95_m": 0.0004
+   },
+   "steady": {
+    "position_p95_m": 0.0007,
+    "velocity_p95_m_s": 0.0009,
+    "radius_p95_m": 0.0004
+   }
+  },
+  "ALL": {
+   "samples": 12189,
+   "latency_p95_s": 1.155,
+   "latency_max_s": 4.0,
+   "acquisitions": 50,
+   "all": {
+    "position_p95_m": 0.0014,
+    "velocity_p95_m_s": 0.0032,
+    "radius_p95_m": 0.0004
+   },
+   "steady": {
+    "position_p95_m": 0.0006,
+    "velocity_p95_m_s": 0.0009,
+    "radius_p95_m": 0.0004
+   }
+  }
+ }
+}

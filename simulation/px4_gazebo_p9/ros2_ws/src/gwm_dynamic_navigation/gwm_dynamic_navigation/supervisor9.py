@@ -13,8 +13,8 @@ Order, every tick:
    HOLD) if the HOLD plan clears S2, else it SIDESTEPs.
 6. Otherwise (static: no S1-valid progress), the frozen P4 decision (SCAN, YAW_TO or HOLD) applies, gated by the S2
    HOLD check (in-place yaw holds position). It SIDESTEPs if the HOLD fails.
-7. **SIDESTEP (S4):** the best evasive candidate. If none exists, it raises `no_safe_action` (a safety event) and
-   holds as the last resort.
+7. **SIDESTEP (S4):** the best evasive candidate. If none passes S2, it raises `no_safe_action` (a safety event) and
+   takes the action with the largest S2 margin, holding included (A2-4).
 * **Timers:** YIELD beyond `yield_timeout_s` aborts (`yield_timeout`). A static HOLD beyond the P4
   `hover_timeout_sim_s` aborts (`hover_timeout`). SIDESTEP episodes beyond `sidestep_budget_per_flight` raise
   `sidestep_budget_exceeded`; it is recorded and never blocks an evasion.
@@ -30,7 +30,7 @@ NORMAL, YIELD, SIDESTEP, HOLD, ABORT = "NORMAL", "YIELD", "SIDESTEP", "HOLD", "A
 
 
 class Supervisor9:
-    def __init__(self, p4_config, params, start_sim, s2_mode="contract", s2_cap_s=4.0, s2_ev_cap_s=None):
+    def __init__(self, p4_config, params, start_sim, s2_terms=None):
         self.p4 = p4_config
         self.params = params
         self.p4gate = P4S.Supervisor(p4_config, start_sim)  # only for its stale_reason (frozen)
@@ -44,7 +44,8 @@ class Supervisor9:
         self.abort_reason = None
         self.max_age = p4_config["perception"]["snapshot_max_age_sim_s"]
         self.tau = safety.taus(params)
-        self.s2 = (s2_mode, s2_cap_s, s2_ev_cap_s)  # ("contract", ...) unless an amendment study says otherwise
+        self.still_target, self.still_since = None, start_sim
+        self.s2_terms = safety.flight_terms(params) if s2_terms is None else s2_terms  # given only by the V1 study
 
     def _go(self, state, sim, reason, **evidence):
         if state == self.state:
@@ -98,11 +99,13 @@ class Supervisor9:
         ctx = P4.Context(inputs["target"], inputs["vehicle"], inputs["vehicle_yaw"], inputs["goal"], inputs["origin"],
                          age, inputs["geofence"])
         pl = self.p4["planner"]
-        hold = safety.hold_check(ctx.target, self.tau, tracks, self.params, sim, *self.s2)
+        if self.still_target is None or math.dist(ctx.target, self.still_target) > 1e-3:
+            self.still_target, self.still_since = tuple(ctx.target), sim
+        pred = safety.Predictions(tracks, self.tau, self.params, sim, self.s2_terms, sim - self.still_since)
+        hold = pred.hold(ctx.target)
         out["hold_s2"] = hold
         rows = planner9.progress_rows(grid, traversed, ctx, pl, self.max_age)
-        best, records = planner9.best_progress(rows, ctx, tracks, self.tau, self.params, pl, grid.resolution, sim,
-                                               self.s2)
+        best, records = planner9.best_progress(rows, ctx, pred, self.params, pl, grid.resolution)
         if best is not None:
             s2 = next(s for r, s in records if r is best)
             self._go(NORMAL, sim, "progress_clear")
@@ -116,10 +119,10 @@ class Supervisor9:
                 self._go(YIELD, sim, "dynamic_conflict")
                 out.update(state=YIELD, action=P4.HOLD, kind="yield", s1=True, s2=hold, reason="dynamic_conflict")
                 return out
-            return self._sidestep(out, ctx, grid, traversed, tracks, sim, "hold_unsafe_in_conflict")
+            return self._sidestep(out, ctx, grid, traversed, pred, sim, "hold_unsafe_in_conflict")
         decision = P4.plan(grid, traversed, ctx, pl, self.p4["envelope"], self.max_age)
         if not hold["clear"]:
-            return self._sidestep(out, ctx, grid, traversed, tracks, sim, "hold_unsafe_static")
+            return self._sidestep(out, ctx, grid, traversed, pred, sim, "hold_unsafe_static")
         if self.state == HOLD and sim - self.since > self.p4["supervisor"]["hover_timeout_sim_s"]:
             return self._abort(out, sim, "hover_timeout")
         self._go(HOLD, sim, decision["reason"] or "no_progress_candidate")
@@ -127,11 +130,16 @@ class Supervisor9:
                    kind="static", s1=decision["action"] != P4.HOLD, s2=hold, reason=decision["reason"])
         return out
 
-    def _sidestep(self, out, ctx, grid, traversed, tracks, sim, why):
-        ev = planner9.evasive(grid, traversed, ctx, tracks, self.tau, self.params, self.p4["planner"], self.max_age, sim,
-                              self.s2)
-        if ev is None:
+    def _sidestep(self, out, ctx, grid, traversed, pred, sim, why):
+        ev = planner9.evasive(grid, traversed, ctx, pred, self.params, self.p4["planner"], self.max_age)
+        if ev is None or not ev["s2"]["clear"]:
             out["events"].append({"event": "p9_no_safe_action", "sim_s": sim, "why": why})
+            if ev is not None and self.s2_terms["last_resort_best"] \
+                    and ev["s2"]["margin"] > pred.hold(ctx.target, moving=True)["margin"]:
+                self._go(SIDESTEP, sim, "no_safe_action")
+                out.update(state=SIDESTEP, action=P4.TRANSLATE, heading=ev["heading"], end=ev["end"], length=ev["length"],
+                           kind="no_safe_action", s1=True, s2=ev["s2"], reason="no_safe_action")
+                return out
             self._go(HOLD, sim, "no_safe_action")
             out.update(state=HOLD, action=P4.HOLD, kind="no_safe_action", reason="no_safe_action", s1=None,
                        s2=out["hold_s2"])

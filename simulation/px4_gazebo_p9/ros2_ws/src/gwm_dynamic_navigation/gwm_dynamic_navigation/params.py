@@ -1,4 +1,4 @@
-"""P9 stack parameters: the bound `p9_stack_params.json` (specs 3a166c5c) and the M2 `p9_impl_params.json`.
+"""P9 stack parameters: the bound `p9_stack_params.json` (bound by the P9 specs) and the M2 `p9_impl_params.json`.
 
 `load` returns one read-only view. The contract-derived values come only from the bound file. The implementation
 values are the bound file's `initial_implementation`, updated by the M2 file's explicit overrides, plus the M2-only

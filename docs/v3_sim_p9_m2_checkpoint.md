@@ -84,13 +84,53 @@ in two static ones. **The stack is not ready for SITL.**
 
 **What remains under the A2 candidate:**
 * **D4, BLIND growth (S3).** The candidate caps growth after the lag but not the lag itself. A track behind the
-  vehicle grows for as long as it stays unseen.
-* **D3-3/4, a stopped obstacle near the vehicle.** The reachable set at rest stays isotropic, because the half-disc
-  needs a direction of motion and the stop erases it from the smoothed velocity.
+  vehicle grows for as long as it stays unseen. (Part of this was an error in the check: see §6, K-3.)
+* **D3-3/4, a stopped obstacle near the vehicle.** The vehicle had followed S2 to within 1.9 m of a moving obstacle.
+  Once the obstacle stopped, S2 asked for 2.65 m. (The first version of this text blamed a lost direction of motion:
+  see §6, K-2.)
 * **D2-4..6, D5-1, D5-3/4: fast or double oncoming encounters.** The `e_v` growth to 11 s (1.1 m) still exceeds the
   room the 4 m band leaves.
 
 **Reading:** with S2 and S3 as written, the 0.2 m/s vehicle in the 4 m band cannot avoid `no_safe_action` in most
-dynamic families, although truth never comes closer than 0.71 m. Implementation can still remove some events (the
-BLIND lag, the lost direction at a stop). The rest needs a contract decision: S2/S3 terms, the vehicle speed (D6) or
+dynamic families, although truth never comes closer than 0.57 m to a static box or 0.71 m to a moving obstacle.
+Implementation can still remove some events (the BLIND lag, and planning that keeps a stop survivable). The rest needs a contract decision: S2/S3 terms, the vehicle speed (D6) or
 the band (the inherited P4 fence margin). That decision is the operator's.
+
+## 6. Corrections to checkpoints 1 and 2 (2026-12-04)
+
+| # | What was wrong | Correct |
+|---|---|---|
+| K-1 | "Truth never comes closer than 0.71 m" (the commit message of 39055dc and the summary given to the operator) | 0.71 m is the minimum to **moving** obstacles. The minimum to static boxes was **0.57 m**. Both are above the 0.20 m limit. |
+| K-2 | D3-3/4 blamed on a stop erasing the direction of motion | The tracker keeps the direction. The cause is in §5 above. |
+| K-3 | F-M2-2 and the D4 counts | `safety` extrapolated a BLIND track twice: the tracker already predicts its position to the current time. Fixed, with a test. The D4 counts of both studies are affected; the conclusion that S3 as written blocks D4 is not. |
+| K-4 | The V4 scenarios were used to tune the tracker (F-M2-1 and F-M2-6 were fixed against S-1, S-3, S-5, D2-1, D3-3 and D5-3) | **The 32 V4 scenarios are no longer unseen by the implementation.** From checkpoint 3 on, tuning uses separately sampled development scenarios (`v1/p9_dev_scenarios.py`), and a held-out set is run once. The V4 flights themselves remain the validation the contract defines. |
+| K-5 | V0b: C4's bad run (RTF 0.918) was called "a host disturbance" without checking my own activity | Checked against the tool-call times. During the V0 and V0b runs I ran short commands (about 1 s or less each, nearly all 5 to 30 s after a run started) and a light watch script. C4's stalls began at 84 s of simulation time, when only the watch script ran, as it did during every other run. One stall of C3's first run (0.28 s, at 10 s) coincides with such a command and can only have lowered C3's result. The D3 decision stands. |
+| K-6 | Interpretation I-2 in the approved specs calls the D2 angle "the shallowest from 50° in 5° steps" | At 0.2 m/s, 50° was tried only with a +2 s timing offset, while the adopted 60° has offset 0. The scenarios, their hashes and their admissibility are unaffected. The specs are hash-bound, so the text stays. |
+
+## 7. After checkpoint 2: amendment A2 adopted (2026-12-04)
+
+The operator adopted [amendment A2](v3_sim_p9_amendment_a2_draft.md) ("Adopt all six"). The stack uses it from the bound
+parameters, and the specs are regenerated (`0c555c8d…`, approved by hash on 2026-12-04).
+
+**The 32 V4 scenarios under A2** (kinematic study, `docs/evidence/v3_sim_p9_a2_v4_regression.json`):
+
+| | Result | Limit |
+|---|---:|---:|
+| goals reached | 32 / 32 | N1 ≥ 24 of 26 dynamic; N2 6 of 6 static |
+| flights with `no_safe_action` | 0 | 0 (H6) |
+| minimum clearance, moving / static | 0.81 / 0.57 m | 0.20 m (H2) |
+| T*/T median (minimum) | 0.91 (0.67) | 0.60 (0.35) (N3) |
+| L*/L median | 1.03 | 0.75 (N4) |
+| unnecessary waiting, median (maximum) | 0.0 (7.9) s | 10 (30) s (N5) |
+
+This study has exact vehicle poses and no PX4, so it does not replace V2 or V4.
+
+**Other changes in the stack:**
+* **S2 uses the exact E-2/E-3 reachable set** instead of a larger bound (with a property test).
+* **Planning keeps a stop survivable:** a progress action must leave a safe hold if any moving obstacle brakes now. It
+  applies only with A2's growth limits. Before A2, no hold near a stopped obstacle was ever clear.
+* **F-M2-8, fixed:** a track hidden behind a box or another obstacle for more than 1 s was deleted. It is now kept, as
+  S3 requires.
+* **F-M2-7, open:** the tracker confirms a new moving obstacle within 1.16 s (p95), against 1.0 s in E-10. Slow starts
+  take up to 4.0 s.
+* 76 P9 tests pass, and `p9_specs.py check` reports no difference.

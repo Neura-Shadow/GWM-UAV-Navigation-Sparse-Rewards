@@ -84,6 +84,12 @@ def test_reversal_and_second_passage_are_refused():
             "legs": E.chain(((4.0, 10.0), (0.0, 0.0)), [((0.0, 0.0), 30.0), ((0.0, -0.25), 1.6), ((0.0, 0.0), 30.0),
                                                        ((0.0, 0.25), 3.2), ((0.0, 0.0), 1.0)])}
     assert "E-5" in failed(S.scenario("x", "D3", [back]))
+    # A2-5: after a stop inside Z_c, leaving toward the start is refused; leaving sideways is not
+    toward = {"id": "o1", "radius": 0.2, "height": 4.0, "rear_approach": False,
+              "legs": E.chain(((4.0, 6.0), (0.0, 0.0)), [((0.0, 0.0), 40.0), ((0.0, -0.25), 1.2), ((0.0, 0.0), 18.8),
+                                                        ((0.0, 0.25), 1.2), ((0.0, 0.0), 8.0), ((-0.25, 0.0), 1.2), ((0.0, 0.0), 1.0)])}
+    assert "o1:toward_start" in E.check(S.scenario("x", "D3", [toward]), None)["E-5"]["failures"]
+    assert E.check(S.scenario("x", "D3", [S.stop_and_go("o1", 0.2, 4.0, True, 0.3, 91.0)]), None)["E-5"]["passed"]
 
 
 def test_protected_zones():

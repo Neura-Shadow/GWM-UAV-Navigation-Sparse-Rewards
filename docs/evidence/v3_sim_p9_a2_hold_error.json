@@ -1,0 +1,21 @@
+{
+ "contract": "p9-m2-hold-error-record-v1",
+ "estimate_m": {
+  "max": 0.06378612443948367,
+  "p50": 0.018106998260526596,
+  "p95": 0.0380727684763412
+ },
+ "flights": 60,
+ "flights_with_holds": 33,
+ "method_sha256": "2d8aa5778fbd4468a5cdc5fc7f9f22d8b31065d79cb556c146c69d836136d39a",
+ "rule": {
+  "settle_s": 2.5,
+  "target_still_m": 0.001
+ },
+ "samples": 20423,
+ "truth_m": {
+  "max": 0.1229866250667965,
+  "p50": 0.04041398055923554,
+  "p95": 0.08216513999825216
+ }
+}

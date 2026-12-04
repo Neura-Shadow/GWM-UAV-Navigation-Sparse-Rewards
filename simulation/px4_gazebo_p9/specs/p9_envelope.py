@@ -172,6 +172,9 @@ def check(scenario, oracle_result=None):
         vin = v[inside & (speed > 1e-9)]
         if len(vin) and np.min(vin @ vin.T) < -1e-12:
             e5.append(ob["id"] + ":reversal")
+        changed = np.nonzero(inside & (np.hypot(a[:, 0], a[:, 1]) > 1e-12))[0]
+        if len(changed) and v[changed[0]:, 0].min() < -1e-9:  # A2-5: no motion toward the start after a change
+            e5.append(ob["id"] + ":toward_start")
         if len(runs(in_zone(p, 0.0))) > 1:
             e5.append(ob["id"] + ":passes")
     out["E-2"] = {"passed": not e2, "failures": e2}

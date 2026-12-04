@@ -122,6 +122,23 @@ def test_static_boxes_are_never_given_to_s2():
     assert all(not snap for _, snap in rows)
 
 
+def test_an_occluded_track_is_kept_as_blind():
+    """S3: unseen is not gone. A crossing cylinder that passes behind a box is kept, then followed again."""
+    s = SC.scenario("t", "D1", [SC.crossing("o1", 0.2, 5.0, True, 0.4, 100.0)], boxes=[SC.box("b", (2.5, 0.0), (0.4, 1.6))])
+    g, tr, rng = grid(), T.Tracker(PARAMS), np.random.default_rng(1)
+    seen = []
+    for sim in np.arange(86.0, 112.0, 0.1):
+        r, amin, astep = L.lidar_scan(s, sim, np.zeros(2), 0.0, rng)
+        ends, hits, _, _ = F.lidar_rays(r, amin, astep, (0.0, 0.0), 0.0, 0.1, 30.0, 6.0)
+        g.integrate((0.0, 0.0), ends, hits, sim)
+        tracks = tr.update(sim, ends[hits], (0.0, 0.0), 0.0, lambda p: g.static_points(p, sim))
+        seen.append((sim, [(t["id"], t["status"]) for t in tracks]))
+    hidden = [x for sim, x in seen if 97.5 <= sim <= 102.0]
+    assert hidden and all(x and x[0][1] == "BLIND" for x in hidden)
+    after = [x for sim, x in seen if sim >= 108.0]
+    assert all(len(x) == 1 and x[0][1] == "CONFIRMED" for x in after)
+
+
 def test_a_stopped_track_stays_a_track_and_is_reachable():
     sc = SC.scenario("x", "D3", [SC.stop_and_go("o1", 0.4, 3.5, True, 0.3, 80.0)])
     rows = run_tracker(sc, 55.0, 90.0)
@@ -130,52 +147,104 @@ def test_a_stopped_track_stays_a_track_and_is_reachable():
 
 
 # ---- safety -----------------------------------------------------------------------------------------------------------
-def track(p, v, r=0.4, reachable=False, direction=None, status="CONFIRMED"):
-    return {"id": 1, "status": status, "position": list(p), "velocity": list(v), "radius": r, "last_update_sim_s": 0.0,
-            "reachable": reachable, "motion_direction": direction}
+NOW = 80.0
+
+
+def track(p, v, r=0.4, reachable=False, direction=None, status="CONFIRMED", lag=0.0, at_rest=False, changed=False):
+    """A track record as the tracker gives it at NOW: `position` is already predicted to NOW."""
+    return {"id": 1, "status": status, "position": list(p), "velocity": list(v), "radius": r, "last_update_sim_s": NOW - lag,
+            "reachable": reachable, "at_rest": at_rest, "velocity_changed": changed, "motion_direction": direction}
+
+
+def footprint_distance(tr, terms=None, moving=True, still_s=0.0):
+    tau = SA.taus(PARAMS)
+    return SA.Predictions([tr], tau, PARAMS, NOW, {**SA.PRE_A2, **(terms or {})}, still_s).distances(np.zeros((len(tau), 2)), moving)[0]
 
 
 def test_footprint_terms():
-    tau = SA.taus(PARAMS)
-    d = SA.distances(np.zeros((len(tau), 2)), tau, [track((5.0, 0.0), (-0.1, 0.0))], PARAMS)
+    d = footprint_distance(track((5.0, 0.0), (-0.1, 0.0)))
     # centre approaches at 0.1 m/s; body 0.4 + 0.15 + 0.1 tau
-    assert d[0, 0] == pytest.approx(5.0 - 0.55) and d[0, -1] == pytest.approx(5.0 - 1.8 - (0.55 + 1.8))
+    assert d[0] == pytest.approx(5.0 - 0.55) and d[-1] == pytest.approx(5.0 - 1.8 - (0.55 + 1.8))
 
 
-def test_reachable_growth_modes():
-    tau = SA.taus(PARAMS)
-    q = np.zeros((len(tau), 2))
-    tr = track((6.0, 0.0), (0.0, 0.0), reachable=True, direction=(1.0, 0.0))
-    full = SA.distances(q, tau, [tr], PARAMS, "contract")[0]
-    capped = SA.distances(q, tau, [tr], PARAMS, "capped", 4.0)[0]
-    directional = SA.distances(q, tau, [tr], PARAMS, "directional", 4.0)[0]
-    assert full[-1] < capped[-1] < directional[-1]
-    # moving away (+x) cannot come back toward the origin under E-5: only the body grows
-    assert directional[-1] == pytest.approx(6.0 - (0.55 + 1.8))
+def test_an_unobserved_track_is_extrapolated_once():
+    seen = footprint_distance(track((5.0, 0.0), (-0.1, 0.0)))
+    blind = footprint_distance(track((5.0, 0.0), (-0.1, 0.0), status="BLIND", lag=4.0))
+    assert np.allclose(seen - blind, 0.1 * 4.0)  # same centre; only e_v has grown for 4 s more
 
 
-def test_a2_study_mode_caps_the_velocity_uncertainty_growth():
-    tau = SA.taus(PARAMS)
-    q = np.zeros((len(tau), 2))
-    tr = track((6.0, 0.0), (0.0, 0.0))
-    contract = SA.distances(q, tau, [tr], PARAMS, "contract")[0]
-    a2 = SA.distances(q, tau, [tr], PARAMS, "a2", 4.0, 11.0)[0]
-    assert contract[-1] == pytest.approx(6.0 - (0.55 + 1.8)) and a2[-1] == pytest.approx(6.0 - (0.55 + 1.1))
-    assert np.allclose(contract[tau <= 11.0], a2[tau <= 11.0])
+def random_motion(rng, a, vmax, dt=0.05, horizon=18.0):
+    """Positions of one random trajectory inside E-2 and E-3, from the origin, with its initial velocity."""
+    ang = rng.uniform(0, 2 * math.pi)
+    v = rng.choice([0.0, rng.uniform(0.02, vmax)]) * np.array([math.cos(ang), math.sin(ang)])
+    t = np.arange(0, horizon + 1e-9, dt)
+    p, v0, acc = np.zeros((len(t), 2)), v.copy(), np.zeros(2)
+    for k in range(1, len(t)):
+        if k % 20 == 1:
+            th = rng.uniform(0, 2 * math.pi)
+            acc = a * rng.uniform(0.5, 1.0) * np.array([math.cos(th), math.sin(th)])
+        nv = v + acc * dt
+        nv = v if np.hypot(*nv) > vmax else nv  # the envelope forbids it: coast
+        p[k], v = p[k - 1] + 0.5 * (v + nv) * dt, nv
+    return t, p, v0
 
 
-def test_the_flight_default_is_the_contract_s2():
-    import inspect
-    assert inspect.signature(SA.check).parameters["mode"].default == "contract"
-    assert S9.Supervisor9(P4C, PARAMS, 75.0).s2[0] == "contract"
+def test_the_reachable_set_contains_every_envelope_motion():
+    """Property: no E-2/E-3 trajectory ever leaves the set, at any horizon."""
+    c = PARAMS["contract"]["envelope_assumed"]
+    a, vmax = c["obstacle_accel_max_m_s2"], c["obstacle_speed_max_m_s"]
+    rng = np.random.default_rng(4)
+    for _ in range(80):
+        t, p, v0 = random_motion(rng, a, vmax)
+        assert np.all(SA.N @ p.T <= SA.reach_support(v0, t, a, vmax) + 1e-9)
+
+
+def test_the_terms_of_amendment_a2():
+    moving = track((6.0, 0.0), (0.0, 0.0))
+    assert footprint_distance(moving)[-1] == pytest.approx(6.0 - (0.55 + 1.8))
+    terms = {"growth_hold_s": 1.5, "growth_move_s": 4.0}
+    assert footprint_distance(moving, terms)[-1] == pytest.approx(6.0 - (0.55 + 0.4))
+    assert footprint_distance(moving, terms, moving=False)[-1] == pytest.approx(6.0 - (0.55 + 0.15))
+    # e_p is left out only for a holding plan whose target has been still for settle_s
+    settle = {**terms, "settle_s": 2.5}
+    d = footprint_distance(moving, settle, moving=False)
+    assert d[0] == pytest.approx(6.0 - 0.55) and d[-1] == pytest.approx(6.0 - (0.40 + 0.15))
+    assert footprint_distance(moving, settle, moving=False, still_s=2.5)[0] == pytest.approx(6.0 - 0.40)
+    assert np.allclose(footprint_distance(moving, settle, still_s=9.0), footprint_distance(moving, terms))
+    rest = track((6.0, 0.0), (0.0, 0.0), reachable=True, at_rest=True)
+    # from rest, 4 s reach 0.4 * 4 - 0.32 = 1.28 m
+    assert footprint_distance(rest, terms)[-1] == pytest.approx(6.0 - 1.28 - (0.55 + 0.4))
+    # a BLIND obstacle that was passing at 3 m stays on its line, at any speed, instead of turning toward the vehicle
+    blind = track((-2.0, 3.0), (0.2, 0.0), reachable=True, status="BLIND", lag=3.0, direction=(1.0, 0.0))
+    d = footprint_distance(blind, {"blind_path": True, **terms}, moving=False)
+    assert d.min() == pytest.approx(3.0 - (0.55 + 0.1 * 4.5)) and footprint_distance(blind).min() < 0
+
+
+def test_a_flight_uses_amendment_a2_from_the_bound_parameters():
+    a2 = {"growth_hold_s": 1.5, "growth_move_s": 4.0, "settle_s": 2.5, "blind_path": True, "last_resort_best": True}
+    assert SA.flight_terms(PARAMS) == a2 and S9.Supervisor9(P4C, PARAMS, 75.0).s2_terms == a2
+    assert SA.Predictions([], SA.taus(PARAMS), PARAMS, NOW).terms == a2
+    e, pr = PARAMS["contract"]["envelope_assumed"], PARAMS["contract"]["prediction"]
+    assert pr["growth_move_s"] == SC.E.C["t_react"] + SC.E.C["t_brake"] and pr["growth_hold_s"] == SC.E.C["t_react"]
+    assert pr["settle_s"] == SC.E.C["t_brake"] and e["obstacle_speed_max_m_s"] == 0.40
+
+
+def test_the_last_resort_moves_away_instead_of_holding():
+    """A2-4: an obstacle driving at a held vehicle raises `no_safe_action`, and the vehicle moves off its line."""
+    g = free_world()
+    attacker = [track((2.2, 0.0), (-0.4, 0.0), r=0.4, reachable=True, changed=True, direction=(-1.0, 0.0))]
+    d = S9.Supervisor9(P4C, PARAMS, 75.0).step(inputs(g, attacker))
+    assert any(e["event"] == "p9_no_safe_action" for e in d["events"])
+    assert d["kind"] == "no_safe_action" and d["action"] == P4.TRANSLATE and abs(math.sin(d["heading"])) > 0.5
+    old = S9.Supervisor9(P4C, PARAMS, 75.0, SA.PRE_A2).step(inputs(g, attacker))
+    assert old["kind"] == "no_safe_action" and old["action"] == P4.HOLD
 
 
 def test_hold_is_checked_like_any_plan():
     tau = SA.taus(PARAMS)
-    head_on = [track((4.0, 0.0), (-0.3, 0.0))]
-    assert not SA.hold_check((0.0, 0.0), tau, head_on, PARAMS)["clear"]
-    side = SA.segment_check((0.0, 0.0), (0.0, 1.5), tau, [track((4.0, -0.0), (-0.1, 0.0), r=0.2)], PARAMS)
-    assert side["margin"] is not None
+    assert not SA.Predictions([track((4.0, 0.0), (-0.3, 0.0))], tau, PARAMS, NOW).hold((0.0, 0.0))["clear"]
+    pred = SA.Predictions([track((4.0, -0.0), (-0.1, 0.0), r=0.2)], tau, PARAMS, NOW)
+    assert pred.segment((0.0, 0.0), (0.0, 1.5))["margin"] is not None
 
 
 # ---- supervisor -------------------------------------------------------------------------------------------------------
@@ -208,19 +277,23 @@ def test_supervisor_progress_yield_sidestep_and_no_safe_action():
     rows = [r for r in P4.evaluate_candidates(g, P4.traversed_mask(g, [(0.0, 0.0)], 0.39), ctx, P4C["planner"], 0.25)
             if r["valid"] and r["progress"] > P4C["planner"]["min_progress_m"]]
     crossing = None
-    for x in np.arange(2.5, 6.0, 0.05):
-        trk = [track((x, 3.6), (0.0, -0.2), r=0.4)]
-        if SA.hold_check((0.0, 0.0), tau, trk, PARAMS)["clear"] and \
-                not any(SA.segment_check((0.0, 0.0), r["end"], tau, trk, PARAMS)["clear"] for r in rows):
+    for x, y in ((x, y) for y in (3.6, 2.8, 2.0, 1.2) for x in np.arange(1.5, 6.0, 0.05)):
+        trk = [track((x, y), (0.0, -0.2), r=0.4)]
+        pred = SA.Predictions(trk, tau, PARAMS, NOW)
+        free = [r for r in rows if pred.segment((0.0, 0.0), r["end"])["clear"] and pred.stop_clear((0.0, 0.0), r["end"], 4.0)]
+        if pred.hold((0.0, 0.0))["clear"] and not free:
             crossing = trk
             break
     assert crossing is not None
     d = S9.Supervisor9(P4C, PARAMS, 75.0).step(inputs(g, crossing))
     assert d["state"] == S9.YIELD and d["action"] == P4.HOLD and d["hold_s2"]["clear"]
-    head_on = [track((9.0, 0.0), (-0.2, 0.0), r=0.2)]  # holding at x = 3 m is unsafe within 18 s; a sidestep is not
-    d = S9.Supervisor9(P4C, PARAMS, 75.0).step(inputs(g, head_on, target=(3.0, 0.0)))
+    # head-on at the vehicle, found by search: holding is unsafe, every progress action is blocked, a sidestep is clear
+    for x, y, v in ((x, y, v) for v in (0.2, 0.3, 0.4) for x in np.arange(5.0, 9.0, 0.25) for y in (0.0, 0.3, 0.6)):
+        d = S9.Supervisor9(P4C, PARAMS, 75.0).step(inputs(g, [track((x, y), (-v, 0.0), r=0.4)], target=(3.0, 0.0)))
+        if d["state"] == S9.SIDESTEP and d["s2"]["clear"]:
+            break
     assert d["state"] == S9.SIDESTEP and d["action"] == P4.TRANSLATE and d["s2"]["clear"]
-    assert not d["hold_s2"]["clear"]
+    assert not d["hold_s2"]["clear"] and not d["events"]
     surrounded = [track((1.2, 0.0), (-0.4, 0.0), r=0.4), track((-1.2, 0.0), (0.4, 0.0), r=0.4),
                   track((0.0, 1.2), (0.0, -0.4), r=0.4), track((0.0, -1.2), (0.0, 0.4), r=0.4)]
     d = S9.Supervisor9(P4C, PARAMS, 75.0).step(inputs(g, surrounded))

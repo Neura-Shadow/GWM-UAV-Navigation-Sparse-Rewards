@@ -15,8 +15,8 @@ Per scan:
    envelope's obstacles are cylinders of the declared radii (E-1), and a wall or a box corner is structure. A track
    counts as moved only if most of its recent updates were such fits (`moved_fit_ratio_min`).
 5. Confirmation: `confirm_hits` within `confirm_window_s`. A confirmed track predicted inside lidar coverage but
-   unseen for `coast_in_coverage_s` is deleted. One predicted in a blind zone is kept as BLIND for
-   `track_lost_in_blind_zone_keep_s` (S3).
+   unseen for `coast_in_coverage_s` is deleted. One predicted in a blind zone, or hidden behind a nearer return, is
+   kept as BLIND for `track_lost_in_blind_zone_keep_s` (S3).
 A track is flagged `reachable` (S2 grows its footprint by the E-2/E-3 reachable set) when it is at rest, BLIND, or its
 velocity changed by more than `velocity_change_threshold_m_s` within `velocity_change_window_s`.
 6. A confirmed track that never moved (it stayed within `static_demote_displacement_m` of where it was first seen
@@ -185,12 +185,26 @@ class Tracker:
         ang = (ang + math.pi) % (2 * math.pi) - math.pi
         return lo <= rng <= hi and abs(ang) <= self.c["blind_zones"]["lidar_half_angle_rad"]
 
+    def _hidden(self, tr, returns, sensor_xy):
+        """Do at least half of the returns toward the track's predicted disc come from something nearer?"""
+        if not len(returns):
+            return False
+        d = tr.position() - np.asarray(sensor_xy, dtype=float)
+        dist = float(np.hypot(*d))
+        if dist <= tr.radius:
+            return False
+        rel = returns - np.asarray(sensor_xy, dtype=float)
+        off = np.arctan2(rel[:, 1], rel[:, 0]) - math.atan2(d[1], d[0])
+        off = np.abs((off + math.pi) % (2 * math.pi) - math.pi)
+        window = np.hypot(*rel[off <= math.asin(tr.radius / dist)].T)
+        return len(window) > 0 and float(np.mean(window < dist - tr.radius - 0.2)) >= 0.5
+
     def update(self, sim, points, sensor_xy, sensor_yaw, static_cell=None):
         """`points`: (N, 2) world returns of one scan; `static_cell(points) -> bool array` marks persistent static."""
         t = self.t
         for tr in self.tracks:
             tr.predict(sim, t["accel_noise_m_s2"])
-        pts = np.asarray(points, dtype=float).reshape(-1, 2)
+        pts = returns = np.asarray(points, dtype=float).reshape(-1, 2)
         if len(pts) and static_cell is not None:
             static = np.asarray(static_cell(pts), dtype=bool)
             live = [tr for tr in self.tracks if tr.status != BLIND and tr.moved]
@@ -248,7 +262,7 @@ class Tracker:
                 if unseen > t["tentative_drop_s"]:
                     continue
             elif tr.status == CONFIRMED and unseen > 0:
-                if self._in_coverage(tr.position(), sensor_xy, sensor_yaw):
+                if self._in_coverage(tr.position(), sensor_xy, sensor_yaw) and not self._hidden(tr, returns, sensor_xy):
                     if unseen > t["coast_in_coverage_s"]:
                         continue
                 elif unseen > t["coast_in_coverage_s"]:
@@ -274,8 +288,10 @@ class Tracker:
             # velocity change: the mean filtered velocity over the last `velocity_change_smoothing_s` against the
             # mean over the same span `velocity_change_window_s` earlier (averaging keeps filter noise out)
             w, sm = t["velocity_change_window_s"], t["velocity_change_smoothing_s"]
-            recent = [h for h in tr.history if sim - h[0] <= sm]
-            old = [h for h in tr.history if w <= sim - h[0] <= w + sm]
+            # (relative to the last observation: a BLIND track keeps the judgement it had when it was lost)
+            ref = tr.last_update if tr.status == BLIND else sim
+            recent = [h for h in tr.history if ref - h[0] <= sm]
+            old = [h for h in tr.history if w <= ref - h[0] <= w + sm]
             if recent and old:
                 dv = np.mean([h[1:] for h in recent], axis=0) - np.mean([h[1:] for h in old], axis=0)
                 changed = float(np.hypot(*dv)) > t["velocity_change_threshold_m_s"]

@@ -8,12 +8,11 @@
   The fused grid is observed by the 270° lidar, so P4's forward-only cone is widened to the lidar coverage, less a
   margin; the rear blind sector stays excluded (S3).
 * Every candidate's plan (the segment at the transit speed, then a hold at its end) must pass S2 over T_h.
+* A progress candidate must also survive an obstacle that stops now (`safety.stop_clear`).
 """
 import math
 
 from gwm_obstacle_avoidance import planner as P4
-
-from . import safety
 
 
 def authorised(heading, vehicle_yaw, impl):
@@ -26,15 +25,15 @@ def progress_rows(grid, traversed, ctx, p4_planner, max_age):
     return [r for r in rows if r["valid"] and (r["progress"] > p4_planner["min_progress_m"] or goal_end(r))]
 
 
-def best_progress(rows, ctx, tracks, tau, params, p4_planner, resolution, now, s2=None):
+def best_progress(rows, ctx, predictions, params, p4_planner, resolution):
     """The P4-scored best progress row that is authorised and S2-clear, with its S2 record; or (None, records)."""
     records, clear = [], []
     for r in rows:
         if not authorised(r["heading"], ctx.vehicle_yaw, params["impl"]):
             continue
-        res = safety.segment_check(ctx.target, r["end"], tau, tracks, params, now, *(s2 or ("contract", 4.0, None)))
+        res = predictions.segment(ctx.target, r["end"])
         records.append((r, res))
-        if res["clear"]:
+        if res["clear"] and predictions.stop_clear(ctx.target, r["end"], params["impl"]["planner"]["stop_commit_s"]):
             clear.append(r)
     if not clear:
         return None, records
@@ -42,8 +41,9 @@ def best_progress(rows, ctx, tracks, tau, params, p4_planner, resolution, now, s
     return best, records
 
 
-def evasive(grid, traversed, ctx, tracks, tau, params, p4_planner, max_age, now, s2=None):
-    """The authorised, S1-valid, S2-clear evasive segment with the largest S2 margin (then progress, then shorter)."""
+def evasive(grid, traversed, ctx, predictions, params, p4_planner, max_age):
+    """The authorised, S1-valid evasive segment with the largest S2 margin (then progress, then shorter). It is S2-clear
+    unless none is; then the caller decides (`clear` in its S2 record)."""
     impl = params["impl"]["planner"]
     step = math.radians(impl["evasive_heading_step_deg"])
     best, n = None, int(round(2 * math.pi / step))
@@ -56,9 +56,7 @@ def evasive(grid, traversed, ctx, tracks, tau, params, p4_planner, max_age, now,
             valid, reason, _, _ = P4.collision_check(grid, traversed, ctx.target, end, ctx, p4_planner, max_age)
             if not valid:
                 continue
-            res = safety.segment_check(ctx.target, end, tau, tracks, params, now, *(s2 or ("contract", 4.0, None)))
-            if not res["clear"]:
-                continue
+            res = predictions.segment(ctx.target, end)
             progress = math.dist(ctx.target, ctx.goal) - math.dist(end, ctx.goal)
             key = (round(res["margin"] if res["margin"] is not None else 99.0, 3), round(progress, 3), -length, -k)
             if best is None or key > best[0]:

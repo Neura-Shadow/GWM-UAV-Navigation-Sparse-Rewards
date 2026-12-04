@@ -1,6 +1,6 @@
 {
   "contract": "p9-report-plan-v1",
-  "governed_by": "p9-dynamic-fusion-v1 §7, §12, with amendment A1",
+  "governed_by": "p9-dynamic-fusion-v1 §7, §12, with amendments A1 and A2",
   "run_once": "the report is computed once, from the bound records of the 32 V4 flights; it is never rerun to change an outcome",
   "outcome_labels": {
     "passed": "engineering validation passed",

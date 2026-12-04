@@ -43,7 +43,7 @@
   "v_v": 0.2,
   "zc_margin": 1.0
  },
- "governed_by": "p9-dynamic-fusion-v1 \u00a73, \u00a76, amendment A1",
+ "governed_by": "p9-dynamic-fusion-v1 \u00a73, \u00a76, amendments A1 and A2",
  "scenarios": [
   {
    "boxes": [],
@@ -2305,7 +2305,7 @@
      0.0
     ]
    },
-   "note": "two obstacles: an oncoming one at 60 deg from the right crossing y = 0 at x = 4.0 m, and a crossing from the left at x = 1.5 m, both 8 s after the nominal vehicle",
+   "note": "two obstacles: an oncoming one at 60 deg from the right crossing y = 0 at x = 4.0 m, and a crossing from the left at x = 1.6 m, both 8 s after the nominal vehicle",
    "obstacles": [
     {
      "height": 4.0,
@@ -2372,9 +2372,9 @@
         0.0,
         0.0
        ],
-       "dur": 56.56666666666666,
+       "dur": 57.06666666666666,
        "p0": [
-        1.5,
+        1.6,
         10.0
        ],
        "t0": 0.0,
@@ -2390,10 +2390,10 @@
        ],
        "dur": 1.2,
        "p0": [
-        1.5,
+        1.6,
         10.0
        ],
-       "t0": 56.56666666666666,
+       "t0": 57.06666666666666,
        "v0": [
         0.0,
         0.0
@@ -2406,10 +2406,10 @@
        ],
        "dur": 1.0,
        "p0": [
-        1.5,
+        1.6,
         9.82
        ],
-       "t0": 57.766666666666666,
+       "t0": 58.266666666666666,
        "v0": [
         0.0,
         -0.3
@@ -2424,7 +2424,7 @@
     "multiple tracks",
     "HOLD unsafe"
    ],
-   "sha256": "d22fe1cf621df7ad885894db18bdd2d1507b23d9535a59abe25736a8ce6f4c49",
+   "sha256": "d20f1fad223c4fbca1e4c2300d213ec3ca3918dd401a90389aa286c2dc9714bb",
    "transit_start_s": 75.0
   },
   {
@@ -2443,7 +2443,7 @@
      0.0
     ]
    },
-   "note": "two obstacles: an oncoming one at 60 deg from the left crossing y = 0 at x = 4.0 m, and a crossing from the right at x = 1.5 m, both 8 s after the nominal vehicle",
+   "note": "two obstacles: an oncoming one at 60 deg from the left crossing y = 0 at x = 4.0 m, and a crossing from the right at x = 1.6 m, both 8 s after the nominal vehicle",
    "obstacles": [
     {
      "height": 4.0,
@@ -2510,9 +2510,9 @@
         0.0,
         0.0
        ],
-       "dur": 56.56666666666666,
+       "dur": 57.06666666666666,
        "p0": [
-        1.5,
+        1.6,
         -10.0
        ],
        "t0": 0.0,
@@ -2528,10 +2528,10 @@
        ],
        "dur": 1.2,
        "p0": [
-        1.5,
+        1.6,
         -10.0
        ],
-       "t0": 56.56666666666666,
+       "t0": 57.06666666666666,
        "v0": [
         0.0,
         0.0
@@ -2544,10 +2544,10 @@
        ],
        "dur": 1.0,
        "p0": [
-        1.5,
+        1.6,
         -9.82
        ],
-       "t0": 57.766666666666666,
+       "t0": 58.266666666666666,
        "v0": [
         0.0,
         0.3
@@ -2562,7 +2562,7 @@
     "multiple tracks",
     "HOLD unsafe"
    ],
-   "sha256": "c689ade480f729d57b01f1277207a01fdc7152508977ed89dd3274b9563fe149",
+   "sha256": "6ce1f08a110bf88be0e6c691858e4ca9eb4b8b1c3b701e3ac3fa381b00c313a2",
    "transit_start_s": 75.0
   },
   {

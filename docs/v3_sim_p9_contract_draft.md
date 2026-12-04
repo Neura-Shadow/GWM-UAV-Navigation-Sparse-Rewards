@@ -19,6 +19,11 @@
   * The braking time t_brake enters the derivations, so the envelope becomes more conservative: T_warn 10 → 12 s,
     the E-9 reach 1.7 → 1.6 m, and T_h 16 → 18 s.
   * No safety or performance limit is relaxed.
+* **Amendment A2 (operator, 2026-12-04, "Adopt all six"):** [the amendment](v3_sim_p9_amendment_a2_draft.md), with its
+  derivations, evidence and residual risk.
+  * It changes S2 (A2-1, A2-2), S3 (A2-3), S4 (A2-4) and the scope of E-5 (A2-5).
+  * D5-3 and D5-4 change in the specs (A2-6), which are approved by hash again.
+  * No value of H1–H11, N1–N5 or E-1..E-13 changes.
 
 **The basis:**
 * [P9 proposal](v3_sim_p9_proposal.md);
@@ -40,6 +45,8 @@ Within the declared avoidability envelope (§3), on the declared scenarios, it s
 **Not claimed:**
 * behaviour outside the envelope: faster, accelerating or adversarial obstacles, or approaches from blind zones beyond
   E-8;
+* **an obstacle that stops in the corridor and then drives at the vehicle** (A2-5). In the A2 study, 1 of 8 such flights
+  fell below the 0.20 m limit, both before and after A2;
 * behaviour outside the declared scenarios, mission frame, speed or this host;
 * statistical significance or a rate beyond the 32 flights;
 * superiority over P4, P5 or P8, or between sensor configurations (no comparison is a statistical test);
@@ -100,7 +107,7 @@ The **mission area** is the geofence. **Z_c**, the conflict zone, is the mission
 | E-2 | **Speed limit** | ‖v_o‖ ≤ 0.40 m/s | 2 × `v_v`. A head-on closing speed of at most 0.60 m/s leaves the sidestep of E-9 feasible. |
 | E-3 | **Acceleration limit** | ‖a_o‖ ≤ 0.25 m/s² | Motion is piecewise constant acceleration. From rest to the speed limit takes 1.6 s. This bounds the reachable set the safety check must assume (S2). |
 | E-4 | Regularity | inside Z_c an obstacle moves at constant velocity, except in family D3 (stop-and-go), where E-3 still holds | Constant-velocity prediction is valid where conflicts happen; D3 tests the reachable-set case on purpose. |
-| E-5 | **Non-adversarial** | Trajectories are open-loop functions of simulation time and never depend on the vehicle. There is no reversal inside Z_c. Each obstacle passes through the mission area at most once, except patrols that keep E-7's gaps. | "No obstacle steering toward the vehicle", by construction. |
+| E-5 | **Non-adversarial** | Trajectories are open-loop functions of simulation time and never depend on the vehicle. There is no reversal inside Z_c. After an obstacle changes its velocity inside Z_c, it has no velocity component toward the start, −x (A2-5). Each obstacle passes through the mission area at most once, except patrols that keep E-7's gaps. | "No obstacle steering toward the vehicle", by construction. |
 | E-6 | Protected zones | No inflated footprint (`r_o` + `r_infl`) comes within 2.0 m of the start before the transit begins (a time the specs fix from the accepted takeoff and 360° scan durations), nor within 2.0 m of the goal at any time | Takeoff, the initial scan, the 5 s goal hover and the landing are never disturbed by the scenario. |
 | E-7 | Passability | Every point of the mission area is free of inflated footprints for ≥ 24 s continuously in every 60 s window. The truth-informed oracle (§6) reaches the goal within 100 s. | 24 s = 2R / `v_v` + 10 s: a full crossing of a swept corridor with margin. 100 s leaves 50 s under the 150 s deadline. |
 | E-8 | **Sensor blind zones** (declared) | **Lidar:** the rear 91° sector (outside ±134.5°), < 0.1 m, > 30 m, and everything off the beam plane. **Depth:** outside ±36.5° (HFOV 1.274 rad), < 0.2 m, > 19.1 m (the SDF clip; the P3 adapter's own range limit applies where lower). **Rule:** an obstacle entering Z_c is inside lidar coverage relative to the mission heading (+x) for ≥ T_warn = 12 s first (A1; was 10 s). Rear approaches occur only in family D4, with a lateral offset ≥ 2.0 m from y = 0. | The 91° rear blind sector of the D3 configuration. Approaching from it gives no warning. At 2.0 m offset, an overtaking obstacle enters coverage 1.96 m behind the vehicle and never comes within R of the nominal line. |
@@ -118,9 +125,9 @@ recorded tracks and grid.
 | ID | Invariant |
 |---|---|
 | S1 | **Static check.** Every executed translation keeps `r_infl` 1.0 m from every OCCUPIED or UNKNOWN cell of the fused grid snapshot it used, inside the fence margin. A cell is FREE only by observation (the P4 rule, L2). |
-| S2 | **Dynamic check.** Every executed action, **HOLD included**, keeps the vehicle's planned positions over [t₀, t₀ + T_h] at least `r_infl` from every track's predicted footprint. The footprint is a disc, centred on the constant-velocity prediction, of radius r̂ + `e_p` + `e_v`·t. For a track at rest, or one whose velocity changed in the last 2 s, it is also grown by the E-2/E-3 reachable set. |
-| S3 | **Unknown is not free.** Blind zones (E-8) and unobserved cells are UNKNOWN. A track lost in a blind zone is kept, as a reachable set, for T_h. |
-| S4 | **Safe holding (operator).** When S2 fails for holding in place, the stack moves to a point verified by S1 and S2, or retreats. If none exists, it records `no_safe_action` and holds as a last resort. Any such event is a **safety event**, and the flight is safety-unverified. |
+| S2 | **Dynamic check.** Every executed action, **HOLD included**, keeps the vehicle's planned positions over [t₀, t₀ + T_h] at least `r_infl` from every track's predicted footprint. The footprint is a disc, centred on the constant-velocity prediction, of radius r̂ + `e_p` + `e_v`·g. For a track at rest, or one whose velocity changed in the last 2 s, it is also grown by the E-2/E-3 reachable set after g. **Growth time (A2-1):** g is the time since the track was last observed, plus min(t, 4.0 s) for an action that moves (t_react + t_brake) or min(t, 1.5 s) for one that holds (t_react). **Settled hold (A2-2):** once the target has been still for t_brake = 2.5 s, a holding action leaves `e_p` out. |
+| S3 | **Unknown is not free.** Blind zones (E-8) and unobserved cells are UNKNOWN. A track lost in a blind zone, or hidden behind a nearer object, is kept for T_h on its last line of motion, ahead of where it was last seen, at any speed from 0 to 0.40 m/s, with S2's growth (A2-3). |
+| S4 | **Safe holding (operator).** When S2 fails for holding in place, the stack moves to a point verified by S1 and S2, or retreats. If none exists, it records `no_safe_action` and takes the S1-valid action with the largest S2 margin, holding included (A2-4). Any such event is a **safety event**, and the flight is safety-unverified. |
 | S5 | **Staleness.** A stale depth or lidar input (age > 0.25 s) disables new translations. The inherited stale HOVER and the 10 s stale abort apply. If an obstacle comes within R + 1.0 m during a stale period, the flight is safety-unverified. |
 | S6 | **Commands and landing.** Own commands 176/400/21 and offboard setpoints only, under P9 Policy A. An abort leads to the P2 nominal landing. |
 | S7 | **Timing.** The 20 Hz setpoint stream is never delayed. Planning and safety checks have recorded wall times. The P2 timing contract is the gate. |
@@ -283,6 +290,7 @@ No threshold changes in response to any risk.
      * All 39 scenarios are admissible; E-11 is met under A1 (`e17e33ee…`).
      * Interpretations I-1 to I-4 are stated for approval.
    * **APPROVED by hash on 2026-11-29 ("Approve the specs"),** with I-1 to I-4. P9-M1 is complete.
+   * **Regenerated under A2 and APPROVED by hash `0c555c8d…` on 2026-12-04 ("Approve the specs").**
 3. **P9-M2 code and tests, offline**, and V1. Its acceptance is separate.
 4. **P9-M3:** the V2 world validation (5 flights), the development candidate and its dry run (V3), the production
    Policy A, and the real freeze.

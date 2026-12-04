@@ -1,24 +1,37 @@
-# v3-SIM P9-M1: the specifications (contract `p9-dynamic-fusion-v1` §13 item 2, amendment A1)
+# v3-SIM P9-M1: the specifications (contract `p9-dynamic-fusion-v1` §13 item 2, amendments A1 and A2)
 
-**Status: APPROVED BY HASH (operator, 2026-11-29, "Approve the specs"), with interpretations I-1 to I-4, so P9-M1 is
-COMPLETE.** The specs were generated and tested under "Authorize the specs".
+**Status: APPROVED BY HASH (operator, 2026-12-04, "Approve the specs"), as regenerated under amendment A2.**
 * The specs bundle is `simulation/px4_gazebo_p9/configs/p9_specs.json`, canonical SHA-256
-  **`3a166c5c9ffcd69c87f7703f4083dcc88ec2f6beb441872ae31d69ed48eabbde`**.
+  **`0c555c8d0d27416d8a36d66ae95ecc733707c31f6eed77f16db823f1f9a4bb22`**.
+* It replaces `3a166c5c…`, approved on 2026-11-29 ("Approve the specs") with interpretations I-1 to I-4.
+
+**What changed from the approved specs:**
+
+| Item | Change |
+|---|---|
+| D5-3 and D5-4 (A2-6) | the second obstacle crosses at x = 1.6 m instead of 1.5 m. The other 37 scenarios are identical, byte for byte. |
+| Envelope check (A2-5) | E-5 also refuses motion toward the start after a velocity change inside Z_c. Every scenario passes. |
+| Stack parameters (A2-1 to A2-4) | five new contract values; no existing value changed |
+| Schedule | each block keeps its 16 flights. The order is new, because it is seeded by the scenario and parameter hashes. |
+| New bound record | `v3_sim_p9_a2_hold_error.json`, the measurement behind A2-2 |
+| I-2 | the text is corrected (below); its scenarios are unchanged |
+| Report plan | only the reference to the amendments |
+
 * `p9_specs.py check` regenerates every file byte-identically.
 * The work stopped once, at the E-11 braking measurement; amendment A1 resolved it (contract §13 item 2).
-* Approving the specs authorizes nothing to run. The next step, M2 (code and V1, offline), needs its own
-  authorization.
+* Approving the specs authorizes nothing to run. M2 (code and V1, offline) is already authorized.
 
 ## 1. What is approved by hash
 
 | File | SHA-256 | Content |
 |---|---|---|
-| `configs/p9_scenarios.json` | `51bca3d4…` | 32 V4 scenarios, 2 V3 dry-run scenarios, 5 V2 worlds, each with its own canonical hash; the envelope constants |
-| `configs/p9_schedule.json` | `8c4d65fc…` | the 2 V4 blocks of 16, the V2 and V3 lists, the reference flights, the replacement rule |
-| `docs/evidence/v3_sim_p9_m1_admissibility.json` | `99abb7f0…` | E-1..E-9 for every scenario, with the oracle's T*, L* and path |
-| `configs/p9_stack_params.json` | `e251cf9c…` | the contract-derived parameters (frozen), and the initial implementation values (frozen at M3) |
-| `configs/p9_report_plan.json` | `84312721…` | H1–H11, N1–N5, R-P9-1..9, the outcome labels and the statement |
+| `configs/p9_scenarios.json` | `fef089a3…` | 32 V4 scenarios, 2 V3 dry-run scenarios, 5 V2 worlds, each with its own canonical hash; the envelope constants |
+| `configs/p9_schedule.json` | `b33d1c25…` | the 2 V4 blocks of 16, the V2 and V3 lists, the reference flights, the replacement rule |
+| `docs/evidence/v3_sim_p9_m1_admissibility.json` | `7a8bbec2…` | E-1..E-9 for every scenario, with the oracle's T*, L* and path |
+| `configs/p9_stack_params.json` | `9ce88ae7…` | the contract-derived parameters (frozen), and the initial implementation values (frozen at M3) |
+| `configs/p9_report_plan.json` | `f6ff5811…` | H1–H11, N1–N5, R-P9-1..9, the outcome labels and the statement |
 | `docs/evidence/v3_sim_p9_m1_braking_a1.json` | `e17e33ee…` | E-11 under A1 (met), next to the original record `a8f58cb5…` (not met) |
+| `docs/evidence/v3_sim_p9_a2_hold_error.json` | `d1e902ed…` | the hold-position error behind A2-2 (max 0.123 m) |
 | generator code | bound | `specs/p9_envelope.py`, `p9_oracle.py`, `p9_scenarios.py`, `p9_specs.py`, `p9_braking.py`, and the read-only P8 layouts file |
 
 ## 2. Specs interpretations (for approval with the specs)
@@ -26,7 +39,7 @@ COMPLETE.** The specs were generated and tested under "Authorize the specs".
 | ID | Contract item | Interpretation | Why |
 |---|---|---|---|
 | I-1 | E-7 passability | Blocked periods of a cell separated by less than 24 s are merged. Every merged period lasts at most 60 − 24 = 36 s. | Read literally ("a 24 s free run in every 60 s window"), any block longer than 12 s would fail. That contradicts the contract's own D3 (a 15 s stop in the corridor) and its 0.2 m/s crossings (a 14 s block). I-1 keeps the stated purpose: a corridor crossing (24 s) is always possible within 60 s. |
-| I-2 | D2 "head-on" | Oncoming paths are oblique: 60° at 0.2 m/s and 50° at 0.4 m/s, crossing y = 0 at x = 3.0 m. The angle is the shallowest, from 50° in 5° steps, at which all three variants are admissible. | A head-on path along y = 0 would cross the protected goal zone (E-6), and turning inside Z_c is not allowed (E-4). A vehicle holding near the crossing point stays in the path, so HOLD is still unsafe. |
+| I-2 | D2 "head-on" | Oncoming paths are oblique: 60° at 0.2 m/s and 50° at 0.4 m/s, crossing y = 0 at x = 3.0 m. All three variants are admissible at each. The first version called the angle "the shallowest from 50° in 5° steps". That was too strong: at 0.2 m/s, 50° was tried only with a 2 s timing offset. | A head-on path along y = 0 would cross the protected goal zone (E-6), and turning inside Z_c is not allowed (E-4). A vehicle holding near the crossing point stays in the path, so HOLD is still unsafe. |
 | I-3 | D4 overtaking | The paths diverge by 0.16 m per metre: \|y\| = 2.0 m at x = −2 m, 3.6 m at the goal's x | The goal zone stays free (E-6) and the 2.0 m offset holds (E-8). |
 | I-4 | E-9 escape | The reach is the octile geodesic (8-connected, 0.1 m cells) through cells free at t | The octile length is never shorter than the Euclidean one, so the check is at least as strict as the contract's. |
 
@@ -69,20 +82,20 @@ period (limit 36 s).
 | D4-4 | A | rear-right, 0.3 m/s | 40.00 | 8.00 | 8.0 |
 | D5-1 | A | 0.8 m gate at x = 1.5 m, then a crossing from the left, 0.4 m/s, at x = 4.5 m | 44.65 | 8.67 | 7.0 |
 | D5-2 | B | the gate, then a crossing from the right, 0.2 m/s | 43.00 | 8.47 | 11.5 |
-| D5-3 | A | two obstacles: oncoming 60° from the right (x = 4.0 m) plus a crossing from the left (x = 1.5 m) | 46.40 | 9.04 | 36.0 |
-| D5-4 | B | the mirror image | 46.40 | 9.04 | 36.0 |
+| D5-3 | A | two obstacles: oncoming 60° from the right (x = 4.0 m) plus a crossing from the left (x = 1.6 m) | 47.10 | 9.19 | 35.5 |
+| D5-4 | B | the mirror image | 47.10 | 9.19 | 35.5 |
 | S-1..S-6 | A, B, A, B, A, B | P8 V5 layouts of P7-E slots 1, 2, 4, 5, 8, 10 (static) | 40.0–42.7 | 8.00–8.42 | 0 |
 | V3-1, V3-2 | V3 | development crossing at x = 3.0 m; P8 V5 layout of slot 11 | 42.40; 40.00 | 8.38; 8.00 | 8.0; 0 |
 | V2-D1..D5 | V2 | passive-hover worlds, one per family; every footprint ≥ 2.4 m from the hover point | — | — | — |
 
 * **D4's oracle runs straight (40 s).** The overtaking paths never cut the nominal line. D4 tests perception and
   prediction of an obstacle emerging from the blind sector, not avoidance.
-* **D5-3/4 sit exactly at E-7's 36 s limit,** which they pass.
+* **D5-3/4 sit 0.5 s below E-7's 36 s limit.**
 
 ## 4. Schedule
 
-* **Block A:** D2-1, D2-3, S-5, D4-4, D1-1, D2-5, D1-7, D3-4, D1-4, D1-6, S-3, S-1, D4-1, D5-3, D3-1, D5-1.
-* **Block B:** D2-2, D1-2, D5-4, D1-3, D3-3, D1-8, D2-6, D3-2, D4-2, D2-4, D1-5, S-6, D5-2, D4-3, S-2, S-4.
+* **Block A:** D1-6, S-3, S-5, S-1, D2-1, D4-1, D2-5, D4-4, D3-1, D1-1, D1-4, D1-7, D5-1, D3-4, D2-3, D5-3.
+* **Block B:** D1-5, D5-2, D4-3, S-2, D1-8, D1-3, D2-6, D3-2, D2-4, D2-2, S-4, D4-2, D5-4, D1-2, D3-3, S-6.
 * **Split:** each block holds half of every family (13 dynamic, 3 static), and is balanced in each family's varied
   factors. For D1 that is 2 per side, speed and phase.
 * **Order:** seeded by the hash of the scenarios, stack parameters and report plan.
@@ -96,6 +109,8 @@ period (limit 36 s).
   * the assumed envelope: 0.40 m/s and 0.25 m/s²;
   * prediction: 18 s at 0.1 s, `e_p` 0.15 m, `e_v` 0.10 m/s, the reachable set for tracks at rest or changed in the
     last 2 s;
+  * A2: uncertainty grows for 4.0 s (moving) or 1.5 s (holding); a hold settles in 2.5 s; a lost track stays on its
+    line; the last resort is the action with the largest margin;
   * the E-10 tracking requirement; the blind zones (lidar ±134.5°, depth ±36.5°), with lost tracks kept 18 s;
   * the lidar as D3 decided.
 * **Initial implementation values:**
@@ -125,7 +140,7 @@ period (limit 36 s).
 
 ## 7. Decision
 
-* **Approved by the canonical hash `3a166c5c…`, with interpretations I-1 to I-4** (operator, 2026-11-29, "Approve the
-  specs"). P9-M1 is complete.
+* **Approved by the canonical hash `0c555c8d0d27416d8a36d66ae95ecc733707c31f6eed77f16db823f1f9a4bb22`,** with interpretations I-1 to I-4 (operator, 2026-12-04, "Approve the
+  specs"). It replaces `3a166c5c…`, approved on 2026-11-29.
 * The bound files must not change. Regenerating with `p9_specs.py check` must report no difference.
 * M2, the offline code and V1, needs its own authorization.
