@@ -574,3 +574,16 @@ and nothing was changed.
   * whether the residual rotation accounts for E-10's error;
   * D1's RTF, with §11's method;
   * D4's Gazebo cleanup.
+
+**F-V2-5 investigated (2026-12-05, "Investigate the residual"; [findings](v3_sim_p9_heading_offset_findings.md) §8).**
+It was read-only. The study tool is `diagnostics/p9/p9_heading_residual_study.py`; its record is `f36cb696…`.
+* **F1 did not take effect as intended.**
+  * In PX4 v1.17.0, `EKF2_MAG_DECL` is used only with bit 1 of `EKF2_DECL_TYPE`; with `DECL_TYPE` 0 the declination
+    is 0.
+  * EKF2 sets its earth-field state from its own table (+3.41°) whenever GPS is available, including at the in-flight
+    alignment.
+  * So r2's heading was about 3.0° off truth on the ground, and 3.4–4.6° off after the in-flight alignment.
+* **E-10's failure is the rotation alone.** With the tracks turned back by the stack's heading error, all ten V2
+  flights meet E-10 (position p95 0.044–0.062 m, no missed confirmation). This is diagnostic and credits nothing.
+* **Options H1–H4.** H1 is recommended: `EKF2_DECL_TYPE` 2, `EKF2_MAG_DECL` −2.564, `EKF2_MAG_TYPE` 6 (Init), a
+  prediction from the code that is not yet measured. The operator decides, and M3 stays stopped.

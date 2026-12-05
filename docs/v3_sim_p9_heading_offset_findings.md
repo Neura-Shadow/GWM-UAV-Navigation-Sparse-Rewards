@@ -1,7 +1,9 @@
 # P9 heading offset (F-HD-1): PX4's heading is about 5.97° off Gazebo truth in every retained flight
 
 **Status: INVESTIGATED, cause identified; F1 CHOSEN by the operator (2026-12-05, "Choose F1"; the change is
-specified in the [V2 design](v3_sim_p9_v2_plan.md) §10).** The choice authorizes nothing further: each step of §6
+specified in the [V2 design](v3_sim_p9_v2_plan.md) §10). F1 was flown and left a residual. That residual is
+INVESTIGATED (§8): in PX4 v1.17.0, F1's parameters do not make EKF2 use −2.564°, and E-10's failure is the heading
+rotation alone. The operator decides (options H1–H4).** The choice authorizes nothing further: each step of §6
 after step 1 needs its own authorization. Investigated at the operator's request
 ("Investigate the offset") after the V2 record did not pass on E-10 (F-V2-3, [V2 design](v3_sim_p9_v2_plan.md) §9).
 * The investigation was read-only: it changed no run, frozen file, candidate, accepted record or threshold, and it
@@ -113,6 +115,9 @@ The study tool is `diagnostics/p9/p9_heading_study.py` (`b48c051c…`), with 17 
 * **The value.** −2.564° is the gz-sim 8 value at the world with its sign reversed. It holds only at the world's
   location, which all P9 worlds share.
   * With bit 0 clear, EKF2 always uses `EKF2_MAG_DECL`; bit 1 (save on disarm) is clear too.
+    **Correction (§8): this is wrong for PX4 v1.17.0.** It followed the parameter's documentation. In the code,
+    `EKF2_MAG_DECL` is used only with bit 1 set. With both bits clear the declination is 0, and EKF2 still sets its
+    earth-field state from its own table.
   * The expected residual is the study's: mean +0.015° (sd 0.071°).
 * **What it changes.** It changes one P9 file bound in the V2 candidate manifest. It does not change the 17-file
   package, so the V1 record r3 stays valid. It changes no P2–P8 file (B1).
@@ -153,3 +158,115 @@ link-relative lidar pose) are independent of F-HD-1. Their fixes would go into t
 * **The P9 V2 airborne offset is 0.25° below its ground value**, more than in other phases (5.735 against 5.987°).
   * The V2 flight hovers and turns through a 360° scan. The same possibility applies, and it is not established.
 * **F-V2-4 (V2-D5 RTF 0.9407 < 0.95) is unrelated.** It needs its own decision before V2 is flown again.
+
+## 8. The residual with F1 (F-V2-5), investigated 2026-12-05
+
+Investigated at the operator's request ("Investigate the residual") after the V2 record r2 did not pass (V2 design
+§13). It was read-only: nothing was launched, re-run or changed, and no threshold was touched.
+
+**The finding.** F1 did not give EKF2 the declination −2.564°.
+* In PX4 v1.17.0, `EKF2_MAG_DECL` is used only when bit 1 of `EKF2_DECL_TYPE` is set.
+* EKF2 also sets its earth-field state from its own table whenever a GPS origin exists.
+* §5 followed the parameter's documentation, which says otherwise. The code was not read then.
+
+**What E-10's failure is.** It is the heading rotation alone. With every track turned back by the stack's heading
+error, all ten V2 flights (r1 and r2) meet E-10.
+
+### The code
+
+The tree the flights ran from is PX4 v1.17.0 (`d6f12ad1`), with `mag_control.cpp` `71cae9f1…`. The study tool finds
+all 8 of the passages below.
+* **`getMagDeclination()`** returns:
+  * after the in-flight alignment: the declination of EKF2's earth-field state;
+  * before it: the table's value if bit 0 is set, else `EKF2_MAG_DECL` if bit 1 (SAVE_GEO_DECL) is set and the value
+    is non-zero, else **0**.
+  * The documentation says that with bit 0 clear EKF2 "always use[s] the EKF2_MAG_DECL value".
+* **Heading resets** (`resetMagHeading`) use `getMagDeclination()`.
+* **`resetMagStates()`** sets the earth-field state from the table (+3.41° here) whenever the table has been computed,
+  whatever `EKF2_DECL_TYPE` is. The table is computed whenever a GPS origin exists. The reset runs:
+  * when magnetometer fusion starts;
+  * when the table is first computed while the vehicle is at rest;
+  * at the in-flight alignment, 1.5 m above the ground.
+* **Declination fusion** runs at rest or without north/east aiding. It fuses the parameter only with bit 1 set,
+  otherwise 0.
+* **In the Auto mode the heading follows the field state.** Ground heading fusion (`mag_hdg`) and in-flight 3-axis
+  fusion (`mag_3D`) both compare the measured field with that state.
+
+**So, with F1 (`EKF2_DECL_TYPE` 0)**, EKF2 used a declination of 0 on the ground, and the table's +3.41° from the
+in-flight alignment on. The sensed field shows −2.56°.
+
+### The flights
+
+The study tool is `diagnostics/p9/p9_heading_residual_study.py`, with 5 tests. Its record is
+`docs/evidence/v3_sim_p9_heading_residual_study.json` (`f36cb696…`), written once between 13:55:46Z and 13:56:00Z.
+No file read changed.
+
+| | r1 (no F1, `DECL_TYPE` 3) | r2 (F1, `DECL_TYPE` 0) |
+|---|---|---|
+| Sensed declination on the ground | −2.49° | −2.57° |
+| Field-state declination on the ground | +3.41° | +0.16° |
+| Heading minus truth (NED) on the ground | 5.99° | 3.00° |
+| Field state in the 10 s after the in-flight alignment | 3.34–3.40° | 2.22–2.62° (reset to +3.41°, then falling) |
+| Heading minus truth, 10–50 s after the alignment | 5.81–5.94° | 3.84–4.64° |
+| Field state / heading in the last window before landing | 2.53–2.71° / 5.23–5.42° | −0.80 to −0.19° / 1.93–2.52° |
+| Heading minus truth, airborne mean | 5.73° | 3.60° |
+
+* **The heading follows EKF2's own field state.** Heading − (field-state declination − sensed declination) is within
+  ±0.5° in every window but one: the first 10 s after r2's in-flight alignment (−0.87 to −1.27°). There the field
+  state has just been reset, and the heading is catching up.
+* **In flight EKF2 slowly learns the true declination from GNSS.** Over a flight the field state falls by 0.7–0.9° in
+  r1 and by 2.6–3.4° in r2. That is too slow to settle within a flight.
+* **The timings:**
+  * yaw aligned at 5.4–6.6 s;
+  * takeoff at 18.3–21.0 s;
+  * in-flight alignment at 21.4–24.0 s.
+
+### E-10 is the rotation alone
+
+This is diagnostic only and credits nothing. It uses the V2 evaluator's `tracking()`, unchanged.
+
+| | r1 as flown | r1 turned back | r2 as flown | r2 turned back |
+|---|---|---|---|---|
+| Position p95 (≤ 0.15 m) | 0.908–0.959 m | 0.044–0.057 m | 0.790–0.951 m | 0.052–0.062 m |
+| Velocity p95 (≤ 0.1 m/s), turned back | | ≤ 0.023 m/s | | ≤ 0.027 m/s |
+| Missed confirmations | 3 | 0 | 1 | 0 |
+| E-10 met | 0/5 | 5/5 | 0/5 | 5/5 |
+
+* **The method.** "Turned back" means each track is rotated about the stack's vehicle position by the stack's heading
+  error at that decision (`vehicle_yaw` − truth yaw), and its velocity with it.
+* **The as-flown numbers reproduce the records.**
+* **Only the heading matters.** The stack's vehicle position is within 0.05–0.06 m (p95) of truth.
+* **Why r2's p95 barely moved although the rotation shrank by 40 %.**
+  * Only tracks within 1.0 m of truth are counted, so while the error is large the p95 sits near that gate.
+  * r2 counted more samples (462–1355, against 307–989 in r1).
+
+### Options (the operator decides)
+
+| | Option | What changes | Assessment |
+|---|---|---|---|
+| **H1** | **Use the magnetometer only to set the heading at the start, with the simulator's declination:** `EKF2_DECL_TYPE` 2, `EKF2_MAG_DECL` −2.564, `EKF2_MAG_TYPE` 6 (Init) | `P9_PX4_PARAMS` in `scripts/p9_runner.py` (the readback then checks three values), and tests | **Recommended**, as a prediction from the code; not yet measured. See below. |
+| H2 | `EKF2_DECL_TYPE` 2 and `EKF2_MAG_DECL` −2.564, with the magnetometer mode unchanged (Auto) | the same file | Not recommended. The ground heading would be right, but the in-flight alignment resets the field state to the table, and r2 shows the heading then follows it to 3.4–4.6°. |
+| H3 | Change the simulated field or PX4 (F3, F5 or F6 of §5) | bound models, worlds or the PX4 build | Still rejected for P9 (§5). F6, patching `gz_bridge`, would fix the root cause, but it rebuilds the PX4 binary that P2–P8 are bound to. |
+| H4 | Amend E-10 | the contract | Not recommended. It relaxes a limit, and the turned-back tracks show that the tracker meets E-10 as it stands. |
+
+**Details of H1.**
+* **Why it should work.**
+  * Bit 1 makes EKF2 use −2.564° for the initial heading.
+  * In Init mode, magnetometer fusion updates only the field states (`fuseMag` zeroes every other gain), and the
+    in-flight alignment needs `mag_hdg` or `mag_3D`, so it never runs. The table's +3.41° therefore cannot turn the
+    heading.
+  * After the start the heading comes from the gyros and GNSS, which are truth-consistent in SITL.
+* **Risks.**
+  * The heading may drift without a magnetometer over a 210 s flight that includes a 360° hover turn. This is
+    unmeasured.
+  * The GSF emergency reset acts only above 25°.
+  * Bit 1 also writes the table's declination into `EKF2_MAG_DECL` at disarm. That happens after the flight, and each
+    boot sets the value again.
+
+**The path if H1 is chosen.** Each step is separately authorized:
+1. the decision;
+2. the offline code and tests;
+3. a new V2 candidate;
+4. the 5 V2 flights again, and the V2 record r3.
+
+The flights would show the heading drift. If E-10 is unmet again, M3 stops again (P9-C9).

@@ -338,6 +338,11 @@ No threshold changes in response to any risk.
      off truth (it was −0.100 before F1). E-10 (V2-5) is unmet in all five: position p95 0.790–0.951 m, and D5
      missed one confirmation. V2-0 failed on D4 (Gazebo was force-killed at cleanup), and V2-7 on D1 (RTF 0.9349).
      E-11 is met. **M3 stopped again (P9-C9)** (V2 design §13), and the operator decides.
+   * **The residual was INVESTIGATED on 2026-12-05 ("Investigate the residual")** (findings §8; `f36cb696…`).
+     * In PX4 v1.17.0, F1's parameters do not make EKF2 use −2.564°. `EKF2_MAG_DECL` needs bit 1, and the earth-field
+       state comes from PX4's table.
+     * E-10's failure is the rotation alone: with the tracks turned back, all ten V2 flights meet E-10.
+     * H1 is recommended (`EKF2_DECL_TYPE` 2, `EKF2_MAG_DECL` −2.564, `EKF2_MAG_TYPE` Init). The operator decides.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
