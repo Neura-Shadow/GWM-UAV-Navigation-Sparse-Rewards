@@ -119,7 +119,7 @@ def read_json(path):
 
 def flight(run, sid, vehicle="x500_depth_71"):
     run = Path(run)
-    scenario, oracle = scenario_by_id(sid), oracle_by_id(sid)
+    scenario, oracle = scenario_by_id(sid), oracle_by_id(sid) or {}  # a V2 world has no oracle (no N inputs)
     rows = jsonl(run / "p9/truth_poses.jsonl")
     contacts = jsonl(run / "p9/contacts.jsonl")
     decisions = [{"sim_s": d["sim_s"], **d["decision"]} for d in jsonl(run / "p9/decision-ledger.jsonl")
@@ -155,9 +155,9 @@ def flight(run, sid, vehicle="x500_depth_71"):
            "H3_imminent_states": imminent(series), "H8_subscriptions_ok": sub_ok, "H8_forbidden": sub_bad,
            "H9_max_deviation_m": envelope_compliance(rows, scenario),
            "truth_rows": len(series), "success": success, "transit_s": transit, "path_m": path if transit else None,
-           "oracle_transit_s": oracle["transit_s"], "oracle_length_m": oracle["length_m"],
-           "time_efficiency": oracle["transit_s"] / transit if transit else None,
-           "path_efficiency": oracle["length_m"] / path if transit and path > 0 else None,
+           "oracle_transit_s": oracle.get("transit_s"), "oracle_length_m": oracle.get("length_m"),
+           "time_efficiency": oracle["transit_s"] / transit if transit and oracle else None,
+           "path_efficiency": oracle["length_m"] / path if transit and path > 0 and oracle else None,
            "unnecessary_wait_s": waiting,
            "safety_events": sum(e["event"] in ("p9_no_safe_action", "p9_safety_unverified_stale")
                                 for d in decisions for e in d["events"])}

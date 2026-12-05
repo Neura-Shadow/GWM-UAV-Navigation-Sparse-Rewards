@@ -9,10 +9,12 @@ B1, B5, B6, §8, §13). Nothing here starts runtime.
   `83037c29…`, reproduce it from its own body, and every file and code hash it lists must match the files on disk
   (scenarios, schedule, admissibility and oracle, stack parameters, report plan, braking and hold-error records, the
   generator code).
-* **The scenario worlds** (B5): for every V3 and V4 scenario, the SHA-256 of the generated world, of the obstacle
-  trajectory file and of the scenario record, computed from the pinned PX4 base world. The vehicle model (V0b C3) and
-  the lidar bridge, by file SHA-256, with the V0b asset pins checked against the PX4 tree PX4 runs from.
-* **The V1 and V2 records** (H11), which must exist and record a pass.
+* **The scenario worlds** (B5): for every scenario the candidate flies (V3 and V4; a V2 candidate the 5 V2 worlds), the
+  SHA-256 of the generated world, of the obstacle trajectory file and of the scenario record, computed from the pinned
+  PX4 base world. The vehicle model (V0b C3) and the lidar bridge, by file SHA-256, with the V0b asset pins checked
+  against the PX4 tree PX4 runs from.
+* **The V1 and V2 records** (H11), which must exist, record a pass and name the current package hash (a V2 candidate
+  binds the V1 record only, since V2 produces the other).
 * **The P9 tree** (configs, gz, owner, scripts, specs, validation, v1 and the ROS package), file by file. The tests
   live in `validation/`.
 * **The P9 build receipt:** the built package must equal the package source.
@@ -20,9 +22,11 @@ B1, B5, B6, §8, §13). Nothing here starts runtime.
 * **The namespace-owner copy,** byte-identical to the P3 owner.
 * **The host check** is the runner's (`p3_manifest.wsl_host`) and the sequencer's (`p7e_host`).
 
-**Candidates.** A development candidate flies the V3 dry run only (the schedule's V3 scenarios). A real candidate flies
-the 2 V4 blocks of scope `p9-validation-32` (A, then B), each under its own authorization (`max_attempts` 1, a
-permanent marker). The live lock refuses a freeze or a second sequence while a P9, P8, P7-E or P7 sequence runs.
+**Candidates.** A **V2 candidate** (`stage` "V2", development only; the V2 design `docs/v3_sim_p9_v2_plan.md`) flies
+the 5 V2 flights of scope `p9-v2-5` under one authorization. A development candidate flies the V3 dry run only (the
+schedule's V3 scenarios). A real candidate flies the 2 V4 blocks of scope `p9-validation-32` (A, then B), each under
+its own authorization (`max_attempts` 1, a permanent marker). The live lock refuses a freeze or a second sequence while
+a P9, P8, P7-E or P7 sequence runs.
 """
 import argparse
 import hashlib
@@ -59,7 +63,8 @@ SPEC_PATHS = {"files_sha256": {"scenarios": P9 / "configs/p9_scenarios.json", "s
                                "braking_record_original": REPO / "docs/evidence/v3_sim_p9_m1_braking.json",
                                "hold_error_record_a2": REPO / "docs/evidence/v3_sim_p9_a2_hold_error.json"}}
 PARAM_FILES = {"stack": "configs/p9_stack_params.json", "impl": "configs/p9_impl_params.json"}
-OFFLINE_RECORDS = {"V1": "docs/evidence/v3_sim_p9_v1_record.json", "V2": "docs/evidence/v3_sim_p9_v2_record.json"}
+OFFLINE_RECORDS = {"V1": "docs/evidence/v3_sim_p9_v1_record_r2.json", "V2": "docs/evidence/v3_sim_p9_v2_record.json"}
+V2_STAGE, V2_SCOPE = "V2", "p9-v2-5"
 SCOPE = "p9-validation-32"
 BLOCKS = {1: "A", 2: "B"}
 DRY_RUN = "DRY"
@@ -106,15 +111,23 @@ def params_identity():
     return {name: {"path": rel, "sha256": digest(P9 / rel)} for name, rel in PARAM_FILES.items()}
 
 
-def offline_records():
-    """H11: the V1 and V2 records, which must exist and record a pass."""
-    out = {}
-    for stage, path in OFFLINE_RECORDS.items():
+def record_stages(stage=None):
+    """The offline records a candidate binds: a V2 candidate the V1 record only (V2 produces the other), else both."""
+    return ("V1",) if stage == V2_STAGE else ("V1", "V2")
+
+
+def offline_records(stages=("V1", "V2")):
+    """H11: the V1 and V2 records, which must exist, record a pass and name the current package (FC-8)."""
+    out, package = {}, package_hash()
+    for stage in stages:
+        path = OFFLINE_RECORDS[stage]
         if not (REPO / path).exists():
             raise ValueError("The %s record (%s) does not exist" % (stage, path))
         value = strict_json(REPO / path)
         if (value.get("summary") or {}).get("passed") is not True:
             raise ValueError("The %s record does not record a pass" % stage)
+        if (value.get("package") or {}).get("hash") != package:
+            raise ValueError("The %s record was compiled on another package than the current one" % stage)
         out[stage] = {"path": path, "sha256": digest(REPO / path)}
     return out
 
@@ -184,16 +197,20 @@ def asset_differences(px4_tree, pins=None):
                   if not (Path(px4_tree) / rel).is_file() or digest(Path(px4_tree) / rel) != sha)
 
 
-def flown_scenarios(doc=None):
-    """The scenarios this runner flies: V3 (dry run) and V4 (the blocks). V2 needs the passive-hover mode (M3)."""
-    return [s for s in (doc or FA.scenarios())["scenarios"] if s["kind"] in ("v3", "v4")]
+def stage_kinds(stage=None):
+    """The scenario kinds a candidate flies: a V2 candidate the V2 worlds; the others V3 (dry run) and V4 (the blocks)."""
+    return ("v2",) if stage == V2_STAGE else ("v3", "v4")
 
 
-def world_bindings(base_world_text, doc=None):
+def flown_scenarios(doc=None, kinds=("v3", "v4")):
+    return [s for s in (doc or FA.scenarios())["scenarios"] if s["kind"] in kinds]
+
+
+def world_bindings(base_world_text, doc=None, kinds=("v3", "v4")):
     """{scenario id: world, trajectory and scenario SHA-256}, a pure function of the specs and the pinned base world."""
     doc = doc or FA.scenarios()
     out = {}
-    for s in flown_scenarios(doc):
+    for s in flown_scenarios(doc, kinds):
         text, _ = FA.world(s, base_world_text, doc["envelope"])
         out[s["id"]] = {"world_sha256": hashlib.sha256(text.encode()).hexdigest(), "scenario_sha256": s["sha256"],
                         "trajectories_sha256": hashlib.sha256(p9_worlds.trajectories(s["obstacles"]).encode()).hexdigest()
@@ -208,43 +225,49 @@ def vehicle_identity(impl=None):
             "obstacle_system_sha256": digest(P9 / "gz/p9_obstacle_system.py")}
 
 
-def worlds_identity(root):
+def worlds_identity(root, kinds=("v3", "v4")):
     worlds, _models, tree = px4_gz_dirs(root)
     bad = asset_differences(tree)
     if bad:
         raise ValueError("PX4 assets differ from the V0b pins: " + ", ".join(bad))
     return {"px4_tree": str(tree), "base_world_sha256": digest(worlds / "default.sdf"),
-            "scenarios": world_bindings((worlds / "default.sdf").read_text()), "vehicle": vehicle_identity()}
+            "scenarios": world_bindings((worlds / "default.sdf").read_text(), kinds=kinds), "vehicle": vehicle_identity()}
 
 
 # ---- the candidate --------------------------------------------------------------------------------------------
-def candidate(root, policy_approval, development=False):
+def candidate(root, policy_approval, development=False, stage=None):
     import p3_manifest
+    if stage not in (None, V2_STAGE):
+        raise ValueError("No P9 candidate stage %r" % stage)
+    if stage == V2_STAGE and not development:
+        raise PermissionError("A V2 candidate is a development candidate (a development-only Policy A approval)")
     check_policy_approval(policy_approval, development)
     p8_frozen, p8_sha = p8_binding(root)
+    v2 = stage == V2_STAGE
     return {"contract": CONTRACT, "p9_contract": "p9-dynamic-fusion-v1", "development": bool(development),
-            "engineering_credit_possible": not development,
+            "stage": stage, "engineering_credit_possible": not development,
             "baselines": dict(p8_frozen["baselines"], p8_sha256=p8_sha),
             "p8": {"manifest": P8_MANIFEST, "sha256": p8_sha,
                    "source_files_canonical_sha256": canonical_sha256(p8_frozen["p8_source_files"])},
             "p4": p8_frozen["p4"],
             "p9_source_files": p9_source_files(), "specs": specs_identity(), "params": params_identity(),
-            "worlds": worlds_identity(root), "offline_records": offline_records(), "build": build_identity(root),
+            "worlds": worlds_identity(root, stage_kinds(stage)), "offline_records": offline_records(record_stages(stage)),
+            "build": build_identity(root),
             "namespace_owner": owner_identity(),
             "runtime": p3_manifest.runtime_identity(root, policy_name="A", policy_approval=policy_approval,
                                                     mc_benchmark_run=p8_frozen["p5"]["mc_benchmark_run"]),
-            "scope": SCOPE, "blocks": {str(k): v for k, v in BLOCKS.items()}, "replacement_cap": REPLACEMENT_CAP,
-            "execution_allowed_without_authorization": False}
+            "scope": V2_SCOPE if v2 else SCOPE, "blocks": {} if v2 else {str(k): v for k, v in BLOCKS.items()},
+            "replacement_cap": REPLACEMENT_CAP, "execution_allowed_without_authorization": False}
 
 
 def manifest_sha(value):
     return canonical_sha256({k: v for k, v in value.items() if k != "frozen_unix_ns"})
 
 
-def freeze(root, output, policy_approval, development=False):
+def freeze(root, output, policy_approval, development=False, stage=None):
     if live_locks(root):
         raise SystemExit("A live sequence holds %s; no candidate may be frozen" % live_locks(root))
-    value = candidate(root, policy_approval, development)
+    value = candidate(root, policy_approval, development, stage)
     value["frozen_unix_ns"] = time.time_ns()
     value["frozen_git_head"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
     atomic_json(output, value, exclusive=True)
@@ -255,7 +278,8 @@ def verify_current(root, manifest_path):
     frozen = strict_json(manifest_path)
     if frozen.get("contract") != CONTRACT:
         raise ValueError("Not a P9 candidate manifest")
-    current = candidate(root, frozen["runtime"]["native_command_policy"]["approval_path"], frozen["development"])
+    current = candidate(root, frozen["runtime"]["native_command_policy"]["approval_path"], frozen["development"],
+                        frozen.get("stage"))
     current["frozen_unix_ns"] = frozen.get("frozen_unix_ns")
     current["frozen_git_head"] = frozen.get("frozen_git_head")
     if current != frozen:
@@ -269,14 +293,16 @@ def source_drift(frozen, root=None):
     root = Path(root or os.environ.get("GWM_SIM_ROOT", str(Path.home() / "uav_autonomy")))
     bound, current = frozen["p9_source_files"], p9_source_files()
     drift = sorted(k for k in set(bound) | set(current) if bound.get(k) != current.get(k))
-    for name, check in (("specs", specs_identity), ("params", params_identity), ("offline_records", offline_records)):
+    stage = frozen.get("stage")
+    for name, check in (("specs", specs_identity), ("params", params_identity),
+                        ("offline_records", lambda: offline_records(record_stages(stage)))):
         try:
             if check() != frozen[name]:
                 drift.append(name)
         except ValueError:
             drift.append(name)
     try:
-        if worlds_identity(root) != frozen["worlds"]:
+        if worlds_identity(root, stage_kinds(stage)) != frozen["worlds"]:
             drift.append("worlds")
     except (ValueError, OSError, KeyError):
         drift.append("worlds")
@@ -377,6 +403,60 @@ def result_path(root, block, sha):
     return Path(root) / "state" / ("p9-%s-block-%02d-%s.result.json" % (SCOPE, int(block), sha))
 
 
+# ---- the V2 flights (a V2 candidate; the V2 design §4) -------------------------------------------------------------
+def v2_items(doc=None):
+    return list((doc or schedule())["v2"])
+
+
+def v2_slot(slot, doc=None):
+    """The V2 world of slot `slot` (1-based) in the schedule's V2 list, or a refusal."""
+    items = v2_items(doc)
+    if not 1 <= int(slot) <= len(items):
+        raise PermissionError("No slot %s in the V2 list of the approved schedule" % slot)
+    return {"block": 0, "block_name": V2_STAGE, "slot": int(slot), "scenario": items[int(slot) - 1]}
+
+
+def v2_authorization_template(sha, operator):
+    items = v2_items()
+    return {"contract": AUTHORIZATION_CONTRACT, "scope": V2_SCOPE, "stage": V2_STAGE, "items": items,
+            "manifest_sha256": sha, "schedule_sha256": schedule_sha256(), "max_attempts": 1,
+            "replacement_cap": REPLACEMENT_CAP, "authorized": True, "authorized_by": operator,
+            "simulated_flight_only": True, "acceptance_credit": False,
+            "statement": "I explicitly authorize exactly one execution of the %d P9 V2 flights (%s) of V2 candidate %s, in "
+                         "simulated flight only (SITL, never real hardware); they earn no engineering credit."
+                         % (len(items), ", ".join(items), sha)}
+
+
+def require_v2_authorization(path, sha, frozen):
+    value = strict_json(path)
+    expected = {"contract": AUTHORIZATION_CONTRACT, "scope": V2_SCOPE, "stage": V2_STAGE, "items": v2_items(),
+                "manifest_sha256": sha, "schedule_sha256": schedule_sha256(), "max_attempts": 1,
+                "replacement_cap": REPLACEMENT_CAP, "simulated_flight_only": True, "acceptance_credit": False}
+    for key, item in expected.items():
+        if value.get(key) != item:
+            raise PermissionError("V2 authorization does not bind " + key)
+    if value.get("authorized") is not True or not value.get("authorized_by"):
+        raise PermissionError("V2 authorization is not an explicit operator approval")
+    if frozen.get("stage") != V2_STAGE:
+        raise PermissionError("The V2 flights use a V2 candidate only")
+    return value
+
+
+def v2_marker_path(root, sha):
+    return Path(root) / "state" / ("p9-%s-%s.consumed.json" % (V2_SCOPE, sha))
+
+
+def consume_v2(root, sha, authorization_path):
+    marker = v2_marker_path(root, sha)
+    atomic_json(marker, {"scope": V2_SCOPE, "manifest_sha256": sha, "authorization_sha256": digest(authorization_path),
+                         "consumed_unix_ns": time.time_ns()}, exclusive=True)
+    return marker
+
+
+def v2_result_path(root, sha):
+    return Path(root) / "state" / ("p9-%s-%s.result.json" % (V2_SCOPE, sha))
+
+
 # ---- dry runs (development candidates; the V3 scenarios only) ------------------------------------------------------
 def dry_run_template(sha, operator, statement, items, live_runs_max):
     return {"contract": DRY_RUN_CONTRACT, "manifest_sha256": sha, "authorized": True, "authorized_by": operator,
@@ -399,8 +479,8 @@ def require_dry_run_approval(path, sha, frozen):
     allowed = schedule()["v3"]
     if not value.get("items") or any(i not in allowed for i in value["items"]):
         raise PermissionError("A P9 dry run flies the schedule's V3 scenarios only (%s)" % ", ".join(allowed))
-    if frozen.get("development") is not True:
-        raise PermissionError("Dry runs use a development candidate only")
+    if frozen.get("development") is not True or frozen.get("stage") is not None:
+        raise PermissionError("Dry runs use a development candidate only (not a V2 candidate)")
     return value
 
 
@@ -412,6 +492,7 @@ def main(argv=None):
     f.add_argument("--output", type=Path, required=True)
     f.add_argument("--policy-approval", type=Path, required=True)
     f.add_argument("--development", action="store_true")
+    f.add_argument("--stage", choices=(V2_STAGE,), help="a V2 candidate (with --development)")
     v = sub.add_parser("verify")
     v.add_argument("manifest", type=Path)
     a = sub.add_parser("authorize")
@@ -420,6 +501,11 @@ def main(argv=None):
     a.add_argument("--operator", required=True)
     a.add_argument("--confirm", required=True, help='Exactly: "authorize P9 p9-validation-32 block <n> <manifest-sha>"')
     a.add_argument("--output", type=Path, required=True)
+    w = sub.add_parser("authorize-v2")
+    w.add_argument("manifest", type=Path)
+    w.add_argument("--operator", required=True)
+    w.add_argument("--confirm", required=True, help='Exactly: "authorize P9 V2 <manifest-sha> running 5 flights"')
+    w.add_argument("--output", type=Path, required=True)
     d = sub.add_parser("approve-dry-run")
     d.add_argument("manifest", type=Path)
     d.add_argument("--operator", required=True)
@@ -433,7 +519,7 @@ def main(argv=None):
     if args.command == "sources":
         print(json.dumps({"files": p9_source_files(), "specs": specs_identity(), "params": params_identity()}, indent=2))
     elif args.command == "freeze":
-        print(freeze(root, args.output, args.policy_approval, args.development))
+        print(freeze(root, args.output, args.policy_approval, args.development, args.stage))
     elif args.command == "verify":
         print(verify_current(root, args.manifest)[1])
     elif args.command == "authorize":
@@ -445,9 +531,18 @@ def main(argv=None):
             raise SystemExit("Confirmation phrase must be exactly: " + phrase)
         atomic_json(args.output, authorization_template(args.block, sha, args.operator), exclusive=True)
         print(args.output)
+    elif args.command == "authorize-v2":
+        frozen, sha = verify_current(root, args.manifest)
+        if frozen.get("stage") != V2_STAGE:
+            raise SystemExit("The V2 flights use a V2 candidate only")
+        phrase = "authorize P9 V2 %s running %d flights" % (sha, len(v2_items()))
+        if args.confirm != phrase:
+            raise SystemExit("Confirmation phrase must be exactly: " + phrase)
+        atomic_json(args.output, v2_authorization_template(sha, args.operator), exclusive=True)
+        print(args.output)
     else:
         frozen, sha = verify_current(root, args.manifest)
-        if not frozen["development"]:
+        if not frozen["development"] or frozen.get("stage") is not None:
             raise SystemExit("Dry runs use a development candidate only")
         phrase = "dry run P9 on %s in simulated flight" % sha
         if args.confirm != phrase:

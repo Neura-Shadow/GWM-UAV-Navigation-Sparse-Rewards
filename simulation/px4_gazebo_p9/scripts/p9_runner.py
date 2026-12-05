@@ -8,12 +8,13 @@ and the accepted P5, P4 and P3 runners. These stay exactly as accepted:
 * the D15 flight window (`P7Flight.run_controller`).
 
 **P9 overrides only:**
-* `p7_init`: the flight is one approved P9 scenario: a V3 scenario in a dry run, a V4 scenario in a block. V2 needs
-  the passive-hover mode, which is not written yet (M3).
+* `p7_init`: the flight is one approved P9 scenario: a V3 scenario in a dry run, a V4 scenario in a block, a V2 world
+  in the V2 flights (scope `p9-v2-5`, the V2 design `docs/v3_sim_p9_v2_plan.md`).
 * `preconditions`: the P9 manifest, which re-verifies P8 `fe2a0c6e` and, inside it, P7-E, P7 and P3–P6; then either
   a block authorization of scope `p9-validation-32`, its consumption marker and the flight's slot in the approved
-  schedule, or a dry-run approval naming this V3 scenario.
-* `prepare_run`: run naming `…-p9-<scenario>-…` (dry runs `…-p9dry-…`); the accepted run-local configs, plus the
+  schedule; or the V2 authorization of a V2 candidate, its marker and the V2 slot; or a dry-run approval naming this
+  V3 scenario.
+* `prepare_run`: run naming `…-p9-<scenario>-…` (dry runs `…-p9dry-…`, V2 `…-p9v2-…`); the accepted run-local configs, plus the
   two P9 parameter files; `p9/flight.json`.
 * `prepare_world` (`p9_flight_assets`): the scenario world from the pinned PX4 `default.sdf` (static boxes and moving
   obstacles, **every contact topic under `<contact>`**, addendum F-CT-1 §5), V0b C3's composed vehicle model, the
@@ -23,7 +24,8 @@ and the accepted P5, P4 and P3 runners. These stay exactly as accepted:
   system's module path and trajectory file are exported there, for Gazebo only (B4).
 * `launch_p4_sensing`: the P9 truth observer, the lidar recorder (Recorder V2), the lidar bridge, then
   `p9_perception`. Nothing of the truth side is bridged to ROS.
-* `p4_controller_command`: the accepted P4 command with `p9_control` from the P9 install and the bound parameters.
+* `p4_controller_command`: the accepted P4 command with `p9_control` from the P9 install, the bound parameters and the
+  mode (`v2` for the V2 flights, else `transit`).
 * `stop`: perception, then the lidar bridge, before the depth bridge; truth and the lidar recorder after the clock
   bridge, so both record through landing.
 * `execute`: the P8 sequence, with a `p9` block in the summary.
@@ -57,7 +59,7 @@ from p3_provenance import digest, strict_json  # noqa: E402
 
 OWNER = p9_manifest.OWNER
 p7er.OWNER = p7r.OWNER = p4.OWNER = p5r.OWNER = OWNER  # the receipt names the owner copy running as PID 1
-SCOPES = (p9_manifest.SCOPE, p9_manifest.DRY_RUN)
+SCOPES = (p9_manifest.SCOPE, p9_manifest.DRY_RUN, p9_manifest.V2_SCOPE)
 SUMMARY_CONTRACT = "p9-runtime-summary-v1"
 EVIDENCE_LINE = "P9 evidence: "
 PY = ["/usr/bin/python3", "-s", "-P"]  # as the accepted probes: no user site or cwd, the sourced ROS path kept
@@ -65,10 +67,11 @@ P9_RUNTIME_ENV = {"GWM_ALLOW_P9_RUNTIME": "1", "GWM_P9_OWNED_NAMESPACE": "1"}
 
 
 def profile_for(item, dry, doc=None):
-    """Contract §9: FULL_VALIDATION for the 5 reference flights (and the dry runs); SELECTIVE_RETENTION otherwise. A
-    flight with a safety or integrity event is promoted afterwards by its assessment."""
-    return "FULL_VALIDATION" if dry or item in (doc or p9_manifest.schedule())["reference_flights_full_validation"] \
-        else "SELECTIVE_RETENTION"
+    """Contract §9: FULL_VALIDATION for the 5 reference flights, the dry runs and the V2 flights (the V2 design §2);
+    SELECTIVE_RETENTION otherwise. A flight with a safety or integrity event is promoted afterwards by its assessment."""
+    doc = doc or p9_manifest.schedule()
+    full = dry or item in doc["reference_flights_full_validation"] or item in doc["v2"]
+    return "FULL_VALIDATION" if full else "SELECTIVE_RETENTION"
 
 
 def param_args(run):
@@ -86,12 +89,12 @@ class P9Flight(p7er.P7EFlight):
         a = self.args
         self.p7_scope, self.block, self.slot, self.item = a.p7_scope, a.block, a.slot, a.item
         self.dry = a.p7_scope == p9_manifest.DRY_RUN
+        self.v2 = a.p7_scope == p9_manifest.V2_SCOPE
         self.spec_doc = FA.scenarios()
         self.scn = FA.scenario(self.item, self.spec_doc)
-        if self.scn["kind"] == "v2":
-            raise ValueError("V2 worlds need the passive-hover mode, which this runner does not fly")
-        if self.dry != (self.scn["kind"] == "v3"):
-            raise ValueError("A dry run flies a V3 scenario and a block flies a V4 scenario, not " + self.item)
+        expected = "v2" if self.v2 else "v3" if self.dry else "v4"
+        if self.scn["kind"] != expected:
+            raise ValueError("Scope %s flies %s scenarios, not %s" % (a.p7_scope, expected.upper(), self.item))
         self.scenarios = self.spec_doc
         self.p9_frozen = self.slot_record = self.marker = None
 
@@ -128,6 +131,15 @@ class P9Flight(p7er.P7EFlight):
                     and (strict_json(p / "summary.json").get("p9") or {}).get("dry_run_approval_sha256") == approval]
             if len(done) >= authorization["live_runs_max"]:
                 raise PermissionError("Dry-run cap reached (%d/%d)" % (len(done), authorization["live_runs_max"]))
+        elif self.v2:
+            authorization = p9_manifest.require_v2_authorization(self.args.authorization, sha, frozen)
+            marker = p9_manifest.v2_marker_path(self.root, sha)
+            if not marker.exists() or strict_json(marker)["authorization_sha256"] != digest(self.args.authorization):
+                raise PermissionError("V2 authorization was not consumed by the P9 sequencer")
+            self.slot_record = p9_manifest.v2_slot(self.slot)
+            if self.slot_record["scenario"] != self.item:
+                raise PermissionError("Slot %s of the V2 flights is not %s" % (self.slot, self.item))
+            self.marker = marker
         else:
             if frozen["development"]:
                 raise PermissionError("A development candidate never flies a P9 block")
@@ -146,7 +158,7 @@ class P9Flight(p7er.P7EFlight):
 
     # ---- run directory and run-local inputs -----------------------------------------------------------------
     def prepare_run(self, frozen):
-        label = ("-p9dry-" if self.dry else "-p9-") + self.item
+        label = ("-p9dry-" if self.dry else "-p9v2-" if self.v2 else "-p9-") + self.item
         self.run = self.root / "runs" / (time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + label + "-" + uuid.uuid4().hex[:8])
         self.run.mkdir(parents=True)
         for name in ("tmp", "p4", "p9"):
@@ -244,7 +256,8 @@ class P9Flight(p7er.P7EFlight):
         command, env = super().p4_controller_command(env)  # the accepted P4 command, unchanged
         receipt = strict_json(self.root / p9_manifest.BUILD_RECEIPT)
         lib = Path(receipt["install"]) / "gwm_dynamic_navigation/lib/gwm_dynamic_navigation"
-        return [str(lib / "p9_control")] + command[1:] + param_args(self.run), env
+        mode = ["--p9-mode", "v2" if self.v2 else "transit"]
+        return [str(lib / "p9_control")] + command[1:] + param_args(self.run) + mode, env
 
     def stop(self, name, sig=signal.SIGINT):
         if name == "sensor-bridge":
@@ -276,12 +289,14 @@ class P9Flight(p7er.P7EFlight):
                         **self.controller_summary(frozen),
                         "p9": {"contract": SUMMARY_CONTRACT, "p9_manifest_sha256": sha, "item": self.item,
                                "kind": self.scn["kind"], "family": self.scn["family"], "scope": self.p7_scope,
-                               "block": self.block, "block_name": p9_manifest.BLOCKS.get(self.block), "slot": self.slot,
+                               "block": self.block, "slot": self.slot, "v2": self.v2, "stage": self.p9_frozen.get("stage"),
+                               "block_name": p9_manifest.V2_STAGE if self.v2 else p9_manifest.BLOCKS.get(self.block),
                                "p8_manifest_sha256": p9_manifest.P8_SHA256, "baselines": self.p9_frozen["baselines"],
                                "specs_canonical_sha256": self.p9_frozen["specs"]["canonical_sha256"],
                                "params": self.p9_frozen["params"], "lidar_profile": profile_for(self.item, self.dry),
                                "development": self.p9_frozen["development"], "dry_run": self.dry,
-                               "dry_run_approval_sha256": approval, "engineering_credit_possible": not self.dry,
+                               "dry_run_approval_sha256": approval,
+                               "engineering_credit_possible": not (self.dry or self.v2),
                                "flight_record_sha256": digest(self.run / "p9/flight.json"), "world": None}}
         self.sampler = base.ResourceSampler(self.run, self.owned, self.root)
         self.sampler.start()
@@ -315,7 +330,7 @@ class P9Runner(P9Flight, p7r.P7P4Runner):
 def parse(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", action="store_true", required=True)
-    parser.add_argument("--item", required=True, help="a P9 scenario id (V3 in a dry run, V4 in a block)")
+    parser.add_argument("--item", required=True, help="a P9 scenario id (V3 in a dry run, V4 in a block, V2 in p9-v2-5)")
     parser.add_argument("--scope", choices=SCOPES, required=True)
     parser.add_argument("--block", type=int, default=0)
     parser.add_argument("--slot", type=int, default=0)
@@ -325,7 +340,9 @@ def parse(argv=None):
     a = parser.parse_args(argv)
     if a.scope == p9_manifest.DRY_RUN and (a.block or a.slot):
         parser.error("a dry run has no block or slot")
-    if a.scope != p9_manifest.DRY_RUN and (a.block not in p9_manifest.BLOCKS or a.slot < 1):
+    if a.scope == p9_manifest.V2_SCOPE and (a.block or a.slot < 1):
+        parser.error("a V2 flight has no block and needs its slot")
+    if a.scope == p9_manifest.SCOPE and (a.block not in p9_manifest.BLOCKS or a.slot < 1):
         parser.error("a P9 block flight needs its block (1 or 2) and slot")
     role = "p9-%s-b%02d-s%03d-%s" % (a.scope, a.block, a.slot, a.item)
     # `variant` stays None: the accepted P3 runner reads args.variant as its diagnostic variant.

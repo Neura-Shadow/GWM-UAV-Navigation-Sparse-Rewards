@@ -1,6 +1,6 @@
 # v3-SIM P9-M2: the offline code and V1 (plan)
 
-**Status: M2 REPORT PRESENTED (2026-12-05): [docs/v3_sim_p9_m2_code.md](v3_sim_p9_m2_code.md); authorized 2026-11-29 ("Authorize P9-M2"); checkpoints in `docs/v3_sim_p9_m2_checkpoint.md`.** It is governed by contract
+**Status: COMPLETE, M2 ACCEPTED 2026-12-05 ("Accept M2"): [docs/v3_sim_p9_m2_code.md](v3_sim_p9_m2_code.md); authorized 2026-11-29 ("Authorize P9-M2"); checkpoints in `docs/v3_sim_p9_m2_checkpoint.md`.** It is governed by contract
 `p9-dynamic-fusion-v1` (A1), §13 item 3, and the approved specs `3a166c5c…`.
 * M2 is offline: code, tests and V1.
 * The one runtime step in M2 is the P9-C6 prototype, a Gazebo-only ground run (no PX4) like V0. It is **prepared

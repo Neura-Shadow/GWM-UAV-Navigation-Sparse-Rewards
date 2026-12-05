@@ -1,8 +1,10 @@
 """P9 V1 record (contract `p9-dynamic-fusion-v1` §6 V1, H11, FC-8): the five V1 items on the current code, hash-bound.
 
-The P9 manifest binds this record (`docs/evidence/v3_sim_p9_v1_record.json`) and requires `summary.passed`. It is
-compiled on the package code that is to be frozen: it names the package hash, the two parameter files and the approved
-specs, and the manifest's drift check (FC-8) stops a batch when any of them changes after the freeze.
+The P9 manifest binds this record and requires `summary.passed`. It is compiled on the package code that is to be
+frozen (FC-8: a package change invalidates it), so each package gets its own revision: `r2` for the M3 package, at
+`docs/evidence/v3_sim_p9_v1_record_r2.json`; the M2 record (`v3_sim_p9_v1_record.json`) stays as it was. It names
+the package hash, the two parameter files and the approved specs, and the manifest's drift check (FC-8) stops a batch
+when any of them changes after the freeze.
 
 | Item (M2 plan §3) | Source | Gate |
 |---|---|---|
@@ -37,14 +39,16 @@ import p9_manifest as M  # noqa: E402
 import p9_tracking_accuracy as TA  # noqa: E402
 
 CONTRACT = "p9-v1-record-v1"
-USED_SEEDS = (7731, 7732, 7741, 7751, 7761, 9021, 9022)  # development, held-out and stress sets of M2, A2 and A3
+USED_SEEDS = (7731, 7732, 7741, 7751, 7761, 9021, 9022, 7771)  # M2, A2 and A3 sets; 7771: the M2 V1 record
 HELDOUT_PREFIX, HELDOUT_STATIC_FROM = "V1", 9
 POSE_SEED = 11
 TEST_PATHS = ("simulation/px4_gazebo_p9/validation", "diagnostics/p9")
+REVISION = "r2"  # the M3 package
 RECORD = M.OFFLINE_RECORDS["V1"]
+PREVIOUS = "docs/evidence/v3_sim_p9_v1_record.json"  # r1, the M2 package (accepted with M2)
 STATIC_REPLAY = "docs/evidence/v3_sim_p9_v1_static_replay.json"
-TRACKING_OUT = "docs/evidence/v3_sim_p9_v1_tracking.json"
-CLOSED_LOOP_OUT = "docs/evidence/v3_sim_p9_v1_closed_loop.json"
+TRACKING_OUT = "docs/evidence/v3_sim_p9_v1_tracking_%s.json" % REVISION
+CLOSED_LOOP_OUT = "docs/evidence/v3_sim_p9_v1_closed_loop_%s.json" % REVISION
 REPLAY_SOURCES = {"fusion.py": M.PACKAGE / "gwm_dynamic_navigation/fusion.py",
                   "perception9.py": M.PACKAGE / "gwm_dynamic_navigation/perception9.py",
                   "p9_impl_params.json": P9 / M.PARAM_FILES["impl"], "p9_stack_params.json": P9 / M.PARAM_FILES["stack"],
@@ -150,7 +154,8 @@ def main(argv=None):
     gates = {"1_tests": tests_gate(tests), "2_e10": e10["gate"], "3_static_replay": replay_result["gate"]}
     record = {
         "contract": CONTRACT, "governed_by": "p9-dynamic-fusion-v1 §6 V1, H11, FC-8 (A1-A3); P9-M2 plan §3",
-        "compiler_sha256": M.digest(Path(__file__)), **identity,
+        "compiler_sha256": M.digest(Path(__file__)), **identity, "revision": REVISION,
+        "previous": {"path": PREVIOUS, "sha256": M.digest(REPO / PREVIOUS) if (REPO / PREVIOUS).exists() else None},
         "package": {"hash": M.package_hash(manifest), "files_sha256": manifest},
         "items": {
             "1_tests": tests,

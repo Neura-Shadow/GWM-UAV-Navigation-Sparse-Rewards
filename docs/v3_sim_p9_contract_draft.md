@@ -297,8 +297,14 @@ No threshold changes in response to any risk.
    * **Regenerated under A2 and APPROVED by hash `0c555c8d…` on 2026-12-04 ("Approve the specs").**
    * **Regenerated under A3 and APPROVED by hash `83037c29…` on 2026-12-05 ("Approve the specs").**
 3. **P9-M2 code and tests, offline**, and V1. Its acceptance is separate.
+   * **ACCEPTED on 2026-12-05 ("Accept M2")** with interpretations I-1 to I-9 ([M2 report](v3_sim_p9_m2_code.md)):
+     code commit `d171269`, V1 record `e57e3957…` (passed). P9-M2 is COMPLETE.
 4. **P9-M3:** the V2 world validation (5 flights), the development candidate and its dry run (V3), the production
    Policy A, and the real freeze.
+   * **V2 design APPROVED on 2026-12-05 ("Approve V2 design")** with I-V2-1 to I-V2-5 ([V2 design](v3_sim_p9_v2_plan.md));
+     its §5 code and tests are written offline. **The V1 record r2 on the M3 package did NOT pass** (E-10: one
+     confirmation of 1.2 s, with the open-loop sensor inside the obstacle; design §9), so M3 stops and returns to the
+     operator (P9-C9). The build, the V2 candidate and the V2 flights are each still to be authorized.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

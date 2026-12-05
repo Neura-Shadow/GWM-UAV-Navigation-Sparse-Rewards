@@ -22,6 +22,7 @@ from gwm_px4_control.execution_timing import (DispatchGuard, PublicationCoverage
 from gwm_px4_control.timing import StateCache
 
 from gwm_obstacle_avoidance.contracts import load_config as load_p4_config, require_enabled
+from .hover9 import P9V2Mission
 from .ledger import DecisionLedger, record_subscriptions
 from .mission9 import P9Mission
 from .params import load_bound
@@ -47,6 +48,7 @@ def main(argv=None):
     parser.add_argument("--p9-stack-params-sha256", required=True)
     parser.add_argument("--p9-impl-params", required=True, type=Path)
     parser.add_argument("--p9-impl-params-sha256", required=True)
+    parser.add_argument("--p9-mode", choices=("transit", "v2"), required=True)
     parser.add_argument("--authorization-marker", required=True, type=Path)
     parser.add_argument("--flight", action="store_true")
     parser.add_argument("--ground-diagnostic", action="store_true")
@@ -99,7 +101,7 @@ def main(argv=None):
                              rosbag2_py.ConverterOptions("cdr", "cdr"))
             self.registered = set()
             self.cache = StateCache(c)
-            self.mission = P9Mission(c, p4, p9, self.cache, self.start_wall, active,
+            self.mission = (P9V2Mission if args.p9_mode == "v2" else P9Mission)(c, p4, p9, self.cache, self.start_wall, active,
                                      args.ground_diagnostic, tc["ground_prestream_sim_s"])
             self.graph_ok = False
             self.graph_checked = 0.0

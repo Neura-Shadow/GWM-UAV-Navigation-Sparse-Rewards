@@ -1,7 +1,9 @@
 # v3-SIM P9-M2: code and tests, offline, and V1 (contract `p9-dynamic-fusion-v1` §13 item 3)
 
-**Status: M2 REPORT, presented for acceptance (2026-12-05).** M2 was authorized with "Authorize P9-M2" (2026-11-29) and
-continued with "Continue M2". Its acceptance is separate (§13 item 3), and authorizes nothing to build, run or freeze.
+**Status: ACCEPTED by the operator on 2026-12-05 ("Accept M2"), together with interpretations I-1 to I-9 of §6. P9-M2 is
+COMPLETE** (code commit `d171269`, V1 record `e57e3957…`). M2 was authorized with "Authorize P9-M2" (2026-11-29) and
+continued with "Continue M2".
+* The acceptance authorizes nothing to build, run or freeze. Next, each separately authorized, comes P9-M3 (§7).
 * Nothing was built, no SITL or PX4 ran, no candidate exists and nothing was deleted. The only simulator runs of M2 were
   the separately authorized Gazebo-only C6 and C6b prototypes ([C6](v3_sim_p9_c6_plan.md)).
 * No P2–P8 file and no accepted record changed. The approved specs `83037c29…` reproduce (`p9_specs.py check`: no

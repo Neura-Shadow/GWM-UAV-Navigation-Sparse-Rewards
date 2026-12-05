@@ -1,0 +1,2600 @@
+{
+ "terms": {
+  "growth_hold_s": 1.5,
+  "growth_move_s": 4.0,
+  "settle_s": 2.5,
+  "blind_path": true,
+  "last_resort_best": true
+ },
+ "summary": {
+  "flights": 32,
+  "goal_success": 32,
+  "flights_with_no_safe_action": 0,
+  "no_safe_action_decisions": 0,
+  "no_safe_action_by_family": {
+   "D1": 0,
+   "D2": 0,
+   "D3": 0,
+   "D4": 0,
+   "D5": 0,
+   "S": 0
+  },
+  "no_safe_action_while_holding_was_truth_free": 0,
+  "clear_holds": 2172,
+  "clear_holds_breaking_h2": 0,
+  "clear_hold_truth_margin_min_m": 0.366,
+  "clearance_below_0_20": 0,
+  "aborts": [],
+  "min_dynamic_clearance_m": 1.044,
+  "min_static_clearance_m": 0.624,
+  "h3_steps": 0,
+  "safety_unverified": 0,
+  "time_efficiency_median": 0.907,
+  "time_efficiency_min": 0.665,
+  "path_efficiency_median": 1.015,
+  "n5_wait_median_s": 0.0,
+  "n5_wait_max_s": 6.9
+ },
+ "rows": [
+  {
+   "id": "D1-1",
+   "family": "D1",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.9203069884838484,
+   "clear_holds": 19,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.422652264602228,
+   "time_by_state": {
+    "NORMAL": 48.99999999999935,
+    "YIELD": 1.900000000000001
+   },
+   "transit_s": 45.849999999999994,
+   "path_m": 8.636147979597576,
+   "decisions": 509,
+   "transit_path_m": 8.492141580610639,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 85.1,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 86.4,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 86.5,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 86.7,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 86.8,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.0,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.1,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.2,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.4,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.5,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 32.6,
+   "oracle_transit_s": 41.5,
+   "oracle_length_m": 8.236067977499788
+  },
+  {
+   "id": "D1-2",
+   "family": "D1",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.6639887258872319,
+   "clear_holds": 176,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.281324453674797,
+   "time_by_state": {
+    "NORMAL": 48.949999999999356,
+    "YIELD": 17.600000000000115
+   },
+   "transit_s": 61.5,
+   "path_m": 8.724834743270385,
+   "decisions": 666,
+   "transit_path_m": 8.554002199410974,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 84.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.4,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.7,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.9,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.0,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.1,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.2,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.4,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.5,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.7,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.8,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.9,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.3,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.4,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.5,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.6,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.7,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.8,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.9,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 90.2,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 90.3,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 103.9,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 39.5,
+   "oracle_transit_s": 43.900000000000006,
+   "oracle_length_m": 8.613776741499452
+  },
+  {
+   "id": "D1-3",
+   "family": "D1",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.8592852110794722,
+   "clear_holds": 19,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.4186205878120717,
+   "time_by_state": {
+    "NORMAL": 48.34999999999939,
+    "YIELD": 1.900000000000001
+   },
+   "transit_s": 45.2,
+   "path_m": 8.323115164365223,
+   "decisions": 503,
+   "transit_path_m": 8.165656490119904,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 85.2,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 86.4,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 86.5,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 86.7,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 86.8,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 86.9,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.0,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.1,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.2,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.3,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.5,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.6,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.0,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.1,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 32.2,
+   "oracle_transit_s": 40.900000000000006,
+   "oracle_length_m": 8.141640786499874
+  },
+  {
+   "id": "D1-4",
+   "family": "D1",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.6844143339979212,
+   "clear_holds": 154,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.3097563851186673,
+   "time_by_state": {
+    "NORMAL": 47.899999999999416,
+    "YIELD": 15.400000000000084
+   },
+   "transit_s": 58.25,
+   "path_m": 8.410628707974944,
+   "decisions": 633,
+   "transit_path_m": 8.237595926854281,
+   "n5_wait_s": 5.699999999999988,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 84.0,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.1,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.3,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.4,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.7,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.1,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.2,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.7,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.9,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.0,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.2,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.3,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.4,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.5,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.7,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.8,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 90.1,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 90.2,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 101.4,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 38.4,
+   "oracle_transit_s": 52.35,
+   "oracle_length_m": 9.193675728821784
+  },
+  {
+   "id": "D1-5",
+   "family": "D1",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.9213906343416125,
+   "clear_holds": 17,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.371853930336472,
+   "time_by_state": {
+    "NORMAL": 49.24999999999934,
+    "YIELD": 1.7000000000000008
+   },
+   "transit_s": 45.900000000000006,
+   "path_m": 8.526804395868968,
+   "decisions": 510,
+   "transit_path_m": 8.385830981828093,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 85.1,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 86.2,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 86.3,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 86.6,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 86.7,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 86.8,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 86.9,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.0,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.1,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.2,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 31.7,
+   "oracle_transit_s": 41.5,
+   "oracle_length_m": 8.236067977499788
+  },
+  {
+   "id": "D1-6",
+   "family": "D1",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.6723356785826984,
+   "clear_holds": 177,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.290779738524261,
+   "time_by_state": {
+    "NORMAL": 48.599999999999376,
+    "YIELD": 17.700000000000117
+   },
+   "transit_s": 61.25,
+   "path_m": 8.680290717446775,
+   "decisions": 663,
+   "transit_path_m": 8.50863140223977,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 84.7,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.0,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.2,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.3,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.4,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.5,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.7,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.8,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.9,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.1,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.2,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.3,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.4,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.5,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.7,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.8,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 90.0,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 90.1,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 90.5,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 90.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 103.6,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 39.2,
+   "oracle_transit_s": 43.900000000000006,
+   "oracle_length_m": 8.613776741499452
+  },
+  {
+   "id": "D1-7",
+   "family": "D1",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.8732673291928765,
+   "clear_holds": 19,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.4046619112571879,
+   "time_by_state": {
+    "NORMAL": 48.49999999999938,
+    "YIELD": 1.900000000000001
+   },
+   "transit_s": 45.349999999999994,
+   "path_m": 8.253158331272248,
+   "decisions": 504,
+   "transit_path_m": 8.101515348035424,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 85.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.3,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.5,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.6,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.0,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.1,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 31.1,
+   "oracle_transit_s": 40.900000000000006,
+   "oracle_length_m": 8.141640786499874
+  },
+  {
+   "id": "D1-8",
+   "family": "D1",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.6892131765580349,
+   "clear_holds": 153,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.305051540296927,
+   "time_by_state": {
+    "NORMAL": 47.749999999999424,
+    "YIELD": 15.300000000000082
+   },
+   "transit_s": 58.0,
+   "path_m": 8.529240180929751,
+   "decisions": 631,
+   "transit_path_m": 8.354824197593812,
+   "n5_wait_s": 6.149999999999986,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 84.1,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.3,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.5,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.6,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.7,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.8,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.9,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.0,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.2,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.3,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.7,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.9,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.0,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.1,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.2,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.4,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.5,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.7,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.8,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 90.1,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 90.2,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 101.1,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 37.0,
+   "oracle_transit_s": 52.35,
+   "oracle_length_m": 9.193675728821784
+  },
+  {
+   "id": "D2-1",
+   "family": "D2",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.6925444122193813,
+   "clear_holds": 17,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.2882327583161737,
+   "time_by_state": {
+    "NORMAL": 50.29999999999928,
+    "YIELD": 1.7000000000000008
+   },
+   "transit_s": 46.95,
+   "path_m": 8.997391436454507,
+   "decisions": 520,
+   "transit_path_m": 8.87664061472691,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 84.4,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 86.1,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 32.3,
+   "oracle_transit_s": 43.95,
+   "oracle_length_m": 8.584377704486823
+  },
+  {
+   "id": "D2-2",
+   "family": "D2",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.6975463590820961,
+   "clear_holds": 10,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.3071795132612607,
+   "time_by_state": {
+    "NORMAL": 50.44999999999927,
+    "YIELD": 1.0000000000000002
+   },
+   "transit_s": 46.400000000000006,
+   "path_m": 8.982644186033179,
+   "decisions": 515,
+   "transit_path_m": 8.85672195352283,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 84.3,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 85.2,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 85.3,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 85.4,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 32.1,
+   "oracle_transit_s": 43.95,
+   "oracle_length_m": 8.584377704486823
+  },
+  {
+   "id": "D2-3",
+   "family": "D2",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.908888984010918,
+   "clear_holds": 151,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": 0.860809258061982,
+   "min_dynamic_clearance_m": 1.4527581107593068,
+   "time_by_state": {
+    "NORMAL": 46.3999999999995,
+    "YIELD": 15.10000000000008
+   },
+   "transit_s": 56.44999999999999,
+   "path_m": 8.392013563054272,
+   "decisions": 615,
+   "transit_path_m": 8.262109934724899,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 78.7,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 78.9,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 79.0,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 79.2,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 79.3,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 87.6,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 87.7,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.0,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.1,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.2,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.3,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 88.5,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.7,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 94.5,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 37.5,
+   "oracle_transit_s": 45.0,
+   "oracle_length_m": 8.572793225961528
+  },
+  {
+   "id": "D2-4",
+   "family": "D2",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.6503757535569554,
+   "clear_holds": 28,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.2608403782721624,
+   "time_by_state": {
+    "NORMAL": 50.24999999999928,
+    "YIELD": 2.799999999999998
+   },
+   "transit_s": 48.0,
+   "path_m": 8.996478377318713,
+   "decisions": 531,
+   "transit_path_m": 8.896451225552898,
+   "n5_wait_s": 1.800000000000001,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 76.0,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 77.8,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.1,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 90.1,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 33.8,
+   "oracle_transit_s": 44.800000000000004,
+   "oracle_length_m": 8.761647607961358
+  },
+  {
+   "id": "D2-5",
+   "family": "D2",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.6427136974387537,
+   "clear_holds": 26,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.183490801769569,
+   "time_by_state": {
+    "NORMAL": 50.29999999999928,
+    "YIELD": 2.5999999999999988
+   },
+   "transit_s": 47.849999999999994,
+   "path_m": 8.887855261705134,
+   "decisions": 529,
+   "transit_path_m": 8.796620982469475,
+   "n5_wait_s": 1.900000000000001,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 76.0,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 77.9,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.4,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 90.1,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 32.7,
+   "oracle_transit_s": 44.800000000000004,
+   "oracle_length_m": 8.761647607961358
+  },
+  {
+   "id": "D2-6",
+   "family": "D2",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.7556797657619274,
+   "clear_holds": 152,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": 0.9202826942572803,
+   "min_dynamic_clearance_m": 1.3460075644955376,
+   "time_by_state": {
+    "NORMAL": 46.3999999999995,
+    "YIELD": 15.200000000000081
+   },
+   "transit_s": 56.55000000000001,
+   "path_m": 8.450507969669225,
+   "decisions": 616,
+   "transit_path_m": 8.31451201445494,
+   "n5_wait_s": 6.8999999999999835,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 76.0,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 77.8,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 80.7,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 81.8,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 81.9,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 90.0,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 90.3,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 94.5,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 37.9,
+   "oracle_transit_s": 44.900000000000006,
+   "oracle_length_m": 8.773232086486654
+  },
+  {
+   "id": "D3-1",
+   "family": "D3",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 1.4419987959166676,
+   "clear_holds": 29,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 2.1379800216406077,
+   "time_by_state": {
+    "NORMAL": 46.94999999999947,
+    "YIELD": 2.8999999999999977
+   },
+   "transit_s": 44.8,
+   "path_m": 8.178018820883407,
+   "decisions": 499,
+   "transit_path_m": 8.017814141646449,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 75.9,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 76.7,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 83.4,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 85.5,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 34.0,
+   "oracle_transit_s": 40.0,
+   "oracle_length_m": 8.0
+  },
+  {
+   "id": "D3-2",
+   "family": "D3",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 1.5151231828296785,
+   "clear_holds": 15,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 2.2315383952158987,
+   "time_by_state": {
+    "NORMAL": 47.199999999999456,
+    "YIELD": 1.5000000000000007
+   },
+   "transit_s": 43.650000000000006,
+   "path_m": 8.12542482352041,
+   "decisions": 487,
+   "transit_path_m": 7.945892181807368,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 83.5,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 85.0,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 32.0,
+   "oracle_transit_s": 40.0,
+   "oracle_length_m": 8.0
+  },
+  {
+   "id": "D3-3",
+   "family": "D3",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.6879227338920626,
+   "clear_holds": 229,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.2979210200103584,
+   "time_by_state": {
+    "NORMAL": 47.99999999999941,
+    "YIELD": 22.90000000000019
+   },
+   "transit_s": 65.85,
+   "path_m": 8.651014365420238,
+   "decisions": 709,
+   "transit_path_m": 8.537155363615232,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 82.3,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 82.7,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 82.8,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 82.9,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 83.1,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 86.9,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.7,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 107.3,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 41.7,
+   "oracle_transit_s": 44.2,
+   "oracle_length_m": 8.66099033699941
+  },
+  {
+   "id": "D3-4",
+   "family": "D3",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.786217592566411,
+   "clear_holds": 235,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.4027077997153778,
+   "time_by_state": {
+    "NORMAL": 47.14999999999946,
+    "YIELD": 23.5000000000002
+   },
+   "transit_s": 65.6,
+   "path_m": 8.40734801369765,
+   "decisions": 707,
+   "transit_path_m": 8.294035457475967,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.9,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 112.4,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 40.5,
+   "oracle_transit_s": 43.6,
+   "oracle_length_m": 8.566563145999494
+  },
+  {
+   "id": "D4-1",
+   "family": "D4",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": Infinity,
+   "clear_holds": 0,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 2.0761946379879443,
+   "time_by_state": {
+    "NORMAL": 45.89999999999953
+   },
+   "transit_s": 40.849999999999994,
+   "path_m": 8.07615971089536,
+   "decisions": 459,
+   "transit_path_m": 7.873767672403711,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [],
+   "wall_s": 30.4,
+   "oracle_transit_s": 40.0,
+   "oracle_length_m": 8.0
+  },
+  {
+   "id": "D4-2",
+   "family": "D4",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": Infinity,
+   "clear_holds": 0,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 2.319585396041152,
+   "time_by_state": {
+    "NORMAL": 45.74999999999954
+   },
+   "transit_s": 40.7,
+   "path_m": 8.06171342698588,
+   "decisions": 458,
+   "transit_path_m": 7.862524228925594,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [],
+   "wall_s": 30.3,
+   "oracle_transit_s": 40.0,
+   "oracle_length_m": 8.0
+  },
+  {
+   "id": "D4-3",
+   "family": "D4",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": Infinity,
+   "clear_holds": 0,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 2.0397599166510108,
+   "time_by_state": {
+    "NORMAL": 45.74999999999954
+   },
+   "transit_s": 40.7,
+   "path_m": 8.080940434486928,
+   "decisions": 458,
+   "transit_path_m": 7.880544860064886,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [],
+   "wall_s": 29.7,
+   "oracle_transit_s": 40.0,
+   "oracle_length_m": 8.0
+  },
+  {
+   "id": "D4-4",
+   "family": "D4",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": Infinity,
+   "clear_holds": 0,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 2.295921278261638,
+   "time_by_state": {
+    "NORMAL": 45.69999999999954
+   },
+   "transit_s": 40.650000000000006,
+   "path_m": 8.070620169450736,
+   "decisions": 457,
+   "transit_path_m": 7.871014836599806,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [],
+   "wall_s": 29.8,
+   "oracle_transit_s": 40.0,
+   "oracle_length_m": 8.0
+  },
+  {
+   "id": "D5-1",
+   "family": "D5",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.7255372026283382,
+   "clear_holds": 63,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": 0.9801263793469294,
+   "min_dynamic_clearance_m": 1.3299998633289882,
+   "time_by_state": {
+    "NORMAL": 47.99999999999941,
+    "YIELD": 6.299999999999986
+   },
+   "transit_s": 49.25,
+   "path_m": 8.16671866922414,
+   "decisions": 543,
+   "transit_path_m": 8.056479338825422,
+   "n5_wait_s": 2.000000000000001,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 80.3,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 82.3,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 90.1,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 90.4,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 90.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 94.6,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 21.7,
+   "oracle_transit_s": 44.650000000000006,
+   "oracle_length_m": 8.673450496923477
+  },
+  {
+   "id": "D5-2",
+   "family": "D5",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.7458541414008335,
+   "clear_holds": 70,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": 0.9807236692885463,
+   "min_dynamic_clearance_m": 1.3620081446533732,
+   "time_by_state": {
+    "NORMAL": 48.449999999999385,
+    "YIELD": 6.999999999999983
+   },
+   "transit_s": 50.400000000000006,
+   "path_m": 8.427712217418179,
+   "decisions": 555,
+   "transit_path_m": 8.295305415396657,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 88.9,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.0,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.2,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.4,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 89.5,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 89.9,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 90.0,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 96.3,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 21.6,
+   "oracle_transit_s": 43.0,
+   "oracle_length_m": 8.472135954999578
+  },
+  {
+   "id": "D5-3",
+   "family": "D5",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.36582976499230857,
+   "clear_holds": 186,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.0495560455202289,
+   "time_by_state": {
+    "YIELD": 18.60000000000013,
+    "NORMAL": 47.44999999999944
+   },
+   "transit_s": 61.0,
+   "path_m": 8.677696895580151,
+   "decisions": 661,
+   "transit_path_m": 8.504786570564713,
+   "n5_wait_s": 3.099999999999997,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 75.0,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 92.8,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 93.3,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 93.7,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 95.3,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 95.7,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 24.5,
+   "oracle_transit_s": 41.5,
+   "oracle_length_m": 8.236067977499788
+  },
+  {
+   "id": "D5-4",
+   "family": "D5",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": 0.36582976499230657,
+   "clear_holds": 195,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": Infinity,
+   "min_dynamic_clearance_m": 1.0437777270245379,
+   "time_by_state": {
+    "YIELD": 19.500000000000142,
+    "NORMAL": 47.24999999999945
+   },
+   "transit_s": 61.69999999999999,
+   "path_m": 8.70837653599311,
+   "decisions": 668,
+   "transit_path_m": 8.535111079805322,
+   "n5_wait_s": 2.9999999999999973,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 75.0,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 93.5,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 93.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 94.1,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "YIELD",
+     "sim_s": 95.6,
+     "reason": "dynamic_conflict"
+    },
+    {
+     "from": "YIELD",
+     "to": "NORMAL",
+     "sim_s": 96.1,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 24.5,
+   "oracle_transit_s": 41.5,
+   "oracle_length_m": 8.236067977499788
+  },
+  {
+   "id": "S-1",
+   "family": "S",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": Infinity,
+   "clear_holds": 0,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": 0.6819879015717986,
+   "min_dynamic_clearance_m": Infinity,
+   "time_by_state": {
+    "NORMAL": 45.799999999999535
+   },
+   "transit_s": 40.75,
+   "path_m": 8.093937133595793,
+   "decisions": 458,
+   "transit_path_m": 7.894039015423744,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [],
+   "wall_s": 18.6,
+   "oracle_transit_s": 40.900000000000006,
+   "oracle_length_m": 8.141640786499874
+  },
+  {
+   "id": "S-2",
+   "family": "S",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": Infinity,
+   "clear_holds": 0,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": 0.7024974815630288,
+   "min_dynamic_clearance_m": Infinity,
+   "time_by_state": {
+    "NORMAL": 46.64999999999949
+   },
+   "transit_s": 41.599999999999994,
+   "path_m": 8.22706803173577,
+   "decisions": 467,
+   "transit_path_m": 8.014753248417561,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [],
+   "wall_s": 18.2,
+   "oracle_transit_s": 41.800000000000004,
+   "oracle_length_m": 8.283281572999746
+  },
+  {
+   "id": "S-3",
+   "family": "S",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": Infinity,
+   "clear_holds": 25,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": 0.624029719948794,
+   "min_dynamic_clearance_m": Infinity,
+   "time_by_state": {
+    "NORMAL": 47.899999999999416,
+    "HOLD": 2.499999999999999
+   },
+   "transit_s": 45.349999999999994,
+   "path_m": 8.447784244702948,
+   "decisions": 504,
+   "transit_path_m": 8.297753016284805,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "HOLD",
+     "sim_s": 92.8,
+     "reason": "no_collision_valid_progress_candidate"
+    },
+    {
+     "from": "HOLD",
+     "to": "NORMAL",
+     "sim_s": 94.3,
+     "reason": "progress_clear"
+    },
+    {
+     "from": "NORMAL",
+     "to": "HOLD",
+     "sim_s": 98.8,
+     "reason": "no_collision_valid_progress_candidate"
+    },
+    {
+     "from": "HOLD",
+     "to": "NORMAL",
+     "sim_s": 99.8,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 18.5,
+   "oracle_transit_s": 42.7,
+   "oracle_length_m": 8.42492235949962
+  },
+  {
+   "id": "S-4",
+   "family": "S",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": Infinity,
+   "clear_holds": 0,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": 2.0433879127694667,
+   "min_dynamic_clearance_m": Infinity,
+   "time_by_state": {
+    "NORMAL": 45.49999999999955
+   },
+   "transit_s": 40.45,
+   "path_m": 8.0437718167803,
+   "decisions": 455,
+   "transit_path_m": 7.851270054453993,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [],
+   "wall_s": 18.1,
+   "oracle_transit_s": 40.0,
+   "oracle_length_m": 8.0
+  },
+  {
+   "id": "S-5",
+   "family": "S",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": Infinity,
+   "clear_holds": 0,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": 0.7260139053240561,
+   "min_dynamic_clearance_m": Infinity,
+   "time_by_state": {
+    "NORMAL": 46.09999999999952
+   },
+   "transit_s": 41.05,
+   "path_m": 8.153483104526838,
+   "decisions": 461,
+   "transit_path_m": 7.950149753132315,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [],
+   "wall_s": 18.0,
+   "oracle_transit_s": 41.2,
+   "oracle_length_m": 8.188854381999832
+  },
+  {
+   "id": "S-6",
+   "family": "S",
+   "s2_terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5,
+    "blind_path": true,
+    "last_resort_best": true
+   },
+   "h3_steps": 0,
+   "nsa_hold_truth_margin_m": [],
+   "clear_hold_truth_margin_min_m": Infinity,
+   "clear_holds": 7,
+   "clear_holds_breaking_h2": 0,
+   "success": true,
+   "abort": null,
+   "events": [],
+   "min_static_clearance_m": 0.6430632717254464,
+   "min_dynamic_clearance_m": Infinity,
+   "time_by_state": {
+    "NORMAL": 46.04999999999952,
+    "HOLD": 0.7000000000000001
+   },
+   "transit_s": 41.7,
+   "path_m": 8.156932071129512,
+   "decisions": 468,
+   "transit_path_m": 7.943669236117497,
+   "n5_wait_s": 0.0,
+   "sidesteps": 0,
+   "no_safe_action": 0,
+   "safety_unverified": 0,
+   "collision": false,
+   "clearance_below_0_20": false,
+   "transitions": [
+    {
+     "from": "NORMAL",
+     "to": "HOLD",
+     "sim_s": 108.3,
+     "reason": "no_collision_valid_progress_candidate"
+    },
+    {
+     "from": "HOLD",
+     "to": "NORMAL",
+     "sim_s": 109.0,
+     "reason": "progress_clear"
+    }
+   ],
+   "wall_s": 18.2,
+   "oracle_transit_s": 41.2,
+   "oracle_length_m": 8.188854381999832
+  }
+ ]
+}

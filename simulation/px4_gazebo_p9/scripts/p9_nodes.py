@@ -9,7 +9,8 @@ generated from the frozen accepted file by the edits in `EDITS` and nothing else
 **The edits do only this:**
 * name the generated file and make the frozen package's relative imports absolute;
 * add the P9 parameter files with their bound hashes, checked before any ROS node exists;
-* **control:** build `P9Mission`, and write `p9/decision-ledger.jsonl` after the tick's dispatch and events;
+* **control:** build `P9Mission`, or `P9V2Mission` with `--p9-mode v2` (the V2 flights; the mode is always given), and
+  write `p9/decision-ledger.jsonl` after the tick's dispatch and events;
 * **perception:** build `P9Processor`, subscribe to the lidar scan, and report the scan accounting;
 * record the node's subscriptions (S10).
 
@@ -48,9 +49,12 @@ EDITS = {
         ('"""Exclusive P4 controller node: the single owner', NOTE + '"""Exclusive P4 controller node: the single owner'),
         ("from .contracts import load_config as load_p4_config, require_enabled\nfrom .mission import P4Mission\n",
          "from gwm_obstacle_avoidance.contracts import load_config as load_p4_config, require_enabled\n"
-         "from .ledger import DecisionLedger, record_subscriptions\nfrom .mission9 import P9Mission\n"
-         "from .params import load_bound\n"),
+         "from .hover9 import P9V2Mission\nfrom .ledger import DecisionLedger, record_subscriptions\n"
+         "from .mission9 import P9Mission\nfrom .params import load_bound\n"),
         ARGS,
+        ('    parser.add_argument("--p9-impl-params-sha256", required=True)\n',
+         '    parser.add_argument("--p9-impl-params-sha256", required=True)\n'
+         '    parser.add_argument("--p9-mode", choices=("transit", "v2"), required=True)\n'),
         ('    p4 = load_p4_config(args.p4_config)\n', '    p4 = load_p4_config(args.p4_config)\n    p9 = ' + LOAD),
         ('    (args.run_dir / "p4").mkdir(exist_ok=True)\n',
          '    (args.run_dir / "p4").mkdir(exist_ok=True)\n    (args.run_dir / "p9").mkdir(exist_ok=True)\n'),
@@ -58,7 +62,7 @@ EDITS = {
          '            self.decisions = (self.run / "p4/decisions.jsonl").open("x", buffering=1)\n'
          '            self.p9_ledger = DecisionLedger(self.run / "p9/decision-ledger.jsonl", p9["sha256"])\n'),
         ("            self.mission = P4Mission(c, p4, self.cache, self.start_wall, active,\n",
-         "            self.mission = P9Mission(c, p4, p9, self.cache, self.start_wall, active,\n"),
+         "            self.mission = (P9V2Mission if args.p9_mode == \"v2\" else P9Mission)(c, p4, p9, self.cache, self.start_wall, active,\n"),
         ('            self.steady = Clock(clock_type=ClockType.STEADY_TIME)\n',
          '            record_subscriptions(self, self.run / "p9/subscriptions-control.json")\n'
          '            self.steady = Clock(clock_type=ClockType.STEADY_TIME)\n'),

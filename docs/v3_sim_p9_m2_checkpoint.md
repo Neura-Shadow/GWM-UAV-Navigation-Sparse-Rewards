@@ -220,3 +220,4 @@ own authorization); the M2 report.
   the kinematic closed loop with no event.
 * **The M2 report is [docs/v3_sim_p9_m2_code.md](v3_sim_p9_m2_code.md)**, with interpretations I-1 to I-9 for
   acceptance. Open for M3: the V2 hover mode, the V2 record, the build, the candidates and the freeze.
+* **M2 ACCEPTED by the operator on 2026-12-05 ("Accept M2"), with I-1 to I-9. P9-M2 is COMPLETE.**

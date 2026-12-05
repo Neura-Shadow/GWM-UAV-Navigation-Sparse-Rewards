@@ -63,12 +63,20 @@ def test_a_study_seed_is_refused_and_the_record_runs_once(monkeypatch, tmp_path)
     for seed in V.USED_SEEDS:
         with pytest.raises(SystemExit, match="fresh seed"):
             V.check_seed(seed)
-    V.check_seed(7771)
+    V.check_seed(7781)
     monkeypatch.setattr(V, "REPO", tmp_path)
     (tmp_path / "docs/evidence").mkdir(parents=True)
     (tmp_path / V.TRACKING_OUT).write_text("{}\n")
     with pytest.raises(SystemExit, match="runs once"):
-        V.main(["--seed", "7771"])
+        V.main(["--seed", "7781"])
+
+
+def test_the_m3_revision_writes_new_paths_and_keeps_the_m2_record():
+    """FC-8: the M3 package gets revision r2; every output is new, and the M2 record is the one it names as previous."""
+    assert V.RECORD == V.M.OFFLINE_RECORDS["V1"] == "docs/evidence/v3_sim_p9_v1_record_r2.json"
+    outputs = (V.RECORD, V.TRACKING_OUT, V.CLOSED_LOOP_OUT)
+    assert all(o.endswith("_r2.json") for o in outputs) and V.PREVIOUS not in outputs
+    assert 7771 in V.USED_SEEDS  # the M2 record's held-out seed
 
 
 def test_finite():

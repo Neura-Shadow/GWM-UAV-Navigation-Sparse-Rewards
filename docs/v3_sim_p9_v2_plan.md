@@ -1,0 +1,192 @@
+# v3-SIM P9-M3: the V2 design (world and truth validation, 5 flights)
+
+**Status: DESIGN APPROVED by the operator on 2026-12-05 ("Approve V2 design"), with I-V2-1 to I-V2-5.** Prepared with
+"Prepare V2 design". The approval authorizes the offline code and tests of §5 only; nothing is built, frozen or run.
+**§5 is implemented offline (§9). The V1 record r2 did NOT pass (E-10, §9): M3 stops here and returns to the
+operator (P9-C9).** No candidate can be frozen without a passing V1 record on the current package.
+It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
+`83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
+* Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
+  and every later M3 step each need their own explicit authorization (§8).
+
+## 1. What V2 must show (contract §6)
+
+| # | Contract text | Measured as | Limit |
+|---|---|---|---|
+| V2-1 | "Run-to-run trajectories repeat (≤ 1 mm)" | each obstacle's truth against its pre-registered trajectory formula, with one constant delay of at most 2 steps (C6's K-1) | ≤ 1 mm (I-V2-2) |
+| V2-2 | "Obstacle truth is recorded at ≤ 0.05 s" | the largest interval between truth samples while airborne | ≤ 0.05 s |
+| V2-3 | "Both sensors see every obstacle where E-8 says they should": lidar | beams that E-8 places on an obstacle (±134.5°, 0.1–30 m, beam plane, not occluded) and that measure its range within 2 cm (C6's K-3) | ≥ 99 % per flight and obstacle (I-V2-3) |
+| V2-4 | the same: depth | depth frames that E-8 says see an obstacle (±36.5°, 0.2–19.1 m or the P3 adapter's lower limit, not occluded) and that see it where it is, within 5 cm (C6's K-4) | ≥ 95 % per flight and obstacle (I-V2-3) |
+| V2-5 | "E-10 … holds against truth" | the stack's tracks (decision ledger) against truth, for an obstacle within 15 m and in lidar coverage | confirmed within 1.0 s (every confirmation); p95 errors ≤ 0.15 m, 0.10 m/s, 0.10 m |
+| V2-6 | "E-11 … holds against truth" | the braking events of §2's probe, by the M1 braking rule (`specs/p9_braking.py`) on truth | every event: ≤ 0.05 m/s within ≤ 2.5 s and ≤ 0.30 m (A1) |
+| V2-7 | "The full-stack cost holds RTF ≥ 0.95 per flight" | the inherited RTF of each flight | ≥ 0.95 |
+| V2-0 | (the inherited flight rules) | each flight valid, with no safety event, no safety-unverified item and no integrity stop (the P9 classification, §4) | all 5 |
+
+**Descriptive, credits nothing:** the S2 check of holding at the hover point on the real tracks (the V2 worlds keep
+every inflated footprint ≥ 2.4 m away, so it should stay clear: a look for false `no_safe_action`); the RTF margin
+over V0b's C3 (RR-P9-5); the goal approach's own braking.
+
+## 2. The V2 flight
+
+The P4 mission is unchanged up to TRANSIT: takeoff, the 360° map scan, the P2 checks. TRANSIT is replaced by a scripted
+**V2 mission**; the goal rule, GOAL_HOVER and the landing are again P4's.
+
+| Phase | Simulation time | What the vehicle does |
+|---|---|---|
+| OBSERVE | from TRANSIT (about 75 s) to **140.0 s** | holds the start (0, 0) at 2.0 m, heading +x (the mission heading of E-8) |
+| PROBE | from 140.0 s | 3 legs of 2.0 m along +x at 0.2 m/s (the P4 `apply_action`); after each, HOLD for 6.0 s |
+| FINISH | after the third hold | the last 2.0 m to the goal (8, 0), the P4 goal rule, GOAL_HOVER 5 s, landing |
+
+* **The perception path is the full P9 one** (lidar, depth, fusion, tracker; the P9 perception node unchanged), so
+  V2-5 and V2-7 measure the stack as V4 flies it. The control node writes one ledger record per tick with the tracks
+  and the S2 check of the hold point. Its decisions come from the script, not from `Supervisor9`, and are recorded as
+  such (`kind: "v2"`). A supervisor that does not steer would drift into its own timers, so it does not run.
+* **The probe** gives E-11 its events: each HOLD directly after NORMAL, with an entry speed ≥ 0.15 m/s, is a braking
+  event (the M1 rule, with P9's HOLD in place of P4's HOVER). 3 per flight, 15 in all.
+* **140.0 s** is fixed for all five worlds from the approved trajectories (inflated footprint = `r_o` + `r_infl`; Z_c
+  is the fence expanded by 1.0 m, x ∈ [−2, 10.5] m, |y| ≤ 4 m):
+
+| World | First obstacle moves (s) | Last inflated footprint in Z_c (s) | Nearest obstacle surface to the hover point (m) |
+|---|---:|---:|---:|
+| V2-D1 crossing | 74.2 | 113.5 | 4.60 |
+| V2-D2 oncoming at 50° | 81.1 | 127.6 | 3.63 |
+| V2-D3 stop for 15 s at (5, 0) | 65.5 | 133.6 | 4.60 |
+| V2-D4 overtaking, rear-left, y = 3.8 m | 79.2 | 129.7 | 3.40 |
+| V2-D5 two crossings | 69.2 | 127.3 | 4.30 |
+
+  The probe starts 6.4 s after the last footprint leaves Z_c, so the vehicle moves only in an empty area. While
+  obstacles are present it never moves: it is the "passive vehicle" of §6 (I-V2-1).
+* **Length:** about 225 s of simulation per flight. The goal is reached about 126 s after TRANSIT begins, inside the
+  inherited 150 s transit deadline. **Wall time, estimated:** about 5 minutes per flight with start
+  and evaluation, **about 25–35 minutes for the five**.
+* **Retention:** FULL_VALIDATION for all five (V2-3 and V2-4 read every lidar scan and depth frame).
+
+## 3. Evaluation and the V2 record
+
+* **Per flight:** the P9 flight evaluation and classification (as V4), then `p9_v2_evaluate.py` for V2-1..V2-7. It
+  reuses C6's K-1, K-3 and K-4 code (imported, unchanged), reading the flight's truth, the lidar recorder's stream
+  and the P3 depth stream; E-10 follows `v1/p9_tracking_accuracy.py`'s definitions on the ledger's tracks, at each
+  snapshot's acquisition time; E-11 uses `p9_braking.py`'s speed window and limits.
+* **The V2 record** `docs/evidence/v3_sim_p9_v2_record.json` (what the P9 manifest requires, H11) binds: the V2
+  candidate's manifest hash, the package hash, the five world hashes, each flight's evaluation hash, and
+  `summary.passed` (V2-0..V2-7 all met).
+* **A later change of the package invalidates V1 and V2** (FC-8): both are done again on the new package.
+
+## 4. Sequence, stops and replacement
+
+* **Order:** V2-D1, V2-D2, V2-D3, V2-D4, V2-D5 (the schedule's list), one attempt each.
+* **Stops (inherited):** a safety event, a safety-unverified item or an integrity stop of a flight stops V2 at once
+  (FC-5..FC-7 as in V4).
+* **Replacement (I-V2-5):** an infrastructure-invalid flight is flown again once, after the fifth; at most 2 in V2; a
+  third invalid flight stops V2 (B6 and FC-9 applied to V2).
+* **A missed criterion is a result, not a stop:** all five fly, then the evaluation reports. E-10 or E-11 unmet →
+  **stop and report** (P9-C9). Any other miss returns to the operator. Nothing is retried automatically.
+
+## 5. Code to write after approval (offline, with tests)
+
+| Where | Change |
+|---|---|
+| package | `hover9.py`: `P9V2Mission(P9Mission)`, the scripted OBSERVE/PROBE/FINISH and its ledger records; the phase times and lengths of §2 are constants in it (no parameter file changes, so the static replay's bound sources stay as they are) |
+| `scripts/p9_nodes.py` | a declared edit: the control node takes `--p9-mode transit|v2` |
+| `scripts/p9_manifest.py` | a **V2 candidate** (`stage: "V2"`): binds the V1 record but not the V2 record, the 5 V2 worlds, a development-only Policy A approval, scope `p9-v2-5`; authorization phrase "authorize P9 V2 <sha> running 5 flights". Development and production candidates then require a V2 record on the same package |
+| `scripts/p9_runner.py` | V2 items with a V2 candidate only; the V2 mode for the controller |
+| `scripts/run_p9_block.py` | the V2 sequencer of §4, as its scope `p9-v2-5` (the same P7-E block functions; written there instead of a separate `run_p9_v2.py`, §9 N-2) |
+| `validation/p9_v2_evaluate.py`, `v1/p9_v2_record.py` | §3 |
+| tests | the script and its timing against the 5 worlds, the probe's braking events, the candidate stage and its refusals, the sequencer, each criterion on synthetic runs |
+
+The package changes, so **the V1 record is compiled again on the M3 package** with a fresh seed, under a new
+revision path (`v3_sim_p9_v1_record_r2.json`); the accepted M2 record `e57e3957…` stays as it is.
+
+## 6. Interpretations, for approval with the design
+
+| # | Interpretation |
+|---|---|
+| I-V2-1 | "A passive vehicle hovering in the start zone" holds while any obstacle is in Z_c. The braking probe runs only after every footprint has left Z_c, because a hover has no braking event and E-11 must hold in V2. |
+| I-V2-2 | "Run-to-run ≤ 1 mm" is checked per flight against the pre-registered formula (C6's K-1), because the five flights fly five different worlds. Two runs within 1 mm of the same formula differ by at most 2 mm; C6b measured two identical runs at 0.0 mm. |
+| I-V2-3 | "Sees every obstacle where E-8 says" uses C6's approved tolerances (K-3 ≥ 99 % of beams within 2 cm, K-4 ≥ 95 % of frames within 5 cm), per flight and per obstacle, inside E-8's declared coverage and without occlusion. |
+| I-V2-4 | E-10 is taken per flight (one world per family), at each snapshot's acquisition time, over the ledger's ticks (OBSERVE and PROBE). |
+| I-V2-5 | B6's replacement rule (once, at the end, at most 2) applies to V2. |
+
+## 7. Risks
+
+* **The first runtime use** of the P9 nodes, runner, launcher and sequencer. A fault there makes a flight invalid; a
+  code fix changes the package, and V1 and V2 then run again.
+* **The lidar adds 0.37 kg.** Braking (V2-6) may be slower than the 60 P8 flights' 2.25 s maximum.
+* **RR-P9-5:** C3's RTF margin in V0b was 0.0032 without the stack's own cost.
+
+## 8. The M3 order (each step separately authorized)
+
+1. This design (approval).
+2. The code of §5 with tests, then the V1 record r2 (offline).
+3. The build (`build_p9.sh --build`).
+4. The V2 candidate freeze, with a development-only Policy A approval.
+5. The 5 V2 flights, then their evaluation and the V2 record.
+6. The development candidate and its dry run (V3).
+7. The production Policy A and the real freeze.
+
+## 9. Implementation of §5 (offline, 2026-12-05)
+
+Written after the approval; nothing was built, frozen or flown.
+
+| Where | What it does |
+|---|---|
+| package `hover9.py` | `V2Script` (OBSERVE / PROBE / FINISH of §2, with `Supervisor9`'s deadline, staleness, clearance and `hold_s2` checks before each decision) and `P9V2Mission`, which installs it at TRANSIT. `P9Mission._transit` (ledger, events, `apply_action`, goal rule) is unchanged. |
+| `scripts/p9_nodes.py` | the control node's declared edit: `--p9-mode transit|v2` (always given) chooses `P9Mission` or `P9V2Mission` |
+| `scripts/p9_manifest.py` | `freeze --stage V2` (development only): the V2 worlds, the V1 record only, scope `p9-v2-5`, no blocks; `authorize-v2` with the phrase of §5; the V2 marker and result paths. Every record the manifest binds must name the current package (FC-8). The V1 record path is now its r2 revision. |
+| `scripts/p9_runner.py` | V2 items only with a V2 candidate, its authorization, marker and slot; `-p9v2-` run names; FULL_VALIDATION; `--p9-mode v2` |
+| `scripts/run_p9_block.py` | scope `p9-v2-5`: the 5 worlds in the schedule's order, B6 replacement (cap 2), the V2 script check as FC-5, the `p9-v2-result-v1` result (no engineering credit) |
+| `validation/p9_v2_evaluate.py` | `script_check` (FC-5) and V2-0..V2-7 per flight, written to `p9/v2-evaluation.json` once |
+| `v1/p9_v2_record.py` | the V2 record of §3, compiled once after the flights |
+| `validation/p9_evaluate.py` | an oracle-less world gives null N inputs (see N-8) |
+| `v1/p9_v1_record.py` | revision r2: new output paths, seed 7771 marked used, the M2 record named as previous |
+
+**Notes on how the text of §1–§5 is implemented** (they make no criterion weaker):
+* **N-1:** the ledger's decision `kind` is `v2_observe`, `v2_leg`, `v2_stop` or `at_goal` (and `stale`), not a single
+  `"v2"`, so the check and E-11 can tell the phases apart.
+* **N-2:** the sequencer is a scope of `run_p9_block.py`, not a new script, so the V2 flights use the same block code.
+* **N-3:** the sequence runs only the script check after each flight (FC-5). The V2-1..V2-7 evaluation runs when the V2
+  record is compiled (§8 step 5), so no analysis runs between the measured flights.
+* **N-4:** K-1 and the ray geometry are C6's functions, unchanged. K-3 and K-4 are C6's rules applied to a vehicle
+  that moves: each lidar scan at its own recorded sensor pose (3-D beams, so tilt is included), each depth frame at the
+  camera pose from the truth, measured as the median of the 41 rows around the obstacle's predicted image point in the
+  column of its centre (C6 used 16 column bins, with an allowance for the bin width that one column does not need).
+* **N-5:** E-10 is taken at each tracker output that the control node held (the tracks' own time). The ledger holds
+  only tracks that have moved (the tracker's S2 export), so an obstacle confirmed inside the tracker before it moved
+  counts from the track's own `confirmed_sim_s`, unless that track was BLIND while the obstacle counted. An obstacle
+  that counts for more than 1.0 s with no confirmed track is a miss (V1 only measured the confirmations that happened).
+* **N-6:** no criterion passes on nothing: V2-3 needs every obstacle seen and every airborne scan's ranges stored,
+  V2-4 at least one checked frame, V2-5 at least one sample and one confirmation, V2-6 all 3 probe stops as braking
+  events.
+* **N-7:** V2-0 also requires the V2 script check (FC-5) to have passed.
+* **N-8, a fault found and fixed:** `p9_evaluate.flight` read every scenario's oracle, and the V2 worlds have none (null
+  in the M1 admissibility record). Every V2 flight evaluation would have failed with a `TypeError`, the flight would
+  have been unclassifiable, and V2 would have stopped at its first flight. An oracle-less world now gives null N
+  inputs; V3 and V4 are unchanged.
+
+**Offline checks.**
+* **The 5 worlds:** the timing table of §2 is reproduced from the specs (last footprint in Z_c, nearest surface to
+  the hover point); every footprint leaves Z_c at least 6.4 s before 140.0 s.
+* **The flight rig** (an ideal vehicle with the real P9 perception, `test_p9_flight.py`) flew V2-D3 with
+  `P9V2Mission`: TRANSIT at 74.2 s, first translation at 140.0 s, 3 stops of 6.0 s at x = 2, 4 and 6 m, goal at
+  197.95 s (123.8 s after TRANSIT, inside the 150 s deadline). The script check reproduced all 2475 decisions;
+  `hold_s2` stayed clear (smallest margin 3.14 m); E-10 on the rig's tracks was met. The rig's vehicle does not lag, so
+  it gives no braking: E-11 is tested on synthetic truth.
+* **Tests:** `validation/test_p9_v2.py` (each criterion turned off one at a time on a synthetic flight, E-10's
+  confirmation rules, E-11 on the probe, the script check against tampering, the V2 candidate and its authorization,
+  the runner and the sequencer, the V2 record); the P9 suite has 160 tests, all passing.
+
+**The V1 record r2: NOT PASSED** (`docs/evidence/v3_sim_p9_v1_record_r2.json`, sha256 `c9ecb41c…cfa9`; package
+`60761030…d329`, 17 files; held-out seed **7781**, now used; previous record `e57e3957…` named and unchanged).
+* Item 1 (160 tests passed) and item 3 (the static replay, D7 unchanged) pass. The descriptive closed loop flies 32/32
+  with no `no_safe_action` and a smallest dynamic clearance of 1.04 m.
+* **Item 2 (E-10) fails on confirmation:** family D1 and ALL have a largest confirmation of 1.2 s against 1.0 s. The p95
+  errors are within the limits (0.070 m, 0.030 m/s, 0.0004 m; 64 confirmations, p95 0.4 s).
+* The tracker, fusion, parameters and the E-10 measurement are byte-identical to M2's; only the held-out sample
+  differs. The miss is one confirmation in one of 26 scenarios, `V1-D1-4` (a 0.4 m obstacle crossing x = 3.4 m at
+  0.3 m/s): a read-only replay shows the 1.2 s lie entirely in the time when **the nominal sensor, which drives along
+  y = 0 whatever the obstacles do, is inside the obstacle or within 0.1 m of its surface** (92.1–93.3 s; centre
+  distance 0.04–0.47 m against r_o = 0.4 m). That is outside the lidar's declared range (0.1–30 m) and a collision
+  state no flight can reach, yet V1's `visible()` counts it. The track was re-confirmed 0.07 m outside the surface.
+* By P9-C9 (E-10 unmet → stop and report) nothing further is done: the measurement is not changed and no other seed is
+  drawn. The operator decides (for example: E-10 counts an obstacle only inside the lidar's declared range, with a new
+  revision and a fresh seed; or the miss stands).

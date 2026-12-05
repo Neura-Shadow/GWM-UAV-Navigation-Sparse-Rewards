@@ -1,0 +1,133 @@
+"""P9 V2 record (contract `p9-dynamic-fusion-v1` §6 V2, H11, FC-8; the V2 design `docs/v3_sim_p9_v2_plan.md` §3):
+the five V2 flights, hash-bound.
+
+Compiled once, after the V2 flights (M3 step 5), from the frozen V2 candidate and the sequencer's V2 result:
+* the candidate is a V2 candidate (`stage: "V2"`), the result is its own, nothing it binds has drifted (FC-8), and its
+  package is the current one (a package change invalidates V1 and V2);
+* per V2 world, its valid flight (a replacement where the first was infrastructure-invalid, B6 / I-V2-5), evaluated by
+  `validation/p9_v2_evaluate.py` (V2-0..V2-7) unless it already has its evaluation (the first is retained);
+* it binds the candidate's manifest hash, the package hash, the five world bindings, each flight's run and evaluation
+  hashes, and every E-11 event;
+* `summary.passed`: the V2 sequence ended without a stop and with the candidate unchanged, every world has a valid
+  flight, and each flight met V2-0..V2-7. E-10 (V2-5) or E-11 (V2-6) unmet sets `summary.p9_c9_stop` (P9-C9: stop and
+  report).
+
+The P9 manifest requires this record, with a pass, for the development and production candidates (H11).
+
+  p9_v2_record.py --manifest FROZEN_V2_MANIFEST --result V2_RESULT [--root SIM_ROOT]
+"""
+import argparse
+import json
+import math
+import os
+from pathlib import Path
+import sys
+
+P9 = Path(__file__).resolve().parents[1]
+REPO = P9.parents[1]
+sys.path[:0] = [str(P9 / "scripts"), str(P9 / "validation")]
+import p9_manifest as M  # noqa: E402
+import p9_v2_evaluate as V2E  # noqa: E402
+
+CONTRACT = "p9-v2-record-v1"
+RESULT_CONTRACT = "p9-v2-result-v1"
+RECORD = M.OFFLINE_RECORDS["V2"]
+CRITERIA = ("V2-0", "V2-1", "V2-2", "V2-3", "V2-4", "V2-5", "V2-6", "V2-7")
+P9_C9 = ("V2-5", "V2-6")  # E-10 and E-11
+
+
+def valid_flights(result, items):
+    """{world: its first valid flight record or None}."""
+    out = {}
+    for flight in result.get("flights") or []:
+        layout = flight.get("layout")
+        if layout in items and layout not in out and (flight.get("classification") or {}).get("validity") == "valid":
+            out[layout] = flight
+    return {item: out.get(item) for item in items}
+
+
+def flight_evaluation(run_dir):
+    """The flight's V2 evaluation, made now if it does not exist yet; (document, sha256)."""
+    path = Path(run_dir) / V2E.OUTPUT
+    if not path.exists():
+        V2E.main([str(run_dir)])
+    return json.loads(path.read_text()), M.digest(path)
+
+
+def compile_record(frozen, sha, result, result_sha, evaluate=flight_evaluation, items=None, package=None):
+    problems = []
+    if frozen.get("stage") != M.V2_STAGE or frozen.get("scope") != M.V2_SCOPE:
+        problems.append("not_a_v2_candidate")
+    if result.get("contract") != RESULT_CONTRACT or result.get("manifest_sha256") != sha:
+        problems.append("result_not_of_this_candidate")
+    package = package or M.package_hash()
+    if (frozen.get("build") or {}).get("package_hash") != package:
+        problems.append("package_changed_since_the_freeze")
+    items = items or M.v2_items()
+    worlds = (frozen.get("worlds") or {}).get("scenarios") or {}
+    flights = {}
+    for item, flight in valid_flights(result, items).items():
+        if flight is None or not flight.get("run"):
+            flights[item] = {"run": None, "passed": False, "met": None, "world": worlds.get(item)}
+            continue
+        doc, digest = evaluate(flight["run"])
+        flights[item] = {"run": Path(flight["run"]).name, "slot": flight.get("slot"), "attempt": flight.get("attempt"),
+                         "summary_sha256": flight.get("summary_sha256"), "assessment_sha256": flight.get("assessment_sha256"),
+                         "decision_ledger_sha256": flight.get("decision_ledger_sha256"),
+                         "truth_ledger_sha256": flight.get("truth_ledger_sha256"),
+                         "evaluation": {"file": V2E.OUTPUT, "sha256": digest}, "met": doc.get("met"),
+                         "passed": doc.get("passed") is True, "error": doc.get("error"), "world": worlds.get(item),
+                         "e11_events": (doc.get("V2-6") or {}).get("events")}
+    met = {c: all((f["met"] or {}).get(c) is True for f in flights.values()) for c in CRITERIA}
+    sequence = {"stopped": result.get("stopped"), "stop_reason": result.get("stop_reason"),
+                "replacements": result.get("replacements"), "candidate_unchanged_at_end": result.get("candidate_unchanged_at_end"),
+                "flown": len(result.get("flights") or []), "not_flown": len(result.get("not_flown") or [])}
+    sequence_ok = sequence["stopped"] is False and sequence["candidate_unchanged_at_end"] is True
+    passed = not problems and sequence_ok and all(f["passed"] for f in flights.values())
+    return {
+        "contract": CONTRACT, "governed_by": "p9-dynamic-fusion-v1 §6 V2, H11, FC-8, P9-C9; V2 design (I-V2-1..I-V2-5)",
+        "compiler_sha256": M.digest(Path(__file__)), "evaluator_sha256": M.digest(Path(V2E.__file__)),
+        "candidate": {"manifest_sha256": sha, "stage": frozen.get("stage"), "development": frozen.get("development"),
+                      "scope": frozen.get("scope"), "specs_canonical_sha256": (frozen.get("specs") or {}).get("canonical_sha256"),
+                      "offline_records": frozen.get("offline_records")},
+        "package": {"hash": package},
+        "worlds": {"base_world_sha256": (frozen.get("worlds") or {}).get("base_world_sha256"), "scenarios": worlds},
+        "result": {"sha256": result_sha, **sequence},
+        "flights": flights,
+        "summary": {"passed": passed, "criteria_met": met, "sequence_ok": sequence_ok, "problems": problems,
+                    "p9_c9_stop": not all(met[c] for c in P9_C9),
+                    "descriptive": ["hold_s2 at the hover point", "RTF margin over V0b C3", "the goal approach's braking"]}}
+
+
+def finite(value):
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {k: finite(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [finite(v) for v in value]
+    return value
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--result", type=Path, required=True)
+    parser.add_argument("--root", type=Path, default=Path(os.environ.get("GWM_SIM_ROOT", str(Path.home() / "uav_autonomy"))))
+    args = parser.parse_args(argv)
+    if (REPO / RECORD).exists():
+        raise SystemExit("The V2 record is compiled once; %s exists" % RECORD)
+    frozen = M.strict_json(args.manifest)
+    sha = M.manifest_sha(frozen)
+    drift = M.source_drift(frozen, args.root)
+    if drift:
+        raise SystemExit("FC-8: inputs of the V2 candidate changed: %s" % ", ".join(drift[:8]))
+    record = compile_record(frozen, sha, M.strict_json(args.result), M.digest(args.result))
+    with (REPO / RECORD).open("x") as stream:
+        stream.write(json.dumps(finite(record), indent=1, sort_keys=True, allow_nan=False) + "\n")
+    print(json.dumps(record["summary"]))
+    return 0 if record["summary"]["passed"] else 3
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

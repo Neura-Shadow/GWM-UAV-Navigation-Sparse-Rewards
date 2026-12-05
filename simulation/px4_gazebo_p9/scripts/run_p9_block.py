@@ -2,7 +2,9 @@
 FC-1..FC-3 inherited; FC-5..FC-9 added). Nothing runs without --run inputs.
 
 **One invocation, one block:** block 1 (A) or block 2 (B) of scope `p9-validation-32`, 16 flights each in the approved
-schedule's order, or, on a development candidate, a dry run of V3 scenarios.
+schedule's order; on a development candidate, a dry run of V3 scenarios; or, on a V2 candidate, the 5 V2 flights of
+scope `p9-v2-5` (the V2 design `docs/v3_sim_p9_v2_plan.md` §4: the same rules, B6 replacement included; FC-5 checks
+the V2 script, `p9_v2_evaluate.script_check`, in place of H10, since `Supervisor9` does not decide in V2).
 
 **Reused unchanged, by import:**
 * from the accepted P7-E sequencer (and through it the frozen P7 one): the sequence loop under FC-1 (`sequence`,
@@ -47,13 +49,14 @@ import p7e_assess  # noqa: E402
 import p7e_host  # noqa: E402
 import p9_h10_check  # noqa: E402
 import p9_manifest  # noqa: E402
+import p9_v2_evaluate  # noqa: E402
 from p3_provenance import atomic_json, digest, strict_json  # noqa: E402
 
 RUN_P9 = P9 / "scripts/run_p9.sh"
 EVIDENCE = P9 / "scripts/verify_p9_evidence.sh"
 EVIDENCE_LINE = re.compile(r"^P9 evidence: (.+)$", re.M)
 EVALUATION, RECORD = "p9-evaluation.json", "p9/flight-record.json"
-ASSESSMENT, H10_RECORD = "p9/flight-assessment.json", "p9/h10-record.json"
+ASSESSMENT, H10_RECORD, V2_SCRIPT_RECORD = "p9/flight-assessment.json", "p9/h10-record.json", "p9/v2-script-check.json"
 FC5 = "safety_unverified:fc5_decision_ledger"
 FC5_FSYNC = "safety_unverified:fc5_decision_ledger_not_closed"
 CONTROLLER = "p9"
@@ -75,6 +78,11 @@ def plan_flights(sched, block):
         raise SystemExit("No block %s in the approved P9 schedule" % block)
     return [{"slot": i + 1, "block": int(block), "block_name": name, "layout": sid, "controller": CONTROLLER,
              "position": 0, "attempt": 1, "plan_index": i} for i, sid in enumerate(order)]
+
+
+def v2_flights(sched):
+    return [{"slot": i + 1, "block": 0, "block_name": p9_manifest.V2_STAGE, "layout": sid, "controller": CONTROLLER,
+             "position": 0, "attempt": 1, "plan_index": i} for i, sid in enumerate(p9_manifest.v2_items(sched))]
 
 
 def dry_flights(approval):
@@ -112,13 +120,14 @@ def retention(record, value, dry):
     classes = record.get("classes") or {}
     events = bool(classes.get("safety_events") or classes.get("safety_unverified") or classes.get("integrity_events")
                   or value["stop_reasons"])
-    reference = record.get("item") in p9_manifest.schedule()["reference_flights_full_validation"]
+    sched = p9_manifest.schedule()
+    reference = record.get("item") in sched["reference_flights_full_validation"] or record.get("item") in sched["v2"]
     return "FULL_VALIDATION" if dry or reference or events else "SELECTIVE_RETENTION"
 
 
 def assess(run, record=None, h10=None, params=None):
-    """FC-3 (unchanged), FC-9, FC-5 (H10 and the ledger close), and the retention profile. Writes the H10 record and
-    the P9 assessment."""
+    """FC-3 (unchanged), FC-9, FC-5 (H10, or the V2 script check, and the ledger close), and the retention profile.
+    Writes the H10 (or V2 script) record and the P9 assessment."""
     run = Path(run)
     record = record if record is not None else classify(run)
     value = p7e_assess.assess(run, record)  # FC-3; validity and stop reasons of the record pass through
@@ -126,10 +135,15 @@ def assess(run, record=None, h10=None, params=None):
     if value["validity"] == "valid" and (record.get("fc9") or {}).get("envelope_breach"):
         value.update(validity="infrastructure_invalid", outcome=None)
         fc9["applied"] = True
-    params = params or strict_json(P9 / p9_manifest.PARAM_FILES["stack"])
-    h10 = h10 or p9_h10_check.check_run(run, strict_json(run / "p4_avoidance.yaml"), params)
+    v2 = (record.get("p9") or {}).get("scope") == p9_manifest.V2_SCOPE
+    if v2:
+        h10, check_record, check_key = h10 or p9_v2_evaluate.script_check(run), V2_SCRIPT_RECORD, "v2_script"
+    else:
+        params = params or strict_json(P9 / p9_manifest.PARAM_FILES["stack"])
+        h10 = h10 or p9_h10_check.check_run(run, strict_json(run / "p4_avoidance.yaml"), params)
+        check_record, check_key = H10_RECORD, "h10"
     (run / "p9").mkdir(exist_ok=True)
-    atomic_json(run / H10_RECORD, h10, exclusive=True)
+    atomic_json(run / check_record, h10, exclusive=True)
     stops = list(value["stop_reasons"])
     closed_ok, closed = ledger_closed(run)
     if not h10["ok"]:
@@ -139,9 +153,9 @@ def assess(run, record=None, h10=None, params=None):
     dry = (record.get("p9") or {}).get("dry_run") is True
     out = dict(value, contract="p9-flight-assessment-v1", stop_reasons=stops, fc9=fc9,
                flight_record_sha256=digest(run / RECORD) if (run / RECORD).exists() else None,
-               ledger_close=dict(closed, ok=closed_ok),
-               h10={"ok": h10["ok"], "decisions": h10.get("decisions"), "reproduced": h10.get("reproduced"),
-                    "violations": h10["violations"][:20], "record_sha256": digest(run / H10_RECORD)})
+               ledger_close=dict(closed, ok=closed_ok))
+    out[check_key] = {"ok": h10["ok"], "decisions": h10.get("decisions"), "reproduced": h10.get("reproduced"),
+                      "violations": h10["violations"][:20], "record_sha256": digest(run / check_record)}
     out["retention_profile"] = retention(record, out, dry)
     atomic_json(run / ASSESSMENT, out, exclusive=True)
     return out
@@ -179,7 +193,8 @@ def fly_one(flight, scope, manifest, authorization, judge=assess, run=subprocess
     except Exception as exc:
         record["classification"] = {"validity": None, "stop_reasons": [], "error": type(exc).__name__ + ":" + str(exc)[:400]}
     for key, name in (("summary_sha256", "summary.json"), ("flight_record_sha256", RECORD), ("assessment_sha256", ASSESSMENT),
-                      ("h10_record_sha256", H10_RECORD), ("decision_ledger_sha256", "p9/decision-ledger.jsonl"),
+                      ("h10_record_sha256", H10_RECORD), ("v2_script_record_sha256", V2_SCRIPT_RECORD),
+                      ("decision_ledger_sha256", "p9/decision-ledger.jsonl"),
                       ("truth_ledger_sha256", "p9/truth_poses.jsonl")):
         record[key] = digest(path / name) if (path / name).exists() else None
     return record
@@ -215,7 +230,7 @@ def dry_result_path(root, sha):
 
 def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("--scope", choices=(p9_manifest.SCOPE, p9_manifest.DRY_RUN), required=True)
+    parser.add_argument("--scope", choices=(p9_manifest.SCOPE, p9_manifest.DRY_RUN, p9_manifest.V2_SCOPE), required=True)
     parser.add_argument("--block", type=int, default=0)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--authorization", type=Path, required=True)
@@ -229,12 +244,18 @@ def main(argv=None):
     import mc_trace_runtime
     if mc_trace_runtime.selected_build(root, p7eb.SIM) != frozen["runtime"]["mc_trace_build"]:
         raise SystemExit("GWM_PX4_MC_TRACE=%s must select the frozen MC trace build" % mc_trace_runtime.CONTRACT)
-    dry = args.scope == p9_manifest.DRY_RUN
+    dry, v2 = args.scope == p9_manifest.DRY_RUN, args.scope == p9_manifest.V2_SCOPE
+    if (dry or v2) and args.block:
+        raise SystemExit("A dry run and the V2 flights have no block")
     if dry:
-        if args.block:
-            raise SystemExit("A dry run has no block")
         approval = p9_manifest.require_dry_run_approval(args.authorization, sha, frozen)
         flights, operator, output = dry_flights(approval), approval["authorized_by"], dry_result_path(root, sha)
+    elif v2:
+        authorization = p9_manifest.require_v2_authorization(args.authorization, sha, frozen)
+        output = p9_manifest.v2_result_path(root, sha)
+        if output.exists():
+            raise SystemExit("The V2 flights already have a result; results are never overwritten")
+        flights, operator = v2_flights(p9_manifest.schedule()), authorization["authorized_by"]
     else:
         if frozen["development"]:
             raise SystemExit("A development candidate never flies a P9 block")
@@ -258,19 +279,21 @@ def main(argv=None):
                              "host_check": host, "authorization_consumed": False}, exclusive=True)
         print("NOT FLOWN (host check failed): %s" % record, flush=True)
         return 1
-    marker = None if dry else p9_manifest.consume(root, args.block, sha, args.authorization)
+    marker = None if dry else p9_manifest.consume_v2(root, sha, args.authorization) if v2 else \
+        p9_manifest.consume(root, args.block, sha, args.authorization)
     p9_manifest.acquire_live_lock(root, sha)
     try:
         rules = P9BlockRules(len(flights), replacements_allowed=not dry)
         ledger = p7eb.Ledger(ledger_path)
-        result = {"contract": "p9-dry-run-result-v1" if dry else "p9-block-result-v1", "scope": args.scope,
-                  "block": args.block, "block_name": p9_manifest.BLOCKS.get(args.block, "DRY"), "manifest_sha256": sha,
+        result = {"contract": "p9-dry-run-result-v1" if dry else "p9-v2-result-v1" if v2 else "p9-block-result-v1",
+                  "scope": args.scope, "block": args.block, "manifest_sha256": sha,
+                  "block_name": p9_manifest.V2_STAGE if v2 else p9_manifest.BLOCKS.get(args.block, "DRY"),
                   "p8_manifest_sha256": p9_manifest.P8_SHA256, "development": frozen["development"],
                   "baselines": frozen["baselines"], "specs_canonical_sha256": frozen["specs"]["canonical_sha256"],
                   "authorization": {"path": str(args.authorization), "sha256": digest(args.authorization), "authorized_by": operator},
                   "consumption_marker": str(marker) if marker else None, "host_check": host, "started_unix_ns": time.time_ns(),
                   "planned": flights, "replacement_cap": rules.cap, "automatic_retry": False, "dry_run": dry,
-                  "engineering_credit": not dry,
+                  "engineering_credit": not (dry or v2), "stage": frozen.get("stage"),
                   "fail_closed_rules": ["FC-1", "FC-2", "FC-3", "FC-4", "FC-5", "FC-6", "FC-7", "FC-8", "FC-9"]}
         try:
             p7eb.sequence(result, flights, rules, lambda f: fly_one(f, args.scope, args.manifest, args.authorization),

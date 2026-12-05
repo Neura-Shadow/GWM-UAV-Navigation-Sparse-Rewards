@@ -132,14 +132,21 @@ def test_world_bindings_cover_the_flown_scenarios_and_are_pure():
 def test_offline_records_must_exist_and_pass(tmp_path, monkeypatch):
     monkeypatch.setattr(M, "REPO", tmp_path)
     monkeypatch.setattr(M, "OFFLINE_RECORDS", {"V1": "v1.json", "V2": "v2.json"})
+    monkeypatch.setattr(M, "package_hash", lambda manifest=None: "p" * 64)
     with pytest.raises(ValueError, match="V1"):
         M.offline_records()
-    write_json(tmp_path / "v1.json", {"summary": {"passed": True}})
-    write_json(tmp_path / "v2.json", {"summary": {"passed": False}})
+    here = {"hash": "p" * 64}
+    write_json(tmp_path / "v1.json", {"summary": {"passed": True}, "package": here})
+    write_json(tmp_path / "v2.json", {"summary": {"passed": False}, "package": here})
     with pytest.raises(ValueError, match="V2"):
         M.offline_records()
-    write_json(tmp_path / "v2.json", {"summary": {"passed": True}})
+    write_json(tmp_path / "v2.json", {"summary": {"passed": True}, "package": {"hash": "q" * 64}})
+    with pytest.raises(ValueError, match="another package"):  # FC-8: a record of an earlier package
+        M.offline_records()
+    write_json(tmp_path / "v2.json", {"summary": {"passed": True}, "package": here})
     assert set(M.offline_records()) == {"V1", "V2"}
+    assert set(M.offline_records(M.record_stages(M.V2_STAGE))) == {"V1"}  # a V2 candidate binds V1 only
+    assert M.record_stages() == ("V1", "V2")
 
 
 def test_owner_copy_and_asset_pins(tmp_path):
@@ -258,12 +265,15 @@ def test_the_controller_command_is_the_accepted_one_with_p9_control(tmp_path):
         pass
 
     r = object.__new__(Runner)
-    r.root, r.run = tmp_path, tmp_path / "run"
+    r.root, r.run, r.v2 = tmp_path, tmp_path / "run", False
     write_json(tmp_path / M.BUILD_RECEIPT, {"install": "/install"})
     command, env = r.p4_controller_command({})
     assert command[0] == "/install/gwm_dynamic_navigation/lib/gwm_dynamic_navigation/p9_control"
     assert command[1:6] == ["--config", "c", "--run-dir", "r", "--flight"] and "--p9-impl-params" in command
+    assert command[-2:] == ["--p9-mode", "transit"]  # the mode is always given
     assert env["GWM_ALLOW_SITL_COMMANDS"] == "1"
+    r.v2 = True
+    assert r.p4_controller_command({})[0][-2:] == ["--p9-mode", "v2"]
 
 
 def test_stop_order_consumers_before_sources_and_truth_through_landing(tmp_path):
