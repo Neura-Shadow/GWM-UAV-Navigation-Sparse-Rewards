@@ -315,6 +315,10 @@ No threshold changes in response to any risk.
      **The V2 record did NOT pass** (`ff4992d6…`; `p9_c9_stop`). E-10 is unmet because PX4's heading estimate is
      about −0.10 rad off truth (F-V2-3; also measured in P7 and P8 flights). V2-7 is unmet in V2-D5 (RTF 0.941), and
      V2-0/V2-3 have evaluator defects (V2 design §9). **M3 stopped (P9-C9); the operator decides.**
+   * **The heading offset was INVESTIGATED on 2026-12-05 ("Investigate the offset")** ([findings](v3_sim_p9_heading_offset_findings.md),
+     F-HD-1). The simulator's magnetometer frame and PX4's bridge mirror the declination, and EKF2 adds its own: 5.97°
+     in all 367 retained flights from P3 to P9. The options are F1–F6, and F1 (EKF2's declination set to the
+     simulator's) is recommended. Nothing is changed or authorized.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

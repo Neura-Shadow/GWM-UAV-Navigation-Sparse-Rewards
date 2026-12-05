@@ -8,7 +8,9 @@ record r3 on the same package PASSED (§9).** No candidate can be frozen without
 package. **The M3 package is BUILT (§9; "Authorize the build"), and the V2 candidate is FROZEN (§9; "Authorize V2
 candidate"): manifest `e2d28887…`. The 5 V2 flights were flown ("Authorize V2 flights"), all valid, but the V2
 record did NOT pass. E-10 is unmet because PX4's heading estimate is about −0.10 rad off truth (also in P7 and P8),
-so M3 stopped (P9-C9; §9). The operator decides.**
+so M3 stopped (P9-C9; §9). The operator decides.** The offset's cause is identified (F-HD-1,
+[findings](v3_sim_p9_heading_offset_findings.md); "Investigate the offset"): the simulator's magnetometer frame mirrors
+the declination, and EKF2 adds its own.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -305,8 +307,12 @@ candidate freeze?"). Nothing was run.
   * **The rosbag.** PX4's `vehicle_attitude` (ENU yaw) minus truth (`source/poses.jsonl`) is already −0.106 rad on the
     ground (10–20 s, after alignment) and stays near −0.10 for the whole flight.
   * **It is not P9's.** The same comparison gives −0.104/−0.103 rad on a P8 flight (P8-P4R, `p7c-4000355`, 2026-11-28)
-    and −0.105/−0.100 rad on a P7 flight (P4, `p7p-5000010`, 2026-11-21). The cause lies in the shared PX4 SITL setup
-    and is not yet identified.
+    and −0.105/−0.100 rad on a P7 flight (P4, `p7p-5000010`, 2026-11-21). The cause lies in the shared PX4 SITL setup.
+  * **The cause (identified later, F-HD-1; [findings](v3_sim_p9_heading_offset_findings.md)).**
+    * gz-sim 8's magnetometer puts the north/east/down field on the world's east/north/up axes, and PX4's `gz_bridge`
+      swaps x and y. Together they reverse the sensed declination (−2.56°).
+    * EKF2 applies +3.41° from its own table, so the heading is off by 5.97°.
+    * The prediction matches 367 retained flights from P3 to P9 (mean residual +0.015°).
   * **How it shows in V2-5.** The stack projects lidar returns with PX4's attitude, as the P4 depth path does, so its
     tracks are rotated by about −0.10 rad about the vehicle. In V2-D1 and V2-D3, the track error is dx ≈ +0.1·y and
     dy ≈ −0.5 m for an obstacle at x = 5 m. In V2-D3, the obstacle stopped at (5, 0) is tracked at about (5, −0.5).
