@@ -11,7 +11,10 @@ record did NOT pass. E-10 is unmet because PX4's heading estimate is about −0.
 so M3 stopped (P9-C9; §9). The operator decides.** The offset's cause is identified (F-HD-1,
 [findings](v3_sim_p9_heading_offset_findings.md); "Investigate the offset"): the simulator's magnetometer frame mirrors
 the declination, and EKF2 adds its own. **The operator chose F1 ("Choose F1", §10):** EKF2 is given the simulator's
-declination in P9's flights. **The step-2 code is written and tested offline (§10, "Authorize step 2")**; the five recorded flights re-evaluated with it meet V2-0 and V2-3, not V2-5 (diagnostic only). A new V2 candidate and the V2 flights again each need their own authorization.
+declination in P9's flights. **The step-2 code is written and tested offline (§10, "Authorize step 2")**; the five recorded flights re-evaluated with it meet V2-0 and V2-3, not V2-5 (diagnostic only). **F-V2-4 was investigated (§11), and G1 was
+chosen. The V2 candidate with F1 is FROZEN (`2937b0da…`, §12). Its 5 V2 flights were valid, but the V2 record r2 did
+NOT pass. F1 was applied, yet the heading is still about −0.06 rad off truth, and E-10 is unmet in all five flights.
+M3 stopped again (P9-C9; §13). The operator decides.**
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -371,7 +374,7 @@ heading offset?" ([findings](v3_sim_p9_heading_offset_findings.md) §5). The cho
 * **What does not change.** The 17-file package (`60761030…`) and therefore the V1 record r3 (`ee8d6f40…`); the build
   receipt; the worlds and parameter files; every P2–P8 file.
 * The V2 candidate `e2d28887…` and its record `ff4992d6…` stay as written.
-* **Still open before the V2 flights (step 5):** F-V2-4, the RTF of V2-D5 (0.9407 < 0.95), needs its own decision. It is investigated in §11: a host slowdown, not the stack's cost.
+* **Still open before the V2 flights (step 5):** F-V2-4, the RTF of V2-D5 (0.9407 < 0.95), needs its own decision. It is investigated in §11: a host slowdown, not the stack's cost. **G1 chosen:** re-fly unchanged.
 
 **Step 2 implemented (offline, 2026-12-05, "Authorize step 2").** Nothing was launched, built or frozen.
 * `scripts/p9_runner.py`: `P9_PX4_PARAMS`, `P9Flight.environment` and `P9Flight.launch` / `check_px4_params`, as
@@ -472,3 +475,102 @@ changed, and no threshold is touched.
 | G3 | Reduce the stack's cost (for example the lidar rate) | Not warranted: the stack's cost is not what changed. It would change the package, the specs and V1. |
 | G4 | Amend V2-7 (a lower limit, or excluding host slowdowns) | Not recommended: it relaxes a limit. |
 | G5 | A replacement rule for RTF misses | Not recommended now: it changes I-V2-5 / B6. |
+
+**Decision: G1 CHOSEN by the operator on 2026-12-05 ("G1: re-fly as is")**, in answer to "How should F-V2-4 be
+handled before the V2 re-fly?".
+* Nothing changes for F-V2-4: no code, limit, world or rule. V2 is flown again with F1, and the host is kept quiet
+  during the flights.
+* The choice authorizes nothing further. The new V2 candidate (with its development-only Policy A approval) and
+  the 5 V2 flights each need their own authorization.
+
+## 12. The V2 candidate with F1 (2026-12-05)
+
+**The V2 candidate with F1 was FROZEN on 2026-12-05 ("Authorize V2 candidate")**, in answer to "Authorize the new V2
+candidate freeze (with F1)?". It is development only.
+* **The approval:** a development-only Policy A approval, `state/p9-policy-A-approval-v2r2-dev.json` (`56c6d622…`).
+  * Policy `bf1ef9b1…`, the same native-command content as P3–P8 and as the first V2 candidate.
+  * It names commit `a553940`, the 81 P9 source and test files (digest `5333a0fe…`), and the 5 V2 flights only, with
+    at most 7 live runs.
+* **The manifest:** `state/p9-candidate-v2-dev-a553940.json`, sha256 **`2937b0da343d279e14a4e7c9148052e50992258aae3c5159eb01c8fee54ac6ee`**
+  (file `f1bed1c0…`). It was verified from /tmp, with drift [].
+  * Stage V2, scope `p9-v2-5`, no credit, replacement cap 2.
+  * P8 `fe2a0c6e…`, specs `83037c29…`, V1 record r3 `ee8d6f40…`, package `60761030…` and build receipt `6b62c0dc…`.
+  * The five V2 worlds are those of the first V2 candidate.
+* **What differs from `e2d28887…`:** the six step-2 files only (§10).
+* **Next:** the 5 V2 flights, which need their own authorization ("authorize P9 V2 2937b0da… running 5 flights";
+  about 25 minutes). Then the evaluation and the V2 record r2. The host is kept quiet during the flights (G1, §11).
+
+## 13. The V2 flights with F1 and the V2 record r2 (2026-12-05)
+
+**The 5 V2 flights were flown on 2026-12-05 ("Authorize V2 flights"), and all are valid. The V2 record r2 did NOT
+pass: E-10 (V2-5) is unmet in all five flights, so M3 stopped again (P9-C9). The operator decides.**
+
+**The flights**
+* **The pre-check (read-only).** It found:
+  * the manifest verified as `2937b0da…` and the MC-trace build selected as frozen;
+  * no V2 result or marker, no live lock, and drift [];
+  * the host check passed.
+* **The authorization** was given with the exact phrase: `state/p9-authorization-p9-v2-5-2937b0da343d.json`
+  (`bddda4dc…`).
+* **The run.** Launched at 13:14:14Z, it ended at 13:39:24Z (24.5 min). Each flight took one attempt, with no
+  replacement and no stop. At the end the candidate was unchanged and drift was [].
+  * During the flights this session ran only the sequencer's PID check every 20 s.
+* **The outputs:** the result `state/p9-p9-v2-5-2937b0da….result.json` (`fc56a2d8…`) and the ledger (`3a8f81ea…`).
+* **F1 was applied in every flight.** The readback after PX4's boot shows `EKF2_DECL_TYPE` 0 and `EKF2_MAG_DECL`
+  −2.564 (`summary.p9.px4_params.applied` true).
+
+**The record**
+* It is `docs/evidence/v3_sim_p9_v2_record_r2.json` (`b632c787…`), revision r2, naming r1 (`ff4992d6…`), under
+  evaluator contract `p9-v2-evaluation-v2`.
+* It was compiled once, 13:39:58Z–13:41:47Z, and exited 3 (not passed).
+* Its sequence is OK, with no problems, and it sets `p9_c9_stop`.
+
+| | D1 | D2 | D3 | D4 | D5 | Met |
+|---|---|---|---|---|---|---|
+| V2-0 flight state | valid, goal_success | valid | valid | valid, **integrity event** | valid | **no (D4, F-V2-6)** |
+| V2-1 truth vs formula (≤ 1 mm) | 0.0 mm | 0.0 | 0.0 | 0.0 | 0.0 / 0.0 | yes |
+| V2-2 truth interval (≤ 0.05 s) | 0.04 s | 0.04 | 0.04 | 0.04 | 0.04 | yes |
+| V2-3 lidar beams within 2 cm (≥ 99 %) | 99.48 % | 100 % | 99.50 % | 99.27 % | 99.40 / 100 % | yes |
+| V2-4 depth frames within 5 cm (≥ 95 %) | 100 % | 100 % | 100 % | 100 % | 99.9 / 100 % | yes |
+| V2-5 E-10 position p95 (≤ 0.15 m) | 0.790 m | 0.812 | 0.807 | 0.909 | 0.951 | **no (F-V2-5)** |
+| V2-5 velocity / radius p95 | 0.029 / 0.006 | 0.033 / 0.011 | 0.034 / 0.007 | 0.037 / 0.011 | 0.036 / 0.007 | (within) |
+| V2-5 missed confirmations | 0 | 0 | 0 | 0 | 1 (o1, 102.9–129.4 s) | **no (D5)** |
+| V2-6 E-11, 3 probe stops each | met | met | met | met | met | yes: 15 events, t_stop ≤ 2.064 s, d_stop ≤ 0.268 m |
+| V2-7 RTF (≥ 0.95) | **0.9349** | 0.972 | 0.977 | 0.980 | 0.977 | **no (D1, F-V2-7)** |
+| heading vs truth, mean (sd), rad (descriptive) | −0.0553 (0.0060) | −0.0598 (0.0132) | −0.0610 (0.0135) | −0.0589 (0.0134) | −0.0659 (0.0114) | |
+| the same before F1 (r1 flights, §10) | −0.1001 | −0.0999 | −0.0992 | −0.0992 | −0.0993 | |
+
+**Findings.** They are read from the record, the evaluations and the runs' own summaries. Nothing else was analysed,
+and nothing was changed.
+* **F-V2-5 (E-10): F1 removed only part of the heading offset.**
+  * **The residual.** Both parameters were in effect, yet the stack's heading is still −0.055 to −0.066 rad (3.2–3.8°)
+    off truth, against −0.100 rad before. The expected residual was about 0 (findings §5: +0.015°).
+  * **Spread.** Within a flight the sd grew from ≤ 0.003 to 0.006–0.013 rad.
+  * **A coincidence or not.** The residual is close to the size of PX4's own table declination (3.41° = 0.0594 rad).
+    Whether that is a coincidence is not established.
+  * **Not investigated:** why the residual remains.
+  * **E-10's error.** Its position p95 fell only slightly (0.790–0.951 m, against 0.908–0.959 m before). Whether the
+    remaining rotation accounts for the remaining error has not been measured.
+  * **Within limits:** velocity and radius.
+* **F-V2-6 (V2-0, D4): an integrity event at cleanup.**
+  * **What happened.** The flight succeeded: goal_success, the V2 script OK, the ledger closed. At cleanup, Gazebo did
+    not exit within its grace period and was force-killed (`cleanup:gazebo:forced_kill_after_grace`).
+  * **How it counted.** It is the only failure in D4's flight evaluation, and V2-0 counts integrity events.
+  * **Not checked:** whether it happened in earlier phases.
+* **F-V2-7 (V2-7, D1): RTF 0.9349, below 0.95.**
+  * **The loss.** D1 took 232.3 s of wall time, against 221.4–223.3 s for the others.
+  * **The host.** Whether the Windows host stayed quiet is not known.
+  * **Not run.** §11's method could tell a host slowdown apart, but it has not been run on this flight. Under G1, a
+    repeat miss returns to the operator.
+
+**What it means**
+* **No V2 record has passed,** so no candidate for V3 can be frozen (H11). E-10 is a P9-C9 item, so M3 stays stopped
+  and the operator decides.
+* **What stays as written:** the candidate `2937b0da…`, its result and ledger, and the record r2. Nothing is retried
+  automatically.
+* **What could follow, each only on the operator's authorization** (none is started):
+  * why a heading residual remains with F1. The five flights' PX4 logs record EKF2's state, and the heading study's
+    method can measure the ground and airborne offsets per flight;
+  * whether the residual rotation accounts for E-10's error;
+  * D1's RTF, with §11's method;
+  * D4's Gazebo cleanup.

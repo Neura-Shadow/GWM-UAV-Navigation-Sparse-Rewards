@@ -328,8 +328,16 @@ No threshold changes in response to any risk.
      candidate and the V2 flights again need their own authorization, and the RTF of V2-D5 still needs a decision.
    * **F-V2-4 was INVESTIGATED on 2026-12-05 ("Investigate D5 RTF first")** (V2 design §11; `0483c2bf…`). The host
      slowed down for about 90 s of D5 (fixed work about 35 % slower, starting before any obstacle moved); the
-     stack's cost did not change. G1 is recommended: re-fly V2 with F1 unchanged on a quiet host. The operator
-     decides.
+     stack's cost did not change. **G1 CHOSEN ("G1: re-fly as is")**: V2 is flown again with F1, unchanged, on a
+     quiet host. The new V2 candidate and the flights need their own authorization.
+   * **The V2 candidate with F1 was FROZEN on 2026-12-05 ("Authorize V2 candidate")**: manifest `2937b0da…`,
+     development only, under a new development-only Policy A approval (V2 design §12). The 5 V2 flights need their
+     own authorization.
+   * **The 5 V2 flights with F1 were flown on 2026-12-05 ("Authorize V2 flights"): 5/5 valid, but the V2 record r2
+     (`b632c787…`) did NOT pass.** F1 was applied in every flight. Even so, the heading is still −0.055 to −0.066 rad
+     off truth (it was −0.100 before F1). E-10 (V2-5) is unmet in all five: position p95 0.790–0.951 m, and D5
+     missed one confirmation. V2-0 failed on D4 (Gazebo was force-killed at cleanup), and V2-7 on D1 (RTF 0.9349).
+     E-11 is met. **M3 stopped again (P9-C9)** (V2 design §13), and the operator decides.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

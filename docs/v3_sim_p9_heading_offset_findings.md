@@ -137,6 +137,12 @@ link-relative lidar pose) are independent of F-HD-1. Their fixes would go into t
 4. **A new V2 candidate** on the unchanged package, under a new development-only Policy A approval.
 5. **The 5 V2 flights again**, and the V2 record under a new revision. The current record (`ff4992d6…`) stays as
    written: NOT PASSED.
+   **Flown on 2026-12-05 (steps 4 and 5; V2 design §12–§13).**
+   * **F1 was in effect** in every flight: `EKF2_DECL_TYPE` 0 and `EKF2_MAG_DECL` −2.564 were read back.
+   * **The offset only shrank.** The stack's heading is still −0.055 to −0.066 rad off truth, against −0.100 rad
+     before F1, not the expected ≈ 0.
+   * **The record did not pass.** The V2 record r2 (`b632c787…`) is NOT PASSED: E-10 is unmet. Why the residual
+     remains has not been investigated.
 
 ## 7. Open observations (not explained, not acted on)
 
