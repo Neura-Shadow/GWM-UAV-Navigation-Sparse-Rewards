@@ -24,8 +24,8 @@ braking rule):
   occluded, the median depth of the 41 rows around its predicted image point in the column of its centre must be the
   predicted depth of its nearest surface within 5 cm; at least 95 % of such frames per obstacle, and at least one frame;
 * **V2-5:** E-10 on the stack's tracks (decision ledger), at each tracker output, with `v1/p9_tracking_accuracy.py`'s
-  definitions: an obstacle counts within 15 m, inside the lidar's half angle, where the first surface toward it is its
-  own; it must have a confirmed track within 0.5 m within 1.0 s of starting to count (the track's own
+  definitions: an obstacle counts within 15 m, inside the lidar's half angle, with its surface toward the sensor at
+  least the lidar's 0.1 m minimum range away (E-8), where the first surface toward it is its own; it must have a confirmed track within 0.5 m within 1.0 s of starting to count (the track's own
   `confirmed_sim_s` is used when it was confirmed before it appeared in the ledger, which holds only tracks that have
   moved); the nearest confirmed track within 1.0 m gives the position, velocity and radius errors, whose p95 must be
   within 0.15 m, 0.10 m/s and 0.10 m;
@@ -396,7 +396,9 @@ def tracking(run, obstacles, truth, decisions, params):
             d = centre - sensor
             bearing = math.atan2(d[1], d[0])
             off = (bearing - yaw + math.pi) % (2 * math.pi) - math.pi
-            visible = (float(np.hypot(*d)) <= limits["range_m"] and abs(off) <= zones["lidar_half_angle_rad"]
+            rng = float(np.hypot(*d))
+            visible = (rng <= limits["range_m"] and rng - ob["radius"] >= zones["lidar_range_m"][0]
+                       and abs(off) <= zones["lidar_half_angle_rad"]
                        and C6.ray_circles(sensor, np.array([bearing]), circles)[0][0] == k)
             if not visible:
                 if ob["id"] in open_:

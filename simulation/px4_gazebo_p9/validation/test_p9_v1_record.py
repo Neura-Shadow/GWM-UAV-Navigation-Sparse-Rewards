@@ -4,9 +4,10 @@ import math
 from pathlib import Path
 import sys
 
+import numpy as np
 import pytest
 
-P9 = Path(__file__).resolve().parents[1]
+P9 =Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(P9 / "v1"))
 import p9_v1_record as V  # noqa: E402
 
@@ -28,6 +29,22 @@ def test_e10_gate_passes_within_the_limits_and_names_each_failure():
     assert V.e10_gate({"limits": LIMITS, "by_family": {"D1": family()}})["failures"] == ["ALL:missing"]
     empty = {"limits": LIMITS, "by_family": {"D4": family(samples=0, confirmations=0), "ALL": family()}}
     assert V.e10_gate(empty)["failures"] == ["D4:no_samples"]
+
+
+def test_e10_counts_an_obstacle_only_inside_the_lidar_range():
+    """E-10 counts an obstacle in lidar coverage (E-8): its surface toward the sensor at least the declared 0.1 m
+    minimum range away. With the sensor inside it, or its surface nearer, it is in the lidar's blind zone."""
+    zones = V.TA.PR.load()["contract"]["blind_zones"]
+    assert zones["lidar_range_m"][0] == 0.1
+    ob = {"radius": 0.4, "legs": [{"t0": 0.0, "dur": 100.0, "p0": [3.4, 0.0], "v0": [0.0, 0.0], "a": [0.0, 0.0]}]}
+    scenario = {"boxes": [], "obstacles": [ob]}
+
+    def counts(gap):
+        """The sensor on the line toward the centre, `gap` from its surface (negative: inside)."""
+        return V.TA.visible(scenario, ob, 0, 50.0, np.array([3.4 - 0.4 - gap, 0.0]), 0.0, zones)
+    assert counts(3.0) and counts(0.15) and counts(0.11)
+    assert not counts(0.09) and not counts(0.05) and not counts(0.0)  # surface nearer than 0.1 m
+    assert not counts(-0.2) and not counts(-0.4)  # the sensor inside it (counted before the coverage fix)
 
 
 def test_the_static_replay_counts_only_on_the_current_sources(tmp_path):
@@ -63,20 +80,23 @@ def test_a_study_seed_is_refused_and_the_record_runs_once(monkeypatch, tmp_path)
     for seed in V.USED_SEEDS:
         with pytest.raises(SystemExit, match="fresh seed"):
             V.check_seed(seed)
-    V.check_seed(7781)
+    V.check_seed(7791)
     monkeypatch.setattr(V, "REPO", tmp_path)
     (tmp_path / "docs/evidence").mkdir(parents=True)
     (tmp_path / V.TRACKING_OUT).write_text("{}\n")
     with pytest.raises(SystemExit, match="runs once"):
-        V.main(["--seed", "7781"])
+        V.main(["--seed", "7791"])
 
 
-def test_the_m3_revision_writes_new_paths_and_keeps_the_m2_record():
-    """FC-8: the M3 package gets revision r2; every output is new, and the M2 record is the one it names as previous."""
-    assert V.RECORD == V.M.OFFLINE_RECORDS["V1"] == "docs/evidence/v3_sim_p9_v1_record_r2.json"
+def test_the_m3_revision_writes_new_paths_and_keeps_the_earlier_records():
+    """FC-8: after the E-10 coverage fix the M3 package gets revision r3; every output is new, r2 is the record it names
+    as previous, and the r1 and r2 held-out seeds are used."""
+    assert V.RECORD == V.M.OFFLINE_RECORDS["V1"] == "docs/evidence/v3_sim_p9_v1_record_r3.json"
     outputs = (V.RECORD, V.TRACKING_OUT, V.CLOSED_LOOP_OUT)
-    assert all(o.endswith("_r2.json") for o in outputs) and V.PREVIOUS not in outputs
-    assert 7771 in V.USED_SEEDS  # the M2 record's held-out seed
+    assert all(o.endswith("_r3.json") for o in outputs)
+    assert V.PREVIOUS == "docs/evidence/v3_sim_p9_v1_record_r2.json" and V.PREVIOUS not in outputs
+    assert (V.REPO / V.PREVIOUS).exists() and (V.REPO / "docs/evidence/v3_sim_p9_v1_record.json").exists()
+    assert {7771, 7781} <= set(V.USED_SEEDS)  # the r1 and r2 held-out seeds
 
 
 def test_finite():

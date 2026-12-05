@@ -63,7 +63,7 @@ SPEC_PATHS = {"files_sha256": {"scenarios": P9 / "configs/p9_scenarios.json", "s
                                "braking_record_original": REPO / "docs/evidence/v3_sim_p9_m1_braking.json",
                                "hold_error_record_a2": REPO / "docs/evidence/v3_sim_p9_a2_hold_error.json"}}
 PARAM_FILES = {"stack": "configs/p9_stack_params.json", "impl": "configs/p9_impl_params.json"}
-OFFLINE_RECORDS = {"V1": "docs/evidence/v3_sim_p9_v1_record_r2.json", "V2": "docs/evidence/v3_sim_p9_v2_record.json"}
+OFFLINE_RECORDS = {"V1": "docs/evidence/v3_sim_p9_v1_record_r3.json", "V2": "docs/evidence/v3_sim_p9_v2_record.json"}
 V2_STAGE, V2_SCOPE = "V2", "p9-v2-5"
 SCOPE = "p9-validation-32"
 BLOCKS = {1: "A", 2: "B"}

@@ -2,7 +2,9 @@
 
 The P9 manifest binds this record and requires `summary.passed`. It is compiled on the package code that is to be
 frozen (FC-8: a package change invalidates it), so each package gets its own revision: `r2` for the M3 package, at
-`docs/evidence/v3_sim_p9_v1_record_r2.json`; the M2 record (`v3_sim_p9_v1_record.json`) stays as it was. It names
+`docs/evidence/v3_sim_p9_v1_record_r2.json` (not passed on E-10); `r3` for the same package after the E-10 coverage fix
+(`docs/v3_sim_p9_e10_coverage_fix_draft.md`, adopted), at `docs/evidence/v3_sim_p9_v1_record_r3.json`, with a fresh
+seed. Earlier records stay as they were; each revision names the one before it. It names
 the package hash, the two parameter files and the approved specs, and the manifest's drift check (FC-8) stops a batch
 when any of them changes after the freeze.
 
@@ -39,13 +41,13 @@ import p9_manifest as M  # noqa: E402
 import p9_tracking_accuracy as TA  # noqa: E402
 
 CONTRACT = "p9-v1-record-v1"
-USED_SEEDS = (7731, 7732, 7741, 7751, 7761, 9021, 9022, 7771)  # M2, A2 and A3 sets; 7771: the M2 V1 record
+USED_SEEDS = (7731, 7732, 7741, 7751, 7761, 9021, 9022, 7771, 7781)  # M2, A2 and A3 sets; 7771: r1; 7781: r2
 HELDOUT_PREFIX, HELDOUT_STATIC_FROM = "V1", 9
 POSE_SEED = 11
 TEST_PATHS = ("simulation/px4_gazebo_p9/validation", "diagnostics/p9")
-REVISION = "r2"  # the M3 package
+REVISION = "r3"  # the M3 package, with the E-10 coverage fix
 RECORD = M.OFFLINE_RECORDS["V1"]
-PREVIOUS = "docs/evidence/v3_sim_p9_v1_record.json"  # r1, the M2 package (accepted with M2)
+PREVIOUS = "docs/evidence/v3_sim_p9_v1_record_r2.json"  # r2 (not passed on E-10); r1 is the M2 record
 STATIC_REPLAY = "docs/evidence/v3_sim_p9_v1_static_replay.json"
 TRACKING_OUT = "docs/evidence/v3_sim_p9_v1_tracking_%s.json" % REVISION
 CLOSED_LOOP_OUT = "docs/evidence/v3_sim_p9_v1_closed_loop_%s.json" % REVISION
@@ -160,6 +162,8 @@ def main(argv=None):
         "items": {
             "1_tests": tests,
             "2_e10": {"file": TRACKING_OUT, "sha256": M.digest(REPO / TRACKING_OUT), "limits": tracking["limits"],
+                      "measurement": "simulation/px4_gazebo_p9/v1/p9_tracking_accuracy.py",
+                      "measurement_sha256": M.digest(Path(TA.__file__)),
                       "all": tracking["by_family"]["ALL"], **e10,
                       "heldout": {"generator": "simulation/px4_gazebo_p9/v1/p9_dev_scenarios.py",
                                   "generator_sha256": M.digest(Path(DS.__file__)), "seed": args.seed,

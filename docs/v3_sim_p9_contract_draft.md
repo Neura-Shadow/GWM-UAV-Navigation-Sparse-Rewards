@@ -303,8 +303,11 @@ No threshold changes in response to any risk.
    Policy A, and the real freeze.
    * **V2 design APPROVED on 2026-12-05 ("Approve V2 design")** with I-V2-1 to I-V2-5 ([V2 design](v3_sim_p9_v2_plan.md));
      its §5 code and tests are written offline. **The V1 record r2 on the M3 package did NOT pass** (E-10: one
-     confirmation of 1.2 s, with the open-loop sensor inside the obstacle; design §9), so M3 stops and returns to the
-     operator (P9-C9). The build, the V2 candidate and the V2 flights are each still to be authorized.
+     confirmation of 1.2 s, with the open-loop sensor inside the obstacle; design §9), so M3 stopped (P9-C9).
+   * **E-10 coverage fix ADOPTED on 2026-12-05 ("Adopt the fix")** ([document](v3_sim_p9_e10_coverage_fix_draft.md)):
+     E-10 counts an obstacle only inside the lidar's declared range (E-8's 0.1 m minimum); no limit changed. **The V1
+     record r3 PASSED** (`ee8d6f40…`, seed 7791, same package). The build, the V2 candidate and the V2 flights are each
+     still to be authorized.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

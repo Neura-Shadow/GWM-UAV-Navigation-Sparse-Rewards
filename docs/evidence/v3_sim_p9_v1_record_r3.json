@@ -1,0 +1,211 @@
+{
+ "compiler_sha256": "9220536be4b89314a03d38b52eb18ca45e9b6def0c083e6c427f519e3545cbc4",
+ "contract": "p9-v1-record-v1",
+ "governed_by": "p9-dynamic-fusion-v1 \u00a76 V1, H11, FC-8 (A1-A3); P9-M2 plan \u00a73",
+ "items": {
+  "1_tests": {
+   "command": "python3 -m pytest -q -p no:cacheprovider simulation/px4_gazebo_p9/validation diagnostics/p9",
+   "counts": {
+    "passed": 162
+   },
+   "returncode": 0,
+   "summary_line": "162 passed in 94.49s (0:01:34)",
+   "test_files_sha256": {
+    "diagnostics/p9/test_p9_fct1_recheck.py": "c4e1b293bbb6f23eaa2d2f3f4fbda97b3235b3c1832c24599779241bf2ac4fac",
+    "simulation/px4_gazebo_p9/validation/test_p9_c6.py": "f90bbcf9a6071ef8c0d55388a6c954cacb55772a614f31adebf3636b32e8df99",
+    "simulation/px4_gazebo_p9/validation/test_p9_evaluate.py": "d6a2d7cf5d4e0d565792e824c0134c9f01633d2fcd83f04a90c7fc3c8866f19e",
+    "simulation/px4_gazebo_p9/validation/test_p9_flight.py": "0659ee9c06e10b14e3f24aec43cdae8c283a17737268e013cccef96c5f31e9a1",
+    "simulation/px4_gazebo_p9/validation/test_p9_runtime.py": "55a83f0f368c372a064543f1deb3c1d25959abbf3c01b7182abccc13a90401b6",
+    "simulation/px4_gazebo_p9/validation/test_p9_specs.py": "4756ffa19e8d76ff3bd3436cc42ce4df9abf4ba0351f2c53856e7a3c92088021",
+    "simulation/px4_gazebo_p9/validation/test_p9_stack_core.py": "adde2fd628bfa1fa441c57a478968e49519dd60ce68a174cb1f7a6f241c3e759",
+    "simulation/px4_gazebo_p9/validation/test_p9_v0.py": "e5aa849d81d5195fc3ad8a6d30737b738ff454603da665aad0a883688f847d05",
+    "simulation/px4_gazebo_p9/validation/test_p9_v0b.py": "40c44f09e161bec01d5779b5a9d14dd7e66497209b1a71e552b00fc27307d134",
+    "simulation/px4_gazebo_p9/validation/test_p9_v1_record.py": "44e72c13045ec281d16bcfcb8282d9f7daa0d7381b1d49c831c87e563f428a02",
+    "simulation/px4_gazebo_p9/validation/test_p9_v2.py": "9de44c565bbf2aff839349288996f4f48e56506241f65767ceba489d93da0722"
+   }
+  },
+  "2_e10": {
+   "all": {
+    "all": {
+     "position_p95_m": 0.0688,
+     "radius_p95_m": 0.0004,
+     "velocity_p95_m_s": 0.0291
+    },
+    "confirmation_max_s": 0.3999999999999986,
+    "confirmation_p95_s": 0.4,
+    "confirmations": 68,
+    "hand_over_max_s_any_speed": 0.7000000000000028,
+    "hand_over_max_s_at_0_1_m_s_or_more": 0.7000000000000028,
+    "hand_over_p95_s_at_0_1_m_s_or_more": 0.6,
+    "hand_overs": 50,
+    "samples": 10604,
+    "steady": {
+     "position_p95_m": 0.068,
+     "radius_p95_m": 0.0004,
+     "velocity_p95_m_s": 0.0228
+    }
+   },
+   "failures": [],
+   "file": "docs/evidence/v3_sim_p9_v1_tracking_r3.json",
+   "gate": true,
+   "heldout": {
+    "generator": "simulation/px4_gazebo_p9/v1/p9_dev_scenarios.py",
+    "generator_sha256": "be3bce7071f0fd4a0a28e0b49a70eecfe8b937d68c0065221b4e4a2c75fd65c1",
+    "measured": 26,
+    "prefix": "V1",
+    "scenarios": 31,
+    "seed": 7791,
+    "sha256": "5c7bf544fa1181366830f7f87385b5be99e63b634a75a651c22e039acf231fd9",
+    "static_from": 9,
+    "stats": {
+     "D1": {
+      "drawn": 48,
+      "kept": 6
+     },
+     "D2": {
+      "drawn": 48,
+      "kept": 6
+     },
+     "D3": {
+      "drawn": 48,
+      "kept": 4
+     },
+     "D3-turn": {
+      "drawn": 48,
+      "kept": 4
+     },
+     "D4": {
+      "drawn": 48,
+      "kept": 4
+     },
+     "D5-double": {
+      "drawn": 2352,
+      "kept": 3
+     },
+     "D5-gate": {
+      "drawn": 48,
+      "kept": 3
+     }
+    }
+   },
+   "limits": {
+    "confirm_within_s": 1.0,
+    "position_p95_m": 0.15,
+    "radius_p95_m": 0.1,
+    "range_m": 15.0,
+    "velocity_p95_m_s": 0.1
+   },
+   "measurement": "simulation/px4_gazebo_p9/v1/p9_tracking_accuracy.py",
+   "measurement_sha256": "c5669af5ddb527abb4b690caa0954b1dc229e79fa3b626711579397898729184",
+   "sha256": "b9c36a095cc1febf85d951fd64031acbb071a6b4e6a6bbbcd8d9d91ee91fe161"
+  },
+  "3_static_replay": {
+   "differing_sources": [],
+   "erased": 0,
+   "file": "docs/evidence/v3_sim_p9_v1_static_replay.json",
+   "flights": 35,
+   "frames": 53400,
+   "gate": true,
+   "held_returns": 1434709,
+   "sha256": "5bd547a8e5e1ae36f0d5dc5a2e1a3bc4266758a99a013bee536ed21a2348a5a9",
+   "unknown_sources": []
+  },
+  "4_d7": {
+   "agreement_median": 0.9907822301881961,
+   "agreement_with_p4_grid_min": 0.9795221843003413,
+   "descriptive": true,
+   "file": "docs/evidence/v3_sim_p9_v1_static_replay.json",
+   "p4_occupied_cells_with_none_of_ours_nearby": 3014
+  },
+  "5_closed_loop": {
+   "descriptive": true,
+   "file": "docs/evidence/v3_sim_p9_v1_closed_loop_r3.json",
+   "pose_seed": 11,
+   "scenarios": "the 32 V4 scenarios",
+   "sha256": "380c2e956f26dd7eb6617d9f68ddfec528d3e097a184bd1fd65eaca98f96a45b",
+   "summary": {
+    "aborts": [],
+    "clear_hold_truth_margin_min_m": 0.366,
+    "clear_holds": 2172,
+    "clear_holds_breaking_h2": 0,
+    "clearance_below_0_20": 0,
+    "flights": 32,
+    "flights_with_no_safe_action": 0,
+    "goal_success": 32,
+    "h3_steps": 0,
+    "min_dynamic_clearance_m": 1.044,
+    "min_static_clearance_m": 0.624,
+    "n5_wait_max_s": 6.9,
+    "n5_wait_median_s": 0.0,
+    "no_safe_action_by_family": {
+     "D1": 0,
+     "D2": 0,
+     "D3": 0,
+     "D4": 0,
+     "D5": 0,
+     "S": 0
+    },
+    "no_safe_action_decisions": 0,
+    "no_safe_action_while_holding_was_truth_free": 0,
+    "path_efficiency_median": 1.015,
+    "safety_unverified": 0,
+    "time_efficiency_median": 0.907,
+    "time_efficiency_min": 0.665
+   }
+  }
+ },
+ "package": {
+  "files_sha256": {
+   "gwm_dynamic_navigation/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+   "gwm_dynamic_navigation/fusion.py": "92e07da5a60a292cd78cb63bc214ffee3d41fc60a825652e0a4bc6ce24ef4925",
+   "gwm_dynamic_navigation/hover9.py": "23717a197502232fcc262fa2b180100104418dbb65035dda2c9da77d3010c27e",
+   "gwm_dynamic_navigation/ledger.py": "8f038489d60c6be16f67ddc367b695577c2a374fc3117aaa13926e04c1a529d2",
+   "gwm_dynamic_navigation/mission9.py": "3ab09cd2c1c87afee3df57c125a80cd9c55d666ac14eaff7e0722f7f636441f2",
+   "gwm_dynamic_navigation/p9_control_node.py": "0dcecae0aee7d778f2eae6c1352422faf9692bbcba0921a5c2c7d1a320cf846a",
+   "gwm_dynamic_navigation/p9_perception_node.py": "6ae42995b89eb2ec3c800ff5e2d58ce9b8a42b78761dbfeaa617bf7d5827ff6c",
+   "gwm_dynamic_navigation/params.py": "86c0e98682822d70bbb90d3a8954abf11abebce7b1883b464c22d742aeaa6078",
+   "gwm_dynamic_navigation/perception9.py": "41b8776ea76f5ee3859457558d858cf32cc26782c8110566a99ff2b2a2bbac07",
+   "gwm_dynamic_navigation/planner9.py": "93dfeac082a00e10d94e007ce6f01879e3e2dcfb86d7db1ba85cfcb6181e8b50",
+   "gwm_dynamic_navigation/safety.py": "ed9bfb30f88b96b9ac8d67ae9dd9f7e46674d2c9adec27ec8fc17b891a4f2c87",
+   "gwm_dynamic_navigation/supervisor9.py": "be657046c557116f4e79716d4f5c7e14f24ebb17c918aec05057c6e70797e05e",
+   "gwm_dynamic_navigation/tracker.py": "760df87f463d012fc5abc88b632780b3c54e4a8f2adb4d818cc66aef78e615da",
+   "package.xml": "323c40b7da28504d961bad417415b43a7ba8e4cbfc6c7d591b16e5dd10439a5a",
+   "resource/gwm_dynamic_navigation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "setup.cfg": "c5e899550b84f8d0c11fe989c5e86c010cf13fba59aaa76e5375c8a31760fb7b",
+   "setup.py": "14c1afd6e9a18caf25ff0a1bd576d21b818d97dafdea1229cc3e03a7ddee228c"
+  },
+  "hash": "607610301ef32860b801233b52ad7b0b837804526092666c0ef08aec24e7d329"
+ },
+ "params": {
+  "impl": {
+   "path": "configs/p9_impl_params.json",
+   "sha256": "2f25b003be69c8cccc26166e9ee12e9adf91f6edaa21b11174f4f5f721aedb94"
+  },
+  "stack": {
+   "path": "configs/p9_stack_params.json",
+   "sha256": "9ce88ae73b488884ebcd1db13424e8185791117caacd40e58a80d5c071681150"
+  }
+ },
+ "previous": {
+  "path": "docs/evidence/v3_sim_p9_v1_record_r2.json",
+  "sha256": "c9ecb41c98aa304a642264a0259af003d4bd12b7947c4cc5aa475d2c359ecfa9"
+ },
+ "revision": "r3",
+ "specs": {
+  "bundle": "configs/p9_specs.json",
+  "bundle_file_sha256": "c136cf87b3f89dc00cb0eb9cd6e29b484717d04faa1966e8660fd1101bf40d62",
+  "canonical_sha256": "83037c29a4c2e142c7da983536d531598cbf29efc48802cc110ebd2839e8e6e1"
+ },
+ "summary": {
+  "descriptive": [
+   "4_d7",
+   "5_closed_loop"
+  ],
+  "gates": {
+   "1_tests": true,
+   "2_e10": true,
+   "3_static_replay": true
+  },
+  "passed": true
+ }
+}

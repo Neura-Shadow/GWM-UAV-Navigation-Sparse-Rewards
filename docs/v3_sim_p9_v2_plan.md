@@ -2,8 +2,10 @@
 
 **Status: DESIGN APPROVED by the operator on 2026-12-05 ("Approve V2 design"), with I-V2-1 to I-V2-5.** Prepared with
 "Prepare V2 design". The approval authorizes the offline code and tests of §5 only; nothing is built, frozen or run.
-**§5 is implemented offline (§9). The V1 record r2 did NOT pass (E-10, §9): M3 stops here and returns to the
-operator (P9-C9).** No candidate can be frozen without a passing V1 record on the current package.
+**§5 is implemented offline (§9). The V1 record r2 did NOT pass (E-10, §9), so M3 stopped (P9-C9). The operator
+adopted the E-10 coverage fix ([draft, adopted](v3_sim_p9_e10_coverage_fix_draft.md); "Adopt the fix"), and the V1
+record r3 on the same package PASSED (§9).** No candidate can be frozen without a passing V1 record on the current
+package. M3 resumes at the build, which needs its own authorization.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -95,7 +97,8 @@ The P4 mission is unchanged up to TRANSIT: takeoff, the 360° map scan, the P2 c
 | tests | the script and its timing against the 5 worlds, the probe's braking events, the candidate stage and its refusals, the sequencer, each criterion on synthetic runs |
 
 The package changes, so **the V1 record is compiled again on the M3 package** with a fresh seed, under a new
-revision path (`v3_sim_p9_v1_record_r2.json`); the accepted M2 record `e57e3957…` stays as it is.
+revision path (`v3_sim_p9_v1_record_r2.json`); the accepted M2 record `e57e3957…` stays as it is. After the E-10
+coverage fix, revision r3 (`v3_sim_p9_v1_record_r3.json`, seed 7791) is the record the manifest binds (§9).
 
 ## 6. Interpretations, for approval with the design
 
@@ -190,3 +193,24 @@ Written after the approval; nothing was built, frozen or flown.
 * By P9-C9 (E-10 unmet → stop and report) nothing further is done: the measurement is not changed and no other seed is
   drawn. The operator decides (for example: E-10 counts an obstacle only inside the lidar's declared range, with a new
   revision and a fresh seed; or the miss stands).
+
+**The E-10 coverage fix: ADOPTED** ([document](v3_sim_p9_e10_coverage_fix_draft.md); "Draft the coverage fix", then
+"Adopt the fix").
+* **The rule.** E-10 counts an obstacle only while its surface toward the sensor is at least the lidar's declared
+  minimum range away (`blind_zones.lidar_range_m[0]`, 0.1 m; E-8). This applies in V1 (`p9_tracking_accuracy.visible`)
+  and in V2-5 (`p9_v2_evaluate.tracking`).
+* **What is unchanged:** every limit, the package and the tracker.
+* **The diagnostic study** (`v3_sim_p9_e10_coverage_study.json`, `faccc485…`; no seed drawn):
+  * under the M2 rule it reproduces r1 and r2 exactly;
+  * under the new rule r1 stays passed, and r2's 1.2 s becomes 0.4 s. That is not evidence, because the rule was found
+    on that sample.
+
+**The V1 record r3: PASSED** (`docs/evidence/v3_sim_p9_v1_record_r3.json`, sha256 `ee8d6f40…4130`).
+* It ran on the same package (`60761030…`), with the fixed measurement (`c5669af5…`) and the fresh seed **7791** (now
+  used). It names r2 as previous.
+* Item 1: 162 tests passed. Item 3: the static replay passed.
+* **Item 2 (E-10) is met in every family:** ALL has a largest confirmation of 0.4 s (68 confirmations) and p95 errors of
+  0.0688 m, 0.0291 m/s and 0.0004 m. The smallest margin is D3's velocity p95, 0.0799 against 0.10 m/s.
+* The descriptive closed loop flies 32/32 with no `no_safe_action` and a smallest dynamic clearance of 1.044 m.
+* The manifest binds r3. M3 resumes at the build of the M3 package, which, like each later step, needs its own
+  authorization.

@@ -3,7 +3,8 @@
 For each scenario of a `p9_dev_scenarios.py` file, the sensor moves as the nominal vehicle (the 360° scan at the start,
 then 0.2 m/s along y = 0, whatever the obstacles do) and the simulated C3 lidar and depth fan feed the real fusion
 grid and tracker, at the position the stack would estimate (`PoseError`). Truth comes from the specs' trajectories. An obstacle counts while it is within 15 m, in lidar
-coverage and not hidden behind a box or another obstacle (E-10's condition).
+coverage (inside the lidar's half angle, with its surface toward the sensor at least the lidar's 0.1 m minimum range
+away: E-8) and not hidden behind a box or another obstacle (E-10's condition).
 
 * **Errors:** each track against the truth obstacle nearest to it (within 1 m): position, velocity and radius. They are
   also split by whether the truth acceleration was zero for the last 2 s ("steady") or not.
@@ -32,13 +33,16 @@ DT = 0.1
 
 
 def visible(scenario, ob, k, sim, sensor, yaw, limits):
-    """Within 15 m, inside the lidar's angles, and the nearest surface toward it is its own."""
+    """Within 15 m, inside the lidar's angles and range, and the nearest surface toward it is its own.
+
+    Inside the range means its surface toward the sensor is at least the lidar's declared minimum range away
+    (`blind_zones.lidar_range_m`, 0.1 m; E-8): nearer, or with the sensor inside it, it is in the < 0.1 m blind zone."""
     p, _ = E.state(ob, [sim])
     d = p[0] - sensor
     rng = float(np.hypot(*d))
     bearing = math.atan2(d[1], d[0])
     off = (bearing - yaw + math.pi) % (2 * math.pi) - math.pi
-    if rng > 15.0 or abs(off) > limits["lidar_half_angle_rad"]:
+    if rng > 15.0 or rng - ob["radius"] < limits["lidar_range_m"][0] or abs(off) > limits["lidar_half_angle_rad"]:
         return False
     hit = L.cast(sensor, np.array([bearing]), scenario, sim, L.LIDAR["range_max"])[0]
     return hit > rng - ob["radius"] - 0.05

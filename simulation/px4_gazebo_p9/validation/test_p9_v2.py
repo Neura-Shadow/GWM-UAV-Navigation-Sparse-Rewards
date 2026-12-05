@@ -297,6 +297,29 @@ def test_e10_confirmation_counts_from_when_the_obstacle_counts(tmp_path):
     assert never["intervals"][0]["confirmed_sim_s"] is None and never["missed_intervals"] == 1 and not never["met"]
 
 
+def test_e10_counts_an_obstacle_only_inside_the_lidar_range(tmp_path):
+    """E-8's 0.1 m minimum range: until 99.5 s the sensor sits `gap` from o1's surface on the line to its centre; the
+    track is BLIND until 99.6 s. Nearer than 0.1 m (or inside), o1 counts from 99.5 s; at 0.15 m it counts from 98 s."""
+    def e10(name, gap):
+        run, _, _ = synthetic_flight(tmp_path / name, blind_until=99.6)
+        ob = V2E.scenario_by_id("V2-D1")["obstacles"]
+        scans = [json.loads(line) for line in (run / "p9/lidar-scans.jsonl").read_text().splitlines()]
+        for s in scans:
+            t = s["stamp_ns"] / 1e9
+            if t < 99.5 - 1e-9:
+                c = E.state(ob[0], [t])[0][0]
+                s["pose"]["position"] = [c[0] - ob[0]["radius"] - gap, c[1], 2.315]
+        write_jsonl(run / "p9/lidar-scans.jsonl", scans)
+        return V2E.tracking(run, ob, V2E.Truth(run, ob), V2E.decisions_of(run), V2E.contract_params())
+    for gap in (0.05, 0.0, -0.1):  # within the blind zone, at the surface, inside
+        out = e10("gap%s" % gap, gap)
+        assert [round(iv["start_sim_s"], 6) for iv in out["intervals"]] == [99.5], gap
+        assert out["intervals"][0]["latency_s"] == pytest.approx(0.1) and out["met"], gap
+    counted = e10("counted", 0.15)
+    assert counted["intervals"][0]["start_sim_s"] == pytest.approx(98.0)
+    assert counted["intervals"][0]["latency_s"] == pytest.approx(1.6) and not counted["met"]
+
+
 def test_the_evaluation_is_written_once_and_a_failure_is_recorded(tmp_path):
     run, _, _ = synthetic_flight(tmp_path)  # no lidar stream and no depth file: incomplete evidence
     assert V2E.main([str(run)]) == 1
