@@ -314,7 +314,7 @@ Each default below is adopted, as approved with the contract.
 | P9-C3 | The navigation-performance limits N1–N5 | adopt §7. Every number is the operator's; changing one later needs a decision before the specs are frozen. |
 | P9-C4 | H3 imminent-contact limits (0.50 m, 1.0 s) | adopt |
 | P9-C5 | D7: the depth-only comparison as an offline V1 replay only, with no extra flights | adopt |
-| P9-C6 | How obstacles move: gz-sim actors with scripted trajectories (no physics, so H1 uses truth clearance), or a P9 model system that sets kinematic poses each step (contacts available). Decided in M2 on a V1 prototype, before V2. | decide in M2 |
+| P9-C6 | How obstacles move: gz-sim actors with scripted trajectories (no physics, so H1 uses truth clearance), or a P9 model system that sets kinematic poses each step (contacts available). Decided in M2 on a V1 prototype, before V2. | **decided 2026-12-05 by the C6b prototype: the model system, with contacts** ([C6](v3_sim_p9_c6_plan.md)) |
 | P9-C7 | Static regression layouts: the first 6 of P8 V5, in slot order | adopt |
 | P9-C8 | Reference flights with FULL_VALIDATION: one per dynamic family | adopt |
 | P9-C9 | If V2 shows E-10 or E-11 unmet: stop and report, or prepare a separate amendment | stop and report |

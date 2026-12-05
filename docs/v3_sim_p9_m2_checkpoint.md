@@ -193,3 +193,11 @@ own authorization); the M2 report.
   0.62 m to boxes.
 * **The C6 prototype is prepared** ([plan](v3_sim_p9_c6_plan.md)): three Gazebo-only ground runs, about 10 minutes. It waits
   for its own authorization.
+
+## 11. P9-C6 decided (2026-12-05)
+
+* C6 (3 runs) returned to the operator; C6b (3 runs, corrected) met every criterion. **The obstacles are moved by the
+  model-scoped system, with contact reports.** Details in the [C6 document](v3_sim_p9_c6_plan.md).
+* **F-CT-1 confirmed:** the contact sensors of the accepted P4 to P8 worlds never delivered a message. Their truth
+  clearances are unaffected. The operator decides how to record it for those phases.
+* **Still to write in M2:** the runner, sequencer and manifest for the PX4 flights, and the M2 report.

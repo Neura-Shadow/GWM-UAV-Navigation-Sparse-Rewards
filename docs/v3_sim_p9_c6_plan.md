@@ -1,8 +1,9 @@
 # v3-SIM P9-C6: the moving-obstacle prototype (plan)
 
-**Status: C6 EXECUTED on 2026-12-05 ("Authorize C6"): 3 of 3 runs valid. K-4, K-5 and K-6 were missed, so by the fixed rule
-C6 returns to the operator (§5).** A corrected short test, C6b, is prepared (§6) and waits for its own authorization. The
-contract left one choice to M2 (P9-C6): how the obstacles move.
+**Status: DECIDED on 2026-12-05. The obstacles are moved by the model-scoped system, with contact reports (P9-C6).**
+* C6 ran first ("Authorize C6"): 3 of 3 runs valid, but three criteria were missed, so it returned to the operator (§5).
+* C6b, corrected, ran next ("Authorize C6b"): 3 of 3 runs valid, every criterion met (§7).
+* C6b also confirmed finding F-CT-1: the contact sensors of the accepted P4 to P8 worlds never delivered a message.
 
 ## 1. What is tested
 
@@ -68,7 +69,7 @@ The three runs took 5 minutes. Record: `docs/evidence/v3_sim_p9_c6_record.json` 
 
 After the runs, the evaluator's file reading and output format were corrected. No criterion changed.
 
-### 5.1 Finding F-CT-1: the contact sensors of P4 to P8 probably never delivered a message
+### 5.1 Finding F-CT-1: the contact sensors of P4 to P8 never delivered a message (confirmed in §7)
 
 * The accepted P4 to P8 worlds write the contact topic as `<sensor><topic>`. Gazebo reads it from `<contact><topic>` and
   otherwise uses a default name. The C6 run, written the P4 way, announced the default name in its log.
@@ -88,3 +89,31 @@ Three runs again, about 5 minutes, at most 18. Plan: `configs/p9_c6b_plan.json`.
 * K-6 counts the two runs without collisions.
 
 Every other criterion and number is C6's.
+
+## 7. Result of C6b
+
+The three runs took 5 minutes. Record: `docs/evidence/v3_sim_p9_c6b_record.json`.
+
+| ID | Result | Met |
+|---|---|---|
+| K-1 | 0.14 mm at most, no delay | yes |
+| K-2 | 0.0 mm over 1,592 common stamps | yes |
+| K-3 | 99.9 % of 99,453 beams | yes |
+| K-4 | 99.4 % of 828 frames | yes |
+| K-5 | 633 contact messages between the obstacle and the vehicle | yes |
+| K-6 | 0.986 and 0.994 (run 3, not counted: 0.995) | yes |
+
+**Decision, by the fixed rule: the obstacles are moved by the model-scoped system, with contacts.** P9-C6 is decided. V2 to
+V4 use `gz/p9_obstacle_system.py` and `scripts/p9_worlds.py`.
+
+**F-CT-1 confirmed.** An obstacle drove through a box whose contact sensor is written exactly as in the accepted P4 worlds
+(a test checks that the XML is identical):
+
+| Topic | Messages |
+|---|---:|
+| the topic the P4 worlds name, `/gwm/p4/contacts/v0_rear_left` | **0** |
+| Gazebo's default topic for that sensor | **667** |
+
+The P4 to P8 truth observers listened on the first topic, so their contact ledgers stayed empty whatever happened. The
+accepted collision results still rest on the truth clearance, which every accepted flight measured. How to record this for
+the accepted phases is the operator's decision.
