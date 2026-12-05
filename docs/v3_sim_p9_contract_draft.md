@@ -326,6 +326,10 @@ No threshold changes in response to any risk.
      package is unchanged (`60761030…`), so the V1 record r3 stands. Re-evaluated with the fixes (diagnostic only,
      `802f97f4…`), the five recorded V2 flights meet V2-0 and V2-3 but not V2-5 (the heading offset). The new V2
      candidate and the V2 flights again need their own authorization, and the RTF of V2-D5 still needs a decision.
+   * **F-V2-4 was INVESTIGATED on 2026-12-05 ("Investigate D5 RTF first")** (V2 design §11; `0483c2bf…`). The host
+     slowed down for about 90 s of D5 (fixed work about 35 % slower, starting before any obstacle moved); the
+     stack's cost did not change. G1 is recommended: re-fly V2 with F1 unchanged on a quiet host. The operator
+     decides.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

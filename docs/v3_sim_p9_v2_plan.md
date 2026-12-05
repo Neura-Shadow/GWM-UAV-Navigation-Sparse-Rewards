@@ -371,7 +371,7 @@ heading offset?" ([findings](v3_sim_p9_heading_offset_findings.md) §5). The cho
 * **What does not change.** The 17-file package (`60761030…`) and therefore the V1 record r3 (`ee8d6f40…`); the build
   receipt; the worlds and parameter files; every P2–P8 file.
 * The V2 candidate `e2d28887…` and its record `ff4992d6…` stay as written.
-* **Still open before the V2 flights (step 5):** F-V2-4, the RTF of V2-D5 (0.9407 < 0.95), needs its own decision.
+* **Still open before the V2 flights (step 5):** F-V2-4, the RTF of V2-D5 (0.9407 < 0.95), needs its own decision. It is investigated in §11: a host slowdown, not the stack's cost.
 
 **Step 2 implemented (offline, 2026-12-05, "Authorize step 2").** Nothing was launched, built or frozen.
 * `scripts/p9_runner.py`: `P9_PX4_PARAMS`, `P9Flight.environment` and `P9Flight.launch` / `check_px4_params`, as
@@ -409,3 +409,66 @@ every run was unchanged, and their own evaluations and the r1 record stay as wri
 * V2-5's errors are unchanged, because they never used the sensor pose. The rotation remains the only E-10 finding.
 * **Next (each separately authorized):** the new V2 candidate (findings §6 step 4), after a decision on F-V2-4 (D5
   RTF). The optional ground-only check (findings §6 step 3) would come before it.
+
+## 11. F-V2-4 investigated: the V2-D5 RTF (2026-12-05)
+
+Investigated at the operator's request ("Investigate D5 RTF first"). Read-only: nothing was launched, re-run or
+changed, and no threshold is touched.
+
+**Finding: the host, not the stack, slowed down during V2-D5.** For about 90 s of simulation (50–140 s, about
+10:11:20Z–10:13:00Z), every fixed unit of work took about 35 % longer. D5's two obstacles did not cause it.
+
+* **The record.** Study tool `diagnostics/p9/p9_rtf_study.py`, with 3 tests. Its record is
+  `docs/evidence/v3_sim_p9_rtf_study.json` (`0483c2bf…`); every file it read was unchanged.
+* **How RTF is defined.** The inherited RTF is the Gazebo clock's progress over the whole run per wall second
+  (`p3_stream_eval.native_rtf`, `source/clock.jsonl`).
+  * D5 lost 13.7 s of wall time, against 4.8–6.6 s in D1–D4.
+  * The start-up stall is the same in all five (1.7–1.9 s).
+  * The rest of D5's loss is spread over many small intervals between 50 and 140 s: no step stalls, they are just
+    slower.
+* **The host-speed index.** This is the median time the P2 controller takes to serialize one `/clock` message (about
+  250 per second, identical every time). It does not depend on the obstacles, the phase or the stack's load.
+
+| | D1 | D2 | D3 | D4 | D5 |
+|---|---|---|---|---|---|
+| RTF (V2-7) | 0.975 | 0.970 | 0.977 | 0.978 | **0.941** |
+| RTF, 50–140 s / other windows | 0.976 / 0.976 | 0.969 / 0.975 | 0.978 / 0.979 | 0.980 / 0.979 | **0.909** / 0.967 |
+| index, 50–140 s / other windows (µs) | 21.8 / 21.4 | 23.5 / 22.0 | 21.2 / 21.2 | 22.6 / 22.6 | **31.8** / 23.9 |
+| CPU of all owned processes, 60–140 s (cores) | 3.28 | 3.34 | 3.23 | 3.26 | 3.68 |
+| VM load average (1 min), 60–140 s | 4.76 | 4.92 | 4.67 | 3.56 | 4.65 |
+
+**Why it is the host.**
+1. **Everything slowed together.** In D5's slow block every process used 10–20 % more CPU per wall second, including
+   those whose work has nothing to do with obstacles: PX4 (0.304 against 0.27 cores), the clock bridge, the DDS
+   agent, the QGC monitor and the source probe. They used it while the simulation advanced *more slowly*, so each
+   unit of work cost more.
+2. **The index stepped up before anything moved.** It went from about 23.7 to 31.8 µs at sim 50 s and back at
+   140 s. D5's first obstacle starts moving at 69.2 s.
+3. **One moving obstacle costs nothing visible.** D1–D4's RTF while their obstacle moved is within 0.006 of their
+   other windows.
+4. **RTF follows the index in every flight.** Across all 100 ten-second windows of the five flights, RTF follows the
+   index (r = −0.85), and D5's windows lie on the common line (mean residual −0.0008).
+   * D1–D4 alone span only 21–25 µs, so they cannot fix the slope (r = −0.30). Against their line D5 lies 0.019
+     lower, so a small extra cost of the second obstacle cannot be excluded.
+   * Without the slow block, D5 would have run at about 0.968, near D1–D4.
+5. **Nothing visible inside WSL explains it.** The VM's load average did not rise. During the flights this session
+   ran only a check of the sequencer's PID every 20 s, the same in all five.
+   * The Windows event logs show nothing in the window: a Software Protection service stop at 10:10:15Z, before D5,
+     and a time-service note at 10:13:39Z, after the block.
+   * The cause lies outside what was recorded: something on the Windows host, or the CPU's clock. It cannot be
+     identified now.
+
+**What it means.**
+* V2-7 is not a P9-C9 item (only E-10 and E-11 are), so a miss returns to the operator.
+* The full stack's own margin is small: 0.020–0.028 above 0.95 in D1–D4 (RR-P9-5). A host slowdown of about 3 % over
+  a whole flight is enough to miss V2-7, and the same holds for the V4 blocks.
+
+**Options (the operator decides):**
+
+| | Option | Assessment |
+|---|---|---|
+| **G1** | **Re-fly V2 with F1 as planned, unchanged; keep the host quiet during the ~25 minutes** (no other heavy work on Windows; this session runs nothing concurrently, as before) | **Recommended.** The re-fly is needed anyway for F1. A repeat miss returns to the operator with this study's method available. |
+| G2 | G1, plus the host-speed index per flight as a descriptive item of the V2 evaluation (credits nothing) | Optional. A later miss could be told apart at once. It changes a bound evaluator file before the new candidate is frozen, so the code needs its own authorization. |
+| G3 | Reduce the stack's cost (for example the lidar rate) | Not warranted: the stack's cost is not what changed. It would change the package, the specs and V1. |
+| G4 | Amend V2-7 (a lower limit, or excluding host slowdowns) | Not recommended: it relaxes a limit. |
+| G5 | A replacement rule for RTF misses | Not recommended now: it changes I-V2-5 / B6. |
