@@ -15,17 +15,21 @@ braking rule):
   trajectory, with one constant delay of at most 2 steps;
 * **V2-2:** the largest interval between truth samples of each obstacle while airborne (vehicle z > 0.5 m, the flight
   evaluation's rule) is at most 0.05 s;
-* **V2-3:** C6's K-3 rule per lidar scan, at the scan's own recorded sensor pose (Gazebo's world pose, so the vehicle's
-  motion and tilt are in it): a beam whose ray, cast in 3-D against every obstacle's truth cylinder, first hits an
-  obstacle inside the beam span and 0.1-30 m, with the two beams on each side hitting it too, must measure that range
-  within 2 cm; at least 99 % of such beams per obstacle, every obstacle seen, every airborne scan's ranges present;
+* **V2-3:** C6's K-3 rule per lidar scan, at the lidar's pose at the scan's stamp: the vehicle's truth (position
+  interpolated, attitude interpolated by slerp, so its motion and tilt are in it) composed with the declared mount
+  (`p9_stack_params.json` lidar `mount_model_m` + `sensor_in_link_m`). A beam whose ray, cast in 3-D against every
+  obstacle's truth cylinder, first hits an obstacle inside the beam span and 0.1-30 m, with the two beams on each side
+  hitting it too, must measure that range within 2 cm; at least 99 % of such beams per obstacle, every obstacle seen,
+  every airborne scan's ranges present. (Revision 2, finding F-V2-2: the scan row's recorded `pose` is link-relative,
+  a constant (0, 0, 0.055) with yaw 0, and is not used.);
 * **V2-4:** C6's K-4 rule per depth frame, at the camera pose from the vehicle's truth (P3's optical origin): for an
   obstacle wholly inside the depth view (half angle 0.637 rad), with its near surface 0.2-19.1 m away and not
   occluded, the median depth of the 41 rows around its predicted image point in the column of its centre must be the
   predicted depth of its nearest surface within 5 cm; at least 95 % of such frames per obstacle, and at least one frame;
 * **V2-5:** E-10 on the stack's tracks (decision ledger), at each tracker output, with `v1/p9_tracking_accuracy.py`'s
-  definitions: an obstacle counts within 15 m, inside the lidar's half angle, with its surface toward the sensor at
-  least the lidar's 0.1 m minimum range away (E-8), where the first surface toward it is its own; it must have a confirmed track within 0.5 m within 1.0 s of starting to count (the track's own
+  definitions, the lidar's pose taken as in V2-3 at the tracker output's time: an obstacle counts within 15 m, inside
+  the lidar's half angle, with its surface toward the sensor at least the lidar's 0.1 m minimum range away (E-8), where
+  the first surface toward it is its own; it must have a confirmed track within 0.5 m within 1.0 s of starting to count (the track's own
   `confirmed_sim_s` is used when it was confirmed before it appeared in the ledger, which holds only tracks that have
   moved); the nearest confirmed track within 1.0 m gives the position, velocity and radius errors, whose p95 must be
   within 0.15 m, 0.10 m/s and 0.10 m;
@@ -33,6 +37,12 @@ braking rule):
   HOVER: every HOLD directly after NORMAL with an entry speed of at least 0.15 m/s is a braking event and must stop
   (≤ 0.05 m/s) within 2.5 s and 0.30 m; the 3 probe stops must all be such events;
 * **V2-7:** the flight's inherited RTF (`p9-evaluation.json`) is at least 0.95.
+
+**V2-0 reads the P9 classification** at `p9/flight-record.json`, where the P9 sequencer writes it (revision 2, finding
+F-V2-1; revision 1 read `p7/`).
+
+**Descriptive, credits nothing:** the stack's heading against truth (each ledger decision's `vehicle_yaw`, PX4's
+estimate, minus the truth yaw at the decision's time), to show F-HD-1's offset and its correction (F1).
 
 It imports nothing of the P9 stack (B4): C6's evaluator, the specs' truth geometry and braking rule, and P3's frame
 reader, all read-only.
@@ -57,8 +67,9 @@ import p9_braking as B  # noqa: E402  (the M1 braking rule, read-only)
 import p9_c6_evaluate as C6  # noqa: E402  (C6's K-1 and ray geometry, unchanged)
 import p9_envelope as E  # noqa: E402  (truth geometry of the specs)
 
-CONTRACT, SCRIPT_CONTRACT = "p9-v2-evaluation-v1", "p9-v2-script-check-v1"
+CONTRACT, SCRIPT_CONTRACT = "p9-v2-evaluation-v2", "p9-v2-script-check-v1"  # v2: F-V2-1, F-V2-2 (V2 design §10)
 OUTPUT = "p9/v2-evaluation.json"
+FLIGHT_RECORD = "p9/flight-record.json"  # `run_p9_block.RECORD`; a test keeps them equal
 VEHICLE = "x500_depth_71"
 # The V2 script (design §2), restated; `test_p9_v2.py` requires them equal to `hover9.py`'s.
 OBSERVE_END_SIM_S, PROBE_LEG_M, PROBE_STOPS, PROBE_HOLD_S, HEADING_ENU = 140.0, 2.0, 3, 6.0, 0.0
@@ -93,6 +104,13 @@ def scenario_by_id(sid):
 
 def contract_params():
     return read_json(STACK_PARAMS)["contract_derived"]
+
+
+def lidar_mount(params=None):
+    """The lidar's origin in the vehicle model's frame: the declared link mount plus the sensor in its link (no
+    rotation; the V0b C3 model)."""
+    lidar = (params or contract_params())["lidar"]
+    return np.asarray(lidar["mount_model_m"], dtype=float) + np.asarray(lidar["sensor_in_link_m"], dtype=float)
 
 
 def decisions_of(run):
@@ -197,11 +215,6 @@ def rotation(q):
                      [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
 
 
-def yaw_of(q):
-    w, x, y, z = q
-    return math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
-
-
 class Truth:
     """The flight's truth ledger: the vehicle's pose and each obstacle's position, interpolated in time."""
 
@@ -218,6 +231,33 @@ class Truth:
         i = int(np.clip(np.searchsorted(self.t, t), 1, len(self.t) - 1))
         i = i - 1 if abs(self.t[i - 1] - t) <= abs(self.t[i] - t) else i
         return p, rotation(self.q[i])
+
+    def attitude(self, t):
+        """The vehicle's attitude at t (w, x, y, z), interpolated by slerp between the two truth samples around it."""
+        i = int(np.clip(np.searchsorted(self.t, t), 1, len(self.t) - 1))
+        t0, t1 = self.t[i - 1], self.t[i]
+        a = float(np.clip((t - t0) / (t1 - t0), 0.0, 1.0)) if t1 > t0 else 0.0
+        q0, q1 = self.q[i - 1] / np.linalg.norm(self.q[i - 1]), self.q[i] / np.linalg.norm(self.q[i])
+        dot = float(q0 @ q1)
+        if dot < 0.0:
+            q1, dot = -q1, -dot
+        if dot > 1.0 - 1e-12:  # the same attitude
+            q = q0 + a * (q1 - q0)
+        else:
+            theta = math.acos(dot)
+            q = (math.sin((1 - a) * theta) * q0 + math.sin(a * theta) * q1) / math.sin(theta)
+        return q / np.linalg.norm(q)
+
+    def lidar(self, t, mount):
+        """(position, rotation matrix) of the lidar at t: the vehicle's truth composed with its mount (model frame)."""
+        p = np.array([np.interp(t, self.t, self.pos[:, k]) for k in range(3)])
+        rot = rotation(self.attitude(t))
+        return p + rot @ np.asarray(mount, dtype=float), rot
+
+    def yaw(self, t):
+        """The vehicle's true ENU yaw at t."""
+        rot = rotation(self.attitude(t))
+        return math.atan2(rot[1, 0], rot[0, 0])
 
     def obstacle(self, name, t):
         ts, xy = self.obstacles[name]
@@ -242,8 +282,9 @@ def truth_interval(run, obstacles):
 
 
 # ---- V2-3 lidar -------------------------------------------------------------------------------------------------------
-def lidar(run, obstacles, truth, crit, frames=None):
+def lidar(run, obstacles, truth, crit, frames=None, mount=None):
     run = Path(run)
+    mount = lidar_mount() if mount is None else mount
     info = read_json(run / "p9/lidar-info.json")
     scans = C6.jsonl(run / "p9/lidar-scans.jsonl")
     if frames is None:
@@ -263,7 +304,8 @@ def lidar(run, obstacles, truth, crit, frames=None):
         if s["n"] not in frames:
             missing += 1
             continue
-        p, d = np.array(s["pose"]["position"]), rotation(s["pose"]["q_wxyz"]) @ local
+        p, rot = truth.lidar(t, mount)  # not the scan row's `pose`, which is link-relative (F-V2-2)
+        d = rot @ local
         h = np.hypot(d[0], d[1])
         circles = [(truth.obstacle(ob["id"], t), ob["radius"]) for ob in obstacles]
         with np.errstate(invalid="ignore", divide="ignore"):
@@ -369,26 +411,19 @@ def tracker_outputs(decisions):
     return sorted(out.items())
 
 
-def scan_poses(run):
-    return {s["stamp_ns"]: (np.array(s["pose"]["position"][:2]), yaw_of(s["pose"]["q_wxyz"]))
-            for s in C6.jsonl(Path(run) / "p9/lidar-scans.jsonl")}
-
-
 def tracking(run, obstacles, truth, decisions, params):
-    """E-10 against truth at each tracker output (the definitions of `p9_tracking_accuracy.py`)."""
+    """E-10 against truth at each tracker output (the definitions of `p9_tracking_accuracy.py`), the lidar's pose from
+    truth and its mount (F-V2-2)."""
     limits, zones = params["tracking_requirement"], params["blind_zones"]
-    poses = scan_poses(run)
+    mount = lidar_mount(params)
     rows, intervals, open_ = [], [], {}
 
     def close(name):
         iv = open_.pop(name)
         intervals.append(iv)
     for tau, tracks in tracker_outputs(decisions):
-        pose = poses.get(int(round(tau * 1e9)))
-        if pose is None:
-            p, rot = truth.vehicle(tau)
-            pose = (p[:2], math.atan2(rot[1, 0], rot[0, 0]))
-        sensor, yaw = pose
+        p, rot = truth.lidar(tau, mount)
+        sensor, yaw = p[:2], math.atan2(rot[1, 0], rot[0, 0])
         circles = [(truth.obstacle(ob["id"], tau), ob["radius"]) for ob in obstacles]
         confirmed = [t for t in tracks if t["status"] == "CONFIRMED"]
         for k, ob in enumerate(obstacles):
@@ -489,7 +524,8 @@ def flight_state(run):
     """V2-0 from the P9 assessment and the classification record."""
     run = Path(run)
     assessment = read_json(run / "p9/flight-assessment.json") if (run / "p9/flight-assessment.json").exists() else {}
-    record = read_json(run / "p7/flight-record.json") if (run / "p7/flight-record.json").exists() else {}
+    path = run / FLIGHT_RECORD  # where the P9 sequencer writes the classification (F-V2-1)
+    record = read_json(path) if path.exists() else {}
     classes = record.get("classes") or {}
     out = {"validity": assessment.get("validity"), "stop_reasons": assessment.get("stop_reasons"),
            "outcome": record.get("outcome"), "safety_events": classes.get("safety_events"),
@@ -499,6 +535,18 @@ def flight_state(run):
                       and not out["safety_events"] and not out["safety_unverified"] and not out["integrity_events"]
                       and out["v2_script_ok"] is True)
     return out
+
+
+def heading(truth, decisions):
+    """Descriptive (credits nothing): PX4's yaw as the stack held it (`vehicle_yaw`) minus the true yaw, per decision
+    while airborne; F-HD-1's offset is about -0.10 rad without F1."""
+    first, last = truth.airborne()
+    diffs = [(rec["vehicle_yaw"] - truth.yaw(rec["sim_s"]) + math.pi) % (2 * math.pi) - math.pi for rec in decisions
+             if rec.get("vehicle_yaw") is not None and rec.get("sim_s") is not None and first <= rec["sim_s"] <= last]
+    a = np.array(diffs, dtype=float)
+    return {"decisions": len(a), "mean_rad": round(float(a.mean()), 5) if len(a) else None,
+            "sd_rad": round(float(a.std()), 5) if len(a) else None,
+            "largest_abs_rad": round(float(np.abs(a).max()), 5) if len(a) else None}
 
 
 def evaluate(run, frames=None, images=None):
@@ -534,6 +582,7 @@ def evaluate(run, frames=None, images=None):
     out["V2-7"] = {"rtf": rtf, "met": rtf is not None and rtf >= crit["K-6_rtf_mean_min"]}
     out["met"] = {k: bool(out[k]["met"]) for k in ("V2-0", "V2-1", "V2-2", "V2-3", "V2-4", "V2-5", "V2-6", "V2-7")}
     out["passed"] = all(out["met"].values())
+    out["descriptive"] = {"heading_vs_truth": heading(truth, decisions)}
     return out
 
 

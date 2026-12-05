@@ -28,6 +28,9 @@ and the accepted P5, P4 and P3 runners. These stay exactly as accepted:
   mode (`v2` for the V2 flights, else `transit`).
 * `stop`: perception, then the lidar bridge, before the depth bridge; truth and the lidar recorder after the clock
   bridge, so both record through landing.
+* `environment` and `launch` (F1, finding F-HD-1; the V2 design §10): PX4's own launch gets `P9_PX4_PARAMS` as
+  `PX4_PARAM_*` (PX4's `rcS` sets them after the parameter import, before the airframe). After PX4 boots and before the
+  first ROS process (the clock bridge), both are read back with `param show`, and the flight stops if either differs.
 * `execute`: the P8 sequence, with a `p9` block in the summary.
 """
 import argparse
@@ -35,6 +38,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
@@ -64,6 +68,28 @@ SUMMARY_CONTRACT = "p9-runtime-summary-v1"
 EVIDENCE_LINE = "P9 evidence: "
 PY = ["/usr/bin/python3", "-s", "-P"]  # as the accepted probes: no user site or cwd, the sourced ROS path kept
 P9_RUNTIME_ENV = {"GWM_ALLOW_P9_RUNTIME": "1", "GWM_P9_OWNED_NAMESPACE": "1"}
+# F1 (finding F-HD-1, docs/v3_sim_p9_heading_offset_findings.md): gz-sim 8's magnetometer and PX4's gz_bridge reverse the
+# simulated field's declination (gz-sim 8's table: +2.5638 deg at the world), so EKF2 is given the declination the
+# vehicle senses instead of PX4's table (+3.4058 deg), which put its heading 5.97 deg off truth.
+P9_PX4_PARAMS = {"EKF2_DECL_TYPE": 0, "EKF2_MAG_DECL": -2.564}
+PX4_PARAM_TOLERANCE = 5e-5  # `param show` prints four decimals
+ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+
+def px4_param_env():
+    """The `PX4_PARAM_*` variables PX4's rcS applies with `param set`."""
+    return {"PX4_PARAM_" + name: str(value) for name, value in P9_PX4_PARAMS.items()}
+
+
+def px4_param_value(text, name):
+    """The value `param show NAME` printed (`x + NAME [i,j] : value`), or None."""
+    found = re.search(r"\b" + re.escape(name) + r"\s+\[[-0-9,]+\]\s*:\s*(-?[0-9.]+)", ANSI.sub("", text))
+    return float(found.group(1)) if found else None
+
+
+def px4_params_applied(values):
+    return all(values.get(name) is not None and abs(values[name] - value) <= PX4_PARAM_TOLERANCE
+               for name, value in P9_PX4_PARAMS.items())
 
 
 def profile_for(item, dry, doc=None):
@@ -233,6 +259,29 @@ class P9Flight(p7er.P7EFlight):
         self.summary["px4_world"] = {"worlds_dir": str(self.world_dir), "sha256": digest(self.world_dir / "default.sdf"),
                                      "models_dir": str(self.run / "models"), "pinned_models_dir": pinned,
                                      "gz_env_sha256": digest(path), "obstacle_system": moving}
+
+    # ---- PX4's declination (F1) --------------------------------------------------------------------------------
+    def environment(self, extra=None):
+        env = super().environment(extra)
+        if extra and "PX4_SIM_MODEL" in extra:  # PX4's own launch (the accepted P3 `px4_stack`) and no other
+            env.update(px4_param_env())
+        return env
+
+    def launch(self, name, command, env, stop_method="SIGINT", grace=None, cwd=None):
+        if name == "clock-bridge":  # PX4 has booted; nothing of ROS runs yet
+            self.check_px4_params()
+        return super().launch(name, command, env, stop_method, grace, cwd)
+
+    def check_px4_params(self):
+        values = {}
+        for name in P9_PX4_PARAMS:
+            text = self.console.command("param show " + name)
+            (self.run / ("console-param_show_" + name + ".txt")).write_text(text)
+            values[name] = px4_param_value(text, name)
+        self.summary["p9"]["px4_params"] = {"expected": dict(P9_PX4_PARAMS), "effective": values,
+                                            "applied": px4_params_applied(values)}
+        if not self.summary["p9"]["px4_params"]["applied"]:
+            raise base.Abort("p9_px4_declination_parameters_not_applied")
 
     # ---- the P9 sensing side ------------------------------------------------------------------------------------
     def launch_p4_sensing(self):

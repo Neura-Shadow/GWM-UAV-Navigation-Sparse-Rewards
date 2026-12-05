@@ -319,6 +319,13 @@ No threshold changes in response to any risk.
      F-HD-1). The simulator's magnetometer frame and PX4's bridge mirror the declination, and EKF2 adds its own: 5.97°
      in all 367 retained flights from P3 to P9. The options are F1–F6, and F1 (EKF2's declination set to the
      simulator's) is recommended. Nothing is changed or authorized.
+   * **F1 CHOSEN on 2026-12-05 ("Choose F1")**: from the next V2 candidate on, P9's flights run with `EKF2_DECL_TYPE` 0
+     and `EKF2_MAG_DECL` −2.564, set by the P9 runner (P8's flights are unchanged, B1). The code, with the two
+     evaluator fixes, and the V2 record revision r2 are specified in V2 design §10. Each needs its own authorization.
+   * **The step-2 code was WRITTEN on 2026-12-05 ("Authorize step 2")**, offline, with tests (V2 design §10). The
+     package is unchanged (`60761030…`), so the V1 record r3 stands. Re-evaluated with the fixes (diagnostic only,
+     `802f97f4…`), the five recorded V2 flights meet V2-0 and V2-3 but not V2-5 (the heading offset). The new V2
+     candidate and the V2 flights again need their own authorization, and the RTF of V2-D5 still needs a decision.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

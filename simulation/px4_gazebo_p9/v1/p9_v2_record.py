@@ -14,6 +14,12 @@ Compiled once, after the V2 flights (M3 step 5), from the frozen V2 candidate an
 
 The P9 manifest requires this record, with a pass, for the development and production candidates (H11).
 
+**Revisions.** Each V2 candidate flown gets its own record, and earlier records stay as they were; each revision names
+the one before it.
+* r1, `docs/evidence/v3_sim_p9_v2_record.json`: V2 candidate `e2d28887…`; NOT PASSED (E-10, F-V2-3; P9-C9).
+* r2, `docs/evidence/v3_sim_p9_v2_record_r2.json`: the next V2 candidate, with F1 (EKF2 given the simulator's
+  declination, finding F-HD-1) and the evaluator's revision 2 (F-V2-1, F-V2-2); the V2 design §10.
+
   p9_v2_record.py --manifest FROZEN_V2_MANIFEST --result V2_RESULT [--root SIM_ROOT]
 """
 import argparse
@@ -32,6 +38,8 @@ import p9_v2_evaluate as V2E  # noqa: E402
 CONTRACT = "p9-v2-record-v1"
 RESULT_CONTRACT = "p9-v2-result-v1"
 RECORD = M.OFFLINE_RECORDS["V2"]
+REVISION = "r2"  # F1 and the evaluator's revision 2 (the V2 design §10)
+PREVIOUS = "docs/evidence/v3_sim_p9_v2_record.json"  # r1: not passed (E-10)
 CRITERIA = ("V2-0", "V2-1", "V2-2", "V2-3", "V2-4", "V2-5", "V2-6", "V2-7")
 P9_C9 = ("V2-5", "V2-6")  # E-10 and E-11
 
@@ -85,8 +93,12 @@ def compile_record(frozen, sha, result, result_sha, evaluate=flight_evaluation, 
     sequence_ok = sequence["stopped"] is False and sequence["candidate_unchanged_at_end"] is True
     passed = not problems and sequence_ok and all(f["passed"] for f in flights.values())
     return {
-        "contract": CONTRACT, "governed_by": "p9-dynamic-fusion-v1 §6 V2, H11, FC-8, P9-C9; V2 design (I-V2-1..I-V2-5)",
+        "contract": CONTRACT,
+        "governed_by": "p9-dynamic-fusion-v1 §6 V2, H11, FC-8, P9-C9; V2 design (I-V2-1..I-V2-5, §10: F1, F-V2-1, F-V2-2)",
+        "revision": REVISION,
+        "previous": {"path": PREVIOUS, "sha256": M.digest(REPO / PREVIOUS) if (REPO / PREVIOUS).exists() else None},
         "compiler_sha256": M.digest(Path(__file__)), "evaluator_sha256": M.digest(Path(V2E.__file__)),
+        "evaluator_contract": V2E.CONTRACT,
         "candidate": {"manifest_sha256": sha, "stage": frozen.get("stage"), "development": frozen.get("development"),
                       "scope": frozen.get("scope"), "specs_canonical_sha256": (frozen.get("specs") or {}).get("canonical_sha256"),
                       "offline_records": frozen.get("offline_records")},

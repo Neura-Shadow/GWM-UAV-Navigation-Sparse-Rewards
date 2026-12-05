@@ -10,7 +10,8 @@ candidate"): manifest `e2d28887…`. The 5 V2 flights were flown ("Authorize V2 
 record did NOT pass. E-10 is unmet because PX4's heading estimate is about −0.10 rad off truth (also in P7 and P8),
 so M3 stopped (P9-C9; §9). The operator decides.** The offset's cause is identified (F-HD-1,
 [findings](v3_sim_p9_heading_offset_findings.md); "Investigate the offset"): the simulator's magnetometer frame mirrors
-the declination, and EKF2 adds its own.
+the declination, and EKF2 adds its own. **The operator chose F1 ("Choose F1", §10):** EKF2 is given the simulator's
+declination in P9's flights. **The step-2 code is written and tested offline (§10, "Authorize step 2")**; the five recorded flights re-evaluated with it meet V2-0 and V2-3, not V2-5 (diagnostic only). A new V2 candidate and the V2 flights again each need their own authorization.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -333,3 +334,78 @@ P9-C9 item, so the operator decides the next step.
   candidate, and the V2 record under a new revision.
 * F-V2-3 and F-V2-4 are results. They need a decision on the heading offset (its cause and whether to correct it) and
   on the RTF of D5 before V2 is flown again.
+
+## 10. The heading change (F1), chosen 2026-12-05
+
+**Decision: F1 CHOSEN by the operator on 2026-12-05 ("Choose F1")**, in answer to "Which option should P9 take for the
+heading offset?" ([findings](v3_sim_p9_heading_offset_findings.md) §5). The choice authorizes nothing further.
+* The code below, the new V2 candidate and the V2 flights each need their own explicit authorization (findings §6).
+* M3 stays stopped (P9-C9) until V2 is flown again.
+
+**What F1 changes in P9's flights.** EKF2 uses the declination the simulator produces instead of PX4's table:
+`EKF2_DECL_TYPE` 0 and `EKF2_MAG_DECL` −2.564 (the gz-sim 8 value at the world, 2.5638°, with its sign reversed).
+* It applies to every P9 flight from the next V2 candidate on: V2, the V3 dry run and the V4 blocks.
+* It does not apply to P8's flights, which stay as they were (B1).
+
+**The F-V2-2 correction (found while drafting this).** The link-relative scan pose also feeds V2-5, not only V2-3.
+* `tracking()` takes the sensor's position and yaw for E-10's visibility test (range, ±134.5°, occlusion) from
+  `scan_poses`, which is the same recorded `pose`.
+* In OBSERVE the vehicle holds (0, 0) facing +x, so that pose is close (yaw off by the 0.10 rad heading error). In
+  PROBE the vehicle is 2–6 m further along x, so the pose is wrong there.
+* The E-10 errors themselves compare tracks with the truth centres and do not use the sensor pose. Only which samples
+  and intervals count is affected, so F-HD-1 remains the cause of F-V2-3.
+
+**Code for step 2** (offline, with tests; authorized on 2026-12-05 with "Authorize step 2" and implemented as described below):
+
+| Where | Change |
+|---|---|
+| `scripts/p9_runner.py` | `P9Flight.environment(extra)`: when `extra` names `PX4_SIM_MODEL` (only PX4's launch does), add `PX4_PARAM_EKF2_DECL_TYPE=0` and `PX4_PARAM_EKF2_MAG_DECL=-2.564` (a constant `P9_PX4_PARAMS`). After PX4 boots and before any ROS process starts (the `launch` hook for `clock-bridge`), read both with `param show` into `console-param_show_EKF2_*.txt`, and abort the flight if either differs. |
+| `validation/p9_v2_evaluate.py` | F-V2-1: `flight_state` reads `p9/flight-record.json`. F-V2-2: V2-3 and V2-5 take the lidar's pose from truth at the scan's stamp (position and attitude interpolated) composed with the declared mount (`p9_stack_params.json` lidar `mount_model_m` + `sensor_in_link_m`), not the scan row's `pose`. Descriptive, credits nothing: the stack's heading offset (ledger `vehicle_yaw` − truth yaw: mean, sd, largest). |
+| `v1/p9_v2_record.py`, `scripts/p9_manifest.py` | The V2 record revision r2: `docs/evidence/v3_sim_p9_v2_record_r2.json`, naming the previous record (`v3_sim_p9_v2_record.json`, `ff4992d6…`, NOT PASSED); `OFFLINE_RECORDS["V2"]` points at r2. Written once. |
+| tests | PX4's launch gets both parameters and no other launch does; the check refuses a wrong or missing value; `flight_state` on a P9 run layout; V2-3 and V2-5 on synthetic scans whose rows carry the link-relative pose while the vehicle moves and turns; the revision path and its refusal to overwrite. |
+
+* **A diagnostic re-evaluation, not a record.** With the fixed evaluator, the five recorded V2 flights would be
+  evaluated again under `diagnostics/p9/`. This checks the evaluator fixes on real data.
+  * V2-0 and V2-3 are expected to pass there.
+  * V2-5 is expected to fail, because those flights carried the heading offset.
+* **What does not change.** The 17-file package (`60761030…`) and therefore the V1 record r3 (`ee8d6f40…`); the build
+  receipt; the worlds and parameter files; every P2–P8 file.
+* The V2 candidate `e2d28887…` and its record `ff4992d6…` stay as written.
+* **Still open before the V2 flights (step 5):** F-V2-4, the RTF of V2-D5 (0.9407 < 0.95), needs its own decision.
+
+**Step 2 implemented (offline, 2026-12-05, "Authorize step 2").** Nothing was launched, built or frozen.
+* `scripts/p9_runner.py`: `P9_PX4_PARAMS`, `P9Flight.environment` and `P9Flight.launch` / `check_px4_params`, as
+  in the table above. The readback writes `console-param_show_EKF2_DECL_TYPE.txt` and `…_EKF2_MAG_DECL.txt` into the
+  run and `summary.p9.px4_params`. A test ties −2.564 to the heading study's gz-sim 8 value at the world.
+* `validation/p9_v2_evaluate.py`, contract `p9-v2-evaluation-v2`:
+  * `FLIGHT_RECORD = p9/flight-record.json`, which a test keeps equal to the sequencer's;
+  * `Truth.attitude` (slerp), `Truth.lidar` and `lidar_mount` (0.315 m above the model origin), used by V2-3 and
+    V2-5; `scan_poses` is gone, and V2-4 is unchanged;
+  * `descriptive.heading_vs_truth`.
+* `v1/p9_v2_record.py`: `REVISION r2`, `PREVIOUS` r1, with `evaluator_contract` in the record.
+* `scripts/p9_manifest.py`: `OFFLINE_RECORDS["V2"]` → `…_v2_record_r2.json`.
+* **Tests:** 185 pass in `validation/` and `diagnostics/p9/`, plus 3 for the re-evaluation tool. The node and specs
+  checks are unchanged (specs `83037c29…`, no difference).
+  * The synthetic V2 flight now writes Gazebo's link-relative scan row.
+  * The E-10 range test moves the truth vehicle instead of the row.
+  * New tests cover a vehicle moved and turned, slerp, V2-0's path, the descriptive heading, PX4's environment and
+    the readback.
+* **Unchanged:** the package hash is still `60761030…` (= the build receipt), so the V1 record r3 stands.
+
+**The diagnostic re-evaluation** (`diagnostics/p9/p9_v2_reevaluate.py` → `docs/evidence/v3_sim_p9_v2_reevaluation.json`,
+`802f97f4…`; 12:08:39Z–12:10:25Z; not a record, credits nothing). It ran revision 2 on the five recorded V2 flights;
+every run was unchanged, and their own evaluations and the r1 record stay as written.
+
+| | D1 | D2 | D3 | D4 | D5 | Met |
+|---|---|---|---|---|---|---|
+| V2-0 (revision 1: not met) | valid, goal_success | valid | valid | valid | valid | **yes** |
+| V2-3 lidar beams within 2 cm (revision 1: 12.7–29.4 %) | 99.41 % | 100 % | 99.57 % | 99.45 % | 99.53 / 100 % | **yes** |
+| V2-5 position p95 | 0.957 m | 0.939 | 0.908 | 0.922 | 0.959 | no (F-HD-1 in these flights) |
+| V2-5 missed confirmations | 1 | 0 | 0 | 0 | 2 | no |
+| V2-7 RTF | 0.975 | 0.970 | 0.977 | 0.978 | **0.941** | no (F-V2-4) |
+| heading vs truth, mean (descriptive) | −0.1001 rad | −0.0999 | −0.0992 | −0.0992 | −0.0993 | |
+
+* V2-1, V2-2, V2-4 and V2-6 are met, as in revision 1.
+* V2-5's errors are unchanged, because they never used the sensor pose. The rotation remains the only E-10 finding.
+* **Next (each separately authorized):** the new V2 candidate (findings §6 step 4), after a decision on F-V2-4 (D5
+  RTF). The optional ground-only check (findings §6 step 3) would come before it.

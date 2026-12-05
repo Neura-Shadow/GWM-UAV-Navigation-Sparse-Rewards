@@ -276,6 +276,65 @@ def test_the_controller_command_is_the_accepted_one_with_p9_control(tmp_path):
     assert r.p4_controller_command({})[0][-2:] == ["--p9-mode", "v2"]
 
 
+def px4_flight(tmp_path, shown):
+    """A P9 flight over a stand-in for the accepted chain: `shown[name]` is what `param show name` prints."""
+    launched = []
+
+    class Accepted:
+        def environment(self, extra=None):
+            return dict({"PATH": "/usr/bin"}, **(extra or {}))
+
+        def launch(self, name, command, env, stop_method="SIGINT", grace=None, cwd=None):
+            launched.append(name)
+            return name
+
+    class Runner(R.P9Flight, Accepted):
+        pass
+
+    r = object.__new__(Runner)
+    r.run, r.summary = tmp_path, {"p9": {}}
+    r.console = types.SimpleNamespace(command=lambda cmd: shown[cmd.split()[-1]])
+    return r, launched
+
+
+def shown_param(name, value):
+    return ("Symbols: x = used, + = saved, * = unsaved\r\n\x1b[0mx + %s [123,456] : %s\r\n\r\n 994/1920 parameters used.\r\n"
+            "pxh> " % (name, value))
+
+
+def test_px4_alone_gets_the_simulators_declination(tmp_path):
+    """F1 (F-HD-1): EKF2_DECL_TYPE 0 and EKF2_MAG_DECL the gz-sim 8 declination at the world with its sign reversed."""
+    sys.path.insert(0, str(REPO / "diagnostics/p9"))
+    import p9_heading_study as HS
+    assert R.P9_PX4_PARAMS == {"EKF2_DECL_TYPE": 0,
+                               "EKF2_MAG_DECL": -round(HS.gz_sim8_declination(47.397971, 8.546163), 3)}
+    r, _ = px4_flight(tmp_path, {})
+    px4 = r.environment({"PX4_SIM_MODEL": "gz_x500_depth", "PX4_PARAM_SDLOG_MODE": "1"})
+    assert px4["PX4_PARAM_EKF2_DECL_TYPE"] == "0" and px4["PX4_PARAM_EKF2_MAG_DECL"] == "-2.564"
+    assert px4["PX4_PARAM_SDLOG_MODE"] == "1" and px4["PATH"] == "/usr/bin"
+    for extra in (None, {}, {"FASTRTPS_DEFAULT_PROFILES_FILE": "p3_fastdds.xml"}, {"LD_LIBRARY_PATH": "/agent"}):
+        assert not [k for k in r.environment(extra) if k.startswith("PX4_PARAM_")]
+
+
+def test_the_declination_is_read_back_before_the_first_ros_process(tmp_path):
+    good = {"EKF2_DECL_TYPE": shown_param("EKF2_DECL_TYPE", "0"), "EKF2_MAG_DECL": shown_param("EKF2_MAG_DECL", "-2.5640")}
+    r, launched = px4_flight(tmp_path / "good", good)
+    (tmp_path / "good").mkdir()
+    assert r.launch("dds-agent", [], {}) == "dds-agent" and not r.summary["p9"]  # nothing read before PX4's boot
+    assert r.launch("clock-bridge", [], {}) == "clock-bridge" and launched == ["dds-agent", "clock-bridge"]
+    assert r.summary["p9"]["px4_params"] == {"expected": R.P9_PX4_PARAMS, "applied": True,
+                                             "effective": {"EKF2_DECL_TYPE": 0.0, "EKF2_MAG_DECL": -2.564}}
+    assert (tmp_path / "good/console-param_show_EKF2_MAG_DECL.txt").read_bytes() == good["EKF2_MAG_DECL"].encode()
+    for name, bad in (("default", dict(good, EKF2_DECL_TYPE=shown_param("EKF2_DECL_TYPE", "3"))),
+                      ("table", dict(good, EKF2_MAG_DECL=shown_param("EKF2_MAG_DECL", "3.4058"))),
+                      ("missing", dict(good, EKF2_MAG_DECL="pxh> "))):
+        (tmp_path / name).mkdir()
+        r, launched = px4_flight(tmp_path / name, bad)
+        with pytest.raises(R.base.Abort, match="declination"):
+            r.launch("clock-bridge", [], {})
+        assert launched == [] and r.summary["p9"]["px4_params"]["applied"] is False, name
+
+
 def test_stop_order_consumers_before_sources_and_truth_through_landing(tmp_path):
     r = object.__new__(R.P9Runner)
     order = []

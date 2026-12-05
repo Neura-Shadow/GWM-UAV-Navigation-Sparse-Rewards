@@ -214,25 +214,34 @@ def ray_hits(origin, angles, centre, radius):
     return np.where((disc > 0) & (t > 0), t, np.inf)
 
 
+LINK_RELATIVE_POSE = {"position": [0.0, 0.0, 0.055], "q_wxyz": [1, 0, 0, 0]}  # what Gazebo records per scan (F-V2-2)
+
+
 def synthetic_flight(root, truth_offset=0.0, drop_row=False, lidar_bias=0.0, depth_bias=0.0, track_offset=0.0,
-                     rtf=0.97, validity="valid", track_from=98.0, confirmed=90.0, blind_until=None):
-    """V2-D1 from 98 to 101 s: the vehicle hovers at (0, 0, 2) heading +x while o1 crosses 5 m ahead. The sensors and
-    the tracks are made from the trajectory formula; each argument spoils one criterion."""
+                     rtf=0.97, validity="valid", track_from=98.0, confirmed=90.0, blind_until=None,
+                     vehicle_xy=(0.0, 0.0), vehicle_yaw=0.0, heading_error=0.0, record_dir="p9"):
+    """V2-D1 from 98 to 101 s: the vehicle hovers at (0, 0, 2) heading +x (or at `vehicle_xy`, turned by
+    `vehicle_yaw`) while o1 crosses 5 m ahead. The sensors and the tracks are made from the trajectory formula, the
+    lidar from its mount on the vehicle; each scan row carries Gazebo's link-relative pose, as recorded. Each other
+    argument spoils one criterion; `heading_error` is PX4's yaw minus truth in the ledger."""
     run = root / "run"
     ob = V2E.scenario_by_id("V2-D1")["obstacles"][0]
     stamps = [98_000_000_000 + k * 50_000_000 for k in range(61)]
+    q = [math.cos(vehicle_yaw / 2), 0.0, 0.0, math.sin(vehicle_yaw / 2)]
+    c, s = math.cos(vehicle_yaw), math.sin(vehicle_yaw)
+    origin = np.array(vehicle_xy, dtype=float)
     rows = []
     for k, ns in enumerate(stamps):
         if drop_row and k == 30:
             continue
         p, _ = E.state(ob, [ns / 1e9])
-        rows.append({"stamp_ns": ns, "poses": {V2E.VEHICLE: {"position": [0.0, 0.0, 2.0], "q_wxyz": [1, 0, 0, 0]},
+        rows.append({"stamp_ns": ns, "poses": {V2E.VEHICLE: {"position": [*vehicle_xy, 2.0], "q_wxyz": q},
                                                "o1": {"position": [p[0, 0] + truth_offset, p[0, 1], 2.0], "q_wxyz": [1, 0, 0, 0]}}})
     write_jsonl(run / "p9/truth_poses.jsonl", rows)
     write_json(run / "summary.json", {"p9": {"item": "V2-D1"}, "frozen_manifest_sha256": "f" * 64})
     write_json(run / "p9-evaluation.json", {"rtf": {"rtf": rtf}, "safety": {"truth_interval_max_s": 0.05}})
     write_json(run / "p9/flight-assessment.json", {"validity": validity, "stop_reasons": [], "v2_script": {"ok": True}})
-    write_json(run / "p7/flight-record.json", {"outcome": "goal_success", "classes": OK_CLASSES})
+    write_json(run / record_dir / "flight-record.json", {"outcome": "goal_success", "classes": OK_CLASSES})
     write_json(run / "source/camera-info.json", {"k": [FX, 0, 320, 0, FX, 240, 0, 0, 1]})
     info = {"count": 1080, "angle_min": -2.347468, "angle_step": 2 * 2.347468 / 1079, "range_min": 0.1, "range_max": 30.0}
     write_json(run / "p9/lidar-info.json", info)
@@ -241,12 +250,12 @@ def synthetic_flight(root, truth_offset=0.0, drop_row=False, lidar_bias=0.0, dep
     for n, ns in enumerate(stamps[::2], 1):
         t = ns / 1e9
         centre = E.state(ob, [t])[0][0]
-        scans.append({"n": n, "stamp_ns": ns, "pose": {"position": [0.0, 0.0, 2.315], "q_wxyz": [1, 0, 0, 0]}})
-        frames[n] = (ray_hits((0.0, 0.0), angles, centre, ob["radius"]) + lidar_bias).astype("<f4").tobytes()
+        scans.append({"n": n, "stamp_ns": ns, "pose": LINK_RELATIVE_POSE})
+        frames[n] = (ray_hits(origin, angles + vehicle_yaw, centre, ob["radius"]) + lidar_bias).astype("<f4").tobytes()
         if n % 2:
-            cam = np.array([0.13233, 0.0])
+            cam = origin + np.array([0.13233 * c, 0.13233 * s])
             theta = np.arctan2(-(np.arange(640) - 320.0) / FX, 1.0)
-            z = ray_hits(cam, theta, centre, ob["radius"]) * np.cos(theta) + depth_bias
+            z = ray_hits(cam, theta + vehicle_yaw, centre, ob["radius"]) * np.cos(theta) + depth_bias
             images.append((t, np.tile(z.astype(np.float32), (480, 1))))
         _, vel = E.state(ob, [t])
         tracks = []
@@ -255,6 +264,7 @@ def synthetic_flight(root, truth_offset=0.0, drop_row=False, lidar_bias=0.0, dep
             tracks = [{"id": 7, "status": status, "sim_s": t, "position": [centre[0] + track_offset + 0.03, centre[1]],
                        "velocity": vel[0].tolist(), "radius": ob["radius"], "confirmed_sim_s": confirmed}]
         ledger.append({"kind": "decision", "sim_s": t, "tracks": tracks, "lidar_health": {"status": "fresh", "sim_s": t},
+                       "vehicle_yaw": (vehicle_yaw + heading_error + math.pi) % (2 * math.pi) - math.pi,
                        "decision": {"state": "HOLD", "kind": "v2_observe"}})
     write_jsonl(run / "p9/lidar-scans.jsonl", scans)
     write_jsonl(run / "p9/decision-ledger.jsonl", ledger)
@@ -303,13 +313,13 @@ def test_e10_counts_an_obstacle_only_inside_the_lidar_range(tmp_path):
     def e10(name, gap):
         run, _, _ = synthetic_flight(tmp_path / name, blind_until=99.6)
         ob = V2E.scenario_by_id("V2-D1")["obstacles"]
-        scans = [json.loads(line) for line in (run / "p9/lidar-scans.jsonl").read_text().splitlines()]
-        for s in scans:
-            t = s["stamp_ns"] / 1e9
+        rows = [json.loads(line) for line in (run / "p9/truth_poses.jsonl").read_text().splitlines()]
+        for r in rows:  # the vehicle (and so its lidar, 0.315 m above it) is moved; the scan rows stay link-relative
+            t = r["stamp_ns"] / 1e9
             if t < 99.5 - 1e-9:
                 c = E.state(ob[0], [t])[0][0]
-                s["pose"]["position"] = [c[0] - ob[0]["radius"] - gap, c[1], 2.315]
-        write_jsonl(run / "p9/lidar-scans.jsonl", scans)
+                r["poses"][V2E.VEHICLE]["position"] = [c[0] - ob[0]["radius"] - gap, c[1], 2.0]
+        write_jsonl(run / "p9/truth_poses.jsonl", rows)
         return V2E.tracking(run, ob, V2E.Truth(run, ob), V2E.decisions_of(run), V2E.contract_params())
     for gap in (0.05, 0.0, -0.1):  # within the blind zone, at the surface, inside
         out = e10("gap%s" % gap, gap)
@@ -318,6 +328,56 @@ def test_e10_counts_an_obstacle_only_inside_the_lidar_range(tmp_path):
     counted = e10("counted", 0.15)
     assert counted["intervals"][0]["start_sim_s"] == pytest.approx(98.0)
     assert counted["intervals"][0]["latency_s"] == pytest.approx(1.6) and not counted["met"]
+
+
+def test_the_lidar_pose_comes_from_truth_and_the_mount_not_the_link_relative_scan_row(tmp_path):
+    """F-V2-2: the vehicle hovers 1.0 m along x and 0.5 m along y from the origin, turned 0.3 rad. Every scan row still
+    records the link-relative (0, 0, 0.055), yaw 0, as Gazebo does; V2-3, V2-4 and V2-5 are met from the truth pose."""
+    out = met(tmp_path / "moved", vehicle_xy=(1.0, 0.5), vehicle_yaw=0.3)
+    assert out["met"] == {**{k: True for k in out["met"]}, "V2-6": False}
+    assert out["V2-3"]["per_obstacle"]["o1"]["beams"] > 300 and out["V2-3"]["per_obstacle"]["o1"]["fraction"] == 1.0
+    np.testing.assert_allclose(V2E.lidar_mount(), [0.0, 0.0, 0.315])
+    ob = V2E.scenario_by_id("V2-D1")["obstacles"]
+    run = tmp_path / "moved/run"
+    p, rot = V2E.Truth(run, ob).lidar(99.0, V2E.lidar_mount())
+    np.testing.assert_allclose(p, [1.0, 0.5, 2.315], atol=1e-12)
+    assert math.atan2(rot[1, 0], rot[0, 0]) == pytest.approx(0.3)
+    # the pose the scan row implies (the vehicle at the origin, yaw 0) does not explain these ranges: V2-3 depends on truth
+    rows = [json.loads(line) for line in (run / "p9/truth_poses.jsonl").read_text().splitlines()]
+    for r in rows:
+        r["poses"][V2E.VEHICLE].update(position=[0.0, 0.0, 2.0], q_wxyz=[1, 0, 0, 0])
+    write_jsonl(run / "p9/truth_poses.jsonl", rows)
+    _, frames, _ = synthetic_flight(tmp_path / "frames", vehicle_xy=(1.0, 0.5), vehicle_yaw=0.3)
+    assert not V2E.lidar(run, ob, V2E.Truth(run, ob), V2E.read_json(V2E.C6_PLAN)["criteria"], frames)["met"]
+
+
+def test_the_attitude_is_interpolated_between_truth_samples(tmp_path):
+    run, _, _ = synthetic_flight(tmp_path)
+    rows = [json.loads(line) for line in (run / "p9/truth_poses.jsonl").read_text().splitlines()]
+    for k, r in enumerate(rows):  # turning at 1 rad/s
+        yaw = k * 0.05
+        r["poses"][V2E.VEHICLE]["q_wxyz"] = [math.cos(yaw / 2), 0.0, 0.0, math.sin(yaw / 2)]
+    write_jsonl(run / "p9/truth_poses.jsonl", rows)
+    truth = V2E.Truth(run, V2E.scenario_by_id("V2-D1")["obstacles"])
+    for t, yaw in ((98.0, 0.0), (98.025, 0.025), (98.04, 0.04), (99.51, 1.51)):
+        assert truth.yaw(t) == pytest.approx(yaw, abs=1e-9)
+
+
+def test_v2_0_reads_the_p9_flight_record(tmp_path):
+    assert V2E.FLIGHT_RECORD == B.RECORD == "p9/flight-record.json"
+    run, _, _ = synthetic_flight(tmp_path / "p9")
+    assert V2E.flight_state(run)["met"] and V2E.flight_state(run)["outcome"] == "goal_success"
+    run, _, _ = synthetic_flight(tmp_path / "p7", record_dir="p7")  # revision 1's path (F-V2-1)
+    assert not V2E.flight_state(run)["met"]
+
+
+def test_the_heading_against_truth_is_descriptive(tmp_path):
+    out = met(tmp_path / "offset", heading_error=-0.104)
+    assert out["descriptive"]["heading_vs_truth"]["mean_rad"] == pytest.approx(-0.104, abs=1e-5)
+    assert out["descriptive"]["heading_vs_truth"]["decisions"] == 31
+    assert out["met"] == met(tmp_path / "none")["met"]  # it credits nothing
+    wrapped = met(tmp_path / "wrap", vehicle_yaw=3.1, heading_error=0.1)["descriptive"]["heading_vs_truth"]
+    assert wrapped["mean_rad"] == pytest.approx(0.1, abs=1e-5)
 
 
 def test_the_evaluation_is_written_once_and_a_failure_is_recorded(tmp_path):
@@ -458,6 +518,9 @@ def test_the_v2_record_binds_the_flights_and_passes_only_on_all_five(tmp_path, m
     changed = compile_(fr=dict(frozen, build={"package_hash": "q" * 64}))["summary"]
     assert not changed["passed"] and changed["problems"] == ["package_changed_since_the_freeze"]
     assert compile_(dict(result, manifest_sha256="t" * 64))["summary"]["problems"] == ["result_not_of_this_candidate"]
+    assert rec["revision"] == "r2" and rec["previous"]["path"] == "docs/evidence/v3_sim_p9_v2_record.json"
+    assert rec["evaluator_contract"] == V2E.CONTRACT == "p9-v2-evaluation-v2"
+    assert V2R.RECORD == M.OFFLINE_RECORDS["V2"] == "docs/evidence/v3_sim_p9_v2_record_r2.json" != V2R.PREVIOUS
     monkeypatch.setattr(V2R, "REPO", tmp_path)
     write_json(tmp_path / V2R.RECORD, {})
     with pytest.raises(SystemExit, match="compiled once"):

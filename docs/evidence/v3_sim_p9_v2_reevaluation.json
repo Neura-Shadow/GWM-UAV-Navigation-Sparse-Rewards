@@ -1,0 +1,397 @@
+{
+ "candidate_manifest_sha256": "e2d28887785038492507b9337dde75aa9d281bd8e2b46ee44b0f29c3549ee56b",
+ "contract": "p9-v2-reevaluation-v1",
+ "credit": false,
+ "evaluator": {
+  "contract": "p9-v2-evaluation-v2",
+  "sha256": "809f5b81c09d2a8a6797d46048df4cc6dfedab5159440c436df9f6f8edc06213"
+ },
+ "finished_utc": "2026-12-05T12:10:25Z",
+ "flights": {
+  "V2-D1": {
+   "revision_1": {
+    "contract": "p9-v2-evaluation-v1",
+    "file": "p9/v2-evaluation.json",
+    "met": {
+     "V2-0": false,
+     "V2-1": true,
+     "V2-2": true,
+     "V2-3": false,
+     "V2-4": true,
+     "V2-5": false,
+     "V2-6": true,
+     "V2-7": true
+    },
+    "sha256": "79200217dab0e865c6fa0106006f17869145f52f61d3e47bfc8a9a820e10ba52"
+   },
+   "revision_2": {
+    "V2-0": {
+     "integrity_events": [],
+     "outcome": "goal_success",
+     "safety_events": [],
+     "stop_reasons": [],
+     "validity": "valid"
+    },
+    "V2-3": {
+     "per_obstacle": {
+      "o1": {
+       "beams": 59894,
+       "fraction": 0.9941229505459646
+      }
+     },
+     "scans": 5607,
+     "scans_without_ranges": 0
+    },
+    "V2-5": {
+     "all": {
+      "position_p95_m": 0.9572,
+      "radius_p95_m": 0.0038,
+      "velocity_p95_m_s": 0.0473
+     },
+     "confirmation_max_s": null,
+     "confirmations": 0,
+     "missed_intervals": 1,
+     "samples": 413
+    },
+    "V2-7": {
+     "met": true,
+     "rtf": 0.9750677355457262
+    },
+    "heading_vs_truth": {
+     "decisions": 2549,
+     "largest_abs_rad": 0.1034,
+     "mean_rad": -0.10012,
+     "sd_rad": 0.00216
+    },
+    "met": {
+     "V2-0": true,
+     "V2-1": true,
+     "V2-2": true,
+     "V2-3": true,
+     "V2-4": true,
+     "V2-5": false,
+     "V2-6": true,
+     "V2-7": true
+    },
+    "passed": false
+   },
+   "run": "20261205T095121Z-p9v2-V2-D1-3f333347",
+   "unchanged": true,
+   "validity": "valid"
+  },
+  "V2-D2": {
+   "revision_1": {
+    "contract": "p9-v2-evaluation-v1",
+    "file": "p9/v2-evaluation.json",
+    "met": {
+     "V2-0": false,
+     "V2-1": true,
+     "V2-2": true,
+     "V2-3": false,
+     "V2-4": true,
+     "V2-5": false,
+     "V2-6": true,
+     "V2-7": true
+    },
+    "sha256": "bdc5fd44755294c7f75a7ca13dc64a2413ccf12f5419790cc9084e598c1ca5c6"
+   },
+   "revision_2": {
+    "V2-0": {
+     "integrity_events": [],
+     "outcome": "goal_success",
+     "safety_events": [],
+     "stop_reasons": [],
+     "validity": "valid"
+    },
+    "V2-3": {
+     "per_obstacle": {
+      "o1": {
+       "beams": 31634,
+       "fraction": 1.0
+      }
+     },
+     "scans": 5606,
+     "scans_without_ranges": 0
+    },
+    "V2-5": {
+     "all": {
+      "position_p95_m": 0.9393,
+      "radius_p95_m": 0.0073,
+      "velocity_p95_m_s": 0.0363
+     },
+     "confirmation_max_s": 0.0,
+     "confirmations": 1,
+     "missed_intervals": 0,
+     "samples": 588
+    },
+    "V2-7": {
+     "met": true,
+     "rtf": 0.9703913098708006
+    },
+    "heading_vs_truth": {
+     "decisions": 2561,
+     "largest_abs_rad": 0.10364,
+     "mean_rad": -0.09989,
+     "sd_rad": 0.00275
+    },
+    "met": {
+     "V2-0": true,
+     "V2-1": true,
+     "V2-2": true,
+     "V2-3": true,
+     "V2-4": true,
+     "V2-5": false,
+     "V2-6": true,
+     "V2-7": true
+    },
+    "passed": false
+   },
+   "run": "20261205T095606Z-p9v2-V2-D2-7ed4d0ab",
+   "unchanged": true,
+   "validity": "valid"
+  },
+  "V2-D3": {
+   "revision_1": {
+    "contract": "p9-v2-evaluation-v1",
+    "file": "p9/v2-evaluation.json",
+    "met": {
+     "V2-0": false,
+     "V2-1": true,
+     "V2-2": true,
+     "V2-3": false,
+     "V2-4": true,
+     "V2-5": false,
+     "V2-6": true,
+     "V2-7": true
+    },
+    "sha256": "dfb61e446c0ef9738dc5945b9e38b356f9c256ae8235c144e965d0ec031e5962"
+   },
+   "revision_2": {
+    "V2-0": {
+     "integrity_events": [],
+     "outcome": "goal_success",
+     "safety_events": [],
+     "stop_reasons": [],
+     "validity": "valid"
+    },
+    "V2-3": {
+     "per_obstacle": {
+      "o1": {
+       "beams": 86302,
+       "fraction": 0.9957359041505411
+      }
+     },
+     "scans": 5597,
+     "scans_without_ranges": 0
+    },
+    "V2-5": {
+     "all": {
+      "position_p95_m": 0.9082,
+      "radius_p95_m": 0.0039,
+      "velocity_p95_m_s": 0.0364
+     },
+     "confirmation_max_s": 0.0,
+     "confirmations": 1,
+     "missed_intervals": 0,
+     "samples": 676
+    },
+    "V2-7": {
+     "met": true,
+     "rtf": 0.9770740989031151
+    },
+    "heading_vs_truth": {
+     "decisions": 2542,
+     "largest_abs_rad": 0.10315,
+     "mean_rad": -0.09916,
+     "sd_rad": 0.00182
+    },
+    "met": {
+     "V2-0": true,
+     "V2-1": true,
+     "V2-2": true,
+     "V2-3": true,
+     "V2-4": true,
+     "V2-5": false,
+     "V2-6": true,
+     "V2-7": true
+    },
+    "passed": false
+   },
+   "run": "20261205T100051Z-p9v2-V2-D3-230a22d9",
+   "unchanged": true,
+   "validity": "valid"
+  },
+  "V2-D4": {
+   "revision_1": {
+    "contract": "p9-v2-evaluation-v1",
+    "file": "p9/v2-evaluation.json",
+    "met": {
+     "V2-0": false,
+     "V2-1": true,
+     "V2-2": true,
+     "V2-3": false,
+     "V2-4": true,
+     "V2-5": false,
+     "V2-6": true,
+     "V2-7": true
+    },
+    "sha256": "80fcddadab423d341e4d77a5037b8a8ca3eb8dfc6050db536f50e10fec08d77d"
+   },
+   "revision_2": {
+    "V2-0": {
+     "integrity_events": [],
+     "outcome": "goal_success",
+     "safety_events": [],
+     "stop_reasons": [],
+     "validity": "valid"
+    },
+    "V2-3": {
+     "per_obstacle": {
+      "o1": {
+       "beams": 55927,
+       "fraction": 0.9944570600961968
+      }
+     },
+     "scans": 5610,
+     "scans_without_ranges": 0
+    },
+    "V2-5": {
+     "all": {
+      "position_p95_m": 0.922,
+      "radius_p95_m": 0.0034,
+      "velocity_p95_m_s": 0.0561
+     },
+     "confirmation_max_s": 0.0,
+     "confirmations": 1,
+     "missed_intervals": 0,
+     "samples": 307
+    },
+    "V2-7": {
+     "met": true,
+     "rtf": 0.9784051462691269
+    },
+    "heading_vs_truth": {
+     "decisions": 2550,
+     "largest_abs_rad": 0.10357,
+     "mean_rad": -0.09924,
+     "sd_rad": 0.00274
+    },
+    "met": {
+     "V2-0": true,
+     "V2-1": true,
+     "V2-2": true,
+     "V2-3": true,
+     "V2-4": true,
+     "V2-5": false,
+     "V2-6": true,
+     "V2-7": true
+    },
+    "passed": false
+   },
+   "run": "20261205T100536Z-p9v2-V2-D4-59a5a37c",
+   "unchanged": true,
+   "validity": "valid"
+  },
+  "V2-D5": {
+   "revision_1": {
+    "contract": "p9-v2-evaluation-v1",
+    "file": "p9/v2-evaluation.json",
+    "met": {
+     "V2-0": false,
+     "V2-1": true,
+     "V2-2": true,
+     "V2-3": false,
+     "V2-4": true,
+     "V2-5": false,
+     "V2-6": true,
+     "V2-7": false
+    },
+    "sha256": "3bce966005309a345f15dc9f8b6507a5bbe0e33ec408888fb091e6955d049cc5"
+   },
+   "revision_2": {
+    "V2-0": {
+     "integrity_events": [],
+     "outcome": "goal_success",
+     "safety_events": [],
+     "stop_reasons": [],
+     "validity": "valid"
+    },
+    "V2-3": {
+     "per_obstacle": {
+      "o1": {
+       "beams": 52032,
+       "fraction": 0.9953490159901599
+      },
+      "o2": {
+       "beams": 29096,
+       "fraction": 1.0
+      }
+     },
+     "scans": 5633,
+     "scans_without_ranges": 0
+    },
+    "V2-5": {
+     "all": {
+      "position_p95_m": 0.9592,
+      "radius_p95_m": 0.005,
+      "velocity_p95_m_s": 0.0427
+     },
+     "confirmation_max_s": 0.0,
+     "confirmations": 1,
+     "missed_intervals": 2,
+     "samples": 989
+    },
+    "V2-7": {
+     "met": false,
+     "rtf": 0.9406937147346058
+    },
+    "heading_vs_truth": {
+     "decisions": 2700,
+     "largest_abs_rad": 0.10202,
+     "mean_rad": -0.0993,
+     "sd_rad": 0.00179
+    },
+    "met": {
+     "V2-0": true,
+     "V2-1": true,
+     "V2-2": true,
+     "V2-3": true,
+     "V2-4": true,
+     "V2-5": false,
+     "V2-6": true,
+     "V2-7": false
+    },
+    "passed": false
+   },
+   "run": "20261205T101022Z-p9v2-V2-D5-b9c1480b",
+   "unchanged": true,
+   "validity": "valid"
+  }
+ },
+ "purpose": "check the V2 evaluator's revision 2 (F-V2-1, F-V2-2) on the five recorded V2 flights; not a V2 record (V2 design \u00a710)",
+ "record": false,
+ "started_utc": "2026-12-05T12:08:40Z",
+ "summary": {
+  "all_runs_unchanged": true,
+  "criteria_met_revision_2": {
+   "V2-0": true,
+   "V2-1": true,
+   "V2-2": true,
+   "V2-3": true,
+   "V2-4": true,
+   "V2-5": false,
+   "V2-6": true,
+   "V2-7": false
+  },
+  "expected": "V2-0 and V2-3 met; V2-5 not met (F-HD-1 in these flights)"
+ },
+ "tool_sha256": "72d4dd6ad608c162735ed0faea9929844540828ea43a78075b122fce85b588db",
+ "v2_record_r1": {
+  "path": "docs/evidence/v3_sim_p9_v2_record.json",
+  "sha256": "ff4992d61486f2f721db88cf5fe64615904dfbc32c4b510db520d6a56b9c100d"
+ },
+ "v2_result": {
+  "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-e2d28887785038492507b9337dde75aa9d281bd8e2b46ee44b0f29c3549ee56b.result.json",
+  "sha256": "615574abb799dc6683ec317412544a2b38b381c0e744964769ae01ff11400419"
+ }
+}

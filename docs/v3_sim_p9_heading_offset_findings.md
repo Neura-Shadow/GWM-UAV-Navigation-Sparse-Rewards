@@ -1,6 +1,8 @@
 # P9 heading offset (F-HD-1): PX4's heading is about 5.97° off Gazebo truth in every retained flight
 
-**Status: INVESTIGATED, cause identified; the operator decides (2026-12-05).** Investigated at the operator's request
+**Status: INVESTIGATED, cause identified; F1 CHOSEN by the operator (2026-12-05, "Choose F1"; the change is
+specified in the [V2 design](v3_sim_p9_v2_plan.md) §10).** The choice authorizes nothing further: each step of §6
+after step 1 needs its own authorization. Investigated at the operator's request
 ("Investigate the offset") after the V2 record did not pass on E-10 (F-V2-3, [V2 design](v3_sim_p9_v2_plan.md) §9).
 * The investigation was read-only: it changed no run, frozen file, candidate, accepted record or threshold, and it
   launched no SITL.
@@ -128,6 +130,8 @@ link-relative lidar pose) are independent of F-HD-1. Their fixes would go into t
    note in the V2 design records the change.
 2. **Offline code and tests.** The `P9Runner` environment, a test that PX4 gets both parameters, and the two evaluator
    fixes with tests. No SITL is launched.
+   **Done on 2026-12-05 ("Authorize step 2"; V2 design §10).** Re-evaluated with the fixes (diagnostic only), the five
+   recorded flights meet V2-0 and V2-3. They do not meet V2-5, because they carried this offset.
 3. **Optionally, a ground-only check.** One SITL launch with no takeoff. The study tool would confirm both parameters
    in the log and a ground offset near 0°.
 4. **A new V2 candidate** on the unchanged package, under a new development-only Policy A approval.
