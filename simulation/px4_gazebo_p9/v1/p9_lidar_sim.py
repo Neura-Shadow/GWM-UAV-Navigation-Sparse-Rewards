@@ -17,6 +17,21 @@ LIDAR = {"samples": 1080, "half": 2.347468, "range_min": 0.1, "range_max": 30.0,
 DEPTH = {"columns": 64, "half": 0.637, "range_min": 0.2, "range_max": 19.1}
 
 
+class PoseError:
+    """The vehicle estimate minus truth at a simulation time, as measured on the accepted P8 flights
+    (`p9_pose_drift.py`): |e| p50 0.031 m, and still objects seem to move at p50 0.014 m/s. Smooth and seeded."""
+
+    def __init__(self, seed=None):
+        self.waves = []
+        if seed is not None:
+            rng = np.random.default_rng(seed)
+            for f in (0.04, 0.07, 0.11):
+                self.waves.append((2 * math.pi * f, 0.0215 * rng.uniform(0.7, 1.3, 2), rng.uniform(0, 2 * math.pi, 2)))
+
+    def __call__(self, sim):
+        return sum((a * np.sin(w * sim + p) for w, a, p in self.waves), np.zeros(2))
+
+
 def ray_rect(ox, oy, dx, dy, box):
     (cx, cy), (sx, sy) = box["center"], box["size"]
     t0, t1 = -np.inf * np.ones_like(dx), np.inf * np.ones_like(dx)

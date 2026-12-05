@@ -131,6 +131,36 @@ This study has exact vehicle poses and no PX4, so it does not replace V2 or V4.
   applies only with A2's growth limits. Before A2, no hold near a stopped obstacle was ever clear.
 * **F-M2-8, fixed:** a track hidden behind a box or another obstacle for more than 1 s was deleted. It is now kept, as
   S3 requires.
-* **F-M2-7, open:** the tracker confirms a new moving obstacle within 1.16 s (p95), against 1.0 s in E-10. Slow starts
-  take up to 4.0 s.
+* **F-M2-7, fixed in §8:** the tracker confirmed a new moving obstacle within 1.16 s (p95), against 1.0 s in E-10. Slow
+  starts took up to 4.0 s.
 * 76 P9 tests pass, and `p9_specs.py check` reports no difference.
+
+## 8. Checkpoint 3: localisation drift in the study (2026-12-05)
+
+The study of §7 assumed exact vehicle positions. It now uses the error measured on the 60 accepted P8 flights
+(`v1/p9_pose_drift.py`): median 0.03 m, maximum 0.10 m, which makes still objects seem to move at up to 0.055 m/s. That
+exposed faults in the stack. All of these are fixed, with new tests for F-M2-7, F-M2-12, F-M2-13 and F-M2-14:
+
+| # | Fault | Effect | Fix |
+|---|---|---|---|
+| F-M2-7 | an obstacle at rest for 3 s was dropped as background | confirmed up to 4 s late | a still cylinder keeps its track; motion is judged from measured displacement |
+| F-M2-9 | square pillars fitted a loose cylinder test | 17 of 48 static runs had a false moving track | radius within 0.04 m, residual 0.015 m: 0 of 48 |
+| F-M2-10 | S2 extrapolated the drift's false speed over 18 s | safe holds looked unsafe | the velocity comes from up to 8 s of steady motion, and is zero at rest |
+| F-M2-11 | a vehicle that stopped exactly 1.0 m from a box drifted inside, and S1 then refused every way out | timeouts | routes with 0.1 m more room come first; successes of 24 static layouts went from 12, 17 and 13 to 17, 18 and 16 (no drift, two drift seeds) |
+| F-M2-12 | a hidden obstacle's track jumped onto a wall | a 60 s wait | a lost track is taken up only by a cylinder of its own radius |
+| F-M2-13 | an obstacle that left view during the start scan was not found again | up to 16.7 s unconfirmed | its returns and place are kept while it is out of view |
+| F-M2-14 | the circle fit could end on the sensor's side | a 0.36 m position error | it starts again from behind the arc |
+
+**E-10 on a fresh held-out set** (limits in brackets): confirmed within 0.4 s (1.0 s); p95 errors of 0.07 m in position
+(0.15 m), 0.03 m/s in velocity (0.10 m/s) and 0.0004 m in radius (0.10 m).
+
+**V4 under drift:** 32 of 32 goals and no clearance below 0.20 m. **D5-3 and D5-4 still raise `no_safe_action`:**
+[amendment A3](v3_sim_p9_amendment_a3_draft.md) is drafted for that. With it, 3 drift runs of all 32 scenarios have no
+event.
+
+**Known limit:** 6 of 24 other P8 layouts end in `hover_timeout`. They were built to trap the P4 planner, and the P8
+recovery is not part of the P9 stack. No V4 scenario is among them.
+
+**Still to write in M2:** `mission9`, the perception and control nodes, the runner, sequencer and manifest; the H10
+re-check; the static replay on P8 depth (V1 item 3) and the D7 replay; the C6 prototype harness (its Gazebo run needs its
+own authorization); the M2 report.

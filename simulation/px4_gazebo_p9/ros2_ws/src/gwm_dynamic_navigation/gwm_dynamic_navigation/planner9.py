@@ -8,6 +8,8 @@
   The fused grid is observed by the 270° lidar, so P4's forward-only cone is widened to the lidar coverage, less a
   margin; the rear blind sector stays excluded (S3).
 * Every candidate's plan (the segment at the transit speed, then a hold at its end) must pass S2 over T_h.
+* Among the clear progress candidates, those with `preferred_extra_clearance_m` beyond `r_infl` come first. A vehicle
+  that stops exactly at `r_infl` is drifted inside it, and S1 then refuses every way out.
 * A progress candidate must also survive an obstacle that stops now (`safety.stop_clear`).
 """
 import math
@@ -37,7 +39,8 @@ def best_progress(rows, ctx, predictions, params, p4_planner, resolution):
             clear.append(r)
     if not clear:
         return None, records
-    best = P4.select(clear, p4_planner, resolution)
+    room = p4_planner["r_infl_m"] + params["impl"]["planner"]["preferred_extra_clearance_m"] - 1e-9
+    best = P4.select([r for r in clear if r["clearance"] >= room] or clear, p4_planner, resolution)
     return best, records
 
 

@@ -5,11 +5,12 @@
   "overrides_of_initial_implementation": {},
   "fusion": {"free_cap_m": 6.0, "lidar_unknown_below_range_min": true},
   "tracker": {"static_persistence_s": 3.0, "radius_bounds_m": [0.10, 0.60], "radius_default_m": 0.30, "fit_min_points": 5,
-              "fit_max_rms_m": 0.03, "velocity_change_window_s": 2.0, "velocity_change_threshold_m_s": 0.10,
+              "fit_max_rms_m": 0.015, "velocity_change_window_s": 2.0, "velocity_change_threshold_m_s": 0.10,
               "at_rest_speed_m_s": 0.05, "confirm_window_s": 0.5, "tentative_drop_s": 0.3,
-              "static_demote_displacement_m": 0.15, "velocity_change_smoothing_s": 0.5,
-              "moved_speed_window_s": 1.0, "moved_speed_min_m_s": 0.06, "structure_hold_s": 5.0,
-              "obstacle_radii_m": [0.20, 0.40], "radius_tolerance_m": 0.08, "moved_min_fits": 10, "moved_fit_ratio_min": 0.7},
+              "velocity_change_smoothing_s": 0.5,
+              "moved_speed_window_s": 0.8, "moved_speed_span_min_s": 0.6, "moved_speed_min_m_s": 0.06, "structure_hold_s": 5.0,
+              "obstacle_radii_m": [0.20, 0.40], "radius_tolerance_m": 0.04, "moved_min_fits": 6, "moved_fit_ratio_min": 0.7, "live_margin_m": 0.15,
+              "steady_window_s": 8.0, "steady_span_min_s": 2.0},
   "planner": {"translation_authority_half_angle_deg": 120.0, "evasive_heading_step_deg": 15.0,
-              "evasive_lengths_m": [0.5, 1.0, 1.5, 2.0], "plan_step_s": 0.1, "stop_commit_s": 4.0}
+              "evasive_lengths_m": [0.5, 1.0, 1.5, 2.0], "plan_step_s": 0.1, "stop_commit_s": 4.0, "last_resort_gain_m": 0.1, "preferred_extra_clearance_m": 0.1}
 }

@@ -1,0 +1,202 @@
+{
+ "contract": "p9-m2-drift-study-v1",
+ "margin_criterion": "with every obstacle radius 0.30 m larger, the oracle still reaches the goal",
+ "note": "kinematic closed loop with the localisation error measured on the P8 flights; descriptive; no simulator ran",
+ "runs": {
+  "held_out_seed_7761/drift_41": {
+   "ordinary": {
+    "below_0_20_m": [],
+    "flights": 27,
+    "goal_success": 27,
+    "min_dynamic_clearance_m": 0.745,
+    "min_static_clearance_m": 0.654,
+    "n5_wait_max_s": 7.7,
+    "n5_wait_median_s": 0.0,
+    "no_safe_action": {
+     "H4-D2-1": 2,
+     "H4-D5-double-3": 29
+    },
+    "not_reached": {},
+    "path_efficiency_median": 1.016,
+    "time_efficiency_median": 0.88,
+    "time_efficiency_min": 0.582
+   },
+   "outside_the_envelope": {
+    "below_0_20_m": [
+     "H4-D3-turn-1",
+     "H4-D3-turn-4"
+    ],
+    "flights": 4,
+    "goal_success": 2,
+    "min_dynamic_clearance_m": 0.095,
+    "min_static_clearance_m": null,
+    "n5_wait_max_s": 0.0,
+    "n5_wait_median_s": 0.0,
+    "no_safe_action": {
+     "H4-D3-turn-1": 32,
+     "H4-D3-turn-4": 77
+    },
+    "not_reached": {
+     "H4-D3-turn-1": "clearance_below_body_margin",
+     "H4-D3-turn-4": "clearance_below_body_margin"
+    },
+    "path_efficiency_median": 1.04,
+    "time_efficiency_median": 0.702,
+    "time_efficiency_min": 0.67
+   },
+   "scenarios_sha256": "005c7efca2f2cabe7ec452b9692985e37cd08ade812dc2b197a8cfcf2c2f9613"
+  },
+  "static_p8_layouts/drift_11": {
+   "ordinary": {
+    "below_0_20_m": [],
+    "flights": 24,
+    "goal_success": 18,
+    "min_dynamic_clearance_m": null,
+    "min_static_clearance_m": 0.475,
+    "n5_wait_max_s": 0.0,
+    "n5_wait_median_s": 0.0,
+    "no_safe_action": {},
+    "not_reached": {
+     "P8V3-1": "hover_timeout",
+     "P8V3-3": "hover_timeout",
+     "P8V3-6": "hover_timeout",
+     "P8V3-7": "hover_timeout",
+     "P8V4-16": "hover_timeout",
+     "P8V4-19": "hover_timeout"
+    },
+    "path_efficiency_median": 1.019,
+    "time_efficiency_median": 0.992,
+    "time_efficiency_min": 0.541
+   },
+   "scenarios_sha256": "04d0c4f91998852dfea71174fa1f7cccaad402d163a4d5073bd6a2d48d7e8746"
+  },
+  "v4_approved_d5_only/drift_11": {
+   "ordinary": {
+    "below_0_20_m": [],
+    "flights": 2,
+    "goal_success": 2,
+    "min_dynamic_clearance_m": 0.811,
+    "min_static_clearance_m": null,
+    "n5_wait_max_s": 3.85,
+    "n5_wait_median_s": 3.85,
+    "no_safe_action": {
+     "D5-3": 56,
+     "D5-4": 47
+    },
+    "not_reached": {},
+    "path_efficiency_median": 1.083,
+    "time_efficiency_median": 0.752,
+    "time_efficiency_min": 0.748
+   },
+   "scenarios_sha256": "92e698a76474fe7896540be8b5944c68eba6f81295ef28f42a9a330ebb6ec457"
+  },
+  "v4_approved_d5_only/drift_12": {
+   "ordinary": {
+    "below_0_20_m": [],
+    "flights": 2,
+    "goal_success": 2,
+    "min_dynamic_clearance_m": 0.764,
+    "min_static_clearance_m": null,
+    "n5_wait_max_s": 2.5,
+    "n5_wait_median_s": 2.5,
+    "no_safe_action": {
+     "D5-3": 34,
+     "D5-4": 35
+    },
+    "not_reached": {},
+    "path_efficiency_median": 1.02,
+    "time_efficiency_median": 0.765,
+    "time_efficiency_min": 0.76
+   },
+   "scenarios_sha256": "92e698a76474fe7896540be8b5944c68eba6f81295ef28f42a9a330ebb6ec457"
+  },
+  "v4_approved_d5_only/drift_13": {
+   "ordinary": {
+    "below_0_20_m": [],
+    "flights": 2,
+    "goal_success": 2,
+    "min_dynamic_clearance_m": 0.815,
+    "min_static_clearance_m": null,
+    "n5_wait_max_s": 4.0,
+    "n5_wait_median_s": 4.0,
+    "no_safe_action": {
+     "D5-3": 48,
+     "D5-4": 36
+    },
+    "not_reached": {},
+    "path_efficiency_median": 1.075,
+    "time_efficiency_median": 0.746,
+    "time_efficiency_min": 0.74
+   },
+   "scenarios_sha256": "92e698a76474fe7896540be8b5944c68eba6f81295ef28f42a9a330ebb6ec457"
+  },
+  "v4_with_proposed_d5/drift_11": {
+   "ordinary": {
+    "below_0_20_m": [],
+    "flights": 32,
+    "goal_success": 32,
+    "min_dynamic_clearance_m": 1.044,
+    "min_static_clearance_m": 0.621,
+    "n5_wait_max_s": 6.9,
+    "n5_wait_median_s": 0.0,
+    "no_safe_action": {},
+    "not_reached": {},
+    "path_efficiency_median": 1.016,
+    "time_efficiency_median": 0.907,
+    "time_efficiency_min": 0.665
+   },
+   "scenarios_sha256": "e97d0fad80233a3f1c41eb572aacdccb0e8413745bfd7339ca55f8e658316668"
+  },
+  "v4_with_proposed_d5/drift_12": {
+   "ordinary": {
+    "below_0_20_m": [],
+    "flights": 32,
+    "goal_success": 32,
+    "min_dynamic_clearance_m": 0.992,
+    "min_static_clearance_m": 0.612,
+    "n5_wait_max_s": 8.0,
+    "n5_wait_median_s": 0.0,
+    "no_safe_action": {},
+    "not_reached": {},
+    "path_efficiency_median": 1.003,
+    "time_efficiency_median": 0.905,
+    "time_efficiency_min": 0.664
+   },
+   "scenarios_sha256": "e97d0fad80233a3f1c41eb572aacdccb0e8413745bfd7339ca55f8e658316668"
+  },
+  "v4_with_proposed_d5/drift_13": {
+   "ordinary": {
+    "below_0_20_m": [],
+    "flights": 32,
+    "goal_success": 32,
+    "min_dynamic_clearance_m": 0.925,
+    "min_static_clearance_m": 0.575,
+    "n5_wait_max_s": 7.15,
+    "n5_wait_median_s": 0.0,
+    "no_safe_action": {},
+    "not_reached": {},
+    "path_efficiency_median": 1.013,
+    "time_efficiency_median": 0.905,
+    "time_efficiency_min": 0.665
+   },
+   "scenarios_sha256": "e97d0fad80233a3f1c41eb572aacdccb0e8413745bfd7339ca55f8e658316668"
+  }
+ },
+ "source_sha256": {
+  "configs/p9_impl_params.json": "a1a0aecf89bfd0309df412946fb5de36eee6aa29d1da52718a79c45436804eeb",
+  "configs/p9_stack_params.json": "9ce88ae73b488884ebcd1db13424e8185791117caacd40e58a80d5c071681150",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/fusion.py": "4f43d15440ad68ac2b828ca8d7da0fde90b626cb4dcb4d58a0e4f08b8786c043",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/params.py": "913765ca105d31447b07242adab5af76f73f35488e45af40f6aef4195644e973",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/planner9.py": "93dfeac082a00e10d94e007ce6f01879e3e2dcfb86d7db1ba85cfcb6181e8b50",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/safety.py": "746d659e2a9dcdf1da45d2b450d8810adcdb1ce324d3673a5ee8cc8ed96f943d",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/supervisor9.py": "f747516e54b9c2404bd731310e15038a079c613ed9da92934a24be6832ccaeb0",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/tracker.py": "fae8ca3d9e64b55239e2288bb37d11804812510c015f0505aa4dd2bdb2c55be3",
+  "v1/p9_closed_loop.py": "a82e100061d3968328a0f286ac1aad4330ae0170422f49be5584898148286ec2",
+  "v1/p9_dev_scenarios.py": "cdeb49ecfda8e41411bdaf01147fca2531a50bdc2e7a3568e2395dc81f6494eb",
+  "v1/p9_hold_error.py": "2d8aa5778fbd4468a5cdc5fc7f9f22d8b31065d79cb556c146c69d836136d39a",
+  "v1/p9_lidar_sim.py": "e94e61233051baaac3cce868a2ff0b01b3a2bf0714e46cd067692ee9cb1edb61",
+  "v1/p9_pose_drift.py": "5716dfc956d1e3c07bd265271c349ee6dd5c4ab83716ed6407eedf909a53af59",
+  "v1/p9_tracking_accuracy.py": "c5ca26c552f4dd3a45d119e65af9495857f279d23da754ffde7f66bc38a60212"
+ }
+}

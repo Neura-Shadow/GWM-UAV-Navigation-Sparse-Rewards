@@ -135,7 +135,8 @@ class Supervisor9:
         if ev is None or not ev["s2"]["clear"]:
             out["events"].append({"event": "p9_no_safe_action", "sim_s": sim, "why": why})
             if ev is not None and self.s2_terms["last_resort_best"] \
-                    and ev["s2"]["margin"] > pred.hold(ctx.target, moving=True)["margin"]:
+                    and ev["s2"]["margin"] > pred.hold(ctx.target, moving=True)["margin"] \
+                    + self.params["impl"]["planner"]["last_resort_gain_m"]:  # moving for less would only unsettle the hold
                 self._go(SIDESTEP, sim, "no_safe_action")
                 out.update(state=SIDESTEP, action=P4.TRANSLATE, heading=ev["heading"], end=ev["end"], length=ev["length"],
                            kind="no_safe_action", s1=True, s2=ev["s2"], reason="no_safe_action")

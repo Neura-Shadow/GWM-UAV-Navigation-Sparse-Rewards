@@ -122,6 +122,61 @@ def test_static_boxes_are_never_given_to_s2():
     assert all(not snap for _, snap in rows)
 
 
+def test_the_fixed_radius_fit_never_ends_on_the_sensor_side():
+    ang = np.linspace(math.pi - 1.0, math.pi + 1.0, 12)  # the arc a sensor at the origin sees of a cylinder at (6, 0)
+    arc = np.stack([6.0 + 0.2 * np.cos(ang), 0.2 * np.sin(ang)], axis=1)
+    for guess in ((6.0, 0.0), (5.6, 0.0), (5.7, 0.1), (9.0, 2.0)):
+        assert np.allclose(T.fit_centre_fixed_radius(arc, (0.0, 0.0), 0.2, guess), (6.0, 0.0), atol=1e-3), guess
+
+
+def test_a_standing_obstacle_is_confirmed_again_after_the_start_scan():
+    """E-10: it leaves the lidar's coverage for 9 s of the scan, long enough for its cells to become static."""
+    s = SC.scenario("t", "D3", [SC.turn_off("o1", 0.4, 3.5, True)])
+    g, tr, rng, err = grid(), T.Tracker(PARAMS), np.random.default_rng(7), L.PoseError(11)
+    for sim in np.round(np.arange(39.0, 74.0, 0.1), 6):
+        yaw = (math.radians(10.0) * (sim - 39.0) + math.pi) % (2 * math.pi) - math.pi
+        r, amin, astep = L.lidar_scan(s, sim, -err(sim), yaw, rng)
+        ends, hits, _, _ = F.lidar_rays(r, amin, astep, (0.0, 0.0), yaw, 0.1, 30.0, 6.0)
+        g.integrate((0.0, 0.0), ends, hits, sim)
+        tr.update(sim, ends[hits], (0.0, 0.0), yaw, lambda p: g.static_points(p, sim))
+        if abs(yaw) < 2.2 and (sim < 60.0 or sim > 63.0):  # in view, more than 1.0 s after it came back
+            assert sim < 40.0 or any(t.status == T.CONFIRMED and math.dist(t.position(), (3.5, 0.0)) < 0.5 for t in tr.tracks), sim
+
+
+def test_a_blind_track_is_never_taken_over_by_a_wall():
+    """A BLIND track's gate is wide (E-2). A wall inside it must not become the track; its own cylinder must."""
+    def arc(c, r=0.2):
+        a = math.atan2(c[1], c[0]) + math.pi + np.linspace(-1.2, 1.2, 14)
+        return np.stack([c[0] + r * np.cos(a), c[1] + r * np.sin(a)], axis=1)
+    tr = T.Tracker(PARAMS)
+    at = lambda t: (-2.0 - 0.3 * t, 2.6)  # noqa: E731  it leaves the lidar's coverage (134.5 deg) toward the rear
+    for k in range(13):
+        tr.update(0.1 * k, arc(at(0.1 * k)), (0.0, 0.0), 0.0)
+    for k in range(13, 60):
+        out = tr.update(0.1 * k, np.zeros((0, 2)), (0.0, 0.0), 0.0)
+    assert [t["status"] for t in out] == ["BLIND"]
+    wall = np.stack([np.linspace(-3.0, -2.2, 20), np.full(20, 3.2)], axis=1)
+    out = tr.update(6.0, wall, (0.0, 0.0), 0.0)
+    assert [t["status"] for t in out] == ["BLIND"]
+    out = tr.update(6.1, arc((-1.9, 2.9)), (0.0, 0.0), 0.0)
+    assert [t["status"] for t in out] == ["CONFIRMED"]
+
+
+def test_a_parked_cylinder_is_recognised_as_soon_as_it_moves():
+    """E-10: an obstacle that has stood still for long is given to S2 within 1.0 s of starting; a still one never is."""
+    s = SC.scenario("t", "D1", [SC.crossing("o1", 0.4, 4.0, True, 0.3, 100.0, y0=6.0)])
+    start = next(lg["t0"] for lg in s["obstacles"][0]["legs"] if np.hypot(*lg["a"]) > 0)
+    g, tr, rng, err = grid(), T.Tracker(PARAMS), np.random.default_rng(1), L.PoseError(3)
+    first = None
+    for sim in np.round(np.arange(start - 25.0, start + 3.0, 0.1), 6):
+        r, amin, astep = L.lidar_scan(s, sim, -err(sim), 0.0, rng)
+        ends, hits, _, _ = F.lidar_rays(r, amin, astep, (0.0, 0.0), 0.0, 0.1, 30.0, 6.0)
+        g.integrate((0.0, 0.0), ends, hits, sim)
+        if tr.update(sim, ends[hits], (0.0, 0.0), 0.0, lambda p: g.static_points(p, sim)) and first is None:
+            first = sim
+    assert first is not None and start < first <= start + 1.2  # 0.2 s to reach 0.05 m/s, then at most 1.0 s
+
+
 def test_an_occluded_track_is_kept_as_blind():
     """S3: unseen is not gone. A crossing cylinder that passes behind a box is kept, then followed again."""
     s = SC.scenario("t", "D1", [SC.crossing("o1", 0.2, 5.0, True, 0.4, 100.0)], boxes=[SC.box("b", (2.5, 0.0), (0.4, 1.6))])

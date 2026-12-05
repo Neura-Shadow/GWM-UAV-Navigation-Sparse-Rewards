@@ -70,7 +70,8 @@ used it.
 | minimum clearance, moving / static | 0.90 / 0.62 m | 0.79 / 0.62 m | 0.71 / 0.57 m | 0.71 / 0.57 m |
 | T*/T median (minimum); limits 0.60 (0.35) | 0.89 (0.64) | 0.87 (0.62) | 0.92 (0.67) | 0.91 (0.67) |
 
-With A2-6, D5-3 and D5-4 also finish without an event.
+With A2-6, D5-3 and D5-4 also finish without an event. (Later finding: only with exact vehicle positions. See
+[amendment A3](v3_sim_p9_amendment_a3_draft.md).)
 
 **Each term is needed.** Removing one from A2, on the development set (28 ordinary and 4 turning scenarios):
 

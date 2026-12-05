@@ -3,6 +3,8 @@
 * **Vehicle:** the target moves as the frozen P4 `apply_action` moves it (0.2 m/s, yaw at 10°/s). The vehicle
   follows the target with a first-order lag of 1.0 s, 0.2 m at transit speed, inside the accepted 0.30 m P4 tracking
   bound.
+* **Localisation:** the stack knows its position with the error measured on the P8 flights (`PoseError`); truth
+  clearances use the true position.
 * **Perception:** the V1 simulator gives the C3 lidar and a 64-column depth fan at 10 Hz, into the real fusion grid
   and tracker.
 * **Mission:** a 360° map scan before the transit start (T_TS = 75 s), then TRANSIT under `Supervisor9`, the goal rule
@@ -20,7 +22,8 @@ staleness, goal success, T and L against the oracle.
 
 The V4 scenarios are not for tuning: use a set of `p9_dev_scenarios.py` (`--scenarios`).
 
-  p9_closed_loop.py [--scenarios PATH] [--ids ID ...] [--pre-a2] [--terms JSON] [--jobs J] [--out PATH]
+  p9_closed_loop.py [--scenarios PATH] [--ids ID ...] [--pre-a2] [--terms JSON] [--pose-seed N|exact]
+                    [--jobs J] [--out PATH]
 """
 import argparse
 from functools import partial
@@ -74,7 +77,7 @@ def closing_contact(scenario, vehicle, velocity, sim, r_body):
     return False
 
 
-def run(scenario, terms=None, dt=0.05, scan_dt=0.1, tau_v=1.0, seed=7):
+def run(scenario, terms=None, dt=0.05, scan_dt=0.1, tau_v=1.0, seed=7, pose_seed=11):
     params = PR.load()
     p4 = json.loads(P4_CONFIG.read_text())
     impl, contract = params["impl"], params["contract"]
@@ -83,7 +86,7 @@ def run(scenario, terms=None, dt=0.05, scan_dt=0.1, tau_v=1.0, seed=7):
     fence = p4["geofence"]
     fg = F.FusionGrid.around((0.0, 0.0), fence, p4["perception"]["grid_margin_m"], impl)
     tracker = T.Tracker(params)
-    rng = np.random.default_rng(seed)
+    rng, error = np.random.default_rng(seed), L.PoseError(pose_seed)
     r_body = contract["r_body_m"]
     free_cap = impl["fusion"]["free_cap_m"]
     state = {"vehicle": np.zeros(2), "target": (0.0, 0.0), "yaw": 0.0, "snapshot_sim": None, "tracks": []}
@@ -95,10 +98,10 @@ def run(scenario, terms=None, dt=0.05, scan_dt=0.1, tau_v=1.0, seed=7):
     def perceive(sim):
         state["now"] = sim
         v, yaw = state["vehicle"], state["yaw"]
-        ranges, amin, astep = L.lidar_scan(scenario, sim, v, yaw, rng)
+        ranges, amin, astep = L.lidar_scan(scenario, sim, v - error(sim), yaw, rng)
         ends, hits, _, _ = F.lidar_rays(ranges, amin, astep, v, yaw, L.LIDAR["range_min"], L.LIDAR["range_max"], free_cap)
         cam = v + CAMERA_FORWARD_M * np.array([math.cos(yaw), math.sin(yaw)])
-        angles, dr = L.depth_fan(scenario, sim, cam, yaw)
+        angles, dr = L.depth_fan(scenario, sim, cam - error(sim), yaw)
         dhit = np.isfinite(dr) & (dr >= L.DEPTH["range_min"])
         dlen = np.where(dhit, dr, free_cap)
         dends = np.stack([cam[0] + dlen * np.cos(angles), cam[1] + dlen * np.sin(angles)], axis=1)
@@ -122,7 +125,7 @@ def run(scenario, terms=None, dt=0.05, scan_dt=0.1, tau_v=1.0, seed=7):
            "min_dynamic_clearance_m": math.inf, "time_by_state": {}, "transit_s": None, "path_m": 0.0, "decisions": 0,
            "transit_path_m": None, "n5_wait_s": 0.0}
     positions = [(0.0, 0.0)]
-    goal_since, prev = None, state["vehicle"].copy()
+    goal_since, prev = None, state["vehicle"] - error(t_ts)
     steps_per_scan = int(round(scan_dt / dt))
     k = 0
     decision = None
@@ -144,9 +147,10 @@ def run(scenario, terms=None, dt=0.05, scan_dt=0.1, tau_v=1.0, seed=7):
                 out["events"].append(ev)
                 if ev["event"] == "p9_no_safe_action":
                     out["nsa_hold_truth_margin_m"].append(round(hold_truth_margin(
-                        scenario, np.asarray(state["target"]), sim, contract["r_infl_m"], contract["prediction"]["horizon_s"]), 3))
+                        scenario, np.asarray(state["target"]) - error(sim), sim, contract["r_infl_m"],
+                        contract["prediction"]["horizon_s"]), 3))
             if decision["state"] in (S9.YIELD, S9.HOLD) and decision["kind"] in ("yield", "static"):
-                m = hold_truth_margin(scenario, np.asarray(state["target"]), sim, contract["r_infl_m"],
+                m = hold_truth_margin(scenario, np.asarray(state["target"]) - error(sim), sim, contract["r_infl_m"],
                                       contract["prediction"]["horizon_s"])
                 out["clear_hold_truth_margin_min_m"] = min(out["clear_hold_truth_margin_min_m"], m)
                 out["clear_holds"] += 1
@@ -156,21 +160,22 @@ def run(scenario, terms=None, dt=0.05, scan_dt=0.1, tau_v=1.0, seed=7):
                 break
         out["time_by_state"][decision["state"]] = out["time_by_state"].get(decision["state"], 0.0) + dt
         if decision["state"] != S9.NORMAL and decision["kind"] != "static" and math.dist(state["target"], goal) > 1e-6:
-            near = min((math.dist(E.state(ob, [sim])[0][0], state["vehicle"]) - ob["radius"] - contract["r_infl_m"]
+            near = min((math.dist(E.state(ob, [sim])[0][0], state["vehicle"] - error(sim)) - ob["radius"] - contract["r_infl_m"]
                         for ob in scenario["obstacles"]), default=math.inf)
             out["n5_wait_s"] += dt * (near > 3.0)
         target, yaw = P4S.apply_action(state["target"], state["yaw"], decision, contract["transit_speed_m_s"],
                                        math.radians(10.0), dt, goal)
         state["target"], state["yaw"] = target, yaw
         state["vehicle"] = state["vehicle"] + (np.asarray(target) - state["vehicle"]) * (dt / tau_v)
-        out["path_m"] += float(np.hypot(*(state["vehicle"] - prev)))
-        velocity = (state["vehicle"] - prev) / dt
+        true = state["vehicle"] - error(sim)
+        out["path_m"] += float(np.hypot(*(true - prev)))
+        velocity = (true - prev) / dt
         speed = float(np.hypot(*velocity))
-        out["h3_steps"] += closing_contact(scenario, state["vehicle"], velocity, sim, r_body)
-        prev = state["vehicle"].copy()
+        out["h3_steps"] += closing_contact(scenario, true, velocity, sim, r_body)
+        prev = true
         if math.dist(positions[-1], state["vehicle"]) >= 0.02:
             positions.append(tuple(state["vehicle"]))
-        cs, cd = truth_clearance(scenario, state["vehicle"], sim, r_body)
+        cs, cd = truth_clearance(scenario, true, sim, r_body)
         out["min_static_clearance_m"] = min(out["min_static_clearance_m"], cs)
         out["min_dynamic_clearance_m"] = min(out["min_dynamic_clearance_m"], cd)
         at_goal = math.dist(target, goal) < 1e-6 and math.dist(state["vehicle"], goal) <= 0.30 and speed <= 0.1
@@ -195,9 +200,9 @@ def run(scenario, terms=None, dt=0.05, scan_dt=0.1, tau_v=1.0, seed=7):
     return out
 
 
-def job(scenario, terms):
+def job(scenario, terms, pose_seed):
     t0 = time.time()
-    r = run(scenario, terms)
+    r = run(scenario, terms, pose_seed=pose_seed)
     r["wall_s"] = round(time.time() - t0, 1)
     return r
 
@@ -233,6 +238,8 @@ def main(argv=None):
     parser.add_argument("--ids", nargs="*")
     parser.add_argument("--pre-a2", action="store_true", help="the contract's text before amendment A2")
     parser.add_argument("--terms", type=json.loads, default={}, help="study changes to those terms")
+    parser.add_argument("--pose-seed", type=lambda x: None if x == "exact" else int(x), default=11,
+                        help="seed of the localisation error, or 'exact' for none")
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
@@ -248,7 +255,7 @@ def main(argv=None):
     terms = {**(S9.safety.PRE_A2 if args.pre_a2 else S9.safety.flight_terms(PR.load())), **args.terms}
     rows = []
     with Pool(args.jobs) as pool:
-        for s, r in zip(scen, pool.imap(partial(job, terms=terms), scen, chunksize=1)):
+        for s, r in zip(scen, pool.imap(partial(job, terms=terms, pose_seed=args.pose_seed), scen, chunksize=1)):
             r["oracle_transit_s"], r["oracle_length_m"] = s["oracle"]["transit_s"], s["oracle"]["length_m"]
             rows.append(r)
             m = r["nsa_hold_truth_margin_m"]
