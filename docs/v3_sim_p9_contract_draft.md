@@ -306,8 +306,15 @@ No threshold changes in response to any risk.
      confirmation of 1.2 s, with the open-loop sensor inside the obstacle; design §9), so M3 stopped (P9-C9).
    * **E-10 coverage fix ADOPTED on 2026-12-05 ("Adopt the fix")** ([document](v3_sim_p9_e10_coverage_fix_draft.md)):
      E-10 counts an obstacle only inside the lidar's declared range (E-8's 0.1 m minimum); no limit changed. **The V1
-     record r3 PASSED** (`ee8d6f40…`, seed 7791, same package). The build, the V2 candidate and the V2 flights are each
-     still to be authorized.
+     record r3 PASSED** (`ee8d6f40…`, seed 7791, same package).
+   * **The M3 package was BUILT on 2026-12-05 ("Authorize the build")**: package `60761030…`, receipt
+     `state/p9-built.json` (`6b62c0dc…`); the mirror and install match the source (V2 design §9).
+   * **The V2 candidate was FROZEN on 2026-12-05 ("Authorize V2 candidate")**: manifest `e2d28887…`, development only,
+     under a development-only Policy A approval for the 5 V2 flights (V2 design §9).
+   * **The 5 V2 flights were FLOWN on 2026-12-05 ("Authorize V2 flights")**: 5/5 valid, `goal_success`, no stop.
+     **The V2 record did NOT pass** (`ff4992d6…`; `p9_c9_stop`). E-10 is unmet because PX4's heading estimate is
+     about −0.10 rad off truth (F-V2-3; also measured in P7 and P8 flights). V2-7 is unmet in V2-D5 (RTF 0.941), and
+     V2-0/V2-3 have evaluator defects (V2 design §9). **M3 stopped (P9-C9); the operator decides.**
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

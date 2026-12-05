@@ -5,7 +5,10 @@
 **§5 is implemented offline (§9). The V1 record r2 did NOT pass (E-10, §9), so M3 stopped (P9-C9). The operator
 adopted the E-10 coverage fix ([draft, adopted](v3_sim_p9_e10_coverage_fix_draft.md); "Adopt the fix"), and the V1
 record r3 on the same package PASSED (§9).** No candidate can be frozen without a passing V1 record on the current
-package. M3 resumes at the build, which needs its own authorization.
+package. **The M3 package is BUILT (§9; "Authorize the build"), and the V2 candidate is FROZEN (§9; "Authorize V2
+candidate"): manifest `e2d28887…`. The 5 V2 flights were flown ("Authorize V2 flights"), all valid, but the V2
+record did NOT pass. E-10 is unmet because PX4's heading estimate is about −0.10 rad off truth (also in P7 and P8),
+so M3 stopped (P9-C9; §9). The operator decides.**
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -214,3 +217,113 @@ Written after the approval; nothing was built, frozen or flown.
 * The descriptive closed loop flies 32/32 with no `no_safe_action` and a smallest dynamic clearance of 1.044 m.
 * The manifest binds r3. M3 resumes at the build of the M3 package, which, like each later step, needs its own
   authorization.
+
+**The build (§8 step 3): DONE on 2026-12-05** ("Authorize the build"). `build_p9.sh --build` ran once in WSL, with no
+simulator and no node; the evidence folder is `runs/20261205T094126Z-p9-build-b9Q8cU` (exit 0).
+* It mirrored the package `60761030…` (17 files) into `~/uav_autonomy/p9_ws/60761030…/` and ran `colcon build` (one
+  package, 1.2 s). The receipt `state/p9-built.json` has sha256 `6b62c0dc…c636`.
+* **Checks after the build** (read-only):
+  * `p9_manifest.build_identity` accepts the receipt;
+  * the receipt's source files equal the package source;
+  * the 17 mirrored files and the 13 installed `.py` files are byte-identical to the source;
+  * both entry points (`p9_control`, `p9_perception`) are installed;
+  * every package module imports from the install, with ROS Jazzy and the P2–P4 installs sourced as in the build.
+* The V1 record r3 names this package, so it stays valid. Next comes the V2 candidate (§8 step 4), which needs its own
+  authorization.
+
+**The V2 candidate (§8 step 4): FROZEN on 2026-12-05** ("Authorize V2 candidate", answering "Authorize the V2
+candidate freeze?"). Nothing was run.
+* **Read-only pre-check:**
+  * no P9 policy, candidate or live-lock file existed;
+  * the P8 binding verifies to `fe2a0c6e…`;
+  * the specs are `83037c29…`, the V1 record is r3 `ee8d6f40…`, the build receipt is `6b62c0dc…`, and the owner copy is
+    `0d1c2d27…` (= the P3 owner);
+  * `p9_nodes.py check` is ok;
+  * the 81 bound P9 source and test files are exactly the tracked files, at HEAD `ea6da58`.
+* **The development-only Policy A approval** `state/p9-policy-A-approval-v2-dev.json` (file `e2a63ed5…`):
+  * Policy A `bf1ef9b1…`, the same native-command content as P3–P8;
+  * `development_only: true`; the 81 files with canonical digest `d1b48764…`; commit `ea6da58`;
+  * `allowed` and the QGC fields are copied unchanged from the P8 approval;
+  * its scope is the 5 V2 flights of `p9-v2-5` only, in simulated flight, with at most 7 live runs (B6), and no credit;
+  * it passes the accepted `load_policy` and the P9 phase check.
+* **The V2 candidate** `state/p9-candidate-v2-dev-ea6da58.json` (file `bfe18aa9…`), **manifest
+  `e2d28887785038492507b9337dde75aa9d281bd8e2b46ee44b0f29c3549ee56b`**:
+  * it was frozen with the absolute approval path and verifies to the same sha from `/tmp`;
+  * stage V2, development, no engineering credit, scope `p9-v2-5`, no blocks, replacement cap 2;
+  * it binds the V1 record r3 only, the build `60761030…`, and the 5 V2 worlds (base world `457a363a…`);
+  * `source_drift` is empty.
+* **Next: the 5 V2 flights (§8 step 5),** which need their own authorization. The authorization file is written by
+  `p9_manifest.py authorize-v2` with the exact phrase "authorize P9 V2
+  e2d28887785038492507b9337dde75aa9d281bd8e2b46ee44b0f29c3549ee56b running 5 flights". The flights take about
+  25–35 minutes (§2).
+
+**The V2 flights (§8 step 5): FLOWN on 2026-12-05** ("Authorize V2 flights").
+* **Pre-check** (read-only): the candidate verifies from `/tmp` to `e2d28887…`; the MC trace build is the frozen one;
+  no result, marker or live lock; no drift; the frozen host check (FC-2) passed.
+* **The authorization** was written with the exact phrase: `state/p9-authorization-p9-v2-5-e2d288877850.json`
+  (`60201850…`).
+* **The launch:** detached, PID 48707, log `~/uav_autonomy/logs/p9-v2-5-e2d288877850.log`, 09:50:27Z–10:15:12Z
+  (23.9 min of sequence).
+* **The sequence COMPLETED, not stopped.** Result `state/p9-p9-v2-5-e2d28887….result.json` (`615574ab…`):
+  * 5/5 `flown_valid`, each `goal_success`;
+  * every V2 script check (FC-5) passed, with 2,542–2,700 decisions per flight;
+  * no replacement; the candidate was unchanged at the end; every flight has FULL_VALIDATION.
+
+**The V2 record: NOT PASSED** (`docs/evidence/v3_sim_p9_v2_record.json`, sha256 `ff4992d6…`).
+* It was compiled once, from 10:15:39Z to 10:17:27Z; `summary.p9_c9_stop` is true. **M3 stopped (P9-C9):** nothing was
+  re-run, and no code was changed.
+
+| | D1 | D2 | D3 | D4 | D5 | Met |
+|---|---|---|---|---|---|---|
+| V2-0 flight state | ✗ | ✗ | ✗ | ✗ | ✗ | no (F-V2-1, evaluator) |
+| V2-1 truth vs formula (≤ 1 mm) | 0.0 mm | 0.0002 mm | 0.0 | 0.0 | 0.0 / 0.0 | yes |
+| V2-2 truth interval (≤ 0.05 s) | 0.04 s | 0.04 | 0.04 | 0.04 | 0.04 | yes |
+| V2-3 lidar beams within 2 cm (≥ 99 %) | 12.7 % | 27.0 % | 29.4 % | 22.3 % | 26.2 / 27.9 % | no (F-V2-2, evaluator) |
+| V2-4 depth frames within 5 cm (≥ 95 %) | 100 % | 100 % | 100 % | 100 % | 99.9 / 100 % | yes |
+| V2-5 E-10 position p95 (≤ 0.15 m) | 0.957 m | 0.939 | 0.908 | 0.922 | 0.959 | **no (F-V2-3)** |
+| V2-5 velocity / radius p95 | 0.047 / 0.004 | 0.036 / 0.007 | 0.036 / 0.004 | 0.056 / 0.003 | 0.043 / 0.005 | (within) |
+| V2-5 missed confirmations | 1 (o1, never) | 0 | 0 | 0 | 2 (o1) | **no** |
+| V2-6 E-11, 3 probe stops each | met | met | met | met | met | yes: 15 events, t_stop ≤ 2.384 s, d_stop ≤ 0.291 m |
+| V2-7 RTF (≥ 0.95) | 0.975 | 0.970 | 0.977 | 0.978 | **0.941** | **no (F-V2-4)** |
+
+**Findings** (read-only diagnosis on the recorded flights; nothing was changed):
+* **F-V2-1, an evaluator defect (V2-0).** `p9_v2_evaluate.flight_state` reads `p7/flight-record.json`, but the P9
+  sequencer writes the classification to `p9/flight-record.json`. With no record, V2-0 is false by construction. The
+  P9 records of all five flights say: valid, `goal_success`, no safety, safety-unverified or integrity event, no stop
+  reason.
+* **F-V2-2, an evaluator defect (V2-3).** V2-3 casts its rays from the scan's recorded `world_pose`. That pose is
+  link-relative, which V0 had already established (its evaluator never used it). Every scan row records
+  (0, 0, 0.055) with yaw 0, while the vehicle is at 2 m and turns through its 360° map scan.
+  * The lidar data itself is right. With the obstacle of V2-D3 stopped at (5, 0) (102–112 s), measured from the truth
+    pose:
+    * the beam bearing of the return equals the true bearing (mean difference 0.0000 rad);
+    * the nearest range equals the true surface distance within about 1 mm.
+  * V2-3 has not been recomputed with the correct pose.
+* **F-V2-3, a real stack finding (E-10): PX4's heading estimate is about −0.10 rad (−5.7°) off truth.**
+  * **The ledger.** In all five flights, the stack's `vehicle_yaw` minus truth yaw has a mean of −0.0992 to −0.1001 rad,
+    with sd ≤ 0.003.
+  * **The rosbag.** PX4's `vehicle_attitude` (ENU yaw) minus truth (`source/poses.jsonl`) is already −0.106 rad on the
+    ground (10–20 s, after alignment) and stays near −0.10 for the whole flight.
+  * **It is not P9's.** The same comparison gives −0.104/−0.103 rad on a P8 flight (P8-P4R, `p7c-4000355`, 2026-11-28)
+    and −0.105/−0.100 rad on a P7 flight (P4, `p7p-5000010`, 2026-11-21). The cause lies in the shared PX4 SITL setup
+    and is not yet identified.
+  * **How it shows in V2-5.** The stack projects lidar returns with PX4's attitude, as the P4 depth path does, so its
+    tracks are rotated by about −0.10 rad about the vehicle. In V2-D1 and V2-D3, the track error is dx ≈ +0.1·y and
+    dy ≈ −0.5 m for an obstacle at x = 5 m. In V2-D3, the obstacle stopped at (5, 0) is tracked at about (5, −0.5).
+  * **The ungated error.** The p95 above counts only tracks within 1.0 m of truth. Without that gate, p50/p95 is
+    1.18/2.82 m in D1 and 0.89/2.25 m in D3. Tracks that never come within 0.5 m give D1's and D5's missed
+    confirmations.
+  * **Velocity and radius** are within limits (p95 ≤ 0.056 m/s and ≤ 0.007 m).
+  * **Why V1 missed it.** V1's open-loop nominal sensor has no heading error.
+  * **For P4–P8**, whose records stay frozen: their depth maps carried the same rotation. Their accepted no-collision
+    results rest on truth clearance (H2; [F-CT-1 addendum](v3_sim_p9_fct1_addendum_draft.md)), so they stand. How to
+    record this is the operator's decision.
+* **F-V2-4, a real performance finding (V2-7).** V2-D5 (two obstacles) ran at RTF 0.9407, under 0.95. The other four
+  ran at 0.970–0.978. This is RR-P9-5 (§7).
+
+**What it means.** No development or production candidate can be frozen without a passing V2 record (H11). E-10 is a
+P9-C9 item, so the operator decides the next step.
+* F-V2-1 and F-V2-2 are evaluator path and pose defects. Fixing them changes bound validation files: a new V2
+  candidate, and the V2 record under a new revision.
+* F-V2-3 and F-V2-4 are results. They need a decision on the heading offset (its cause and whether to correct it) and
+  on the RTF of D5 before V2 is flown again.
