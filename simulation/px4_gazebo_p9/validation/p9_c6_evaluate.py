@@ -89,7 +89,7 @@ def lidar(run, obstacles, window, crit, frames=None):
     scans = jsonl(run / "source/lidar-scans.jsonl")
     if frames is None:
         import gws_format
-        frames = {i: raw for i, raw in gws_format.read_stream(run / "lidar-stream", decode=True)}
+        frames = {row["seq"]: raw for row, raw in gws_format.read_stream(run / "lidar-stream", decode=True) if raw is not None}
     origin, yaw = vehicle(run)
     angles = yaw + info["angle_min"] + np.arange(int(info["count"])) * info["angle_step"]
     beams = good = 0
@@ -124,12 +124,12 @@ def depth(run, obstacles, window, crit):
             forward, left = d @ (math.cos(yaw), math.sin(yaw)), d @ (-math.sin(yaw), math.cos(yaw))
             near = forward - 0.13233 - ob["radius"]  # optical depth of its nearest point
             half = math.atan2(ob["radius"], forward)
-            if near < 0.3 or abs(math.atan2(left, forward)) > 0.45 or 2 * half * FX < 2 * WIDTH / BINS:
+            if near < 0.3 or abs(math.atan2(left, forward)) > 0.45:
                 continue
             column = int((WIDTH / 2 - FX * left / forward) // (WIDTH / BINS))
             seen = r["near_m"][column]
             frames += 1
-            good += seen is not None and abs(seen - near) <= crit["K-4_depth_error_m_max"] + ob["radius"] * (1 - math.cos(half))
+            good += int(seen is not None and abs(seen - near) <= crit["K-4_depth_error_m_max"] + ob["radius"] * (1 - math.cos(half)))
     return {"frames": frames, "fraction": good / frames if frames else 0.0}
 
 
@@ -137,22 +137,32 @@ def contacts(run, model):
     return [r for r in jsonl(run / "p9/contacts.jsonl") if any(model in a or model in b for a, b, _ in r["contacts"])]
 
 
+def p4_contacts(run):
+    """Messages per topic of a box with the P4-style contact sensor (C6b): its own topic, and Gazebo's default one."""
+    declared = run / "world/declaration.json"
+    topics = json.loads(declared.read_text()).get("p4_contact_topics", []) if declared.exists() else []
+    rows = jsonl(run / "p9/contacts.jsonl")
+    return {t: sum(r.get("topic") == t and bool(r["contacts"]) for r in rows) for t in topics}
+
+
 def evaluate(runs, plan, frames=None):
     crit, configs = plan["criteria"], plan["configurations"]
     runs = [Path(r) for r in runs]
-    m1, m2 = configs["M1"]["obstacles"], configs["M2"]["obstacles"]
+    m1, m2 = (configs[plan["order"][k]]["obstacles"] for k in (0, 2))
     window = json.loads((runs[0] / "summary.json").read_text())["window_sim_s"]
     rtf = [json.loads((r / "p9v0/run-record.json").read_text())["metrics"]["clock"]["rtf_mean"] for r in runs]
     out = {"contract": "p9-c6-record-v1", "runs": [r.name for r in runs], "K-1": {r.name: motion(r, o, crit) for r, o in zip(runs, (m1, m1, m2))},
            "K-2": repeat(runs[0], runs[1], m1), "K-3": lidar(runs[0], m1, window, crit, frames), "K-4": depth(runs[0], m1, window, crit),
-           "K-5": {"contact_rows": len(contacts(runs[2], plan["world"]["vehicle_name"]))}, "K-6": {"rtf_mean": rtf}}
+           "K-5": {"contact_rows": len(contacts(runs[2], plan["world"]["vehicle_name"]))}, "K-6": {"rtf_mean": rtf},
+           "p4_style_contact_rows": p4_contacts(runs[2])}
     out["met"] = {
         "K-1": all(v["max_error_m"] <= crit["K-1_motion_error_m_max"] and v["samples"] > 0 for r in out["K-1"].values() for v in r.values()),
         "K-2": out["K-2"]["common_stamps"] >= crit["K-2_common_stamps_min"] and out["K-2"]["max_difference_m"] <= crit["K-2_repeat_difference_m_max"],
         "K-3": out["K-3"]["fraction"] >= crit["K-3_lidar_beams_fraction_min"] and all(out["K-3"]["beams_per_obstacle"].values()),
         "K-4": out["K-4"]["fraction"] >= crit["K-4_depth_frames_fraction_min"],
         "K-5": out["K-5"]["contact_rows"] >= crit["K-5_contact_rows_min"],
-        "K-6": all(v is not None and v >= crit["K-6_rtf_mean_min"] for v in rtf)}
+        "K-6": all(v is not None and v >= crit["K-6_rtf_mean_min"] for v in rtf[:crit.get("K-6_runs", len(rtf))])}
+    out["met"] = {k: bool(v) for k, v in out["met"].items()}
     missed = [k for k, v in out["met"].items() if not v]
     out["decision"] = "model system with contacts" if not missed else (
         "model system; H1 by truth clearance" if missed == ["K-5"] else "returns to the operator")

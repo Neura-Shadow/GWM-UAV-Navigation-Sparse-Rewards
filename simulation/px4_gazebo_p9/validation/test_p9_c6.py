@@ -66,11 +66,30 @@ def test_the_world_moves_obstacles_without_a_world_plugin(tmp_path):
         assert m.find("static") is None and m.findtext("link/gravity") == "false"
         assert float(m.findtext("link/collision/geometry/cylinder/radius")) == ob["radius"]
         assert m.find("plugin").get("filename") == "gz-sim-python-system-loader-system"
-        assert m.findtext("link/sensor/topic") == declaration["contact_topics"][ob["id"]]
+        assert m.findtext("link/sensor/contact/topic") == declaration["contact_topics"][ob["id"]]
     geometry = V0E.world_geometry(text, PLAN["world"]["vehicle_name"])  # the V0 validity check still reads this world
     assert {b["name"] for b in geometry["boxes"]} == {b["name"] for b in PLAN["world"]["boxes"]} and not geometry["unsupported"]
     v0b = json.loads((P9 / "configs/p9_v0b_plan.json").read_text())
     assert "obstacles" not in A.world(v0b, BASE, "C3")[1]  # plans without obstacles are unchanged
+
+
+def test_c6b_adds_a_box_with_the_accepted_p4_contact_sensor():
+    plan = json.loads((P9 / "configs/p9_c6b_plan.json").read_text())
+    text, declaration = A.world(plan, BASE, "N2")
+    w = ET.fromstring(text).find("world")
+    sys.path.insert(0, str(REPO / "simulation/px4_gazebo_p4/scripts"))
+    import p4_worlds  # the accepted P4 generator, read-only
+    reference = ET.SubElement(ET.Element("world"), "x")
+    p4_worlds._box(reference, "v0_rear_left", (0, 0), (1, 1), 4, 2)
+    mine = next(m for m in w.findall("model") if m.get("name") == "v0_rear_left").find("link/sensor")
+    assert ET.tostring(mine) == ET.tostring(reference.find("model/link/sensor"))
+    assert declaration["p4_contact_topics"] == ["/gwm/p4/contacts/v0_rear_left",
+                                                "/world/gwm_p9_v0/model/v0_rear_left/link/obstacle_link/sensor/contact/contact"]
+    box = next(b for b in plan["world"]["boxes"] if b["name"] == "v0_rear_left")
+    t = np.arange(0, 95, 0.05)
+    through = E.state(plan["configurations"]["N2"]["obstacles"][1], t)[0]
+    assert np.hypot(*(through - box["center"]).T).min() < 0.02  # it does drive into the box
+    assert plan["criteria"]["K-6_runs"] == 2 and all(plan["criteria"][k] == PLAN["criteria"][k] for k in PLAN["criteria"])
 
 
 # ---- the evaluator on synthetic runs ------------------------------------------------------------------------------------

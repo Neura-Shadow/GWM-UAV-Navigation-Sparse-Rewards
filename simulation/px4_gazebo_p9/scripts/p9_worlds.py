@@ -25,15 +25,29 @@ def add_obstacles(world, obstacles):
             ET.SubElement(cylinder, "radius").text = repr(float(ob["radius"]))
             ET.SubElement(cylinder, "length").text = repr(height)
         sensor = ET.SubElement(link, "sensor", name="contact", type="contact")
-        ET.SubElement(ET.SubElement(sensor, "contact"), "collision").text = "collision"
+        contact = ET.SubElement(sensor, "contact")
+        ET.SubElement(contact, "collision").text = "collision"
+        topics[name] = CONTACT_PREFIX + name
+        ET.SubElement(contact, "topic").text = topics[name]  # inside <contact>: Gazebo ignores it under <sensor> (C6)
         ET.SubElement(sensor, "always_on").text = "true"
         ET.SubElement(sensor, "update_rate").text = "100"
-        topics[name] = CONTACT_PREFIX + name
-        ET.SubElement(sensor, "topic").text = topics[name]
         plugin = ET.SubElement(model, "plugin", filename="gz-sim-python-system-loader-system",
                                name="gz::sim::systems::PythonSystemLoader")
         ET.SubElement(plugin, "module_name").text = MODULE
     return topics
+
+
+def add_p4_contact_sensor(world, name):
+    """Give a static box the contact sensor exactly as the accepted P4 worlds write it (`p4_worlds._box`), with its topic
+    under `<sensor>`. C6b uses it to show whether that sensor ever delivers."""
+    link = next(m for m in world.findall("model") if m.get("name") == name).find("link")
+    sensor = ET.SubElement(link, "sensor", name="contact", type="contact")
+    ET.SubElement(ET.SubElement(sensor, "contact"), "collision").text = "collision"
+    ET.SubElement(sensor, "always_on").text = "true"
+    ET.SubElement(sensor, "update_rate").text = "100"
+    ET.SubElement(sensor, "topic").text = "/gwm/p4/contacts/" + name
+    default = "/world/%s/model/%s/link/obstacle_link/sensor/contact/contact" % (world.get("name"), name)
+    return ["/gwm/p4/contacts/" + name, default]
 
 
 def trajectories(obstacles):

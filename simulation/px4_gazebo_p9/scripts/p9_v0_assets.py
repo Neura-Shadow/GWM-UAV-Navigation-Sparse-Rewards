@@ -185,6 +185,7 @@ def world(plan, base_world_text, name):
                       "size_m": [float(b["size"][0]), float(b["size"][1]), float(spec["box_height_m"])]})
     obstacles = config.get("obstacles") or []  # P9-C6: moving obstacles, declared by the plan
     contact_topics = p9_worlds.add_obstacles(w, obstacles)
+    p4_topics = [t for name in config.get("p4_contact_boxes", ()) for t in p9_worlds.add_p4_contact_sensor(w, name)]
     include = ET.SubElement(w, "include")
     ET.SubElement(include, "uri").text = "model://" + config["model"]
     ET.SubElement(include, "name").text = spec["vehicle_name"]
@@ -193,7 +194,7 @@ def world(plan, base_world_text, name):
                    "model": config["model"], "vehicle_name": spec["vehicle_name"],
                    "vehicle_pose_world": spec["vehicle_pose_world"], "frame": spec["frame"], "boxes": boxes}
     if obstacles:
-        declaration.update(obstacles=[o["id"] for o in obstacles], contact_topics=contact_topics)
+        declaration.update(obstacles=[o["id"] for o in obstacles], contact_topics=contact_topics, p4_contact_topics=p4_topics)
     return ET.tostring(root, encoding="unicode"), declaration
 
 

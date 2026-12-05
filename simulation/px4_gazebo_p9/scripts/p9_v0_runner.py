@@ -304,9 +304,11 @@ class Runner:
             if self.config.get("obstacles"):
                 truth = dict(env, GWM_ALLOW_OPTIONAL_RUNTIME="1", GWM_ALLOW_P9_RUNTIME="1", GWM_P9_OWNED_NAMESPACE="1")
                 names = [o["id"] for o in self.config["obstacles"]]
+                extra = strict_json(self.run / "world/declaration.json").get("p4_contact_topics", [])
                 self.launch("truth-observer", ["/usr/bin/python3", "-s", "-P", str(P9 / "validation/p9_truth_observer.py"),
                                                str(self.run), world, model]
-                            + [x for n in names for x in ("--obstacle", n, "--contact", p9_worlds.CONTACT_PREFIX + n)], truth)
+                            + [x for n in names for x in ("--obstacle", n, "--contact", p9_worlds.CONTACT_PREFIX + n)]
+                            + [x for t in extra for x in ("--contact", t)], truth)
                 self.launch("depth-sampler", ["/usr/bin/python3", "-s", "-P", str(P9 / "validation/p9_c6_depth.py"),
                                               str(self.run), self.plan["depth"]["gz_topic"]], env)
             self.launch("sensor-bridge", [PARAMETER_BRIDGE, "--ros-args", "-p",

@@ -1,7 +1,8 @@
 # v3-SIM P9-C6: the moving-obstacle prototype (plan)
 
-**Status: PREPARED (2026-12-05) under P9-M2. It runs only after its own authorization.** The contract left one choice to
-M2 (P9-C6): how the obstacles move. This prototype decides it.
+**Status: C6 EXECUTED on 2026-12-05 ("Authorize C6"): 3 of 3 runs valid. K-4, K-5 and K-6 were missed, so by the fixed rule
+C6 returns to the operator (§5).** A corrected short test, C6b, is prepared (§6) and waits for its own authorization. The
+contract left one choice to M2 (P9-C6): how the obstacles move.
 
 ## 1. What is tested
 
@@ -43,3 +44,47 @@ M2 (P9-C6): how the obstacles move. This prototype decides it.
 
 `configs/p9_c6_plan.json` (the plan, its trajectories and limits), `gz/p9_obstacle_system.py`, `scripts/p9_worlds.py`,
 `validation/p9_c6_depth.py`, `validation/p9_c6_evaluate.py`, `validation/test_p9_c6.py`.
+
+## 5. Result of C6
+
+The three runs took 5 minutes. Record: `docs/evidence/v3_sim_p9_c6_record.json` (`9cc18bdd…`).
+
+| ID | Result | Met |
+|---|---|---|
+| K-1 | 0.14 mm at most, no delay | yes |
+| K-2 | 0.0 mm over 1,398 common stamps | yes |
+| K-3 | 99.9 % of 99,453 beams | yes |
+| K-4 | 0 of 584 frames | **no** |
+| K-5 | no contact message | **no** |
+| K-6 | 0.983, 0.969 and **0.948** | **no** (run 3) |
+
+**Why they were missed:**
+* **K-4: a fault of the measurement.** The vehicle stood on the ground, and the sampler's lower rows saw the ground at 2.71 m,
+  in front of the obstacle at 3.47 m. The nearer obstacle (2.17 m) was measured correctly: all 244 frames within 5 cm, median
+  error 0.2 mm. This is a later look at the same data, not part of the criterion.
+* **K-5: the contact topic was in the wrong place,** so nothing listened where Gazebo published (§5.1). The vehicle was also
+  not pushed while the obstacle passed through it.
+* **K-6:** only run 3 missed it, by 0.002. The speed fell while the obstacle overlapped the vehicle and for about 15 s after.
+
+After the runs, the evaluator's file reading and output format were corrected. No criterion changed.
+
+### 5.1 Finding F-CT-1: the contact sensors of P4 to P8 probably never delivered a message
+
+* The accepted P4 to P8 worlds write the contact topic as `<sensor><topic>`. Gazebo reads it from `<contact><topic>` and
+  otherwise uses a default name. The C6 run, written the P4 way, announced the default name in its log.
+* **All 345 earlier runs with a contact ledger recorded zero contact messages.**
+* **What it changes:** the "no contact message" half of the collision criterion (P4 §6, and H1 since) was empty evidence.
+* **What it does not change:** the other half, the clearance computed from the simulator's true positions, was measured in
+  every accepted flight and does not depend on the sensor. No accepted result rests on the contact messages alone.
+* **Nothing frozen was changed.** C6b tests a box with exactly the accepted P4 sensor. What to do about the accepted records
+  is the operator's decision.
+
+## 6. C6b, the corrected test
+
+Three runs again, about 5 minutes, at most 18. Plan: `configs/p9_c6b_plan.json`. Changes from C6:
+* the depth is sampled above the horizon;
+* the contact topic is where Gazebo reads it;
+* in run 3, a second obstacle drives through a box whose contact sensor is written exactly as in P4 (F-CT-1);
+* K-6 counts the two runs without collisions.
+
+Every other criterion and number is C6's.

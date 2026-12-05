@@ -1,4 +1,4 @@
-"""P9-C6 depth sampler: per frame, the nearest optical depth in each of 16 column bins of the middle rows.
+"""P9-C6 depth sampler: per frame, the nearest optical depth in each of 16 column bins of the rows above the horizon.
 
 A passive Gazebo-transport subscriber. No pixel is stored: the evaluator only needs to know whether the depth camera sees
 a moving obstacle where it should be.
@@ -14,7 +14,7 @@ import threading
 
 import numpy as np
 
-BINS, ROWS = 16, (200, 280)
+BINS, ROWS = 16, (160, 235)  # above the horizon: the parked vehicle sees the ground 2.7 m ahead in the rows below
 
 
 def main(argv):
