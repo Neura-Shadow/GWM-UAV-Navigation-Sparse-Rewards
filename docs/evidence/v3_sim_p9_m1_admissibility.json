@@ -1,7 +1,7 @@
 {
  "all_admissible": true,
  "contract": "p9-m1-admissibility-v1",
- "governed_by": "p9-dynamic-fusion-v1 E-1..E-9, amendments A1 and A2",
+ "governed_by": "p9-dynamic-fusion-v1 E-1..E-9, amendments A1 to A3",
  "interpretations": [
   "I-1 (E-7)",
   "I-4 (E-9)"
@@ -64,6 +64,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 42.400000000000006
     }
    },
    "id": "D1-1",
@@ -489,6 +494,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 47.0
     }
    },
    "id": "D1-2",
@@ -834,6 +844,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 42.2
     }
    },
    "id": "D1-3",
@@ -1279,6 +1294,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 54.0
     }
    },
    "id": "D1-4",
@@ -1624,6 +1644,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 42.400000000000006
     }
    },
    "id": "D1-5",
@@ -2049,6 +2074,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 47.0
     }
    },
    "id": "D1-6",
@@ -2394,6 +2424,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 42.2
     }
    },
    "id": "D1-7",
@@ -2839,6 +2874,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 54.0
     }
    },
    "id": "D1-8",
@@ -3184,6 +3224,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 45.300000000000004
     }
    },
    "id": "D2-1",
@@ -3544,6 +3589,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 45.300000000000004
     }
    },
    "id": "D2-2",
@@ -3904,6 +3954,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 50.5
     }
    },
    "id": "D2-3",
@@ -4284,6 +4339,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 46.1
     }
    },
    "id": "D2-4",
@@ -4624,6 +4684,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 46.1
     }
    },
    "id": "D2-5",
@@ -4964,6 +5029,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 51.800000000000004
     }
    },
    "id": "D2-6",
@@ -5284,6 +5354,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 40.0
     }
    },
    "id": "D3-1",
@@ -5759,6 +5834,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 40.0
     }
    },
    "id": "D3-2",
@@ -6234,6 +6314,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 45.5
     }
    },
    "id": "D3-3",
@@ -6569,6 +6654,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 44.5
     }
    },
    "id": "D3-4",
@@ -6924,6 +7014,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 40.0
     }
    },
    "id": "D4-1",
@@ -7399,6 +7494,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 40.0
     }
    },
    "id": "D4-2",
@@ -7874,6 +7974,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 40.0
     }
    },
    "id": "D4-3",
@@ -8349,6 +8454,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 40.0
     }
    },
    "id": "D4-4",
@@ -8824,6 +8934,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 46.1
     }
    },
    "id": "D5-1",
@@ -9209,6 +9324,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 44.400000000000006
     }
    },
    "id": "D5-2",
@@ -9560,8 +9680,8 @@
        "start_before_transit_m": 8.443650760992956
       },
       "o2": {
-       "goal_m": 5.0,
-       "start_before_transit_m": 3.659644256269407
+       "goal_m": 5.2,
+       "start_before_transit_m": 3.859644256269407
       }
      },
      "passed": true
@@ -9572,10 +9692,10 @@
      "longest_unavailable_at": [
       1.8,
       2.0,
-      80.0
+      80.5
      ],
-     "longest_unavailable_s": 35.5,
-     "oracle_transit_s": 47.1,
+     "longest_unavailable_s": 35.0,
+     "oracle_transit_s": 41.5,
      "passed": true
     },
     "E-8": {
@@ -9588,12 +9708,17 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 50.6
     }
    },
    "id": "D5-3",
    "oracle": {
-    "expanded_states": 1832,
-    "length_m": 9.187006788334621,
+    "expanded_states": 1131,
+    "length_m": 8.236067977499788,
     "path": [
      [
       0.0,
@@ -9676,250 +9801,285 @@
       7.5
      ],
      [
+      1.6,
+      0.0,
+      8.0
+     ],
+     [
       1.7,
-      -0.1,
-      8.65
+      0.0,
+      8.5
+     ],
+     [
+      1.8,
+      0.0,
+      9.0
      ],
      [
       1.9,
-      -0.2,
-      9.8
+      0.0,
+      9.5
+     ],
+     [
+      2.0,
+      0.0,
+      10.0
      ],
      [
       2.1,
-      -0.3,
-      10.95
+      0.0,
+      10.5
+     ],
+     [
+      2.2,
+      0.0,
+      11.0
      ],
      [
       2.3,
-      -0.4,
-      12.1
+      0.0,
+      11.5
+     ],
+     [
+      2.4,
+      0.0,
+      12.0
      ],
      [
       2.5,
-      -0.5,
-      13.25
+      0.0,
+      12.5
      ],
      [
       2.6,
-      -0.5,
-      13.75
+      0.0,
+      13.0
      ],
      [
       2.7,
-      -0.5,
-      14.25
+      0.0,
+      13.5
      ],
      [
       2.8,
-      -0.5,
-      14.75
+      0.0,
+      14.0
      ],
      [
       2.9,
-      -0.5,
-      15.25
+      0.0,
+      14.5
      ],
      [
       3.0,
-      -0.5,
-      15.75
+      0.0,
+      15.0
      ],
      [
       3.1,
-      -0.4,
-      16.5
+      0.0,
+      15.5
      ],
      [
       3.2,
-      -0.3,
-      17.25
+      0.0,
+      16.0
      ],
      [
       3.3,
-      -0.2,
-      18.0
+      0.0,
+      16.5
      ],
      [
       3.4,
-      -0.1,
-      18.75
+      0.0,
+      17.0
      ],
      [
       3.5,
       0.0,
-      19.5
+      17.5
      ],
      [
       3.6,
-      0.1,
-      20.25
+      0.0,
+      18.0
      ],
      [
       3.7,
-      0.2,
-      21.0
+      0.0,
+      18.5
      ],
      [
       3.8,
-      0.3,
-      21.75
-     ],
-     [
-      3.9,
-      0.4,
-      22.5
+      0.0,
+      19.0
      ],
      [
       4.0,
-      0.5,
-      23.25
-     ],
-     [
-      4.1,
-      0.6,
-      24.0
+      0.1,
+      20.15
      ],
      [
       4.2,
-      0.8,
-      25.15
-     ],
-     [
-      4.3,
-      1.0,
-      26.3
+      0.2,
+      21.3
      ],
      [
       4.4,
-      1.1,
-      27.05
-     ],
-     [
-      4.5,
-      1.2,
-      27.8
+      0.3,
+      22.45
      ],
      [
       4.6,
-      1.2,
-      28.3
-     ],
-     [
-      4.7,
-      1.2,
-      28.8
+      0.4,
+      23.6
      ],
      [
       4.8,
-      1.2,
-      29.3
+      0.5,
+      24.75
      ],
      [
       4.9,
-      1.2,
-      29.8
+      0.5,
+      25.25
      ],
      [
       5.0,
-      1.2,
-      30.3
+      0.5,
+      25.75
+     ],
+     [
+      5.1,
+      0.5,
+      26.25
      ],
      [
       5.2,
-      1.1,
-      31.45
+      0.5,
+      26.75
      ],
      [
       5.3,
-      1.1,
-      31.95
+      0.5,
+      27.25
+     ],
+     [
+      5.4,
+      0.5,
+      27.75
      ],
      [
       5.5,
-      1.0,
-      33.1
+      0.5,
+      28.25
+     ],
+     [
+      5.6,
+      0.5,
+      28.75
      ],
      [
       5.7,
-      0.9,
-      34.25
+      0.5,
+      29.25
      ],
      [
       5.8,
-      0.9,
-      34.75
+      0.5,
+      29.75
+     ],
+     [
+      5.9,
+      0.5,
+      30.25
      ],
      [
       6.0,
-      0.8,
-      35.9
+      0.5,
+      30.75
+     ],
+     [
+      6.1,
+      0.5,
+      31.25
      ],
      [
       6.2,
-      0.7,
-      37.05
+      0.5,
+      31.75
      ],
      [
       6.3,
-      0.7,
-      37.55
+      0.5,
+      32.25
+     ],
+     [
+      6.4,
+      0.5,
+      32.75
      ],
      [
       6.5,
-      0.6,
-      38.7
+      0.5,
+      33.25
+     ],
+     [
+      6.6,
+      0.5,
+      33.75
      ],
      [
       6.7,
       0.5,
-      39.85
+      34.25
      ],
      [
       6.8,
       0.5,
-      40.35
+      34.75
      ],
      [
       7.0,
       0.4,
-      41.5
+      35.9
      ],
      [
       7.2,
       0.3,
-      42.65
+      37.05
      ],
      [
       7.3,
       0.3,
-      43.15
+      37.55
      ],
      [
       7.5,
       0.2,
-      44.3
+      38.7
      ],
      [
       7.7,
       0.1,
-      45.45
+      39.85
      ],
      [
       7.8,
       0.1,
-      45.95
+      40.35
      ],
      [
       8.0,
       0.0,
-      47.1
+      41.5
      ]
     ],
     "reached": true,
-    "transit_s": 47.1
+    "transit_s": 41.5
    },
-   "sha256": "d20f1fad223c4fbca1e4c2300d213ec3ca3918dd401a90389aa286c2dc9714bb"
+   "sha256": "6f45f0ca2430eb97950002d66f4102dd5b2de45a4c87c0ded9c77c66430218e8"
   },
   {
    "admissible": true,
@@ -9954,8 +10114,8 @@
        "start_before_transit_m": 8.443650760992956
       },
       "o2": {
-       "goal_m": 5.0,
-       "start_before_transit_m": 3.659644256269407
+       "goal_m": 5.2,
+       "start_before_transit_m": 3.859644256269407
       }
      },
      "passed": true
@@ -9966,10 +10126,10 @@
      "longest_unavailable_at": [
       1.8,
       -2.0,
-      80.0
+      80.5
      ],
-     "longest_unavailable_s": 35.5,
-     "oracle_transit_s": 47.1,
+     "longest_unavailable_s": 35.0,
+     "oracle_transit_s": 41.5,
      "passed": true
     },
     "E-8": {
@@ -9982,12 +10142,17 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 50.6
     }
    },
    "id": "D5-4",
    "oracle": {
-    "expanded_states": 1832,
-    "length_m": 9.187006788334621,
+    "expanded_states": 1131,
+    "length_m": 8.236067977499788,
     "path": [
      [
       0.0,
@@ -10070,250 +10235,285 @@
       7.5
      ],
      [
+      1.6,
+      0.0,
+      8.0
+     ],
+     [
       1.7,
-      0.1,
-      8.65
+      0.0,
+      8.5
+     ],
+     [
+      1.8,
+      0.0,
+      9.0
      ],
      [
       1.9,
-      0.2,
-      9.8
+      0.0,
+      9.5
+     ],
+     [
+      2.0,
+      0.0,
+      10.0
      ],
      [
       2.1,
-      0.3,
-      10.95
+      0.0,
+      10.5
+     ],
+     [
+      2.2,
+      0.0,
+      11.0
      ],
      [
       2.3,
-      0.4,
-      12.1
+      0.0,
+      11.5
+     ],
+     [
+      2.4,
+      0.0,
+      12.0
      ],
      [
       2.5,
-      0.5,
-      13.25
+      0.0,
+      12.5
      ],
      [
       2.6,
-      0.5,
-      13.75
+      0.0,
+      13.0
      ],
      [
       2.7,
-      0.5,
-      14.25
+      0.0,
+      13.5
      ],
      [
       2.8,
-      0.5,
-      14.75
+      0.0,
+      14.0
      ],
      [
       2.9,
-      0.5,
-      15.25
+      0.0,
+      14.5
      ],
      [
       3.0,
-      0.5,
-      15.75
+      0.0,
+      15.0
      ],
      [
       3.1,
-      0.4,
-      16.5
+      0.0,
+      15.5
      ],
      [
       3.2,
-      0.3,
-      17.25
+      0.0,
+      16.0
      ],
      [
       3.3,
-      0.2,
-      18.0
+      0.0,
+      16.5
      ],
      [
       3.4,
-      0.1,
-      18.75
+      0.0,
+      17.0
      ],
      [
       3.5,
       0.0,
-      19.5
+      17.5
      ],
      [
       3.6,
-      -0.1,
-      20.25
+      0.0,
+      18.0
      ],
      [
       3.7,
-      -0.2,
-      21.0
+      0.0,
+      18.5
      ],
      [
       3.8,
-      -0.3,
-      21.75
-     ],
-     [
-      3.9,
-      -0.4,
-      22.5
+      0.0,
+      19.0
      ],
      [
       4.0,
-      -0.5,
-      23.25
-     ],
-     [
-      4.1,
-      -0.6,
-      24.0
+      -0.1,
+      20.15
      ],
      [
       4.2,
-      -0.8,
-      25.15
-     ],
-     [
-      4.3,
-      -1.0,
-      26.3
+      -0.2,
+      21.3
      ],
      [
       4.4,
-      -1.1,
-      27.05
-     ],
-     [
-      4.5,
-      -1.2,
-      27.8
+      -0.3,
+      22.45
      ],
      [
       4.6,
-      -1.2,
-      28.3
-     ],
-     [
-      4.7,
-      -1.2,
-      28.8
+      -0.4,
+      23.6
      ],
      [
       4.8,
-      -1.2,
-      29.3
+      -0.5,
+      24.75
      ],
      [
       4.9,
-      -1.2,
-      29.8
+      -0.5,
+      25.25
      ],
      [
       5.0,
-      -1.2,
-      30.3
+      -0.5,
+      25.75
+     ],
+     [
+      5.1,
+      -0.5,
+      26.25
      ],
      [
       5.2,
-      -1.1,
-      31.45
+      -0.5,
+      26.75
      ],
      [
       5.3,
-      -1.1,
-      31.95
+      -0.5,
+      27.25
+     ],
+     [
+      5.4,
+      -0.5,
+      27.75
      ],
      [
       5.5,
-      -1.0,
-      33.1
+      -0.5,
+      28.25
+     ],
+     [
+      5.6,
+      -0.5,
+      28.75
      ],
      [
       5.7,
-      -0.9,
-      34.25
+      -0.5,
+      29.25
      ],
      [
       5.8,
-      -0.9,
-      34.75
+      -0.5,
+      29.75
+     ],
+     [
+      5.9,
+      -0.5,
+      30.25
      ],
      [
       6.0,
-      -0.8,
-      35.9
+      -0.5,
+      30.75
+     ],
+     [
+      6.1,
+      -0.5,
+      31.25
      ],
      [
       6.2,
-      -0.7,
-      37.05
+      -0.5,
+      31.75
      ],
      [
       6.3,
-      -0.7,
-      37.55
+      -0.5,
+      32.25
+     ],
+     [
+      6.4,
+      -0.5,
+      32.75
      ],
      [
       6.5,
-      -0.6,
-      38.7
+      -0.5,
+      33.25
+     ],
+     [
+      6.6,
+      -0.5,
+      33.75
      ],
      [
       6.7,
       -0.5,
-      39.85
+      34.25
      ],
      [
       6.8,
       -0.5,
-      40.35
+      34.75
      ],
      [
       7.0,
       -0.4,
-      41.5
+      35.9
      ],
      [
       7.2,
       -0.3,
-      42.65
+      37.05
      ],
      [
       7.3,
       -0.3,
-      43.15
+      37.55
      ],
      [
       7.5,
       -0.2,
-      44.3
+      38.7
      ],
      [
       7.7,
       -0.1,
-      45.45
+      39.85
      ],
      [
       7.8,
       -0.1,
-      45.95
+      40.35
      ],
      [
       8.0,
       0.0,
-      47.1
+      41.5
      ]
     ],
     "reached": true,
-    "transit_s": 47.1
+    "transit_s": 41.5
    },
-   "sha256": "6ce1f08a110bf88be0e6c691858e4ca9eb4b8b1c3b701e3ac3fa381b00c313a2"
+   "sha256": "a8c030099d7f1cdf7d3c0bf3e70f60278e8cf1667f0fcb025ca86353028ee22d"
   },
   {
    "admissible": true,
@@ -10363,6 +10563,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 40.900000000000006
     }
    },
    "id": "S-1",
@@ -10799,6 +11004,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 41.800000000000004
     }
    },
    "id": "S-2",
@@ -11205,6 +11415,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 42.7
     }
    },
    "id": "S-3",
@@ -11581,6 +11796,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 40.0
     }
    },
    "id": "S-4",
@@ -12047,6 +12267,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 41.2
     }
    },
    "id": "S-5",
@@ -12473,6 +12698,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 41.2
     }
    },
    "id": "S-6",
@@ -12908,6 +13138,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 43.7
     }
    },
    "id": "V3-1",
@@ -13294,6 +13529,11 @@
      "interpretation": "I-4",
      "metric": "octile geodesic through cells free at t (never shorter than Euclidean)",
      "passed": true
+    },
+    "E-9-margin": {
+     "extra_radius_m": 0.3,
+     "passed": true,
+     "transit_s": 40.0
     }
    },
    "id": "V3-2",
@@ -14107,14 +14347,14 @@
   {
    "admissible": true,
    "id": "D5-3",
-   "oracle_length_m": 9.187006788334621,
-   "oracle_transit_s": 47.1
+   "oracle_length_m": 8.236067977499788,
+   "oracle_transit_s": 41.5
   },
   {
    "admissible": true,
    "id": "D5-4",
-   "oracle_length_m": 9.187006788334621,
-   "oracle_transit_s": 47.1
+   "oracle_length_m": 8.236067977499788,
+   "oracle_transit_s": 41.5
   },
   {
    "admissible": true,

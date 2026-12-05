@@ -19,6 +19,14 @@ MOVES = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1),
          (2, 1), (2, -1), (-2, 1), (-2, -1), (1, 2), (1, -2), (-1, 2), (-1, -2)]
 
 
+def margin_check(scenario):
+    """A3-1 (E-9): the oracle also reaches the goal with every obstacle radius `a3_margin` larger. That is the smallest
+    S2 term of a settled hold (0.15 m) plus the allowed hold error (0.15 m)."""
+    larger = dict(scenario, obstacles=[dict(ob, radius=ob["radius"] + E.C["a3_margin"]) for ob in scenario["obstacles"]])
+    res = plan(larger)
+    return {"passed": bool(res["reached"]), "extra_radius_m": E.C["a3_margin"], "transit_s": res.get("transit_s")}
+
+
 def swept(i, j, di, dj):
     """Cells crossed by the segment from cell (i, j) to (i + di, j + dj), endpoints included."""
     n = 8

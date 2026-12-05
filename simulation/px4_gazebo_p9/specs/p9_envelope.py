@@ -21,7 +21,7 @@ C = {  # contract constants (§2 B3, §3 with A1)
     "oracle_max": 100.0, "protect": 2.0, "zc_margin": 1.0, "lidar_half_rad": 2.347468, "lidar_range": 30.0,
     "d4_offset": 2.0, "deadline": 150.0, "goal": (8.0, 0.0), "start": (0.0, 0.0),
     "fence": {"x_min": -1.0, "x_max": 9.5, "y_abs": 3.0}, "grid": 0.1, "dt_escape": 0.5, "dt_dynamic": 0.1,
-    "v2_hover_clearance": 2.4,
+    "v2_hover_clearance": 2.4, "a3_margin": 0.30,
 }
 EPS = 1e-9
 

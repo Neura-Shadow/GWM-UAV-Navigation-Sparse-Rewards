@@ -1,6 +1,7 @@
 {
  "contract": "p9-scenarios-v1",
  "envelope": {
+  "a3_margin": 0.3,
   "a_max": 0.25,
   "d4_offset": 2.0,
   "deadline": 150.0,
@@ -43,7 +44,7 @@
   "v_v": 0.2,
   "zc_margin": 1.0
  },
- "governed_by": "p9-dynamic-fusion-v1 \u00a73, \u00a76, amendments A1 and A2",
+ "governed_by": "p9-dynamic-fusion-v1 \u00a73, \u00a76, amendments A1 to A3",
  "scenarios": [
   {
    "boxes": [],
@@ -2416,7 +2417,7 @@
        ]
       }
      ],
-     "radius": 0.4,
+     "radius": 0.2,
      "rear_approach": false
     }
    ],
@@ -2424,7 +2425,7 @@
     "multiple tracks",
     "HOLD unsafe"
    ],
-   "sha256": "d20f1fad223c4fbca1e4c2300d213ec3ca3918dd401a90389aa286c2dc9714bb",
+   "sha256": "6f45f0ca2430eb97950002d66f4102dd5b2de45a4c87c0ded9c77c66430218e8",
    "transit_start_s": 75.0
   },
   {
@@ -2554,7 +2555,7 @@
        ]
       }
      ],
-     "radius": 0.4,
+     "radius": 0.2,
      "rear_approach": false
     }
    ],
@@ -2562,7 +2563,7 @@
     "multiple tracks",
     "HOLD unsafe"
    ],
-   "sha256": "6ce1f08a110bf88be0e6c691858e4ca9eb4b8b1c3b701e3ac3fa381b00c313a2",
+   "sha256": "a8c030099d7f1cdf7d3c0bf3e70f60278e8cf1667f0fcb025ca86353028ee22d",
    "transit_start_s": 75.0
   },
   {

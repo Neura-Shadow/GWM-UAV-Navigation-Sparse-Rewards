@@ -1,7 +1,7 @@
-# v3-SIM P9 contract amendment A3: DRAFT for the operator's decision
+# v3-SIM P9 contract amendment A3
 
-**Status: DRAFT (2026-12-05). Not adopted.** The approved specs `0c555c8d…` apply until it is decided. No acceptance limit
-changes.
+**Status: ADOPTED by the operator (2026-12-05, "Adopt both items"), as drafted.** The contract carries the text. The
+regenerated specs are approved by hash (`83037c29…`). Sections 1 to 5 are the draft as decided.
 
 ## 1. The problem
 

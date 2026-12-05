@@ -13,7 +13,8 @@ vehicle (0.2 m/s along y = 0 from the transit start). Two obstacles must also st
 `--stress` keeps the opposite: encounters that meet E-1..E-6 and E-8 but fail E-9 (or E-7), so that a safe escape does
 not always exist. They are outside the envelope and serve only to look for hazards that S2 does not report.
 
-  p9_dev_scenarios.py --seed N --prefix DEV --static-from K --out PATH [--scale K] [--stress] [--jobs J]
+  p9_dev_scenarios.py --seed N --prefix DEV --static-from K --out PATH [--scale K] [--stress] [--pre-a3]
+                      [--jobs J]
 """
 import argparse
 import hashlib
@@ -110,7 +111,7 @@ def solid(obstacles, boxes):
 
 
 def draw(args):
-    family, seed, k, stress = args
+    family, seed, k, stress, a3 = args
     rng = random.Random("%d/%s/%d" % (seed, family, k))
     try:
         obstacles, boxes, p = sample(family, rng)
@@ -128,17 +129,19 @@ def draw(args):
         failed -= {"E-5"}
     if (not failed or failed - {"E-7", "E-9"}) if stress else failed:
         return family, k, None
+    if a3 and not stress and not O.margin_check(s)["passed"]:
+        return family, k, None
     s["oracle"] = {"transit_s": oracle["transit_s"], "length_m": oracle["length_m"]}
     return family, k, s
 
 
-def build(seed, prefix, static_from, jobs, scale=1, stress=False):
+def build(seed, prefix, static_from, jobs, scale=1, stress=False, a3=True):
     out, stats = [], {}
     with Pool(jobs) as pool:
         for family, quota in ((f, q * scale) for f, q in QUOTA.items()):
             kept, k = [], 0
             while len(kept) < quota and k < MAX_DRAWS:  # batches in index order: the result does not depend on `jobs`
-                batch = pool.map(draw, [(family, seed, i, stress) for i in range(k, k + 48)], chunksize=1)
+                batch = pool.map(draw, [(family, seed, i, stress, a3) for i in range(k, k + 48)], chunksize=1)
                 kept += [s for _, _, s in batch if s is not None]
                 k += 48
             stats[family] = {"drawn": k, "kept": min(len(kept), quota)}
@@ -166,9 +169,10 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--scale", type=int, default=1, help="multiplies every family's quota")
     parser.add_argument("--stress", action="store_true")
+    parser.add_argument("--pre-a3", action="store_true", help="without the A3-1 margin: reproduces the sets of 2026-12-05 and before")
     parser.add_argument("--jobs", type=int, default=20)
     args = parser.parse_args(argv)
-    res = build(args.seed, args.prefix, args.static_from, args.jobs, args.scale, args.stress)
+    res = build(args.seed, args.prefix, args.static_from, args.jobs, args.scale, args.stress, not args.pre_a3)
     args.out.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
     print(json.dumps({"stats": res["stats"], "count": len(res["scenarios"])}))
     for s in res["scenarios"]:

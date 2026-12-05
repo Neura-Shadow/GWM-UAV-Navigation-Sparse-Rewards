@@ -1,11 +1,21 @@
-# v3-SIM P9-M1: the specifications (contract `p9-dynamic-fusion-v1` §13 item 2, amendments A1 and A2)
+# v3-SIM P9-M1: the specifications (contract `p9-dynamic-fusion-v1` §13 item 2, amendments A1 to A3)
 
-**Status: APPROVED BY HASH (operator, 2026-12-04, "Approve the specs"), as regenerated under amendment A2.**
+**Status: APPROVED BY HASH (operator, 2026-12-05, "Approve the specs"), as regenerated under amendment A3.**
 * The specs bundle is `simulation/px4_gazebo_p9/configs/p9_specs.json`, canonical SHA-256
-  **`0c555c8d0d27416d8a36d66ae95ecc733707c31f6eed77f16db823f1f9a4bb22`**.
-* It replaces `3a166c5c…`, approved on 2026-11-29 ("Approve the specs") with interpretations I-1 to I-4.
+  **`83037c29a4c2e142c7da983536d531598cbf29efc48802cc110ebd2839e8e6e1`**.
+* It replaces `0c555c8d…`, approved on 2026-12-04, and before it `3a166c5c…`, approved on 2026-11-29 with
+  interpretations I-1 to I-4.
 
-**What changed from the approved specs:**
+**What changes from `0c555c8d…` (A3):**
+
+| Item | Change |
+|---|---|
+| D5-3 and D5-4 | the second obstacle has a radius of 0.2 m instead of 0.4 m. The other 37 scenarios are identical. |
+| Envelope check | new: the oracle also reaches the goal when every obstacle radius is 0.30 m larger. All 34 scenarios to be flown pass. |
+| Schedule | each block keeps its 16 flights, in a new seeded order |
+| Stack parameters, report plan, bound records | unchanged |
+
+**What `0c555c8d…` had changed from `3a166c5c…` (A2):**
 
 | Item | Change |
 |---|---|
@@ -25,9 +35,9 @@
 
 | File | SHA-256 | Content |
 |---|---|---|
-| `configs/p9_scenarios.json` | `fef089a3…` | 32 V4 scenarios, 2 V3 dry-run scenarios, 5 V2 worlds, each with its own canonical hash; the envelope constants |
-| `configs/p9_schedule.json` | `b33d1c25…` | the 2 V4 blocks of 16, the V2 and V3 lists, the reference flights, the replacement rule |
-| `docs/evidence/v3_sim_p9_m1_admissibility.json` | `7a8bbec2…` | E-1..E-9 for every scenario, with the oracle's T*, L* and path |
+| `configs/p9_scenarios.json` | `3790b899…` | 32 V4 scenarios, 2 V3 dry-run scenarios, 5 V2 worlds, each with its own canonical hash; the envelope constants |
+| `configs/p9_schedule.json` | `62f1fba7…` | the 2 V4 blocks of 16, the V2 and V3 lists, the reference flights, the replacement rule |
+| `docs/evidence/v3_sim_p9_m1_admissibility.json` | `1db9888f…` | E-1..E-9 for every scenario, with the oracle's T*, L* and path |
 | `configs/p9_stack_params.json` | `9ce88ae7…` | the contract-derived parameters (frozen), and the initial implementation values (frozen at M3) |
 | `configs/p9_report_plan.json` | `f6ff5811…` | H1–H11, N1–N5, R-P9-1..9, the outcome labels and the statement |
 | `docs/evidence/v3_sim_p9_m1_braking_a1.json` | `e17e33ee…` | E-11 under A1 (met), next to the original record `a8f58cb5…` (not met) |
@@ -82,20 +92,20 @@ period (limit 36 s).
 | D4-4 | A | rear-right, 0.3 m/s | 40.00 | 8.00 | 8.0 |
 | D5-1 | A | 0.8 m gate at x = 1.5 m, then a crossing from the left, 0.4 m/s, at x = 4.5 m | 44.65 | 8.67 | 7.0 |
 | D5-2 | B | the gate, then a crossing from the right, 0.2 m/s | 43.00 | 8.47 | 11.5 |
-| D5-3 | A | two obstacles: oncoming 60° from the right (x = 4.0 m) plus a crossing from the left (x = 1.6 m) | 47.10 | 9.19 | 35.5 |
-| D5-4 | B | the mirror image | 47.10 | 9.19 | 35.5 |
+| D5-3 | A | two obstacles: oncoming 60° from the right (x = 4.0 m) plus a crossing from the left (x = 1.6 m) | 41.50 | 8.24 | 35.0 |
+| D5-4 | B | the mirror image | 41.50 | 8.24 | 35.0 |
 | S-1..S-6 | A, B, A, B, A, B | P8 V5 layouts of P7-E slots 1, 2, 4, 5, 8, 10 (static) | 40.0–42.7 | 8.00–8.42 | 0 |
 | V3-1, V3-2 | V3 | development crossing at x = 3.0 m; P8 V5 layout of slot 11 | 42.40; 40.00 | 8.38; 8.00 | 8.0; 0 |
 | V2-D1..D5 | V2 | passive-hover worlds, one per family; every footprint ≥ 2.4 m from the hover point | — | — | — |
 
 * **D4's oracle runs straight (40 s).** The overtaking paths never cut the nominal line. D4 tests perception and
   prediction of an obstacle emerging from the blind sector, not avoidance.
-* **D5-3/4 sit 0.5 s below E-7's 36 s limit.**
+* **D5-3/4 sit 1.0 s below E-7's 36 s limit.**
 
 ## 4. Schedule
 
-* **Block A:** D1-6, S-3, S-5, S-1, D2-1, D4-1, D2-5, D4-4, D3-1, D1-1, D1-4, D1-7, D5-1, D3-4, D2-3, D5-3.
-* **Block B:** D1-5, D5-2, D4-3, S-2, D1-8, D1-3, D2-6, D3-2, D2-4, D2-2, S-4, D4-2, D5-4, D1-2, D3-3, S-6.
+* **Block A:** S-3, D2-5, D1-7, D1-4, D3-4, D5-1, D3-1, S-1, D5-3, D2-1, S-5, D4-1, D1-1, D2-3, D1-6, D4-4.
+* **Block B:** D1-5, S-2, D2-4, D5-2, D5-4, S-4, D3-3, S-6, D3-2, D2-6, D4-2, D1-3, D1-8, D1-2, D2-2, D4-3.
 * **Split:** each block holds half of every family (13 dynamic, 3 static), and is balanced in each family's varied
   factors. For D1 that is 2 per side, speed and phase.
 * **Order:** seeded by the hash of the scenarios, stack parameters and report plan.
@@ -140,7 +150,8 @@ period (limit 36 s).
 
 ## 7. Decision
 
-* **Approved by the canonical hash `0c555c8d0d27416d8a36d66ae95ecc733707c31f6eed77f16db823f1f9a4bb22`,** with interpretations I-1 to I-4 (operator, 2026-12-04, "Approve the
-  specs"). It replaces `3a166c5c…`, approved on 2026-11-29.
+* **Approved by the canonical hash `83037c29a4c2e142c7da983536d531598cbf29efc48802cc110ebd2839e8e6e1`,** with interpretations
+  I-1 to I-4 (operator, 2026-12-05, "Approve the specs").
+* Approved before it: `0c555c8d…` on 2026-12-04 and `3a166c5c…` on 2026-11-29.
 * The bound files must not change. Regenerating with `p9_specs.py check` must report no difference.
-* M2, the offline code and V1, needs its own authorization.
+* M2, the offline code and V1, is authorized and in progress.

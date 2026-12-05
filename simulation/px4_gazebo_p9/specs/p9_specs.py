@@ -1,4 +1,4 @@
-"""P9-M1 specs generator (contract `p9-dynamic-fusion-v1` §13 item 2, amendments A1 and A2).
+"""P9-M1 specs generator (contract `p9-dynamic-fusion-v1` §13 item 2, amendments A1 to A3).
 
 It builds, deterministically, and writes:
 * `configs/p9_scenarios.json`: the 32 V4 scenarios, the 2 V3 dry-run scenarios and the 5 V2 worlds, each with its
@@ -62,17 +62,19 @@ def build():
     scen = S.v4() + S.v3() + S.v2()
     for s in scen:
         s["sha256"] = sha({k: v for k, v in s.items() if k != "sha256"})
-    scenarios = {"contract": "p9-scenarios-v1", "governed_by": "p9-dynamic-fusion-v1 §3, §6, amendments A1 and A2",
+    scenarios = {"contract": "p9-scenarios-v1", "governed_by": "p9-dynamic-fusion-v1 §3, §6, amendments A1 to A3",
                  "transit_start_s": S.T_TS, "envelope": E.C, "scenarios": scen}
     records, summary = [], []
     for s in scen:
         oracle = O.plan(s) if s["kind"] in ("v4", "v3") else None
         checks = E.check(s, oracle)
+        if oracle is not None:
+            checks["E-9-margin"] = O.margin_check(s)
         passed = all(v["passed"] for v in checks.values())
         records.append({"id": s["id"], "sha256": s["sha256"], "checks": checks, "oracle": oracle, "admissible": passed})
         summary.append({"id": s["id"], "admissible": passed,
                         "oracle_transit_s": oracle and oracle.get("transit_s"), "oracle_length_m": oracle and oracle.get("length_m")})
-    admissibility = {"contract": "p9-m1-admissibility-v1", "governed_by": "p9-dynamic-fusion-v1 E-1..E-9, amendments A1 and A2",
+    admissibility = {"contract": "p9-m1-admissibility-v1", "governed_by": "p9-dynamic-fusion-v1 E-1..E-9, amendments A1 to A3",
                      "interpretations": ["I-1 (E-7)", "I-4 (E-9)"], "records": records, "summary": summary,
                      "all_admissible": all(r["admissible"] for r in records)}
     v4 = [s["id"] for s in scen if s["kind"] == "v4"]
@@ -90,7 +92,7 @@ def build():
                 "replacement": "an infrastructure-invalid flight is replaced once, at its block's end, at most 2 per block (B6); a third stops the block (FC-9)"}
     files = {"scenarios": pretty(scenarios), "schedule": pretty(schedule), "admissibility": pretty(admissibility)}
     bound = {k: file_sha(p) for k, p in BOUND.items()}
-    specs = {"contract": "p9-specs-v1", "governed_by": "p9-dynamic-fusion-v1 §13 item 2, amendments A1 and A2",
+    specs = {"contract": "p9-specs-v1", "governed_by": "p9-dynamic-fusion-v1 §13 item 2, amendments A1 to A3",
              "files_sha256": {k: hashlib.sha256(v.encode()).hexdigest() for k, v in files.items()},
              "bound_sha256": bound, "code_sha256": {c: file_sha(REPO / c) for c in CODE},
              "counts": {"v4": len(v4), "v3": len(schedule["v3"]), "v2": len(schedule["v2"])},

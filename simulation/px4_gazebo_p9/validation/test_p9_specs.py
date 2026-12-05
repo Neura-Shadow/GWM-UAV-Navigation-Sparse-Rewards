@@ -52,6 +52,14 @@ def test_every_scenario_is_admissible_and_recorded():
         assert not failed(sc, O.plan(sc)), sid
 
 
+def test_every_flown_scenario_keeps_the_a3_margin():
+    flown = [r for r in ADM["records"] if r["oracle"] is not None]
+    assert len(flown) == 34 and all(r["checks"]["E-9-margin"]["passed"] for r in flown)
+    tight = S.scenario("x", "D5", [S.oncoming("o1", 0.2, 4.0, False, 0.3, S.nominal_time_at(4.0) + 8.0, angle_deg=60.0),
+                                   S.crossing("o2", 0.4, 1.6, True, 0.3, S.nominal_time_at(1.6) + 8.0)])
+    assert not failed(tight, O.plan(tight)) and not O.margin_check(tight)["passed"]  # D5-3 before A3
+
+
 def test_oracle_bounds_and_static_reference():
     for r in ADM["records"]:
         if r["oracle"] is not None:

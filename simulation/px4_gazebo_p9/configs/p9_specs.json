@@ -8,14 +8,14 @@
   "stack_params": "9ce88ae73b488884ebcd1db13424e8185791117caacd40e58a80d5c071681150"
  },
  "braking_e11_met": true,
- "canonical_sha256": "0c555c8d0d27416d8a36d66ae95ecc733707c31f6eed77f16db823f1f9a4bb22",
+ "canonical_sha256": "83037c29a4c2e142c7da983536d531598cbf29efc48802cc110ebd2839e8e6e1",
  "code_sha256": {
   "simulation/px4_gazebo_p8/configs/p8_layouts.json": "859e54abb40a80e1d7dc115a33ead0af895a911032df3084ec134f2adbea3b49",
   "simulation/px4_gazebo_p9/specs/p9_braking.py": "bf61a849056ad27121eba0c0808d01b44060e6fe3f57e2b6bff20c61d14b6f0f",
-  "simulation/px4_gazebo_p9/specs/p9_envelope.py": "b308726ac10dcb85c9d19d619352f2d20d0931660082a1cfdd3695d2c6d1a535",
-  "simulation/px4_gazebo_p9/specs/p9_oracle.py": "63906e161d5e8cfe0cbc2dbd815667dbbb146040f0574decccfbbb05993179c0",
-  "simulation/px4_gazebo_p9/specs/p9_scenarios.py": "8edced565a4c78bc1daa367635a3192071563746dc112926a43592a561d00cc0",
-  "simulation/px4_gazebo_p9/specs/p9_specs.py": "cedd397b19b740c571b7a82891f6edbe51485d773fb15c9a35f91af1ca6132b5"
+  "simulation/px4_gazebo_p9/specs/p9_envelope.py": "09f4db485bdc42e2c2dcd52942a108e2311e6a504f0bf9bec08aa86306a38d5c",
+  "simulation/px4_gazebo_p9/specs/p9_oracle.py": "d29f40ad0e150c5d796df958556ea4a2eb725854f7aa0addf76b82036ddb7673",
+  "simulation/px4_gazebo_p9/specs/p9_scenarios.py": "3287462978160368b38da44829fca3a07dcd1e5bf588b49e84e5ad11a0758a48",
+  "simulation/px4_gazebo_p9/specs/p9_specs.py": "17915238420586d4d60d9e8c8fb3db0d821d87fd120937188f5c24acd6286cf1"
  },
  "contract": "p9-specs-v1",
  "counts": {
@@ -24,9 +24,9 @@
   "v4": 32
  },
  "files_sha256": {
-  "admissibility": "7a8bbec28eb329ad335cbed2edf2476f7f12da28569ae7847c915c66afc4ada3",
-  "scenarios": "fef089a334811febfe4ce0eec5d285e740a6d3fd417201de59991b53cb5a5677",
-  "schedule": "b33d1c258c6dcb25d97d2321c69a7bf3d77d37edcc95496a38fcd7f08693b2b2"
+  "admissibility": "1db9888f1700681646019a870c7c2a41de1851bec4983a67becf8fb9b97fb47b",
+  "scenarios": "3790b899d3ef789763f5970b36f85377173ca27c204834d48a6a35e75cbc22c8",
+  "schedule": "62f1fba7c06a667f4374b2737a2ad5082eda5c5fd111164987e1c99eae0711ee"
  },
- "governed_by": "p9-dynamic-fusion-v1 \u00a713 item 2, amendments A1 and A2"
+ "governed_by": "p9-dynamic-fusion-v1 \u00a713 item 2, amendments A1 to A3"
 }

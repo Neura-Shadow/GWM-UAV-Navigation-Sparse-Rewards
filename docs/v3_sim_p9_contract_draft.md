@@ -24,6 +24,10 @@
   * It changes S2 (A2-1, A2-2), S3 (A2-3), S4 (A2-4) and the scope of E-5 (A2-5).
   * D5-3 and D5-4 change in the specs (A2-6), which are approved by hash again.
   * No value of H1–H11, N1–N5 or E-1..E-13 changes.
+* **Amendment A3 (operator, 2026-12-05, "Adopt both items"):** [the amendment](v3_sim_p9_amendment_a3_draft.md).
+  * E-9 also asks for a path that keeps 0.30 m more (A3-1).
+  * The second obstacle of D5-3 and D5-4 has a radius of 0.2 m (A3-2); the specs are approved by hash again.
+  * No limit is relaxed.
 
 **The basis:**
 * [P9 proposal](v3_sim_p9_proposal.md);
@@ -111,7 +115,7 @@ The **mission area** is the geofence. **Z_c**, the conflict zone, is the mission
 | E-6 | Protected zones | No inflated footprint (`r_o` + `r_infl`) comes within 2.0 m of the start before the transit begins (a time the specs fix from the accepted takeoff and 360° scan durations), nor within 2.0 m of the goal at any time | Takeoff, the initial scan, the 5 s goal hover and the landing are never disturbed by the scenario. |
 | E-7 | Passability | Every point of the mission area is free of inflated footprints for ≥ 24 s continuously in every 60 s window. The truth-informed oracle (§6) reaches the goal within 100 s. | 24 s = 2R / `v_v` + 10 s: a full crossing of a swept corridor with margin. 100 s leaves 50 s under the 150 s deadline. |
 | E-8 | **Sensor blind zones** (declared) | **Lidar:** the rear 91° sector (outside ±134.5°), < 0.1 m, > 30 m, and everything off the beam plane. **Depth:** outside ±36.5° (HFOV 1.274 rad), < 0.2 m, > 19.1 m (the SDF clip; the P3 adapter's own range limit applies where lower). **Rule:** an obstacle entering Z_c is inside lidar coverage relative to the mission heading (+x) for ≥ T_warn = 12 s first (A1; was 10 s). Rear approaches occur only in family D4, with a lateral offset ≥ 2.0 m from y = 0. | The 91° rear blind sector of the D3 configuration. Approaching from it gives no warning. At 2.0 m offset, an overtaking obstacle enters coverage 1.96 m behind the vehicle and never comes within R of the nominal line. |
-| E-9 | **Safe escape space** | On a 0.1 m × 0.5 s grid: from every point free at time t, a point within `v_v` × (T_warn − t_react − t_brake) = 0.2 × (12 − 1.5 − 2.5) = 1.6 m (A1; was 1.7 m) is reachable through free space and stays free for [t, t + T_h]. "Free" means: static boxes inflated by `r_infl`, obstacles by `r_o` + `r_infl`, inside the fence shrunk by `r_infl` (the P4 fence rule). | **HOLD is not automatically safe:** where an obstacle's path crosses a would-be hold point, a reachable safe point must exist. 1.6 m ≥ R, so a full sidestep out of a head-on corridor fits even after a stop. |
+| E-9 | **Safe escape space** | On a 0.1 m × 0.5 s grid: from every point free at time t, a point within `v_v` × (T_warn − t_react − t_brake) = 0.2 × (12 − 1.5 − 2.5) = 1.6 m (A1; was 1.7 m) is reachable through free space and stays free for [t, t + T_h]. "Free" means: static boxes inflated by `r_infl`, obstacles by `r_o` + `r_infl`, inside the fence shrunk by `r_infl` (the P4 fence rule). **Margin (A3-1):** the oracle also reaches the goal when every obstacle radius is 0.30 m larger. | **HOLD is not automatically safe:** where an obstacle's path crosses a would-be hold point, a reachable safe point must exist. 1.6 m ≥ R, so a full sidestep out of a head-on corridor fits even after a stop. |
 | E-10 | **Tracking uncertainty** (stack requirement; verified in V1 and V2) | For an obstacle within 15 m and in lidar coverage: confirmed within 1.0 s; position error ≤ 0.15 m, velocity error ≤ 0.10 m/s and radius error ≤ 0.10 m (each p95 against truth) | The inflation S2 adds: `e_p` + `e_v`·t. At 30 Hz, 1.0 s is 30 scans. |
 | E-11 | **Braking capability** (vehicle; verified in the specs and in V2) | From 0.2 m/s to ≤ 0.05 m/s within ≤ 2.5 s (A1; was 1.5 s) and ≤ 0.30 m | The distance is within the accepted P4 horizontal tracking bound (0.30 m). The time is measured on the 60 accepted P8 flights (`specs/p9_braking.py`): max 2.25 s, p95 2.05 s, max distance 0.289 m. |
 | E-12 | **Prediction horizon** | T_h = 18 s (A1; was 16 s) | ≥ 2R / `v_v` + t_react + t_brake = 14 + 1.5 + 2.5 = 18 s: long enough to verify a complete corridor crossing or sidestep, including a stop, before committing to it. |
@@ -291,6 +295,7 @@ No threshold changes in response to any risk.
      * Interpretations I-1 to I-4 are stated for approval.
    * **APPROVED by hash on 2026-11-29 ("Approve the specs"),** with I-1 to I-4. P9-M1 is complete.
    * **Regenerated under A2 and APPROVED by hash `0c555c8d…` on 2026-12-04 ("Approve the specs").**
+   * **Regenerated under A3 and APPROVED by hash `83037c29…` on 2026-12-05 ("Approve the specs").**
 3. **P9-M2 code and tests, offline**, and V1. Its acceptance is separate.
 4. **P9-M3:** the V2 world validation (5 flights), the development candidate and its dry run (V3), the production
    Policy A, and the real freeze.
