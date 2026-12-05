@@ -32,6 +32,7 @@ sys.path[:0] = [str(P9 / "scripts"), str(P3 / "scripts"), str(P3 / "validation")
 from p3_provenance import atomic_json, digest, strict_json  # noqa: E402
 from p3_runner import PARAMETER_BRIDGE, Owned, SOFTWARE_RENDERERS, Tail  # noqa: E402  (frozen P3, read-only)
 import p9_v0_assets as A  # noqa: E402
+import p9_worlds  # noqa: E402
 
 PLAN = P9 / "configs/p9_v0_plan.json"  # the default plan; V0b passes its own with --plan
 GATES = ("GWM_ALLOW_OPTIONAL_RUNTIME", "GWM_ALLOW_P9_V0")
@@ -64,7 +65,8 @@ def plan_path(path=None):
 
 def harness(plan=None):
     """The bound files: the plan itself, then the common harness (for V0 this is the 20-file set it was run with)."""
-    return (str(plan_path(plan).relative_to(REPO)),) + COMMON
+    path = plan_path(plan)
+    return (str(path.relative_to(REPO)),) + COMMON + tuple(json.loads(path.read_text()).get("extra_harness", ()))
 
 
 HARNESS = harness()
@@ -256,6 +258,11 @@ class Runner:
         world_path = self.run / "world" / (self.plan["world"]["name"] + ".sdf")
         world_path.write_text(text)
         atomic_json(self.run / "world/declaration.json", declaration)
+        obstacles = self.config.get("obstacles") or []
+        if obstacles:  # P9-C6: the trajectories and the system module that reads them, as this run used them
+            (self.run / "world/obstacles.json").write_text(p9_worlds.trajectories(obstacles))
+            (self.run / "world/systems").mkdir()
+            shutil.copyfile(P9 / "gz/p9_obstacle_system.py", self.run / "world/systems/p9_obstacle_system.py")
         (self.run / "bridge.yaml").write_text(A.bridge(self.plan, self.args.config))
         shutil.copyfile(P3 / "configs/p3_fastdds.xml", self.run / "p3_fastdds.xml")
         shutil.copyfile(self.plan_file, self.run / "p9_v0_plan.json")  # the evaluator reads the run's own copy
@@ -286,11 +293,22 @@ class Runner:
                 "SDF_PATH": str(models) + ":" + str(px4 / "Tools/simulation/gz/models"),
                 "GZ_SIM_SYSTEM_PLUGIN_PATH": str(px4 / "build/px4_sitl_default_linux/src/modules/simulation/gz_plugins"),
                 "GZ_SIM_SERVER_CONFIG_PATH": str(px4 / "src/modules/simulation/gz_bridge/server.config")})
+            if self.config.get("obstacles"):
+                genv.update(GWM_P9_OBSTACLES=str(self.run / "world/obstacles.json"),
+                            PYTHONPATH=str(self.run / "world/systems") + ":" + genv.get("PYTHONPATH", ""))
             self.launch("gazebo", ["gz", "sim", "-r", "-s", "--render-engine", "ogre2", "-v", "4", str(world_path)], genv)
             env = self.environment()
             self.launch("source-probe", ["/usr/bin/python3", "-s", "-P", str(P9 / "validation/p9_v0_probe.py"),
                                          str(self.run), world, model, "--plan", str(self.run / "p9_v0_plan.json"),
                                          "--config", self.args.config, "--lidar-hz", str(lidar_hz)], env)
+            if self.config.get("obstacles"):
+                truth = dict(env, GWM_ALLOW_OPTIONAL_RUNTIME="1", GWM_ALLOW_P9_RUNTIME="1", GWM_P9_OWNED_NAMESPACE="1")
+                names = [o["id"] for o in self.config["obstacles"]]
+                self.launch("truth-observer", ["/usr/bin/python3", "-s", "-P", str(P9 / "validation/p9_truth_observer.py"),
+                                               str(self.run), world, model]
+                            + [x for n in names for x in ("--obstacle", n, "--contact", p9_worlds.CONTACT_PREFIX + n)], truth)
+                self.launch("depth-sampler", ["/usr/bin/python3", "-s", "-P", str(P9 / "validation/p9_c6_depth.py"),
+                                              str(self.run), self.plan["depth"]["gz_topic"]], env)
             self.launch("sensor-bridge", [PARAMETER_BRIDGE, "--ros-args", "-p",
                                           "config_file:=" + str(self.run / "bridge.yaml")], env)
             self.launch("ros-counter", ["/usr/bin/python3", "-s", "-P", str(P9 / "validation/p9_v0_ros_counter.py"),
@@ -345,7 +363,7 @@ class Runner:
 
     def shutdown(self):
         """Consumers first, Gazebo last; a stop past the grace period is forced and recorded as not graceful."""
-        order = ["ros-counter", "sensor-bridge", "source-probe", "gpu-sampler", "gazebo"]
+        order = ["ros-counter", "sensor-bridge", "source-probe", "truth-observer", "depth-sampler", "gpu-sampler", "gazebo"]
         for name in order:
             for item in [o for o in self.owned if o.name == name]:
                 if item.request_stop(signal.SIGINT) and not item.wait(self.timing["graceful_stop_wall_s"]):

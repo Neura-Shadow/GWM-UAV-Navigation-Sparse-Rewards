@@ -179,3 +179,17 @@ own authorization); the M2 report.
 * **The fusion grid is 7 times faster** (38.5 to 5.2 ms per update). 24 of 12 million compared cells differ, all at a
   threshold. The 32 V4 scenarios give the same result as before.
 * 89 P9 tests pass.
+
+## 10. Checkpoint 5: the static replay and the C6 prototype (2026-12-05)
+
+* **V1 item 3, the static replay, passes:** the recorded depth of 35 accepted P8 flights (53,400 frames) went through the
+  fusion grid. Of 1.43 million returns on boxes that had been held for at least 1 s, **none was erased**
+  (`docs/evidence/v3_sim_p9_v1_static_replay.json`). The other 25 P8 flights no longer keep their raw depth.
+  * The first try erased 6 returns at box edges (2 flights). A cell hit in a frame is now never cleared by the rays passing
+    it in the same frame, and it is OCCUPIED at once, as in P4.
+  * **D7, depth only (descriptive):** P8 carried no lidar, so this replay is the depth-only variant. Its final grids agree
+    with P4's on 98.0 % of the known cells at worst (median 99.1 %).
+* The 32 V4 scenarios give the same result as before: 32 goals, no event, minimum clearance 1.04 m to moving obstacles and
+  0.62 m to boxes.
+* **The C6 prototype is prepared** ([plan](v3_sim_p9_c6_plan.md)): three Gazebo-only ground runs, about 10 minutes. It waits
+  for its own authorization.

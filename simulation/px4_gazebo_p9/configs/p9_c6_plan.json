@@ -1,0 +1,504 @@
+{
+ "schema_version": 1,
+ "pinned_assets_sha256": {
+  "Tools/simulation/gz/worlds/default.sdf": "457a363a22c437b788a4aaf1e2335aa149efce4e5b988cdc108065663cd879b2",
+  "Tools/simulation/gz/models/x500_depth/model.sdf": "84d05a5072b49e87ca164ec9be8bda2e58201baf624d6d10f7117a5e6d6bbb5f",
+  "Tools/simulation/gz/models/x500/model.sdf": "cfe92f98360967faa895b77aa8a6fff3fc9b290286e94e45297c4bdd7b62fbf9",
+  "Tools/simulation/gz/models/x500_base/model.sdf": "e807dca3406f7cd5cb3d545898601c3ec17e0e5242e25cf467a69df1812cf436",
+  "Tools/simulation/gz/models/OakD-Lite/model.sdf": "f8a78a93c19eb3902ec751fc56bf22b389c7528b38f4d5e3a6c177f3548ee070",
+  "Tools/simulation/gz/models/lidar_2d_v2/model.sdf": "e0dedbb9e00b2ed0f18eec02c0cbad6f2a2b3bf4ab4181c2c04e9e80311d3ea1",
+  "Tools/simulation/gz/models/lidar_2d_v2/meshes/lidar_2d_v2.dae": "240819f302e8c8fa9e67534e0e05bba22601e375296d2895ce5675946cb086fa",
+  "src/modules/simulation/gz_bridge/server.config": "60871c73e32ecde05e008aaf995e1b9c09906ca3dacb143c595522c68d399172",
+  "Tools/simulation/gz/models/x500_base/meshes/1345_prop_ccw.stl": "ba197e0961117a3462b555d65edf3433ba8ff5691624100a185242cb5f456244",
+  "Tools/simulation/gz/models/x500_base/meshes/1345_prop_cw.stl": "7aa4b61c1ddc5304c9c1f5602eacf5e2ec5eafb95dd1f2a3368342f256122fc0",
+  "Tools/simulation/gz/models/x500_base/meshes/5010Base.dae": "798396a1945c7ff55a0840b77869e27affdd35fed0d784fff96b68f50f160ea0",
+  "Tools/simulation/gz/models/x500_base/meshes/5010Bell.dae": "b90a1b2dd63a8ebbe1f3339ed18cef23673e0d8f03314fd9b9533a68b6b66668",
+  "Tools/simulation/gz/models/x500_base/meshes/NXP-HGD-CF.dae": "7321861b113866996dfa79b403def5666d4b796810840d2c057c7b51fc315b0a",
+  "Tools/simulation/gz/models/OakD-Lite/meshes/OakDLite.dae": "b7a65f0ab5604764e5a9d6426b9f46f9da2d5a2462cd6cff927fa0e5ae08990b"
+ },
+ "world": {
+  "name": "gwm_p9_v0",
+  "vehicle_name": "x500_depth_71",
+  "vehicle_pose_world": [
+   0,
+   0,
+   0.1,
+   0,
+   0,
+   0
+  ],
+  "frame": "world ENU metres; the vehicle rests at the origin facing +x; every box is static, 4 m tall, centred at 2 m",
+  "box_height_m": 4.0,
+  "box_center_height_m": 2.0,
+  "boxes": [
+   {
+    "name": "v0_rear_left",
+    "center": [
+     -2.0,
+     3.0
+    ],
+    "size": [
+     0.4,
+     0.4
+    ]
+   },
+   {
+    "name": "v0_rear_right",
+    "center": [
+     -2.0,
+     -3.0
+    ],
+    "size": [
+     0.4,
+     0.4
+    ]
+   }
+  ]
+ },
+ "lidar": {
+  "source_model": "lidar_2d_v2",
+  "sensor": "lidar_2d_v2",
+  "link": "lidar_link",
+  "link_pose_model": [
+   0.0,
+   0.0,
+   0.26,
+   0,
+   0,
+   0
+  ],
+  "sensor_pose_link": [
+   0.0,
+   0.0,
+   0.055,
+   0,
+   0,
+   0
+  ],
+  "mount_reason": "PX4's x500_lidar_2d height (0.26 + 0.055 m: the beam plane clears the OakD-Lite, the top plate and the rotor plane); moved to x = 0 because the OakD-Lite occupies x = 0.12",
+  "samples": 1080,
+  "min_angle_rad": -2.356195,
+  "max_angle_rad": 2.356195,
+  "range_min_m": 0.1,
+  "range_max_m": 30.0,
+  "range_resolution_m": 0.01,
+  "noise_stddev_m": 0.001,
+  "gz_topic": "/gwm/p9/lidar/scan",
+  "ros_topic": "/gwm/p9/lidar/scan"
+ },
+ "depth": {
+  "gz_topic": "/depth_camera",
+  "ros_topic": "/gwm/sensors/front_depth/image_raw",
+  "width": 640,
+  "height": 480,
+  "nominal_hz": 30,
+  "frame_id": "camera_link"
+ },
+ "timing": {
+  "startup_wall_s": 75,
+  "settle_sim_s": 10,
+  "window_sim_s": 80,
+  "run_wall_deadline_s": 240,
+  "graceful_stop_wall_s": 15,
+  "clock_row_min_wall_s": 0.1,
+  "pose_row_min_sim_s": 0.2,
+  "resource_sample_wall_s": 1.0
+ },
+ "recorder": {
+  "lidar_stream_type": "lidar_ranges_f32",
+  "profile": "FULL_VALIDATION",
+  "codec": "hds-zlib1",
+  "queue_seconds": 3.0,
+  "compare_codecs": [
+   "raw",
+   "zlib1",
+   "hds-zlib1"
+  ]
+ },
+ "host": {
+  "contract": "p9-v0-host-check-v1",
+  "reuses": "simulation/px4_gazebo_p7/scripts/p7_host.py functions (read-only)",
+  "windows": {
+   "ac_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238",
+   "ac_overlay_name": "Best performance",
+   "power_line_status": "Online",
+   "cpu_load_max_percent": 15,
+   "cpu_samples": 5,
+   "cpu_sample_interval_s": 1
+  },
+  "wsl": {
+   "simulator_process_pattern": "/bin/px4( |$)|gz sim|QGroundControl|MicroXRCEAgent|parameter_bridge|_namespace_owner\\.py|p[3-9]_runner\\.py|p9_v0_runner\\.py",
+   "workspace_lock": "state/p1.lock",
+   "disk_floor_bytes": 150000000000,
+   "planned_bytes_per_run": 100000000,
+   "mem_available_start_min_bytes": 5368709120
+  }
+ },
+ "validity": {
+  "V-1": "the renderer is D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU): an ogre2 log newer than the run names it, and no software renderer",
+  "V-2": "every required owned process ran until its stop request and stopped gracefully within graceful_stop_wall_s (p3_process_exit.classify)",
+  "V-3": "startup completed within startup_wall_s and the whole measurement window was observed within run_wall_deadline_s",
+  "V-4": "the probe and the ROS counter closed their ledgers without an error",
+  "V-5": "MemAvailable stayed at or above mem_abort_floor_bytes at every 1 s sample",
+  "V-6": "the lidar stream (C1, C2) closed complete and passes stream_eval_v2",
+  "V-7": "the declared world and model ran: the world SDF the run loaded holds exactly the plan's boxes (static, axis-aligned, visual = collision), a ground plane and the vehicle include at the plan pose; in a lidar configuration the model SDF holds the plan's mount and that configuration's scan parameters (beams, angles, rate), the native scans report them (count, angles, the plan step and range limits), and the simulator's vehicle truth pose covers the window; no lidar topic in C0; the depth stream at 640 x 480 from camera_link",
+  "mem_abort_floor_bytes": 2147483648
+ },
+ "definitions": {
+  "D-1_time_bases": "simulation time (sim s) is Gazebo's clock and the sensor header stamps; wall time (wall s) is the host monotonic clock at receipt. Source gaps and delivered rates are in sim s; receipt stalls, clock intervals and stall durations are in wall s",
+  "D-2_window": "the measurement window is [begin, end] in sim s (window_sim_s after settle_sim_s). A message belongs to it when its sensor stamp lies inside; a clock row when its sim time lies inside",
+  "D-3_source": "native probe, per stream: delivered rate = (n - 1) / (last stamp - first stamp) over the n messages in the window; source gap = the largest difference between consecutive stamps in arrival order (sim s); non-increasing stamps are counted separately",
+  "D-4_ros": "ROS counter, per stream: ROS rate = messages received whose stamps lie in the window / window length (sim s); receipt stall = the largest wall time between consecutive receipts of those messages (wall s); neither counts the time before the first or after the last receipt",
+  "D-5_clock_interval": "an interval is the time between two consecutive retained clock rows inside the window (rows at least clock_row_min_wall_s apart); its RTF = sim advance / wall duration. Run RTF mean = (last sim - first sim) / (last wall - first wall) over the window's rows",
+  "D-6_stall": "an interval is stalled when its RTF < stall_interval_rtf_below. A maximal run of consecutive stalled intervals is one stall; its duration is the sum of their wall durations. L-2's longest stall is the longest such merged stall",
+  "D-7_stall_rate": "the stall rate counts stalled intervals (the P7-E/P8 unit): 100 x stalled intervals / window wall seconds; merged stalls are reported too",
+  "D-8_lidar_geometry": "see limits.L-5_lidar_data.geometry",
+  "D-9_configuration_level": "computed only when all three runs of the configuration and of C0 are valid: configuration RTF mean = the arithmetic mean of its run RTF means; configuration stall rate = its stalled intervals pooled over its runs / their pooled window wall seconds x 100; Gazebo RSS = the median over its runs of each run's maximum Gazebo RSS within the window (+/- 1 s). Each is compared with C0's value computed the same way"
+ },
+ "limits": {
+  "status": "V0's numbers (accepted by the operator 2026-11-29), unchanged; evaluated only on valid runs, never relaxed afterwards",
+  "L-1_rtf": {
+   "run_mean_min": 0.95,
+   "config_mean_max_drop_vs_C0": 0.02,
+   "basis": "P8-P4R flights: RTF median 0.9987 (min 0.9963) depth-only; P3 readiness with the RGB consumer: 0.803"
+  },
+  "L-2_stalls": {
+   "stall_interval_rtf_below": 0.5,
+   "longest_stall_wall_s_max": 1.0,
+   "config_rate_per_100_wall_s_max_increase_vs_C0": 1.0,
+   "basis": "the P7-E/P8 stall definition (clock interval RTF < 0.5) and the P3 receipt-stall limit 1.0 s; the longest stall is a merged stall (D-6), the rate counts stalled intervals (D-7)"
+  },
+  "L-3_depth": {
+   "delivered_hz_min": 25.0,
+   "source_gap_sim_s_max": 0.12,
+   "ros_hz_min": 25.0,
+   "ros_receipt_stall_wall_s_max": 1.0,
+   "basis": "the accepted P3 depth limits, unchanged, must still hold with the lidar added"
+  },
+  "L-4_lidar": {
+   "delivered_fraction_of_nominal_min": 0.8333,
+   "source_gap_periods_max": 3.6,
+   "ros_fraction_of_nominal_min": 0.8333,
+   "ros_receipt_stall_wall_s_max": 1.0,
+   "basis": "the P3 depth limits scaled to each configuration's nominal rate, as in V0: 25/30 of nominal and 3.6 periods (0.12 s at 30 Hz, 0.24 s at 15 Hz)",
+   "scope": "V0 sensor-performance screening limits only. They do not become P9's operational freshness limits or dynamic collision-avoidance safety thresholds; M1 derives those from the avoidability envelope (D5)."
+  },
+  "L-5_lidar_data": {
+   "self_hit_range_m": 0.35,
+   "self_hit_beams_max": 0,
+   "box_range_error_m_max": 0.1,
+   "check_every_sim_s": 1.0,
+   "basis": "no beam may hit the vehicle; every declared box inside the 270 degree field must appear at its analytic range",
+   "geometry": "D-8: boxes and ground from the world SDF the run loaded, mount and scan parameters from its model SDF (both checked in V-7), sensor pose = the simulator's vehicle truth pose (pose/info, nearest row within check_every_sim_s) composed with that mount; 3D rays against every box and the ground; a beam counts for a box only when the box is its first hit inside the range limits; every box must be in the field at every check; the scan's own world_pose is descriptive only"
+  },
+  "L-6_recorder": {
+   "drops_max": 0,
+   "encode_p99_ms_max": 15.0,
+   "stream_eval": "passed",
+   "basis": "the Recorder V2 R2-2 thresholds"
+  },
+  "L-7_memory": {
+   "gazebo_rss_max_increase_vs_C0_bytes": 536870912,
+   "basis": "the P9 stack must still fit the 15 GB WSL host; P8 flights fell to 6.66 GB available"
+  }
+ },
+ "contract": "p9-c6-prototype-plan-v1",
+ "status": "PREPARED 2026-12-05 under P9-M2. Runs only after its own authorization.",
+ "purpose": "P9-C6: can a model-scoped system move the obstacles? Two identical runs with moving obstacles, then one in which an obstacle drives into the parked vehicle.",
+ "scope": "stationary on the ground. Gazebo server only: no PX4, no DDS agent, no QGC, no controller, no flight API, no candidate, no credit",
+ "runtime_gate": "GWM_ALLOW_P9_C6",
+ "phrase_label": "p9 c6",
+ "run_label": "p9c6",
+ "configurations": {
+  "M1": {
+   "label": "depth + lidar 30 Hz, 1,080 beams, +/-134.5 deg (option O3: three cube faces instead of possibly four)",
+   "model": "p9_x500_depth_lidar_30hz_fov269",
+   "lidar_hz": 30,
+   "lidar": {
+    "min_angle_rad": -2.347468,
+    "max_angle_rad": 2.347468
+   },
+   "decision_label": "C3: lidar 30 Hz, 1,080 beams, +/-134.5 deg",
+   "obstacles": [
+    {
+     "id": "o1",
+     "radius": 0.4,
+     "height": 4.0,
+     "legs": [
+      {
+       "t0": 0.0,
+       "p0": [
+        4.0,
+        6.0
+       ],
+       "v0": [
+        0.0,
+        0.0
+       ],
+       "a": [
+        0.0,
+        0.0
+       ],
+       "dur": 28.4
+      },
+      {
+       "t0": 28.4,
+       "p0": [
+        4.0,
+        6.0
+       ],
+       "v0": [
+        0.0,
+        0.0
+       ],
+       "a": [
+        0.0,
+        -0.25
+       ],
+       "dur": 1.6
+      },
+      {
+       "t0": 30.0,
+       "p0": [
+        4.0,
+        5.68
+       ],
+       "v0": [
+        0.0,
+        -0.4
+       ],
+       "a": [
+        0.0,
+        0.0
+       ],
+       "dur": 13.399999999999999
+      },
+      {
+       "t0": 43.4,
+       "p0": [
+        4.0,
+        0.3200000000000003
+       ],
+       "v0": [
+        0.0,
+        -0.4
+       ],
+       "a": [
+        0.0,
+        0.25
+       ],
+       "dur": 1.6
+      },
+      {
+       "t0": 45.0,
+       "p0": [
+        4.0,
+        2.220446049250313e-16
+       ],
+       "v0": [
+        0.0,
+        0.0
+       ],
+       "a": [
+        0.0,
+        0.0
+       ],
+       "dur": 8.0
+      },
+      {
+       "t0": 53.0,
+       "p0": [
+        4.0,
+        2.220446049250313e-16
+       ],
+       "v0": [
+        0.0,
+        0.0
+       ],
+       "a": [
+        0.0,
+        -0.25
+       ],
+       "dur": 1.6
+      },
+      {
+       "t0": 54.6,
+       "p0": [
+        4.0,
+        -0.31999999999999984
+       ],
+       "v0": [
+        0.0,
+        -0.4
+       ],
+       "a": [
+        0.0,
+        0.0
+       ],
+       "dur": 1.0
+      }
+     ]
+    },
+    {
+     "id": "o2",
+     "radius": 0.2,
+     "height": 4.0,
+     "legs": [
+      {
+       "t0": 0.0,
+       "p0": [
+        2.5,
+        -6.0
+       ],
+       "v0": [
+        0.0,
+        0.0
+       ],
+       "a": [
+        0.0,
+        0.0
+       ],
+       "dur": 49.39999999999999
+      },
+      {
+       "t0": 49.39999999999999,
+       "p0": [
+        2.5,
+        -6.0
+       ],
+       "v0": [
+        0.0,
+        0.0
+       ],
+       "a": [
+        0.0,
+        0.25
+       ],
+       "dur": 1.2
+      },
+      {
+       "t0": 50.599999999999994,
+       "p0": [
+        2.5,
+        -5.82
+       ],
+       "v0": [
+        0.0,
+        0.3
+       ],
+       "a": [
+        0.0,
+        0.0
+       ],
+       "dur": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  "M2": {
+   "label": "depth + lidar 30 Hz, 1,080 beams, +/-134.5 deg (option O3: three cube faces instead of possibly four)",
+   "model": "p9_x500_depth_lidar_30hz_fov269",
+   "lidar_hz": 30,
+   "lidar": {
+    "min_angle_rad": -2.347468,
+    "max_angle_rad": 2.347468
+   },
+   "decision_label": "C3: lidar 30 Hz, 1,080 beams, +/-134.5 deg",
+   "obstacles": [
+    {
+     "id": "o1",
+     "radius": 0.2,
+     "height": 4.0,
+     "legs": [
+      {
+       "t0": 0.0,
+       "p0": [
+        0.0,
+        6.0
+       ],
+       "v0": [
+        0.0,
+        0.0
+       ],
+       "a": [
+        0.0,
+        0.0
+       ],
+       "dur": 24.399999999999995
+      },
+      {
+       "t0": 24.399999999999995,
+       "p0": [
+        0.0,
+        6.0
+       ],
+       "v0": [
+        0.0,
+        0.0
+       ],
+       "a": [
+        0.0,
+        -0.25
+       ],
+       "dur": 1.2
+      },
+      {
+       "t0": 25.599999999999994,
+       "p0": [
+        0.0,
+        5.82
+       ],
+       "v0": [
+        0.0,
+        -0.3
+       ],
+       "a": [
+        0.0,
+        0.0
+       ],
+       "dur": 1.0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "order": [
+  "M1",
+  "M1",
+  "M2"
+ ],
+ "extra_harness": [
+  "simulation/px4_gazebo_p9/gz/p9_obstacle_system.py",
+  "simulation/px4_gazebo_p9/scripts/p9_worlds.py",
+  "simulation/px4_gazebo_p9/validation/p9_truth_observer.py",
+  "simulation/px4_gazebo_p9/validation/p9_c6_depth.py",
+  "simulation/px4_gazebo_p9/validation/p9_c6_evaluate.py",
+  "simulation/px4_gazebo_p4/validation/p4_truth_observer.py"
+ ],
+ "criteria": {
+  "K-1_motion_error_m_max": 0.001,
+  "K-1_delay_steps_max": 2,
+  "K-2_repeat_difference_m_max": 0.001,
+  "K-2_common_stamps_min": 100,
+  "K-3_lidar_beam_error_m_max": 0.02,
+  "K-3_lidar_beams_fraction_min": 0.99,
+  "K-4_depth_error_m_max": 0.05,
+  "K-4_depth_frames_fraction_min": 0.95,
+  "K-5_contact_rows_min": 1,
+  "K-6_rtf_mean_min": 0.95,
+  "sim_step_s": 0.004
+ },
+ "decision_rule": "all of K-1 to K-6: the obstacles are moved by the model system, with contacts (P9-C6). Only K-5 missed: the same, and H1 rests on truth clearance. Any other missed: C6 returns to the operator. Actors are not tried: a gz-sim actor is a skinned mesh without collision.",
+ "stop_conditions": {
+  "S-1": "the pre-sequence host check fails: nothing runs and the authorization is not consumed",
+  "S-2": "a per-run pre-check fails (a simulator process, the workspace lock held, disk below the floor, MemAvailable below mem_available_start_min_bytes): the sequence stops before that run",
+  "S-3": "a run is invalid (V-1 to V-7): the sequence stops; the remaining runs are not executed",
+  "S-4": "MemAvailable falls below mem_abort_floor_bytes during a run: the run aborts with an ordered shutdown, is invalid, and the sequence stops",
+  "S-5": "a run exceeds run_wall_deadline_s: it aborts with an ordered shutdown, is invalid, and the sequence stops",
+  "S-6": "disk free minus the planned use falls below disk_floor_bytes: the sequence stops",
+  "S-7": "operator interrupt: ordered shutdown of the current run, then stop",
+  "rule": "a missed limit (L-1 to L-7) is a measurement result, not a stop condition. Nothing is retried automatically; a stopped sequence resumes only under a new authorization with new run identities."
+ }
+}

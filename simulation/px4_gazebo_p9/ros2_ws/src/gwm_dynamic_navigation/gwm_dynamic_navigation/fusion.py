@@ -1,8 +1,9 @@
 """P9 fusion grid (contract §5): depth columns and lidar beams on one log-odds grid in PX4 local ENU.
 
-* Every ray clears the cells it crosses (log-odds `miss`). A hit ray marks its end cell (`hit`). A cell's change in
-  one integration is the sum over the rays of that batch, so the result does not depend on the ray order. Values
-  are clamped.
+* Every ray clears the cells it crosses (log-odds `miss`). A hit ray marks its end cell (`hit`). A cell hit in a batch is
+  not cleared by the other rays of that batch: at a box edge, more rays pass by than hit. It is OCCUPIED at once, as in
+  P4, whatever it was before (both from the V1 static replay). The result does not depend on the ray order. Values are
+  clamped.
 * Occupied cells without a hit decay toward 0 at `decay_per_s_without_hits`. Free space therefore clears a moving
   obstacle's trail, while a static box keeps being hit.
 * Export: the frozen P4 tri-state `Grid`. OCCUPIED needs L ≥ `occupied_threshold`, FREE needs L ≤ `free_threshold`,
@@ -77,10 +78,11 @@ class FusionGrid:
         hit_cell = is_end & hits[ray]
         cell = i * self.ny + j
         misses, marks = (np.bincount(cell[m], minlength=self.L.size).reshape(self.L.shape) for m in (~hit_cell, hit_cell))
-        delta = misses * self.miss + marks * self.hit
+        delta = np.where(marks > 0, marks * self.hit, misses * self.miss)
         self._decay(sim, exclude=(i[hit_cell], j[hit_cell]))
         touched = delta != 0
         self.L = np.clip(self.L + delta, self.lo, self.hi)
+        self.L[marks > 0] = np.maximum(self.L[marks > 0], self.occupied_threshold)
         self.observed |= touched
         self.last_hit[i[hit_cell], j[hit_cell]] = sim
         occ = self.L >= self.occupied_threshold

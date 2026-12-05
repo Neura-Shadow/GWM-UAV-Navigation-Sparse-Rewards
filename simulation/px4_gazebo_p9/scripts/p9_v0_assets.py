@@ -12,6 +12,8 @@ bytes (their SHA-256 go in the run summary).
 import math
 import xml.etree.ElementTree as ET
 
+import p9_worlds
+
 LIDAR_TEMPLATE = """<?xml version="1.0" encoding="UTF-8"?>
 <sdf version="1.9">
   <model name="{name}">
@@ -181,6 +183,8 @@ def world(plan, base_world_text, name):
             ET.SubElement(ET.SubElement(ET.SubElement(part, "geometry"), "box"), "size").text = dims
         boxes.append({"name": b["name"], "center_m": center,
                       "size_m": [float(b["size"][0]), float(b["size"][1]), float(spec["box_height_m"])]})
+    obstacles = config.get("obstacles") or []  # P9-C6: moving obstacles, declared by the plan
+    contact_topics = p9_worlds.add_obstacles(w, obstacles)
     include = ET.SubElement(w, "include")
     ET.SubElement(include, "uri").text = "model://" + config["model"]
     ET.SubElement(include, "name").text = spec["vehicle_name"]
@@ -188,6 +192,8 @@ def world(plan, base_world_text, name):
     declaration = {"contract": "p9-v0-world-declaration-v1", "world": spec["name"], "configuration": name,
                    "model": config["model"], "vehicle_name": spec["vehicle_name"],
                    "vehicle_pose_world": spec["vehicle_pose_world"], "frame": spec["frame"], "boxes": boxes}
+    if obstacles:
+        declaration.update(obstacles=[o["id"] for o in obstacles], contact_topics=contact_topics)
     return ET.tostring(root, encoding="unicode"), declaration
 
 

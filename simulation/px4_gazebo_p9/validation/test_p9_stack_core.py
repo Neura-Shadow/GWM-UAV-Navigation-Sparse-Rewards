@@ -64,6 +64,13 @@ def test_free_space_clears_a_passed_obstacle_and_keeps_a_hit_one():
     assert t.state(2.0, 0.0) == FREE and t.state(0.0, 2.0) == OCCUPIED
 
 
+def test_rays_passing_an_edge_do_not_erase_it():
+    g = grid()
+    for k in range(20):  # one ray hits the edge cell, five pass through the same cell
+        g.integrate((0.0, 0.0), [(2.05, 0.05)] + [(5.0, 0.12 + 0.001 * n) for n in range(5)], [True] + [False] * 5, 1.0 + 0.1 * k)
+        assert g.tri_state().state(2.05, 0.05) == OCCUPIED
+
+
 def test_persistent_occupied_needs_time():
     g = grid()
     for k in range(40):
