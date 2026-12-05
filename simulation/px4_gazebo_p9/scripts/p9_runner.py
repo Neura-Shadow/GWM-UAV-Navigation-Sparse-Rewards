@@ -1,0 +1,343 @@
+"""P9 runtime supervisor: one P9 flight of an approved scenario (contract `p9-dynamic-fusion-v1` §2, §6, §8, §9).
+
+**Reuse (B1).** The accepted P7-E runner is imported from its own file, unchanged, and through it the frozen P7 runner
+and the accepted P5, P4 and P3 runners. These stay exactly as accepted:
+* the P3 start-up and isolation, the PX4/Gazebo/QGC/DDS launch, the depth sensor stack, MC trace, shutdown and
+  finalization;
+* the accepted P4 controller command, whose executable and parameter files alone change;
+* the D15 flight window (`P7Flight.run_controller`).
+
+**P9 overrides only:**
+* `p7_init`: the flight is one approved P9 scenario: a V3 scenario in a dry run, a V4 scenario in a block. V2 needs
+  the passive-hover mode, which is not written yet (M3).
+* `preconditions`: the P9 manifest, which re-verifies P8 `fe2a0c6e` and, inside it, P7-E, P7 and P3–P6; then either
+  a block authorization of scope `p9-validation-32`, its consumption marker and the flight's slot in the approved
+  schedule, or a dry-run approval naming this V3 scenario.
+* `prepare_run`: run naming `…-p9-<scenario>-…` (dry runs `…-p9dry-…`); the accepted run-local configs, plus the
+  two P9 parameter files; `p9/flight.json`.
+* `prepare_world` (`p9_flight_assets`): the scenario world from the pinned PX4 `default.sdf` (static boxes and moving
+  obstacles, **every contact topic under `<contact>`**, addendum F-CT-1 §5), V0b C3's composed vehicle model, the
+  trajectory file and the obstacle system. The world must equal the hash the candidate binds, and the PX4 assets the
+  V0b pins.
+* `point_px4_at_world`: the run-local `gz_env.sh` points PX4's world and model folders at the run. The obstacle
+  system's module path and trajectory file are exported there, for Gazebo only (B4).
+* `launch_p4_sensing`: the P9 truth observer, the lidar recorder (Recorder V2), the lidar bridge, then
+  `p9_perception`. Nothing of the truth side is bridged to ROS.
+* `p4_controller_command`: the accepted P4 command with `p9_control` from the P9 install and the bound parameters.
+* `stop`: perception, then the lidar bridge, before the depth bridge; truth and the lidar recorder after the clock
+  bridge, so both record through landing.
+* `execute`: the P8 sequence, with a `p9` block in the summary.
+"""
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import time
+import uuid
+
+P9 = Path(__file__).resolve().parents[1]
+REPO = P9.parents[1]
+P7E = REPO / "simulation/px4_gazebo_p7e"
+_spec = importlib.util.spec_from_file_location("p7e_runner_accepted", P7E / "scripts/p7e_runner.py")
+p7er = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(p7er)  # the accepted P7-E runner; it loads the frozen P7 runner and the accepted runners
+p7r, base, p4, p5r = p7er.p7r, p7er.base, p7er.p4, p7er.p5r
+if str(P9 / "scripts") not in sys.path:
+    sys.path.insert(0, str(P9 / "scripts"))
+
+import p9_flight_assets as FA  # noqa: E402
+import p9_manifest  # noqa: E402
+import p9_worlds  # noqa: E402
+from p3_provenance import digest, strict_json  # noqa: E402
+
+OWNER = p9_manifest.OWNER
+p7er.OWNER = p7r.OWNER = p4.OWNER = p5r.OWNER = OWNER  # the receipt names the owner copy running as PID 1
+SCOPES = (p9_manifest.SCOPE, p9_manifest.DRY_RUN)
+SUMMARY_CONTRACT = "p9-runtime-summary-v1"
+EVIDENCE_LINE = "P9 evidence: "
+PY = ["/usr/bin/python3", "-s", "-P"]  # as the accepted probes: no user site or cwd, the sourced ROS path kept
+P9_RUNTIME_ENV = {"GWM_ALLOW_P9_RUNTIME": "1", "GWM_P9_OWNED_NAMESPACE": "1"}
+
+
+def profile_for(item, dry, doc=None):
+    """Contract §9: FULL_VALIDATION for the 5 reference flights (and the dry runs); SELECTIVE_RETENTION otherwise. A
+    flight with a safety or integrity event is promoted afterwards by its assessment."""
+    return "FULL_VALIDATION" if dry or item in (doc or p9_manifest.schedule())["reference_flights_full_validation"] \
+        else "SELECTIVE_RETENTION"
+
+
+def param_args(run):
+    """The two bound parameter files, as the run holds them, with the hashes the candidate binds."""
+    return ["--p9-stack-params", str(run / "p9_stack_params.json"),
+            "--p9-stack-params-sha256", digest(P9 / p9_manifest.PARAM_FILES["stack"]),
+            "--p9-impl-params", str(run / "p9_impl_params.json"),
+            "--p9-impl-params-sha256", digest(P9 / p9_manifest.PARAM_FILES["impl"])]
+
+
+class P9Flight(p7er.P7EFlight):
+    """Mixed in before the accepted P7-E/P7 classes; the frozen D15 controller phase is inherited."""
+
+    def p7_init(self):
+        a = self.args
+        self.p7_scope, self.block, self.slot, self.item = a.p7_scope, a.block, a.slot, a.item
+        self.dry = a.p7_scope == p9_manifest.DRY_RUN
+        self.spec_doc = FA.scenarios()
+        self.scn = FA.scenario(self.item, self.spec_doc)
+        if self.scn["kind"] == "v2":
+            raise ValueError("V2 worlds need the passive-hover mode, which this runner does not fly")
+        if self.dry != (self.scn["kind"] == "v3"):
+            raise ValueError("A dry run flies a V3 scenario and a block flies a V4 scenario, not " + self.item)
+        self.scenarios = self.spec_doc
+        self.p9_frozen = self.slot_record = self.marker = None
+
+    # ---- preconditions ----------------------------------------------------------------------------------------
+    def preconditions(self):
+        missing = [key for key in base.GATES if os.environ.get(key) != "1"]
+        if os.environ.get("GWM_ALLOW_SITL_COMMANDS") != "1" or not self.args.allow_simulated_flight:
+            raise PermissionError("A P9 flight needs GWM_ALLOW_SITL_COMMANDS=1 and --allow-simulated-flight")
+        if missing:
+            raise ValueError("Missing explicit gates: " + ", ".join(missing))
+        if os.getpid() != 1:
+            raise ValueError("Owned private PID/network namespace required")
+        interfaces = json.loads(subprocess.check_output(["ip", "-j", "link"], text=True))
+        if {item["ifname"] for item in interfaces} != {"lo"}:
+            raise ValueError("Owned private PID/network namespace required")
+        lock = Path("/proc/1/fd/9").resolve()
+        probe = os.open(lock, os.O_RDWR)
+        try:
+            base.fcntl.flock(probe, base.fcntl.LOCK_EX | base.fcntl.LOCK_NB)
+            raise ValueError("Exclusive P1-P9 workspace lock is not held by this owner")
+        except BlockingIOError:
+            pass
+        finally:
+            os.close(probe)
+        if shutil.disk_usage(self.root).free < self.validation["disk_reserve_bytes"]:
+            raise ValueError("Disk reserve below the required 20 GiB")
+        frozen, sha = p9_manifest.verify_current(self.root, self.args.manifest)  # P8, P7-E, P7 and P3-P6 inside
+        if self.dry:
+            authorization = p9_manifest.require_dry_run_approval(self.args.authorization, sha, frozen)
+            if self.item not in authorization["items"]:
+                raise PermissionError("The dry-run approval does not name " + self.item)
+            approval = digest(self.args.authorization)
+            done = [p for p in (self.root / "runs").glob("*-p9dry-*") if (p / "summary.json").exists()
+                    and (strict_json(p / "summary.json").get("p9") or {}).get("dry_run_approval_sha256") == approval]
+            if len(done) >= authorization["live_runs_max"]:
+                raise PermissionError("Dry-run cap reached (%d/%d)" % (len(done), authorization["live_runs_max"]))
+        else:
+            if frozen["development"]:
+                raise PermissionError("A development candidate never flies a P9 block")
+            authorization = p9_manifest.require_authorization(self.args.authorization, self.block, sha)
+            marker = p9_manifest.marker_path(self.root, self.block, sha)
+            if not marker.exists() or strict_json(marker)["authorization_sha256"] != digest(self.args.authorization):
+                raise PermissionError("Block authorization was not consumed by the P9 block sequencer")
+            self.slot_record = p9_manifest.schedule_slot(self.block, self.slot)
+            if self.slot_record["scenario"] != self.item:
+                raise PermissionError("Slot %s of P9 block %s is not %s" % (self.slot, self.block, self.item))
+            self.marker = marker
+        if not base.p3_manifest.wsl_host():
+            raise PermissionError("P9 runs only on the WSL D3D12 host")
+        self.p9_frozen, self.p9_sha = frozen, sha
+        return p9_manifest.runner_view(frozen), sha, authorization
+
+    # ---- run directory and run-local inputs -----------------------------------------------------------------
+    def prepare_run(self, frozen):
+        label = ("-p9dry-" if self.dry else "-p9-") + self.item
+        self.run = self.root / "runs" / (time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + label + "-" + uuid.uuid4().hex[:8])
+        self.run.mkdir(parents=True)
+        for name in ("tmp", "p4", "p9"):
+            (self.run / name).mkdir()
+        for name in ("p3_sensors.yaml", "p3_validation.yaml", "p3_sensor_bridge.yaml", "p3_fastdds.xml",
+                     "p3_native_command_policy.json"):
+            shutil.copyfile(p5r.SIM / "configs" / name, self.run / name)
+        for name in ("p4_validation.yaml", "p4_scenarios.json"):
+            shutil.copyfile(p5r.P4 / "configs" / name, self.run / name)
+        local = strict_json(p5r.P4 / "configs/p4_avoidance.yaml")
+        local["enabled"] = True  # P4 contract C4, as the accepted runners
+        (self.run / "p4_avoidance.yaml").write_text(json.dumps(local, indent=2) + "\n")
+        for name, rel in p9_manifest.PARAM_FILES.items():
+            shutil.copyfile(P9 / rel, self.run / Path(rel).name)
+        record = {"contract": "p9-flight-v1", "item": self.item, "kind": self.scn["kind"], "family": self.scn["family"],
+                  "scope": self.p7_scope, "block": self.block, "slot": self.slot, "slot_record": self.slot_record,
+                  "scenario_sha256": self.scn["sha256"], "world": p9_manifest.world_record(self.p9_frozen, self.item),
+                  "specs": self.p9_frozen["specs"], "params": self.p9_frozen["params"],
+                  "lidar_profile": profile_for(self.item, self.dry)}
+        (self.run / "p9/flight.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+        if self.dry:
+            self.marker = self.run / "p9/dry-run-marker.json"
+            self.marker.write_text(json.dumps({"contract": "p9-dry-run-marker-v1", "approval_sha256": digest(self.args.authorization),
+                                               "item": self.item, "credit": False}) + "\n")
+
+    # ---- world, vehicle and obstacles (B5, P9-C6, F-CT-1) ---------------------------------------------------------
+    def prepare_world(self):
+        worlds, _models, tree = p9_manifest.px4_gz_dirs(self.root)
+        base_world = worlds / "default.sdf"
+        if digest(base_world) != self.frozen["runtime"]["assets"]["Tools/simulation/gz/worlds/default.sdf"]:
+            raise base.Abort("px4_default_world_differs_from_pinned_asset")
+        bad = p9_manifest.asset_differences(tree)
+        if bad:
+            raise base.Abort("px4_assets_differ_from_v0b_pins:" + ",".join(bad[:4]))
+        text, declaration = FA.world(self.scn, base_world.read_text(), self.spec_doc["envelope"])
+        self.world_dir = self.run / "world"
+        self.world_dir.mkdir()
+        (self.world_dir / "default.sdf").write_text(text)
+        models = self.run / "models"
+        for rel, content in FA.vehicle_model().items():
+            (models / rel).parent.mkdir(parents=True, exist_ok=True)
+            (models / rel).write_text(content)
+        if self.scn["obstacles"]:
+            (self.world_dir / "obstacles.json").write_text(p9_worlds.trajectories(self.scn["obstacles"]))
+            (self.world_dir / "systems").mkdir()
+            shutil.copyfile(P9 / "gz/p9_obstacle_system.py", self.world_dir / "systems/p9_obstacle_system.py")
+        (self.run / "p9_lidar_bridge.yaml").write_text(FA.bridge(strict_json(self.run / "p9_impl_params.json")))
+        base.atomic_json(self.run / "p9/scenario.json", declaration, exclusive=True)
+        self.declaration = declaration
+        bound = p9_manifest.world_record(self.p9_frozen, self.item)
+        vehicle = self.p9_frozen["worlds"]["vehicle"]
+        got = {"world_sha256": digest(self.world_dir / "default.sdf"), "scenario_sha256": self.scn["sha256"],
+               "trajectories_sha256": digest(self.world_dir / "obstacles.json") if self.scn["obstacles"] else None}
+        model_files = {rel: digest(models / rel) for rel in vehicle["model_files_sha256"]}
+        checks = {"world": got == bound, "vehicle_model": model_files == vehicle["model_files_sha256"],
+                  "bridge": digest(self.run / "p9_lidar_bridge.yaml") == vehicle["bridge_sha256"],
+                  "obstacle_system": not self.scn["obstacles"]
+                  or digest(self.world_dir / "systems/p9_obstacle_system.py") == vehicle["obstacle_system_sha256"]}
+        self.summary.update(scenario=declaration, generated_world_sha256=got["world_sha256"])
+        self.summary["p9"]["world"] = {"generated": got, "bound": bound, "model_files_sha256": model_files, "checks": checks}
+        if not all(checks.values()):
+            raise base.Abort("p9_world_differs_from_the_bound_world:" + ",".join(k for k, v in checks.items() if not v))
+
+    def point_px4_at_world(self):
+        """PX4 sources rootfs/gz_env.sh before it starts Gazebo and spawns the vehicle from PX4_GZ_MODELS."""
+        path = self.run / "rootfs/gz_env.sh"
+        moving = bool(self.scn["obstacles"])
+        text, pinned = FA.gz_env(path.read_text(), self.world_dir, self.run / "models",
+                                 self.world_dir / "systems" if moving else None,
+                                 self.world_dir / "obstacles.json" if moving else None)
+        path.write_text(text)
+        self.summary["px4_world"] = {"worlds_dir": str(self.world_dir), "sha256": digest(self.world_dir / "default.sdf"),
+                                     "models_dir": str(self.run / "models"), "pinned_models_dir": pinned,
+                                     "gz_env_sha256": digest(path), "obstacle_system": moving}
+
+    # ---- the P9 sensing side ------------------------------------------------------------------------------------
+    def launch_p4_sensing(self):
+        receipt = strict_json(self.root / p9_manifest.BUILD_RECEIPT)
+        env = self.environment({"FASTRTPS_DEFAULT_PROFILES_FILE": str(self.run / "p3_fastdds.xml")})
+        truth_env = dict(self.environment(), **P9_RUNTIME_ENV)
+        obstacles = [x for o in self.scn["obstacles"] for x in ("--obstacle", o["id"])]
+        contacts = [x for t in sorted(self.declaration["contact_topics"].values()) for x in ("--contact", t)]
+        self.launch("p9-truth-observer", PY + [str(P9 / "validation/p9_truth_observer.py"), str(self.run),
+                                               FA.WORLD_NAME, self.sensors["model"]] + obstacles + contacts, truth_env)
+        self.launch("p9-lidar-recorder", PY + [str(P9 / "validation/p9_lidar_recorder.py"), str(self.run),
+                                               "--profile", profile_for(self.item, self.dry)], truth_env)
+        self.launch("p9-lidar-bridge", [base.PARAMETER_BRIDGE, "--ros-args", "-p",
+                                        "config_file:=" + str(self.run / "p9_lidar_bridge.yaml")], env)
+        lib = Path(receipt["install"]) / "gwm_dynamic_navigation/lib/gwm_dynamic_navigation"
+        self.launch("p9-perception", [str(lib / "p9_perception"), "--config", str(self.run / "p4_avoidance.yaml"),
+                                      "--sensors", str(self.run / "p3_sensors.yaml"), "--run-dir", str(self.run)]
+                    + param_args(self.run) + ["--authorization-marker", str(self.marker), "--px4-prefix", "/px4_71"], env)
+
+    def p4_controller_command(self, env):
+        command, env = super().p4_controller_command(env)  # the accepted P4 command, unchanged
+        receipt = strict_json(self.root / p9_manifest.BUILD_RECEIPT)
+        lib = Path(receipt["install"]) / "gwm_dynamic_navigation/lib/gwm_dynamic_navigation"
+        return [str(lib / "p9_control")] + command[1:] + param_args(self.run), env
+
+    def stop(self, name, sig=signal.SIGINT):
+        if name == "sensor-bridge":
+            base.Runner.stop(self, "p9-perception")  # the lidar and second depth subscriber stop before their sources
+            base.Runner.stop(self, "p9-lidar-bridge")
+        super().stop(name, sig)
+        if name == "clock-bridge":
+            base.Runner.stop(self, "p9-truth-observer")  # truth and the lidar record through landing
+            base.Runner.stop(self, "p9-lidar-recorder")
+
+    # ---- entry ----------------------------------------------------------------------------------------------
+    def execute(self):
+        self.world_dir = self.declaration = None
+        frozen, sha, authorization = self.preconditions()
+        self.frozen = frozen
+        self.prepare_run(frozen)
+        print(EVIDENCE_LINE + str(self.run), flush=True)
+        approval = digest(self.args.authorization) if self.dry else None
+        self.summary = {"schema_version": 1, "contract": SUMMARY_CONTRACT, "run_id": self.run.name,
+                        "p3_kind": self.args.scope, "p4_scope": self.p4_scope, "gate": self.args.gate, "role": self.args.role,
+                        "frozen_manifest_sha256": sha, "authorization_sha256": digest(self.args.authorization),
+                        "started_unix_ns": time.time_ns(), "status": "incomplete", "failure": None, "identity": {},
+                        "processes": [], "startup": {"milestones": [], "origin_monotonic_ns": None},
+                        "native_command_policy": frozen["runtime"]["native_command_policy"],
+                        "project_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=P9, text=True).strip(),
+                        "isolation": "private user/mount/PID/network namespace, loopback only, exclusive workspace lock",
+                        "flight_commands_possible": True, "finalized": False, "diagnostic_variant": None,
+                        "acceptance_credit_possible": False, "p4_enabled_run_local": True,
+                        **self.controller_summary(frozen),
+                        "p9": {"contract": SUMMARY_CONTRACT, "p9_manifest_sha256": sha, "item": self.item,
+                               "kind": self.scn["kind"], "family": self.scn["family"], "scope": self.p7_scope,
+                               "block": self.block, "block_name": p9_manifest.BLOCKS.get(self.block), "slot": self.slot,
+                               "p8_manifest_sha256": p9_manifest.P8_SHA256, "baselines": self.p9_frozen["baselines"],
+                               "specs_canonical_sha256": self.p9_frozen["specs"]["canonical_sha256"],
+                               "params": self.p9_frozen["params"], "lidar_profile": profile_for(self.item, self.dry),
+                               "development": self.p9_frozen["development"], "dry_run": self.dry,
+                               "dry_run_approval_sha256": approval, "engineering_credit_possible": not self.dry,
+                               "flight_record_sha256": digest(self.run / "p9/flight.json"), "world": None}}
+        self.sampler = base.ResourceSampler(self.run, self.owned, self.root)
+        self.sampler.start()
+        try:
+            self.save()
+            self.prepare_world()
+            config = self.px4_stack(frozen)
+            self.run_controller(config)
+        except (Exception, KeyboardInterrupt) as exc:
+            self.summary["status"] = "failed"
+            self.summary["failure"] = type(exc).__name__ + ":" + str(exc)
+            print("P9 stopped: " + self.summary["failure"], flush=True)
+        finally:
+            try:
+                errors = self.shutdown()
+            except Exception as exc:
+                errors = ["shutdown_exception:" + type(exc).__name__ + ":" + str(exc)]
+            self.summary["shutdown_errors"] = errors
+            if errors and self.summary["status"] == "passed":
+                self.summary["status"], self.summary["failure"] = "failed", "shutdown:" + errors[0]
+            self.finalize()
+        print(json.dumps({"run_id": self.run.name, "status": self.summary["status"],
+                          "failure": self.summary["failure"]}), flush=True)
+        return 0 if self.summary["status"] == "passed" else 1
+
+
+class P9Runner(P9Flight, p7r.P7P4Runner):
+    controller = "p4"  # the accepted P4 runner and controller command underneath
+
+
+def parse(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run", action="store_true", required=True)
+    parser.add_argument("--item", required=True, help="a P9 scenario id (V3 in a dry run, V4 in a block)")
+    parser.add_argument("--scope", choices=SCOPES, required=True)
+    parser.add_argument("--block", type=int, default=0)
+    parser.add_argument("--slot", type=int, default=0)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--authorization", type=Path, required=True)
+    parser.add_argument("--allow-simulated-flight", action="store_true")
+    a = parser.parse_args(argv)
+    if a.scope == p9_manifest.DRY_RUN and (a.block or a.slot):
+        parser.error("a dry run has no block or slot")
+    if a.scope != p9_manifest.DRY_RUN and (a.block not in p9_manifest.BLOCKS or a.slot < 1):
+        parser.error("a P9 block flight needs its block (1 or 2) and slot")
+    role = "p9-%s-b%02d-s%03d-%s" % (a.scope, a.block, a.slot, a.item)
+    # `variant` stays None: the accepted P3 runner reads args.variant as its diagnostic variant.
+    return argparse.Namespace(run=True, controller="p4", item=a.item, p7_scope=a.scope, block=a.block, slot=a.slot,
+                              gate="P9", role=role, manifest=a.manifest, authorization=a.authorization,
+                              allow_simulated_flight=a.allow_simulated_flight, scope="flight", fixture=None,
+                              scenario=a.item, variant=None)
+
+
+def main(argv=None):
+    return P9Runner(parse(argv)).execute()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

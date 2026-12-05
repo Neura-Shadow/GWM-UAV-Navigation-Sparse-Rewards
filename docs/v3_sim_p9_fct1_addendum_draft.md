@@ -1,10 +1,11 @@
-# v3-SIM addendum F-CT-1: the contact half of the accepted P4 to P8 collision results (draft)
+# v3-SIM addendum F-CT-1: the contact half of the accepted P4 to P8 collision results
 
-**Status: DRAFT (2026-12-05), for the operator's decision (§6).** Requested by the operator ("Draft an addendum").
+**Status: ADOPTED by the operator (2026-12-05, "Adopt the addendum"), option (A), as drafted.** Drafted at the
+operator's request ("Draft an addendum"). Sections 1 to 5 and 7 are the draft as decided.
+* **The decision:** the accepted P4 to P8 results stand. Their "0 collisions" (and P7-E's and P8's H1) is read as "no envelope
+  overlap, by the truth clearance re-confirmed in §4", not as "no contact message" (§6).
 * It changes no frozen file, no run, no threshold and no accepted record. The P4 to P8 records stay exactly as written.
 * The re-check it reports (§4) is offline and read-only. It was run once while drafting; it wrote only its own record.
-* Whether the accepted P4 to P8 collision results may rest on this addendum is the operator's decision. Nothing here
-  decides it.
 
 ## 1. The finding
 
@@ -118,12 +119,12 @@ topic sits under `<contact>` (K-5: 633 messages). The P9 flight worlds are not w
 
 No P4 file is reused for this. This is M2 engineering under the current authorization, not part of the decision below.
 
-## 6. For the operator's decision
+## 6. The operator's decision: option (A), adopted 2026-12-05
 
 | Option | What it means |
 |---|---|
-| **(A) Adopt the addendum (recommended)** | F-CT-1 is recorded against P4 to P8 here. Their accepted results stand. Their "0 collisions" (and P7-E's and P8's H1) is read as "no envelope overlap, by the truth clearance re-confirmed in §4", not as "no contact message". No frozen record changes. P9 documents and the project memory point here. |
-| (B) Leave P4 to P8 unresolved | The finding stays recorded in the C6 document only. The P4 to P8 collision results are not annotated, and their contact half stays unexplained. |
+| **(A) Adopt the addendum (recommended; chosen, "Adopt the addendum")** | F-CT-1 is recorded against P4 to P8 here. Their accepted results stand. Their "0 collisions" (and P7-E's and P8's H1) is read as "no envelope overlap, by the truth clearance re-confirmed in §4", not as "no contact message". No frozen record changes. P9 documents and the project memory point here. |
+| (B) Leave P4 to P8 unresolved (not chosen) | The finding stays recorded in the C6 document only. The P4 to P8 collision results are not annotated, and their contact half stays unexplained. |
 
 Option (A) relaxes nothing. It sets no new threshold, and the truth clearance is the contract's own measure (P4 §6),
 already met with these values in every accepted record.

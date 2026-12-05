@@ -202,10 +202,21 @@ own authorization); the M2 report.
   clearances are unaffected. The operator decides how to record it for those phases.
 * **Still to write in M2:** the runner, sequencer and manifest for the PX4 flights, and the M2 report.
 
-## 12. F-CT-1 addendum drafted (2026-12-05, "Draft an addendum")
+## 12. F-CT-1 addendum drafted and adopted (2026-12-05, "Draft an addendum", then "Adopt the addendum")
 
 * [The draft](v3_sim_p9_fct1_addendum_draft.md) lists where the contact ledger entered the P4 to P8 acceptance, and
   re-checks the truth half offline and read-only (`diagnostics/p9/p9_fct1_recheck.py`). Status "re-confirmed": 146 of 146
   accepted flights retained, every stored clearance reproduced, minimum 0.310 m, 0 contact rows, no run file changed.
-* Adopting it is the operator's decision. No frozen file or accepted record changed.
+* **Adopted by the operator, option (A):** the accepted P4 to P8 results stand, their "0 collisions" read as no envelope
+  overlap by the re-confirmed truth clearance. No frozen file or accepted record changed.
 * For the P9 flight worlds: every contact sensor writes its topic under `<contact>`, with a test (addendum §5).
+
+## 13. The flight path, V1 and the M2 report (2026-12-05, "Continue M2")
+
+* The runner, the sequencer, the manifest, the flight evaluation and classification, the launcher and the build script
+  are written and tested offline (144 P9 tests). Nothing was built or flown.
+* **The V1 record passed** (`docs/evidence/v3_sim_p9_v1_record.json`, `e57e3957…`), on the package `2c083b87…`: E-10
+  on a fresh held-out set (seed 7771) within every limit, the static replay with 0 erased, and 32 of 32 V4 goals in
+  the kinematic closed loop with no event.
+* **The M2 report is [docs/v3_sim_p9_m2_code.md](v3_sim_p9_m2_code.md)**, with interpretations I-1 to I-9 for
+  acceptance. Open for M3: the V2 hover mode, the V2 record, the build, the candidates and the freeze.
