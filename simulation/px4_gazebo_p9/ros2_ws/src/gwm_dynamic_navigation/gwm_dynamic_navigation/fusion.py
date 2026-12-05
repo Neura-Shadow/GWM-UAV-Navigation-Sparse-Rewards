@@ -43,7 +43,8 @@ class FusionGrid:
 
     # ---- integration ----------------------------------------------------------------------------------------------
     def _cells(self, starts, ends):
-        """(ray index, i, j, is_end) samples every half cell along each ray, deduplicated per ray."""
+        """(ray index, i, j, is_end) samples every half cell along each ray, each cell once per ray. Along a straight ray
+        both indices are monotonic, so a repeated cell is always the next sample."""
         starts, ends = np.asarray(starts, dtype=float).reshape(-1, 2), np.asarray(ends, dtype=float).reshape(-1, 2)
         if len(starts) == 0:
             return (np.zeros(0, dtype=np.int64),) * 3 + (np.zeros(0, dtype=bool),)
@@ -59,8 +60,9 @@ class FusionGrid:
         ej = np.floor((ends[:, 1] - self.y_min) / self.resolution).astype(np.int64)
         keep = (i >= 0) & (i < self.nx) & (j >= 0) & (j < self.ny)
         ray, i, j = ray[keep], i[keep], j[keep]
-        key = np.unique(np.stack([ray, i, j], axis=1), axis=0)
-        ray, i, j = key[:, 0], key[:, 1], key[:, 2]
+        new = np.ones(len(ray), dtype=bool)
+        new[1:] = (ray[1:] != ray[:-1]) | (i[1:] != i[:-1]) | (j[1:] != j[:-1])
+        ray, i, j = ray[new], i[new], j[new]
         return ray, i, j, (i == ei[ray]) & (j == ej[ray])
 
     def integrate(self, origin, ends, hits, sim):
@@ -73,9 +75,9 @@ class FusionGrid:
         origins = np.broadcast_to(np.asarray(origin, dtype=float).reshape(-1, 2), ends.shape)
         ray, i, j, is_end = self._cells(origins, ends)
         hit_cell = is_end & hits[ray]
-        delta = np.zeros_like(self.L)
-        np.add.at(delta, (i[~hit_cell], j[~hit_cell]), self.miss)
-        np.add.at(delta, (i[hit_cell], j[hit_cell]), self.hit)
+        cell = i * self.ny + j
+        misses, marks = (np.bincount(cell[m], minlength=self.L.size).reshape(self.L.shape) for m in (~hit_cell, hit_cell))
+        delta = misses * self.miss + marks * self.hit
         self._decay(sim, exclude=(i[hit_cell], j[hit_cell]))
         touched = delta != 0
         self.L = np.clip(self.L + delta, self.lo, self.hi)

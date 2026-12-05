@@ -34,7 +34,8 @@ R_BODY, ALLOWANCE, MIN_CLEARANCE = 0.39, 0.015, 0.20
 IMMINENT_M, IMMINENT_S = 0.50, 1.0
 H9_TOLERANCE_M = 0.05
 UNNECESSARY_M = 3.0
-ALLOWED_PREFIXES = ("/clock", "/gwm/", "/fmu/")
+ALLOWED = ("/clock", "/parameter_events")
+ALLOWED_PREFIXES = ("/gwm/", "/px4_71/fmu/")
 FORBIDDEN = ("/world/", "pose/info", "dynamic_pose", "/gazebo", "/model/")
 
 
@@ -105,10 +106,15 @@ def envelope_compliance(rows, scenario):
     return worst
 
 
-def subscriptions_ok(record):
-    topics = record.get("topics", []) if record else []
-    bad = [t for t in topics if any(f in t for f in FORBIDDEN) or not t.startswith(ALLOWED_PREFIXES)]
-    return bool(record) and not bad, bad
+def subscriptions_ok(records):
+    """Both stack nodes recorded their subscriptions, and every topic is allowed."""
+    topics = [t for r in records for t in r.get("topics", [])]
+    bad = [t for t in topics if any(f in t for f in FORBIDDEN) or not (t in ALLOWED or t.startswith(ALLOWED_PREFIXES))]
+    return len(records) == 2 and all(r.get("topics") for r in records) and not bad, bad
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text()) if Path(path).exists() else {}
 
 
 def flight(run, sid, vehicle="x500_depth_71"):
@@ -116,17 +122,18 @@ def flight(run, sid, vehicle="x500_depth_71"):
     scenario, oracle = scenario_by_id(sid), oracle_by_id(sid)
     rows = jsonl(run / "p9/truth_poses.jsonl")
     contacts = jsonl(run / "p9/contacts.jsonl")
-    decisions = [d for d in jsonl(run / "p9/decision-ledger.jsonl") if d.get("event") == "p9_decision"]
-    result = json.loads((run / "controller-result.json").read_text()) if (run / "controller-result.json").exists() else {}
-    subs = json.loads((run / "p9/subscriptions.json").read_text()) if (run / "p9/subscriptions.json").exists() else None
+    decisions = [{"sim_s": d["sim_s"], **d["decision"]} for d in jsonl(run / "p9/decision-ledger.jsonl")
+                 if d.get("kind") == "decision"]
+    result = read_json(run / "controller-result.json")
+    subs = [r for r in (read_json(run / "p9/subscriptions-control.json"), read_json(run / "p9/subscriptions-perception.json")) if r]
     series = clearance_series(rows, scenario, vehicle)
     hits = [c for c in contacts if any(vehicle in a or vehicle in b for a, b, _ in c["contacts"])]
     min_static = min((s[1] for s in series), default=math.inf)
     min_dynamic = min((s[2] for s in series), default=math.inf)
     sub_ok, sub_bad = subscriptions_ok(subs)
-    goal_sim = (result.get("p9") or {}).get("goal_reached_sim_s")
+    goal_sim = (result.get("p4") or {}).get("goal_reached_sim_s")  # the inherited mission summary
     first_translate = next((d["sim_s"] for d in decisions if d.get("action") == "TRANSLATE"), None)
-    success = result.get("p9_outcome") == "completed" and goal_sim is not None
+    success = result.get("p4_outcome") == "completed" and goal_sim is not None
     transit = goal_sim - first_translate if success and first_translate is not None else None
     path = 0.0
     if transit is not None:
@@ -152,8 +159,8 @@ def flight(run, sid, vehicle="x500_depth_71"):
            "time_efficiency": oracle["transit_s"] / transit if transit else None,
            "path_efficiency": oracle["length_m"] / path if transit and path > 0 else None,
            "unnecessary_wait_s": waiting,
-           "safety_events": sum(1 for d in jsonl(run / "p9/decision-ledger.jsonl")
-                                if d.get("event") in ("p9_no_safe_action", "p9_safety_unverified_stale"))}
+           "safety_events": sum(e["event"] in ("p9_no_safe_action", "p9_safety_unverified_stale")
+                                for d in decisions for e in d["events"])}
     rec["H9_met"] = rec["H9_max_deviation_m"] <= H9_TOLERANCE_M
     return rec
 

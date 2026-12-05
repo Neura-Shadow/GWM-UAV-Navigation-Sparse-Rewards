@@ -96,9 +96,10 @@ class Predictions:
         elif tr.get("reachable"):
             support = reach_support(v, g, env["obstacle_accel_max_m_s2"], env["obstacle_speed_max_m_s"])
             support = support + (N @ v)[:, None] * (t - g)[None, :]
-        # the tracker already predicts `position` to `now`: undo it, so that the set starts where the track was last
-        # seen
-        return {"id": tr["id"], "origin": p - v * lag, "v": v, "t": t, "body": body, "support": support}
+        # the tracker predicted `position` to its own time `sim_s`, at most one snapshot before `now`: undo that, so that
+        # the set starts where the track was last seen
+        ahead = tr.get("sim_s", now) - tr["last_update_sim_s"]
+        return {"id": tr["id"], "origin": p - v * ahead, "v": v, "t": t, "body": body, "support": support}
 
     def _stopped(self, tr, c):
         """Where the track rests if it brakes now, and its footprint for a holding plan then."""

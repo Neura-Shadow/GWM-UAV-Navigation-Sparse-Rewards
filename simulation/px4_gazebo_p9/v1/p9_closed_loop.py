@@ -149,7 +149,7 @@ def run(scenario, terms=None, dt=0.05, scan_dt=0.1, tau_v=1.0, seed=7, pose_seed
                     out["nsa_hold_truth_margin_m"].append(round(hold_truth_margin(
                         scenario, np.asarray(state["target"]) - error(sim), sim, contract["r_infl_m"],
                         contract["prediction"]["horizon_s"]), 3))
-            if decision["state"] in (S9.YIELD, S9.HOLD) and decision["kind"] in ("yield", "static"):
+            if decision["state"] in (S9.YIELD, S9.HOLD) and decision["kind"] in ("yield", "static", "at_goal"):
                 m = hold_truth_margin(scenario, np.asarray(state["target"]) - error(sim), sim, contract["r_infl_m"],
                                       contract["prediction"]["horizon_s"])
                 out["clear_hold_truth_margin_min_m"] = min(out["clear_hold_truth_margin_min_m"], m)

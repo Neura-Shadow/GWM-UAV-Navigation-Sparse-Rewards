@@ -8,12 +8,13 @@ Order, every tick:
 2. **Staleness (S5):** the frozen P4 stale reasons, or a lidar health that is not fresh, give a frozen HOLD. After
    `stale_abort_sim_s` it aborts. A track within R + 1.0 m during staleness raises `safety_unverified_stale`.
 3. The frozen P4 body-margin clearance abort.
-4. **Progress:** the best P4 progress candidate that is authorised and clears S2 is translated (NORMAL).
-5. Otherwise, if S1 allows progress but S2 blocks every progress candidate, it is a dynamic conflict. It YIELDs (a
+4. **At the goal** with a clear HOLD, it stays NORMAL, as the P4 goal rule expects.
+5. **Progress:** the best P4 progress candidate that is authorised and clears S2 is translated (NORMAL).
+6. Otherwise, if S1 allows progress but S2 blocks every progress candidate, it is a dynamic conflict. It YIELDs (a
    HOLD) if the HOLD plan clears S2, else it SIDESTEPs.
-6. Otherwise (static: no S1-valid progress), the frozen P4 decision (SCAN, YAW_TO or HOLD) applies, gated by the S2
+7. Otherwise (static: no S1-valid progress), the frozen P4 decision (SCAN, YAW_TO or HOLD) applies, gated by the S2
    HOLD check (in-place yaw holds position). It SIDESTEPs if the HOLD fails.
-7. **SIDESTEP (S4):** the best evasive candidate. If none passes S2, it raises `no_safe_action` (a safety event) and
+8. **SIDESTEP (S4):** the best evasive candidate. If none passes S2, it raises `no_safe_action` (a safety event) and
    takes the action with the largest S2 margin, holding included (A2-4).
 * **Timers:** YIELD beyond `yield_timeout_s` aborts (`yield_timeout`). A static HOLD beyond the P4
   `hover_timeout_sim_s` aborts (`hover_timeout`). SIDESTEP episodes beyond `sidestep_budget_per_flight` raise
@@ -104,6 +105,10 @@ class Supervisor9:
         pred = safety.Predictions(tracks, self.tau, self.params, sim, self.s2_terms, sim - self.still_since)
         hold = pred.hold(ctx.target)
         out["hold_s2"] = hold
+        if math.dist(ctx.target, ctx.goal) < 1e-6 and hold["clear"]:
+            self._go(NORMAL, sim, "at_goal")
+            out.update(state=NORMAL, action=P4.HOLD, kind="at_goal", s2=hold, reason="at_goal")
+            return out
         rows = planner9.progress_rows(grid, traversed, ctx, pl, self.max_age)
         best, records = planner9.best_progress(rows, ctx, pred, self.params, pl, grid.resolution)
         if best is not None:

@@ -228,6 +228,13 @@ def test_an_unobserved_track_is_extrapolated_once():
     assert np.allclose(seen - blind, 0.1 * 4.0)  # same centre; only e_v has grown for 4 s more
 
 
+def test_a_snapshot_older_than_the_decision_is_carried_forward():
+    """In flight, the decision comes up to 0.25 s after the snapshot; the track keeps moving in between."""
+    moving = dict(track((5.0, 0.0), (-0.4, 0.0)), last_update_sim_s=NOW - 0.2, sim_s=NOW - 0.2)
+    d = footprint_distance(moving)
+    assert d[0] == pytest.approx(5.0 - 0.4 * 0.2 - (0.55 + 0.1 * 0.2))
+
+
 def random_motion(rng, a, vmax, dt=0.05, horizon=18.0):
     """Positions of one random trajectory inside E-2 and E-3, from the origin, with its initial velocity."""
     ang = rng.uniform(0, 2 * math.pi)
@@ -326,6 +333,8 @@ def test_supervisor_progress_yield_sidestep_and_no_safe_action():
     g = free_world()
     sup = S9.Supervisor9(P4C, PARAMS, 75.0)
     assert sup.step(inputs(g, []))["state"] == S9.NORMAL
+    d = S9.Supervisor9(P4C, PARAMS, 75.0).step(inputs(g, [], target=(8.0, 0.0)))
+    assert d["state"] == S9.NORMAL and d["kind"] == "at_goal" and d["action"] == P4.HOLD
     # a crossing ahead placed (by search) where holding is clear but every progress candidate is S2-blocked
     tau = SA.taus(PARAMS)
     ctx = P4.Context((0.0, 0.0), (0.0, 0.0), 0.0, (8.0, 0.0), (0.0, 0.0), 0.0, P4C["geofence"])

@@ -164,3 +164,18 @@ recovery is not part of the P9 stack. No V4 scenario is among them.
 **Still to write in M2:** `mission9`, the perception and control nodes, the runner, sequencer and manifest; the H10
 re-check; the static replay on P8 depth (V1 item 3) and the D7 replay; the C6 prototype harness (its Gazebo run needs its
 own authorization); the M2 report.
+
+## 9. Checkpoint 4: the mission, the nodes and H10 (2026-12-05)
+
+* **Mission** (`mission9`): the accepted P4 mission with `Supervisor9` in TRANSIT. Takeoff, map scan, goal rule, hover and
+  landing are unchanged P4/P2 code.
+* **Perception core** (`perception9`): the frozen P3 depth path, plus the lidar, the fused grid and the tracks.
+* **Nodes:** generated from the accepted P4 nodes by declared edits (`scripts/p9_nodes.py`, as P8 did). Each refuses
+  parameter files that differ from their bound hashes, and records its subscriptions (S10).
+* **H10** (`validation/p9_h10_check.py`): re-checks every decision offline. Its S2 check is written from the contract and
+  uses no stack code.
+* **Whole stack offline:** a flight with a crossing obstacle reached the goal with at least 1.34 m of truth clearance. H10
+  reproduced all 1,080 decisions and caught each planted change. A decision takes at most 7 ms of the 50 ms tick.
+* **The fusion grid is 7 times faster** (38.5 to 5.2 ms per update). 24 of 12 million compared cells differ, all at a
+  threshold. The 32 V4 scenarios give the same result as before.
+* 89 P9 tests pass.

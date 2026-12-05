@@ -349,7 +349,7 @@ class Tracker:
             at_rest = speed < t["at_rest_speed_m_s"]
             if at_rest:  # what is left is localisation drift, and S2 would extrapolate it over 18 s
                 v = np.zeros(2)
-            out.append({"id": tr.id, "status": tr.status, "position": tr.position().tolist(), "velocity": v.tolist(),
+            out.append({"id": tr.id, "status": tr.status, "sim_s": sim, "position": tr.position().tolist(), "velocity": v.tolist(),
                         "radius": float(tr.radius), "last_update_sim_s": tr.last_update,
                         "confirmed_sim_s": tr.confirmed_sim, "blind_since_sim_s": tr.blind_since,
                         "reachable": bool(at_rest or changed or tr.status == BLIND),

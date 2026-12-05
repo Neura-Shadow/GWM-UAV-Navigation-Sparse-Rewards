@@ -11,7 +11,7 @@ sys.path.insert(0, str(P9 / "validation"))
 import p9_evaluate as EV  # noqa: E402
 
 
-def write(run, sid, vehicle_path, obstacle_offset=0.0, success=True, subs=("/clock", "/gwm/p9/snapshot"), contact=False,
+def write(run, sid, vehicle_path, obstacle_offset=0.0, success=True, subs=("/clock", "/gwm/p4/local_map", "/px4_71/fmu/out/vehicle_status"), contact=False,
           decisions=None):
     sc = EV.scenario_by_id(sid)
     (run / "p9").mkdir(parents=True)
@@ -25,12 +25,14 @@ def write(run, sid, vehicle_path, obstacle_offset=0.0, success=True, subs=("/clo
     (run / "p9/truth_poses.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     (run / "p9/contacts.jsonl").write_text(json.dumps({"stamp_ns": 1, "contacts": [["x500_depth_71::base", "o1", 1]]}) + "\n"
                                            if contact else "")
-    dec = decisions or [{"event": "p9_decision", "sim_s": vehicle_path[0][0], "state": "NORMAL", "action": "TRANSLATE"}]
+    dec = [{"kind": "header"}] + (decisions or [{"kind": "decision", "sim_s": vehicle_path[0][0], "decision": {
+        "state": "NORMAL", "action": "TRANSLATE", "kind": "progress", "events": []}}])
     (run / "p9/decision-ledger.jsonl").write_text("".join(json.dumps(d) + "\n" for d in dec))
-    (run / "p9/subscriptions.json").write_text(json.dumps({"topics": list(subs)}))
+    for name in ("control", "perception"):
+        (run / ("p9/subscriptions-%s.json" % name)).write_text(json.dumps({"topics": list(subs)}))
     goal = vehicle_path[-1][0]
-    (run / "controller-result.json").write_text(json.dumps({"p9_outcome": "completed" if success else "failed",
-                                                            "p9": {"goal_reached_sim_s": goal if success else None}}))
+    (run / "controller-result.json").write_text(json.dumps({"p4_outcome": "completed" if success else "failed",
+                                                            "p4": {"goal_reached_sim_s": goal if success else None}}))
     return run
 
 
@@ -58,6 +60,11 @@ def test_envelope_compliance_and_truth_independence(tmp_path):
     assert not rec["H9_met"] and rec["H9_max_deviation_m"] == pytest.approx(0.2, abs=1e-6)
     rec2 = EV.flight(write(tmp_path / "s", "D1-1", straight(), subs=("/clock", "/world/gwm/dynamic_pose/info")), "D1-1")
     assert not rec2["H8_subscriptions_ok"]
+    (tmp_path / "s/p9/subscriptions-perception.json").unlink()  # a node that recorded nothing is not independent
+    assert not EV.flight(tmp_path / "s", "D1-1")["H8_subscriptions_ok"]
+    event = [{"kind": "decision", "sim_s": 80.0, "decision": {"state": "HOLD", "action": "HOLD", "kind": "no_safe_action",
+                                                             "events": [{"event": "p9_no_safe_action"}]}}]
+    assert EV.flight(write(tmp_path / "e", "D1-1", straight(), decisions=event), "D1-1")["safety_events"] == 1
     tree = ast.parse((P9 / "validation/p9_evaluate.py").read_text())
     mods = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
     mods |= {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}

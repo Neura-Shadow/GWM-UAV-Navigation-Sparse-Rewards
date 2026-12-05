@@ -26,7 +26,14 @@ def load(stack=STACK, impl=IMPL):
     implementation = copy.deepcopy(s["initial_implementation"])
     for section, values in m["overrides_of_initial_implementation"].items():
         implementation.setdefault(section, {}).update(values)
-    for section in ("fusion", "tracker", "planner"):
+    for section in ("fusion", "tracker", "planner", "topics"):
         implementation.setdefault(section, {}).update(m.get(section, {}))
     return {"contract": copy.deepcopy(s["contract_derived"]), "impl": implementation,
             "sha256": {"stack": digest(stack), "impl": digest(impl)}}
+
+
+def load_bound(stack, impl, stack_sha256, impl_sha256):
+    """`load`, refusing files that differ from the hashes the run is bound to (B5, FC-8)."""
+    if digest(stack) != stack_sha256 or digest(impl) != impl_sha256:
+        raise ValueError("p9_parameters_differ_from_their_bound_hashes")
+    return load(stack, impl)

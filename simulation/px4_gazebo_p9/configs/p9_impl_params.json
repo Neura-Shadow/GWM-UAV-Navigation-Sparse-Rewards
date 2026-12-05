@@ -3,6 +3,7 @@
   "governed_by": "p9-dynamic-fusion-v1 §5, B5; the approved P9 specs, which bind p9_stack_params.json",
   "rule": "M2-owned implementation parameters that p9_stack_params.json does not name, plus any M2 override of its initial_implementation values (none so far). They may change only in M2 against V1 evidence, are frozen with the candidate in M3 before V2, and may never relax a contract limit.",
   "overrides_of_initial_implementation": {},
+  "topics": {"scan": "/gwm/p9/scan"},
   "fusion": {"free_cap_m": 6.0, "lidar_unknown_below_range_min": true},
   "tracker": {"static_persistence_s": 3.0, "radius_bounds_m": [0.10, 0.60], "radius_default_m": 0.30, "fit_min_points": 5,
               "fit_max_rms_m": 0.015, "velocity_change_window_s": 2.0, "velocity_change_threshold_m_s": 0.10,
