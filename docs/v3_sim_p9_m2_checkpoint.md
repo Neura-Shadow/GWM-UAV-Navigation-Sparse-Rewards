@@ -201,3 +201,11 @@ own authorization); the M2 report.
 * **F-CT-1 confirmed:** the contact sensors of the accepted P4 to P8 worlds never delivered a message. Their truth
   clearances are unaffected. The operator decides how to record it for those phases.
 * **Still to write in M2:** the runner, sequencer and manifest for the PX4 flights, and the M2 report.
+
+## 12. F-CT-1 addendum drafted (2026-12-05, "Draft an addendum")
+
+* [The draft](v3_sim_p9_fct1_addendum_draft.md) lists where the contact ledger entered the P4 to P8 acceptance, and
+  re-checks the truth half offline and read-only (`diagnostics/p9/p9_fct1_recheck.py`). Status "re-confirmed": 146 of 146
+  accepted flights retained, every stored clearance reproduced, minimum 0.310 m, 0 contact rows, no run file changed.
+* Adopting it is the operator's decision. No frozen file or accepted record changed.
+* For the P9 flight worlds: every contact sensor writes its topic under `<contact>`, with a test (addendum §5).

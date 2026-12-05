@@ -116,4 +116,5 @@ V4 use `gz/p9_obstacle_system.py` and `scripts/p9_worlds.py`.
 
 The P4 to P8 truth observers listened on the first topic, so their contact ledgers stayed empty whatever happened. The
 accepted collision results still rest on the truth clearance, which every accepted flight measured. How to record this for
-the accepted phases is the operator's decision.
+the accepted phases is the operator's decision. A draft addendum, with a read-only re-check of all 146 accepted flights, is
+in [F-CT-1 addendum](v3_sim_p9_fct1_addendum_draft.md).
