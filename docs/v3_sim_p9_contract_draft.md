@@ -412,7 +412,7 @@ No threshold changes in response to any risk.
          controller failure.
        * A write probe on the host reproduced the stall once: all writers blocked for 0.2 s at full I/O pressure,
          with little dirty data. Five minutes of flight-like load had none, so the host's disk stalls rarely.
-       * Study record `bfc96849…`. Options W1–W4; W1, a re-fly unchanged as record r6, is recommended.
+       * Study record `bfc96849…`. Options W1–W4 are in §25; W1, a re-fly unchanged as record r6, is recommended.
      * **W1 was chosen on 2026-12-06 ("Choose W1"; V2 design §25).** The next re-fly is unchanged, as V2 record r6.
        * The r6 step changes only the record's revision and its tests.
        * The step, a new V2 candidate and the flights each need their own authorization. M3 stays stopped.
@@ -420,7 +420,17 @@ No threshold changes in response to any risk.
        * The V2 record revision is r6, with previous record r5.
        * 225 tests pass, and the package `60761030…` is unchanged.
        * Next: a new V2 candidate, which needs its own authorization.
-       * Options are in §25. The operator decides; M3 stays stopped.
+     * **The V2 candidate for r6 was FROZEN on 2026-12-06 (`ab38d1e6…`, development only; V2 design §26).** The 5
+       V2 flights and record r6 need their own authorization. M3 stays stopped.
+     * **The r6 V2 flights STOPPED after V2-D3 on 2026-12-06, on a safety event (V2 design §27).** The 3 flights
+       flown were valid, and E-10 and E-11 were met in each.
+       * F-V2-9's disk stall came back in V2-D1 and V2-D3. D1 aborted on `observation_gap` and landed on P2's LAND.
+       * In D3 the stall ended on P2's freshness rule (`stale_state`), so P2 sent no LAND. PX4's offboard-loss
+         failsafe flew RTL and landed the vehicle at home with no contact. The frozen classification counts this as
+         safety events, and the stop rule fired.
+       * RTF was 0.890–0.950, under V2-7 in all three.
+       * So the V2 record r6 (`0f1a3b57…`) is **NOT PASSED**, and **M3 stays stopped (P9-C9)**. The operator decides;
+         Y1 (end the host's episode, then re-fly as r7) is recommended.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

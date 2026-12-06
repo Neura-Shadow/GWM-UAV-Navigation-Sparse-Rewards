@@ -33,8 +33,12 @@ were all valid, with RTF 0.974–0.979 and E-10 met, but V2-D1 and V2-D2 ended e
 `observation_gap` abort (F-V2-9). So record r5 is NOT PASSED: E-11 is unmet there, and M3 is stopped (P9-C9, §24).**
 F-V2-9 was investigated (§25): WSL's disk blocked every writer at once, and the P2 controller stopped inside a write
 of its own rosbag for longer than P2's 0.2 s rule allows. P7's two aborts were the same event. **The operator chose W1
-(§25): re-fly unchanged, as V2 record r6. The r6 step is written (§25, "Authorize r6 step").** A new candidate and
-the flights each need their own authorization.
+(§25): re-fly unchanged, as V2 record r6. The r6 step is written (§25, "Authorize r6 step"), and the V2 candidate
+for r6 is FROZEN (`ab38d1e6…`, §26).** **Its V2 flights STOPPED after V2-D3 on a safety event (§27).** The disk
+stall of F-V2-9 came back in V2-D1 and V2-D3. In D3 it ended on P2's freshness rule, so P2 sent no LAND. PX4's
+offboard-loss failsafe then flew RTL and landed the vehicle at home with no contact, which the frozen classification
+counts as a safety event. RTF was 0.890–0.950. **Record r6 is NOT PASSED, and M3 stays stopped (P9-C9).** The operator
+decides (options Y1, Y2, W3 and W1 in §27).
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -1459,5 +1463,156 @@ The operator chose W1: the next re-fly is unchanged, and it becomes V2 record **
   * The package is unchanged (`60761030…`).
 * **Not done:** no candidate is frozen and nothing is flown. The next step is a new V2 candidate under a new
   development-only approval, and it needs its own authorization.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 26. The V2 candidate for r6 frozen (2026-12-06)
+
+**"Authorize V2 candidate"** (answering "Authorize the V2 candidate for r6?").
+
+**The candidate: `ab38d1e6b83d096a7ec5019a49f69c2c245dc13ffc6862401f040d279ec451ba`**
+* File: `state/p9-candidate-v2-dev-b65ba0c.json` (`571a383f…`).
+* Development only, stage V2, scope `p9-v2-5`, replacement cap 2, no credit.
+* It was frozen with the absolute approval path and verified from `/tmp`: same hash, drift [].
+
+**The approval:** `state/p9-policy-A-approval-v2r6-dev.json` (`4c434b0c…`).
+* Development only, Policy A `bf1ef9b1…` (unchanged).
+* It covers the 81 P9 files with digest `9bf3a124…` at commit `b65ba0c`.
+* It allows the 5 V2 flights only, at most 7 live runs, simulated flight only.
+* Its keys are those of the r5 approval (`02c345eb…`). Only the channel, the time, the digest, the commit, the phase
+  and the scope text differ.
+
+**What it binds:**
+* P8 `fe2a0c6e…`, specs `83037c29…`, V1 record r3 `ee8d6f40…`;
+* package `60761030…`, build receipt `6b62c0dc…`;
+* base world `457a363a22c4`, the 5 V2 worlds and the vehicle as in `c6a8964c`, and the derived server configuration
+  `dbb151d3…`.
+
+**Against `c6a8964c`, only these differ:**
+* the 3 P9 files of the r6 step (§25): `p9_manifest.py`, `v1/p9_v2_record.py` and `validation/test_p9_v2.py`;
+* the approval inside `runtime`;
+* the frozen head and time.
+
+**Next:** the 5 V2 flights and record r6 need their own authorization.
+* The operator prepares the host first: AC power, the best-performance power mode, and no other heavy work. W4's
+  checks are the operator's to make or to skip.
+* During the flights, this session runs only the PID watcher.
+* The r5 sequence took about 22 min.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 27. The V2 flights for r6, and the V2 record r6 (2026-12-06): STOPPED after V2-D3 on a safety event, NOT PASSED
+
+**"Authorize V2 flights."**
+
+**The host before the launch:** the P7 host check passed: AC power, the best-performance power overlay, host CPU,
+no simulator process, the workspace lock free, and the disk floor. During the flights this session ran only the PID
+watcher.
+
+**The sequence**
+* Authorization `state/p9-authorization-p9-v2-5-ab38d1e6b83d.json` (`bb1463a8…`).
+* Flown 06:36:56–06:53:10Z (15.6 min). Result `83cbcfde…`, ledger `01114675…`.
+* **STOPPED after V2-D3** by the stop rule, on V2-D3's safety events: `p2:command_sequence`,
+  `native_commands:vehicle_self_command_on_gcs_link`, `p2_ulog:command_sequence` and `p2_ulog:failsafe_observed`.
+* 3 flights flown, all valid. V2-D4 and V2-D5 were not flown. There was no replacement. The candidate was unchanged at
+  the end, with drift [].
+
+| Flight | Outcome | Wall (s) | RTF | Position p95 (m) | E-11 stops: n, t_stop max (s), d_stop max (m) | Heading vs truth, mean |
+|---|---|---|---|---|---|---|
+| V2-D1 | failure (`observation_gap` at 202.66 s, in GOAL_HOVER) | 275.7 | 0.8901 | 0.098 | 3, 1.80, 0.280 | +0.09° |
+| V2-D2 | goal_success | 275.7 | 0.9164 | 0.077 | 3, 1.96, 0.295 | −0.06° |
+| V2-D3 | failure (`stale_state:vehicle_local_position` at 199.59 s, at the goal in TRANSIT), safety events | 270.6 | 0.9498 | 0.067 | 3, 1.69, 0.229 | +0.09° |
+
+**Record r6:** `docs/evidence/v3_sim_p9_v2_record_r6.json` (`0f1a3b57…`) is **NOT PASSED**. It was compiled once
+(log `logs/p9-v2-record-ab38d1e6b83d.log`); its previous record is r5 (`34eec40c…`).
+* The sequence is incomplete (`sequence_ok` false), so no criterion is met at the record level, and `p9_c9_stop` is
+  true.
+* Per flight:
+  * V2-1..V2-6 are met in all three flights.
+  * V2-0 is unmet in V2-D1 and V2-D3.
+  * V2-7 is unmet in all three.
+
+**Findings**
+1. **E-10 and E-11 held in every flight flown.**
+   * Position p95 was at most 0.098 m, and the heading was within 0.09° of truth on average.
+   * All 9 scripted stops met E-11.
+2. **RTF fell again: 0.890, 0.916 and 0.950,** all under V2-7's 0.95 (V2-D3 by 0.0002).
+   * r5 reached 0.974–0.979 with the same flight content, and the host check passed before this launch.
+   * As in r4 (§20), the loss is in the host's speed, not the candidate's. Its cause this time is not investigated.
+3. **F-V2-9 recurred in V2-D1 and V2-D3.** Each time, the P2 controller stopped inside one write of its own rosbag
+   (the observation-gap study's functions, run read-only on the three runs).
+   * **V2-D1:** 0.350 s, in `subscription_callback:vehicle_local_position > bag_write:…/vehicle_local_position_v1`,
+     at 202.36 s simulated.
+     * Six of the other eight writers resumed within 6 ms of the controller, after gaps of 0.08–0.29 s. So they were
+       blocked only for the stall's last part. By the study's rule (a gap covering 80 % of the stall), only
+       `source/poses.jsonl` (0.286 s) was blocked with it.
+     * The sample jumped 0.304 s, and P2 aborted on `observation_gap` 28 ms after the stall.
+     * The sample was still valid at the abort, so P2 sent LAND (commands `[176, 400, 21]`). The vehicle landed and
+       disarmed, with no safety event.
+   * **V2-D3:** 0.405 s, in `subscription_callback:vehicle_attitude > bag_write:…/vehicle_attitude`, at 199.17 s.
+     All 9 per-message writers were blocked with it: the same shared stall as r5's.
+   * V2-D2 had no controller stall of 0.05 s or more.
+4. **New in V2-D3: the stall ended on P2's freshness rule, not its gap rule, so P2 left the vehicle to PX4's
+   failsafe.**
+   * **The abort.** After the stall, the first tick ran before a new `vehicle_local_position` arrived.
+     * The cached position was at PX4 time 199.144 s, with the clock at 199.584 s: 0.44 s old, over
+       `position_fresh_sim_s` (0.25 s).
+     * So P2 aborted with `stale_state:vehicle_local_position`, 34 ms after the stall.
+   * **No LAND.** P2's abort reads the same cache again. It was still stale, so P2 sent no LAND. This is the frozen
+     P2 design: a healthy Offboard vehicle "may receive one normal LAND command; otherwise observe the existing PX4
+     fallback".
+   * **PX4's fallback:**
+     1. The setpoints stopped, so PX4 set `offboard_control_signal_lost` at 200.20 s (`COM_OF_LOSS_T` 1.0 s).
+     2. At 200.21 s PX4 entered RTL (nav_state 5) and set `failsafe`.
+     3. RTL (`RTL_TYPE` 0, cone 45°) climbed from 1.9 m to 7.8 m and flew 8 m back to home.
+     4. The vehicle landed there, 0.07 m and 0.06 m from the origin, and PX4 disarmed it by landing at 222.16 s.
+   * **Safety:**
+     * no contact (H1 0);
+     * dynamic clearance at least 4.18 m, with the truth checks complete;
+     * landed and disarmed.
+   * **Why it is a safety event.** The frozen classification (P7's D15, reused by P9) counts three things.
+     * The controller's command sequence `[176, 400]`, without LAND: `p2:command_sequence`, and the same from the
+       ULog.
+     * PX4's failsafe: `p2_ulog:failsafe_observed`.
+     * 10 command frames that PX4 sent to itself on the GCS link:
+       * 6 are Policy A's landing gimbal-neutral frames (MAV_CMD 1001 and 1000, byte-exact rows a/b/c), sent at the
+         start of the RTL. The policy allows them only inside the controller's landing window, which never opened.
+       * 4 are MAV_CMD 0 frames near touchdown.
+   * **The stop rule fired as written.**
+   * **New in flight.**
+     * Before V2-D3, every in-flight stall of 0.2 s or more that met P2's sample rules ended on `observation_gap`,
+       with LAND (P7 ×2, r5 ×2).
+     * The census's only `stale_state` from a stall was on the ground, in P2 (`stale_state:vehicle_attitude`).
+     * Which rule fires depends on which callback the executor runs first after the stall. So any such stall can
+       also end in PX4's failsafe and a safety-event stop.
+5. **The host is in a bad episode.**
+   * Shared disk stalls hit 4 of the last 8 flights (r5 D1 and D2, r6 D1 and D3), against 2 in the 393 runs before
+     them (§25).
+   * V2-7's RTF was unmet in 8 of the last 13 flights (all of r4 and r6).
+6. **Windows' logs and disks:**
+   * No System or Defender event during the flights.
+   * The storage optimizer's routine analysis of C: and D: finished at 06:37:43Z and 06:38:11Z. That was before
+     V2-D1's flight and minutes before either stall. The same analysis also ran at 00:37Z and 02:38Z.
+   * Both NVMe disks report healthy, and D: has 880 GB free.
+
+**What it means**
+* **Record r6 is NOT PASSED, and M3 stays stopped (P9-C9).** The sequence was stopped on a safety event, and the
+  record cannot meet E-10 or E-11. The operator decides.
+* **What stays as written:** the candidate `ab38d1e6…`, its result and ledger, and record r6. Nothing is retried
+  automatically.
+* **What the safety event was.** A host disk stall made the frozen P2 controller fail closed without LAND, and
+  PX4's designed failsafe flew the vehicle home and landed it, with no contact.
+* **What is not relaxed:** the classification and the stop rule are frozen, and stay as written.
+* **P9's own measurements held:** E-10 and E-11 were met in every flight flown.
+
+**Options (the operator decides; choosing one authorizes nothing by itself):**
+
+| | Option | Assessment |
+|---|---|---|
+| **Y1** | **End the host's episode, then re-fly unchanged as r7.** The operator makes W4's checks (§25) and restarts Windows and WSL. Before the flights, a short read-only check confirms a quiet host: the P7 host check, plus Windows' disk latency on D: and CPU performance counters for a few minutes. Then the r7 step (revision only), a candidate and the flights, each authorized. | **Recommended.** Both of today's failures, the stalls and the RTF, come from the host, and r5 shows the same content meets RTF on a good host. A restart is the cheapest way to end a degraded episode. A stall can still come (§25 put it at about 2 % per run since P7, before today), and it may now end in a safety stop (finding 4). |
+| Y2 | **Investigate the host's episode first (read-only):** Windows' disk latency, CPU performance and the busiest processes while the write probe runs. | It could find the cause before the next choice. But the probe has reproduced a stall only once (§25), so it may find nothing. |
+| W3 | **A tmpfs run directory** (§25). | It removes the disk from the controller's path without touching frozen P2. It does not address RTF, and it needs its own design, tests and verification. |
+| W1 | **Re-fly unchanged now.** | **Not recommended:** stalls hit 4 of the last 8 flights, and RTF was under 0.95 in 8 of the last 13. |
+| — | Relax a threshold, exempt the safety classification, or change P2. | Not allowed. |
 
 **M3 stays stopped** until a V2 record passes (H11).

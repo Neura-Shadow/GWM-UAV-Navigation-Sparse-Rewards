@@ -1,0 +1,305 @@
+{
+ "candidate": {
+  "development": true,
+  "manifest_sha256": "ab38d1e6b83d096a7ec5019a49f69c2c245dc13ffc6862401f040d279ec451ba",
+  "offline_records": {
+   "V1": {
+    "path": "docs/evidence/v3_sim_p9_v1_record_r3.json",
+    "sha256": "ee8d6f4063128a0e9bb25e401f5b78116b93efe20c8d49ad41f83e3f2ebe4130"
+   }
+  },
+  "scope": "p9-v2-5",
+  "specs_canonical_sha256": "83037c29a4c2e142c7da983536d531598cbf29efc48802cc110ebd2839e8e6e1",
+  "stage": "V2"
+ },
+ "compiler_sha256": "614e76bb2cd5aff4ae2c0f8a72294d1af20a18ab9140fc26517e8da494aeb5d3",
+ "contract": "p9-v2-record-v1",
+ "evaluator_contract": "p9-v2-evaluation-v2",
+ "evaluator_sha256": "809f5b81c09d2a8a6797d46048df4cc6dfedab5159440c436df9f6f8edc06213",
+ "flights": {
+  "V2-D1": {
+   "assessment_sha256": "1a49a2285485fbd7b709ccb9b6f09b2180c3776808e325d7614eda1f907b8098",
+   "attempt": 1,
+   "decision_ledger_sha256": "a6f8fae57ed0388d9264a9f4f8d0a709cb83b350647aa93832c8c10a260cb69c",
+   "e11_events": [
+    {
+     "d_max_m": 0.27871933596944515,
+     "d_stop_m": 0.2554317172791158,
+     "decision_sim_s": 150.024,
+     "entry_speed_m_s": 0.20643853785191021,
+     "kind": "v2_stop",
+     "met": true,
+     "probe": true,
+     "reason": "v2_stop",
+     "t_stop_s": 1.804000000000002
+    },
+    {
+     "d_max_m": 0.294519515675189,
+     "d_stop_m": 0.2796955630250007,
+     "decision_sim_s": 166.044,
+     "entry_speed_m_s": 0.21958538014796056,
+     "kind": "v2_stop",
+     "met": true,
+     "probe": true,
+     "reason": "v2_stop",
+     "t_stop_s": 1.7399999999999807
+    },
+    {
+     "d_max_m": 0.20207930340485614,
+     "d_stop_m": 0.18773847141666547,
+     "decision_sim_s": 182.064,
+     "entry_speed_m_s": 0.20394109959536946,
+     "kind": "v2_stop",
+     "met": true,
+     "probe": true,
+     "reason": "v2_stop",
+     "t_stop_s": 1.4080000000000155
+    }
+   ],
+   "error": null,
+   "evaluation": {
+    "file": "p9/v2-evaluation.json",
+    "sha256": "d5e323a1e343e713c95af8ab06058c9e23d43215cb45a2ca4c0b27b90b6f60ae"
+   },
+   "met": {
+    "V2-0": false,
+    "V2-1": true,
+    "V2-2": true,
+    "V2-3": true,
+    "V2-4": true,
+    "V2-5": true,
+    "V2-6": true,
+    "V2-7": false
+   },
+   "passed": false,
+   "run": "20261206T063800Z-p9v2-V2-D1-310156cc",
+   "slot": 1,
+   "summary_sha256": "04b419027a40445b13fe0f0845f45d36c2e4bd3934de4003dd8947eb0a586503",
+   "truth_ledger_sha256": "a8b0da68beacb83eab039f2f40426936321f40d71baf315ac9deedb80652d035",
+   "world": {
+    "scenario_sha256": "a358babe54b5327523b6c5833906d7649a844ea0563c3cf20e9e7bbab8f37982",
+    "trajectories_sha256": "660325b9df66764cc6f2567c6ce87501246be562efed9bcf306d889a08fe5c42",
+    "world_sha256": "08968461b6b64b2a779878c0df645634f72095acd45619b6c7611c26e1dae9af"
+   }
+  },
+  "V2-D2": {
+   "assessment_sha256": "0d8b4ef1c1e4d9e6d29031dfc33e22da0946b391e69c9a40e2b08f64001fdd94",
+   "attempt": 1,
+   "decision_ledger_sha256": "68e8f21ed85b2bcd9ad029c562a1725c4ab82f3f9ed5d73ccf1f676e772eb877",
+   "e11_events": [
+    {
+     "d_max_m": 0.2174731765274375,
+     "d_stop_m": 0.18437139921360643,
+     "decision_sim_s": 150.064,
+     "entry_speed_m_s": 0.19559365983806837,
+     "kind": "v2_stop",
+     "met": true,
+     "probe": true,
+     "reason": "v2_stop",
+     "t_stop_s": 1.3760000000000048
+    },
+    {
+     "d_max_m": 0.212131332726234,
+     "d_stop_m": 0.20280218421870252,
+     "decision_sim_s": 166.108,
+     "entry_speed_m_s": 0.20767055666087247,
+     "kind": "v2_stop",
+     "met": true,
+     "probe": true,
+     "reason": "v2_stop",
+     "t_stop_s": 1.3239999999999839
+    },
+    {
+     "d_max_m": 0.3323587114275019,
+     "d_stop_m": 0.29541685130621315,
+     "decision_sim_s": 182.156,
+     "entry_speed_m_s": 0.21558003712583226,
+     "kind": "v2_stop",
+     "met": true,
+     "probe": true,
+     "reason": "v2_stop",
+     "t_stop_s": 1.9639999999999986
+    }
+   ],
+   "error": null,
+   "evaluation": {
+    "file": "p9/v2-evaluation.json",
+    "sha256": "d550722fc6c3975decc6d76bc2a2f2132baf13f08c112eeb514d4b3e0b79c7c1"
+   },
+   "met": {
+    "V2-0": true,
+    "V2-1": true,
+    "V2-2": true,
+    "V2-3": true,
+    "V2-4": true,
+    "V2-5": true,
+    "V2-6": true,
+    "V2-7": false
+   },
+   "passed": false,
+   "run": "20261206T064314Z-p9v2-V2-D2-166cd0ef",
+   "slot": 2,
+   "summary_sha256": "92b89e6bbcc60c0117d641848565610d65ecc8176d11ea67a1402283ef7ca6c1",
+   "truth_ledger_sha256": "e5aef4131d478a472ccb162b51daf32611f0b99148370ced5239e2d9716b374d",
+   "world": {
+    "scenario_sha256": "65df0c5796ac57f53395fcf4e8346840f0fe3c6a5afc1aab5e4b0ab26e2c3068",
+    "trajectories_sha256": "f94add2b3ac364bc60ef85bc63b1c53a73dea5d54643dd48cd7fe5e219e592ee",
+    "world_sha256": "047aedfe93e1d6c3d625a6535f890f5f9f10001efccec99d8698f77b702666b9"
+   }
+  },
+  "V2-D3": {
+   "assessment_sha256": "fc97b55e736e542607f1370c2c1e7b6af65fa7442d35400959be93f1286bb403",
+   "attempt": 1,
+   "decision_ledger_sha256": "5d1708ed33f8500746cdcbebdde07ed10a9dd0622cff270d53ca4c60684a5cfd",
+   "e11_events": [
+    {
+     "d_max_m": 0.21300986224014218,
+     "d_stop_m": 0.20445427510159836,
+     "decision_sim_s": 150.044,
+     "entry_speed_m_s": 0.2071343396056782,
+     "kind": "v2_stop",
+     "met": true,
+     "probe": true,
+     "reason": "v2_stop",
+     "t_stop_s": 1.339999999999975
+    },
+    {
+     "d_max_m": 0.27033800093047183,
+     "d_stop_m": 0.2285854335653271,
+     "decision_sim_s": 166.072,
+     "entry_speed_m_s": 0.18731257894154918,
+     "kind": "v2_stop",
+     "met": true,
+     "probe": true,
+     "reason": "v2_stop",
+     "t_stop_s": 1.6920000000000073
+    },
+    {
+     "d_max_m": 0.23555909159706603,
+     "d_stop_m": 0.21569470377302383,
+     "decision_sim_s": 182.12,
+     "entry_speed_m_s": 0.17905285523999587,
+     "kind": "v2_stop",
+     "met": true,
+     "probe": true,
+     "reason": "v2_stop",
+     "t_stop_s": 1.5840000000000032
+    }
+   ],
+   "error": null,
+   "evaluation": {
+    "file": "p9/v2-evaluation.json",
+    "sha256": "4c8d2e6794fa1d1a4e8604b0c0917c80585f9e9749b8c4df2c4704d8c742b943"
+   },
+   "met": {
+    "V2-0": false,
+    "V2-1": true,
+    "V2-2": true,
+    "V2-3": true,
+    "V2-4": true,
+    "V2-5": true,
+    "V2-6": true,
+    "V2-7": false
+   },
+   "passed": false,
+   "run": "20261206T064827Z-p9v2-V2-D3-890c3202",
+   "slot": 3,
+   "summary_sha256": "7618ef0d1aa69c6661e0e1c35e62da6987ae0e2b7323e8bfa23734bf71e31359",
+   "truth_ledger_sha256": "7d54a0d073f996e2e5da1d6bfb8b2a50b50db56ca6f974d5e615bf454c7553c0",
+   "world": {
+    "scenario_sha256": "28fec9d4193cc2e70e4476872174e347276001a413237d2ee4a0b27c268afe97",
+    "trajectories_sha256": "4195dc080985bcd9fa6e5f7bcc0265566f03c52411d6ad8deb11c43791b5bb83",
+    "world_sha256": "3f8f86f37479b5d48bb585fcfd227bfc101e0992420d05fd21b6196046b42c4f"
+   }
+  },
+  "V2-D4": {
+   "met": null,
+   "passed": false,
+   "run": null,
+   "world": {
+    "scenario_sha256": "1675ef1da33ed8551600005ae93053432bd878611e211c22264513ca53026ea1",
+    "trajectories_sha256": "f0c835409b91a781d2723d56f51342de927df74b25f92aa13ab5f714e03a574a",
+    "world_sha256": "3686bcc3d9cd42cabf0433a6fa68071b2c2be1223000ca069ac206726c1a57ef"
+   }
+  },
+  "V2-D5": {
+   "met": null,
+   "passed": false,
+   "run": null,
+   "world": {
+    "scenario_sha256": "aed6bab2d75baf8eb6e13c382fbf5d202ea26bca65526de1c129a977de5b0b6c",
+    "trajectories_sha256": "fb29e77eb765a96e322a30d84e3e31dbec9b220e4bb94593eef9854bb9f5a6b6",
+    "world_sha256": "e7dba550abdb3be913b3d933e717ca00ffba68425837a68e929da7aeffd00fe0"
+   }
+  }
+ },
+ "governed_by": "p9-dynamic-fusion-v1 \u00a76 V2, H11, FC-8, P9-C9; V2 design (I-V2-1..I-V2-5, F-V2-1, F-V2-2, \u00a717: F2b, \u00a722: N2, \u00a725: W1)",
+ "package": {
+  "hash": "607610301ef32860b801233b52ad7b0b837804526092666c0ef08aec24e7d329"
+ },
+ "previous": {
+  "path": "docs/evidence/v3_sim_p9_v2_record_r5.json",
+  "sha256": "34eec40c85d7798d952b653fdd88381934478da8a4d8a67f3c87f2a94fcd44ab"
+ },
+ "result": {
+  "candidate_unchanged_at_end": true,
+  "flown": 3,
+  "not_flown": 2,
+  "replacements": [],
+  "sha256": "83cbcfde682e9af5c0a66fa3f441f8bc9b7eb17f90eee3a556847dfc2cee3fbc",
+  "stop_reason": "stop_rule:safety_event:p2:command_sequence,safety_event:native_commands:vehicle_self_command_on_gcs_link,safety_event:p2_ulog:command_sequence,safety_event:p2_ulog:failsafe_observed",
+  "stopped": true
+ },
+ "revision": "r6",
+ "summary": {
+  "criteria_met": {
+   "V2-0": false,
+   "V2-1": false,
+   "V2-2": false,
+   "V2-3": false,
+   "V2-4": false,
+   "V2-5": false,
+   "V2-6": false,
+   "V2-7": false
+  },
+  "descriptive": [
+   "hold_s2 at the hover point",
+   "RTF margin over V0b C3",
+   "the goal approach's braking"
+  ],
+  "p9_c9_stop": true,
+  "passed": false,
+  "problems": [],
+  "sequence_ok": false
+ },
+ "worlds": {
+  "base_world_sha256": "457a363a22c437b788a4aaf1e2335aa149efce4e5b988cdc108065663cd879b2",
+  "scenarios": {
+   "V2-D1": {
+    "scenario_sha256": "a358babe54b5327523b6c5833906d7649a844ea0563c3cf20e9e7bbab8f37982",
+    "trajectories_sha256": "660325b9df66764cc6f2567c6ce87501246be562efed9bcf306d889a08fe5c42",
+    "world_sha256": "08968461b6b64b2a779878c0df645634f72095acd45619b6c7611c26e1dae9af"
+   },
+   "V2-D2": {
+    "scenario_sha256": "65df0c5796ac57f53395fcf4e8346840f0fe3c6a5afc1aab5e4b0ab26e2c3068",
+    "trajectories_sha256": "f94add2b3ac364bc60ef85bc63b1c53a73dea5d54643dd48cd7fe5e219e592ee",
+    "world_sha256": "047aedfe93e1d6c3d625a6535f890f5f9f10001efccec99d8698f77b702666b9"
+   },
+   "V2-D3": {
+    "scenario_sha256": "28fec9d4193cc2e70e4476872174e347276001a413237d2ee4a0b27c268afe97",
+    "trajectories_sha256": "4195dc080985bcd9fa6e5f7bcc0265566f03c52411d6ad8deb11c43791b5bb83",
+    "world_sha256": "3f8f86f37479b5d48bb585fcfd227bfc101e0992420d05fd21b6196046b42c4f"
+   },
+   "V2-D4": {
+    "scenario_sha256": "1675ef1da33ed8551600005ae93053432bd878611e211c22264513ca53026ea1",
+    "trajectories_sha256": "f0c835409b91a781d2723d56f51342de927df74b25f92aa13ab5f714e03a574a",
+    "world_sha256": "3686bcc3d9cd42cabf0433a6fa68071b2c2be1223000ca069ac206726c1a57ef"
+   },
+   "V2-D5": {
+    "scenario_sha256": "aed6bab2d75baf8eb6e13c382fbf5d202ea26bca65526de1c129a977de5b0b6c",
+    "trajectories_sha256": "fb29e77eb765a96e322a30d84e3e31dbec9b220e4bb94593eef9854bb9f5a6b6",
+    "world_sha256": "e7dba550abdb3be913b3d933e717ca00ffba68425837a68e929da7aeffd00fe0"
+   }
+  }
+ }
+}
