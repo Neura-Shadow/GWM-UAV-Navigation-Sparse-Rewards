@@ -24,7 +24,8 @@ simulated magnetometer, built from PX4's own table, is the only magnetometer. **
 tested offline (§17, "Authorize step 2"), and the V2 candidate with F2b is FROZEN (`7e51333e…`, §18). Its 5 V2
 flights were all valid (§19). E-10 and E-11 are MET in every flight, and F2b removed the heading offset. The V2 record
 r4 still did NOT pass: RTF was 0.914–0.945, under V2-7's 0.95, in all five flights, and V2-D4 had a Gazebo cleanup kill
-(V2-0). This is not a P9-C9 stop. The operator decides.**
+(V2-0). This is not a P9-C9 stop. The operator decides.** The RTF loss was investigated (§20): the host ran about
+23 % slower per unit of work for the whole sequence. F2b's own cost is not visible.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -963,3 +964,80 @@ nothing was changed.
   * the RTF loss, with §11's method on these five flights. It would tell a host slowdown from a cost of F2b;
   * V2-D4's Gazebo cleanup, which has now happened twice in the same world;
   * a re-fly, which would need a new candidate and a V2 record r5.
+
+## 20. F-V2-8 investigated: the F2b flights' RTF (2026-12-06)
+
+Investigated at the operator's request ("Investigate RTF"). It was read-only: nothing was launched, re-run or changed,
+and no threshold was touched.
+
+**Finding: the host, not F2b, slowed the five F2b flights.** For the whole sequence (02:50Z to 03:17Z) every fixed
+unit of work took about 23 % longer than in r1, r2 and H1. At that host speed, the stack before F2b would also have
+run at about 0.93–0.94.
+
+* **The record.** The study tool is `diagnostics/p9/p9_rtf_f2b_study.py`, with 3 tests. It uses §11's tool
+  (`p9_rtf_study.py`) unchanged. Its record is `docs/evidence/v3_sim_p9_rtf_study_f2b.json` (`10165cb5…`); every file
+  it read was unchanged.
+* **The method** is §11's, on four V2 sequences: r1, r2, H1 (one flight) and F2b.
+  * **The host-speed index** is the P2 controller's median time to serialize one `/clock` message. It does not depend
+    on the stack's load.
+  * **The line** is window RTF against the index, fitted on r1 and r2 only: 200 windows, r = −0.84, RTF =
+    1.1516 − 0.00784 × index (µs). That is the stack before F2b; F1 changed two EKF2 parameters, not the processes.
+  * **Per process,** the CPU per *simulated* second over 60–140 s, compared between F2b and r1 + r2.
+
+| | r1 (5) | r2 (5) | H1 (1) | F2b (5) |
+|---|---|---|---|---|
+| RTF | 0.941–0.978 | 0.935–0.980 | 0.951 | **0.914–0.945** |
+| index, median (µs) | 22.4 | 22.5 | 23.4 | **27.7** |
+| RTF the line predicts from each flight's index | 0.958–0.985 | 0.966–0.977 | 0.968 | **0.930–0.939** |
+| mean residual against the line, per flight | −0.006 to +0.005 | −0.009 to +0.005 | −0.011 | −0.015 to +0.016 (mean **+0.006**) |
+
+**Why it is the host:**
+1. **The index rose in every F2b flight,** by 23.5 % over r1 and r2 (27.1–28.3 µs, against 21.2–24.7 µs). It
+   was 23.4 µs in H1's flight two hours earlier.
+2. **F2b's flights lie on the line, slightly above it.** At the same index, a cost of F2b would have put them below.
+3. **Every process used more CPU per simulated second,** including those F2b does not touch:
+   * the clock bridge +14.6 %, the source probe +14.4 %, the DDS agent +12.7 %, the controller +10.9 %;
+   * PX4 and Gazebo +7.5 % each, below the median of the untouched processes (+10.7 %).
+   * F2b's only changes are in PX4 (`sensor_mag_sim`) and Gazebo (no Magnetometer system).
+4. **The VM was not short of cores.** It has 24 logical CPUs and the owned processes used about 3.4–3.6 cores.
+
+**What is not known: the cause on the host.**
+* The Windows host is a laptop (i7-13700HX: 8 performance and 8 efficiency cores) on AC power, with the Balanced power
+  plan.
+* No System event was logged from 02:40Z to 03:25Z. The last Defender scan was on 2026-12-05.
+* One possibility, **not verified:** Windows ran the VM's threads on the efficiency cores, or at lower clocks. Such
+  scheduling can follow the power plan and whether the app is in the foreground.
+* The same kind of slowdown hit part of r1's V2-D5 (§11).
+
+**Also seen:**
+* **Each sequence's first flight (V2-D1)** has the largest start-up stall: 2.26 s in r2 and 2.36 s in F2b, against
+  1.64–2.10 s for the others. It also lies below the line in every sequence (r1 −0.005, r2 −0.009, H1 −0.011, F2b
+  −0.015), the lowest of its sequence in r2 and F2b. That points to a cold start; it is small.
+* **V2-D4's Gazebo cleanup kill** happened in 2 of its 3 flights (r2 and F2b, not r1), and in no other world. If it
+  recurs, V2-0 fails whatever the RTF. Its cause is not investigated.
+
+**What it means**
+* **F2b costs nothing visible.** V2-7's miss is the host's. On a host as fast as in r1 and r2 (index about 22.5 µs)
+  the line predicts about 0.975.
+* **The margin stays small (RR-P9-5).** By the line, V2-7 needs an index of at most about 25.7 µs. A host about 14 %
+  slower than in r1 and r2 already misses it. The same holds for the V4 blocks.
+
+**Options (the operator decides):**
+
+| | Option | Assessment |
+|---|---|---|
+| **K1** | **Re-fly F2b unchanged on a prepared host.** Set Windows to the best-performance power mode, keep the laptop on AC, run no other heavy work, and keep this session idle except for the PID watcher. It needs, each separately authorized: the record compiler's revision r5 (a small offline step: `REVISION` r5, `PREVIOUS` r4, `OFFLINE_RECORDS` → r5), a new candidate under a new development-only approval, and the 5 flights. | **Recommended, after K3.** F2b met E-10 and E-11, and its cost is unchanged. |
+| **K3** | **Investigate V2-D4's Gazebo cleanup kill first** (read-only: both runs' shutdown logs and process records). | **Recommended before K1.** A third kill would fail V2-0 again, whatever the RTF. |
+| K2 | K1 plus a host-speed gate before each flight. | Optional. The index exists only during a flight, so a gate needs a pre-flight benchmark and a calibration. New sequencer code with its own design. |
+| G4 | Amend V2-7 (a lower limit, or excluding host slowdowns). | Not recommended: it relaxes a limit. |
+
+**The test suite after the investigation: 211 passed, 1 failed.**
+* `test_the_v2_record_binds_the_flights_and_passes_only_on_all_five` fails on a line added in §17 step 2: it asserts
+  that record r4 does not exist yet. That held until r4 was compiled after the flights (§19).
+* The test file is in the P9 tree that candidate `7e51333e` binds file by file, so this read-only investigation leaves
+  it unchanged.
+* K1's revision r5 step rewrites that line anyway, with the r5 path.
+* The study's own 3 tests pass. The nodes check passes, specs are `83037c29…` with no differences, and the package is
+  unchanged (`60761030…`).
+
+**M3 stays stopped** until a V2 record passes (H11). Nothing further is authorized.

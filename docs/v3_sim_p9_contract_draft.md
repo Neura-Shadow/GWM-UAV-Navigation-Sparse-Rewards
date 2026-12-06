@@ -378,6 +378,10 @@ No threshold changes in response to any risk.
        * The V2 record r4 (`5f15b724…`) is **NOT PASSED**: V2-7 (RTF 0.914–0.945 < 0.95, all five flights) and V2-0
          (V2-D4 Gazebo cleanup kill).
        * This is not a P9-C9 stop. The operator decides.
+     * **The RTF loss was investigated on 2026-12-06 ("Investigate RTF"; V2 design §20).** The host ran about 23 %
+       slower per unit of work for the whole sequence. F2b's own cost is not visible: its flights lie on the r1/r2
+       RTF-versus-host-speed line. Options K1 (re-fly unchanged on a prepared host) and K3 (V2-D4's cleanup kill
+       first) are recommended. The operator decides.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
