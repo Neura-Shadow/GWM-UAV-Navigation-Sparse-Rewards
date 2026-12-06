@@ -25,7 +25,9 @@ tested offline (§17, "Authorize step 2"), and the V2 candidate with F2b is FROZ
 flights were all valid (§19). E-10 and E-11 are MET in every flight, and F2b removed the heading offset. The V2 record
 r4 still did NOT pass: RTF was 0.914–0.945, under V2-7's 0.95, in all five flights, and V2-D4 had a Gazebo cleanup kill
 (V2-0). This is not a P9-C9 stop. The operator decides.** The RTF loss was investigated (§20): the host ran about
-23 % slower per unit of work for the whole sequence. F2b's own cost is not visible.
+23 % slower per unit of work for the whole sequence. F2b's own cost is not visible. V2-D4's cleanup kill was
+investigated (§21). It is a random hang in Gazebo's own SIGINT shutdown (7 of 414 runs since P6, in other worlds too),
+not a property of D4.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -1039,5 +1041,83 @@ run at about 0.93–0.94.
 * K1's revision r5 step rewrites that line anyway, with the r5 path.
 * The study's own 3 tests pass. The nodes check passes, specs are `83037c29…` with no differences, and the package is
   unchanged (`60761030…`).
+
+**M3 stays stopped** until a V2 record passes (H11). Nothing further is authorized.
+
+## 21. K3: V2-D4's Gazebo cleanup kill investigated (2026-12-06)
+
+**"Investigate D4 cleanup."** The investigation was read-only.
+* **Tool:** `diagnostics/p9/p9_gz_shutdown_study.py`, with 4 tests.
+* **Record:** `docs/evidence/v3_sim_p9_gz_shutdown_study.json` (`aad6ae6f…`, written once).
+* **Upstream source read:** gz-sim 8.15.0 and gz-common 5.9.0, the installed versions, at their release tags.
+
+**What the runner does** (the P3 runner, unchanged since P3):
+* After PX4 and the DDS agent stop, it pauses the world and sends SIGINT to Gazebo.
+* If Gazebo has not exited after 15 s, it kills it and records `forced`.
+* P3's classification counts that as `cleanup:gazebo:forced_kill_after_grace`, an integrity event. V2-0 accepts none.
+
+**Findings**
+1. **The kill is not specific to D4, F2b or P9.**
+   * 7 of the 414 runs with a Gazebo record were force-killed (1.7 %):
+     * P6 dry run C-4;
+     * one in P7 and one in P7-E;
+     * two in P8;
+     * the two V2-D4 flights (r2 and r4).
+   * The five earlier kills were in other worlds and stacks.
+   * Suppose each of the 16 V2 flights were equally likely to have the kill. Then both kills land in the same world
+     with a 15 % chance, and both in D4 with 2.5 %. So D4 is not shown to be special.
+2. **Gazebo's own console log records the shutdown order.**
+   * The log is `~/.gz/sim/log/<start>/server_console.log`, outside the run directories. P6 had noted that no
+     Gazebo-side log recorded the cause, but it had not read these.
+   * **All 406 runs where Gazebo stopped on its own** follow one order:
+     1. signal;
+     2. Sensors stop;
+     3. render thread stopped;
+     4. main loop returned;
+     5. PostUpdate workers exit;
+     6. Sensors stop.
+   * **5 kills** (P7, P7-E, both P8, and r4's V2-D4) follow another:
+     1. signal;
+     2. Sensors stop;
+     3. main loop returned (1.3 ms after the Sensors stop in r4's D4);
+     4. Sensors stop;
+     5. render thread stopped.
+
+     After that, nothing more is logged: the workers never exit.
+   * **r2's V2-D4:** signal, then Sensors stop, then nothing. The render thread never finished.
+   * **P6's C-4:** nothing after the signal, not even the "Received signal" line.
+   * The one other run without the order, P6 dry run A-1, never had Gazebo stopped by the runner.
+3. **How Gazebo handles SIGINT** (from the source):
+   * gz-common installs its handler with `std::signal`.
+   * The handler takes two mutexes, writes a log line, and calls gz-sim's stop callbacks inside the OS signal handler.
+     It runs on whatever thread the kernel delivers the signal to.
+   * The callbacks emit gz-sim's Stop event. Its handlers run in the order they were connected:
+     * first the simulation runner's, connected when the runner is built, which ends the main loop;
+     * then the Sensors system's, which joins its render thread. That thread's teardown destroys the sensors.
+   * None of this is safe inside a signal handler: the mutexes, the logging and the thread join.
+4. **What the order shows.** This is inferred from the logs and the code, not from a stack trace.
+   * **The graceful stops:** the main loop returned only after the render thread stopped. So the signal ran on the
+     main loop's thread, which stayed inside the handler until the join ended.
+   * **The 5 kills:** the main loop returned while the handler was still joining the render thread. So the signal ran
+     on another thread, and Gazebo's teardown overlapped the handler's stop. Where it then blocked is not recorded.
+   * **r2's D4 and P6's C-4** blocked inside the handler: in the Sensors stop, and before its first log line.
+   * **Upstream:** an open report, gazebosim/gz-sim#4173 (2026-11-04, no fix), describes a SIGINT hang on this path.
+     The handler, on the main thread inside an interrupted gz-transport publish, waits for the render thread. The
+     render thread waits in the GPU lidar's teardown for gz-transport. That matches r2's shape. The GPU lidar is P9's
+     (V0b C3); the earlier kills had only the cameras.
+5. **Consequences**
+   * The kill is random, about 1.7 % per flight. A 5-flight V2 sequence meets at least one with about 8 % chance.
+     The rate comes from 7 kills in 414 runs, so its uncertainty is wide.
+   * It is independent of the host slowdown (§20) and of F2b. A re-fly (K1) carries the same risk.
+
+**Options (the operator decides):**
+
+| | Option | Assessment |
+|---|---|---|
+| **N2** | **Record the hang the next time it happens.** With K1's revision r5 step, the P9 runner would, when Gazebo outlives its grace and before the kill, record each Gazebo thread's state and, where it can attach, a backtrace of every thread (gdb is installed). It would also copy Gazebo's console log into the run. The classification is unchanged. | **Recommended, with K1.** It changes no outcome, and the next kill would show where Gazebo blocks. The design must settle whether the runner may attach: `ptrace_scope` is 1, which allows only an ancestor, and Gazebo is reparented to the namespace's PID 1 after PX4 exits. |
+| N1 | K1 alone, unchanged. | Accepts the roughly 8 % chance that V2-0 fails again from this alone, without learning more. |
+| N4 | Send the SIGINT to Gazebo's main thread (thread-directed) instead of the process. | If the inference holds, every stop would follow the graceful order. It does not address r2's or P6's shape (2 of the 7). Unverified; it needs its own design and evidence, and it changes the stop path P3 defined, through a P9 override. |
+| N3 | Stop Gazebo through its server-control service instead of SIGINT, so the stop runs outside a signal handler. | Not recommended now: the stop would then always run off the main loop's thread, the shape of 5 of the 7 kills. |
+| G5 | Exempt the cleanup kill from V2-0. | Not recommended: it relaxes a criterion. |
 
 **M3 stays stopped** until a V2 record passes (H11). Nothing further is authorized.

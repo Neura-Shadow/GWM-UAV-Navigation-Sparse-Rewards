@@ -382,6 +382,12 @@ No threshold changes in response to any risk.
        slower per unit of work for the whole sequence. F2b's own cost is not visible: its flights lie on the r1/r2
        RTF-versus-host-speed line. Options K1 (re-fly unchanged on a prepared host) and K3 (V2-D4's cleanup kill
        first) are recommended. The operator decides.
+     * **V2-D4's cleanup kill was investigated on 2026-12-06 ("Investigate D4 cleanup"; V2 design §21).**
+       * It is a random hang in Gazebo's own SIGINT shutdown. gz-common runs gz-sim's stop inside the OS signal
+         handler.
+       * It hit 7 of 414 runs since P6 (1.7 %), in other worlds too, so it is not a property of D4. A 5-flight
+         sequence meets it with about 8 % chance.
+       * Option N2 is recommended with K1: record the hang the next time it happens. The operator decides.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
