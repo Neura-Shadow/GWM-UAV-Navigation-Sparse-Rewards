@@ -19,7 +19,9 @@ PX4 v1.17, and E-10's failure is the rotation alone. **The operator chose H1 ("C
 sets only the initial heading, with the simulator's declination. **The step-2 code is written and tested offline (§14,
 "Authorize step 2"), and the V2 candidate with H1 is FROZEN (`95ccfc54…`, §15). Its V2 flights STOPPED after the
 first (§16): H1 left the frozen P2 controller without its estimator reference, and did not correct the heading. The
-V2 record r3 did NOT pass. M3 stays stopped (P9-C9).** The operator decides.
+V2 record r3 did NOT pass. M3 stays stopped (P9-C9).** **The operator chose F2b ("Choose F2b", §17):** PX4's
+simulated magnetometer, built from PX4's own table, is the only magnetometer. **The step-2 code is written and
+tested offline (§17, "Authorize step 2").** The new V2 candidate needs its own authorization.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -752,3 +754,112 @@ truth (diagnostic, on the recorded flights).
   PX4's table (0.60°). PX4 then runs with its defaults.
 * F2b (PX4's simulated magnetometer, the gz one removed from a P9 vehicle copy) is the fallback.
 * The operator decides.
+
+## 17. F2b chosen: one magnetometer, from PX4's own table (2026-12-06)
+
+**Decision: F2b CHOSEN by the operator on 2026-12-06 ("Choose F2b").** It replaces H1 (§14). The choice authorizes
+nothing further: the step-2 code, a new V2 candidate and the V2 flights each need their own authorization.
+* **Why F2b** (findings §10): EKF2 always uses PX4's table (§16, findings §9). F2b makes the sensed field come from
+  that same table, at any location.
+  * F5 cancels two defects at one location.
+  * F3 + F6 would leave the 0.84° gap between gz's and PX4's tables.
+
+**What F2b changes in P9's flights.**
+* **PX4's simulated magnetometer is the only magnetometer.**
+  * `SENS_EN_MAGSIM` 1 starts `sensor_mag_sim` (`px4-rc.gzsim`).
+  * It builds the field from PX4's table at the ground-truth position, turned by the ground-truth attitude, both
+    published by the gz bridge.
+* **The gz magnetometer is silenced without touching the vehicle.**
+  * gz-sim creates magnetometer sensors only in its Magnetometer *system*. P9's flights therefore get a run-local
+    server.config: the pinned file with that one system left out.
+  * The `magnetometer_sensor` element in `x500_base` then publishes nothing. The vehicle model and the V0b C3
+    identity stay as they are.
+  * This is smaller than the model copy that findings §10 assumed. It was found while writing this specification.
+* **EKF2 runs on PX4's defaults** (`EKF2_DECL_TYPE` 3, `EKF2_MAG_TYPE` 0 Auto), as in P3–P8. The H1 values are
+  removed. The P2 reference lock then sees the same flags as in P3–P8 (3-axis fusion after the in-flight alignment).
+* **The prediction.** The field and EKF2's table agree by construction, so nothing turns the heading away from truth.
+  * The offline model gives an offset of 0 at every heading.
+  * **Risks (unmeasured):**
+    * `sensor_mag_sim` adds 0.02–0.03 G of noise per axis. That is hard-coded, and far above the gz sensor's.
+    * E-10 tolerates only about 0.35° of heading error (findings §10).
+  * The V2 flights measure both: the evaluation's `heading_vs_truth`, and PX4's logs.
+
+**Code for step 2** (offline, with tests; to be authorized separately):
+
+| Where | Change |
+|---|---|
+| `scripts/p9_flight_assets.py` | `server_config(pinned_text)`: the pinned server.config without its single Magnetometer-system line. It refuses if there is not exactly one, and every other line is kept. `gz_env()` points `PX4_GZ_SERVER_CONFIG` at the run's copy. |
+| `scripts/p9_runner.py` | It writes the copy into the run and records its SHA-256. `P9_PX4_PARAMS` = {`SENS_EN_MAGSIM`: 1}. The boot readback also requires PX4's defaults for `EKF2_DECL_TYPE` (3), `EKF2_MAG_DECL` (0) and `EKF2_MAG_TYPE` (0). A boot check requires `sensor_mag_sim` running and exactly one magnetometer publishing. On failure it aborts with `p9_px4_magnetometer_setup_not_applied`. The docstrings name F2b. |
+| `scripts/p9_manifest.py` | The candidate binds the derived server.config's SHA-256 (from the hash-checked pinned file). `OFFLINE_RECORDS["V2"]` → r4. |
+| `v1/p9_v2_record.py` | `REVISION` r4, `PREVIOUS` r3 (`387f82cf…`, NOT PASSED). `governed_by` names this section (r3's text still said "§10: F1", §16). |
+| tests | See the list below. |
+
+The tests check that:
+* the copy drops exactly the Magnetometer system and keeps the rest;
+* `gz_env.sh` points at the copy;
+* PX4's launch alone gets `SENS_EN_MAGSIM` 1, and no EKF2 override;
+* the readback refuses `SENS_EN_MAGSIM` missing or 0, and any non-default EKF2 value;
+* in the study's field model, a field from PX4's table turned by the true heading shows PX4's declination at every
+  heading (offset 0);
+* when the pinned tree is present, `SensorMagSim.cpp` (`edf78345…`), its header (`0581ec7a…`), `px4-rc.gzsim`
+  (`dba9b8e3…`) and server.config (`60871c73…`) are the files read here;
+* record r4 binds r3, and its path is right.
+
+**What does not change:**
+* the 17-file package (`60761030…`), and therefore the V1 record r3 (`ee8d6f40…`);
+* the V2 evaluator (`p9-v2-evaluation-v2`) and every threshold;
+* the specs (`83037c29…`) and the worlds;
+* the vehicle model, the PX4 build, gz, and every P2–P8 file (B1).
+
+**Not part of F2b:** a gating check of PX4's estimate against truth (findings §10). It would be a new criterion and
+needs its own decision. Until then `heading_vs_truth` stays descriptive.
+
+**Next (each separately authorized):**
+1. step 2 (the code above);
+2. a new V2 candidate under a new development-only Policy A approval;
+3. the 5 V2 flights, and the V2 record r4.
+
+### Step 2 written (2026-12-06, "Authorize step 2")
+
+The code and tests above are written, offline. Nothing was launched, built or frozen.
+* **`p9_flight_assets.py`:**
+  * `server_config()` drops the one Magnetometer-system line. It refuses if the system is declared zero or two times,
+    only in a comment, or over several lines. It also refuses if any other system changes.
+  * `gz_env()` now needs the run's copy (`server_config=`). It writes `PX4_GZ_SERVER_CONFIG`, and it refuses unless
+    `GZ_SIM_SERVER_CONFIG_PATH` follows it, as in PX4's file.
+* **`p9_runner.py`:**
+  * `prepare_world` writes `p9_gz_server.config` into the run and requires the hash the candidate binds.
+    `point_px4_at_world` records it.
+  * PX4's launch alone gets `PX4_PARAM_SENS_EN_MAGSIM` 1, and no EKF2 parameter.
+  * At the clock bridge, before any ROS process, `check_px4_magnetometer` checks three things:
+    * the read-back parameters;
+    * `sensor_mag_sim status` says `running`;
+    * `listener sensor_mag -n 1` shows exactly one instance with device ID 197388, in two readings in a row
+      0.5 s apart, the second newer.
+      * A uORB instance appears only at its publisher's first message, and the gz bridge's magnetometer has the
+        same device ID. One reading alone could therefore see the gz magnetometer before `sensor_mag_sim` had
+        published; the second reading closes that window.
+      * The check reads at most 10 times, and stops at once on a second instance.
+  * Every console reply is saved in the run. On any failure the flight stops with
+    `p9_px4_magnetometer_setup_not_applied`.
+* **One refinement of the readback above.** `EKF2_MAG_DECL` may read 0 (PX4's default) or 3.4058.
+  * Under PX4's default `EKF2_DECL_TYPE` 3, PX4 writes its own table's value (3.4058 here) into that parameter as soon
+    as the table exists (findings §9).
+  * Only these two values pass, so a GNSS fix before the readback cannot stop a valid flight.
+  * `EKF2_DECL_TYPE` must be 3 and `EKF2_MAG_TYPE` 0. Every H1 value fails, and so does F1's `DECL_TYPE` 0.
+* **`p9_manifest.py`:** `worlds_identity` binds `server_config_sha256`: the derived file, from the V0b-pinned
+  `server.config` (`60871c73…`), which the same call hash-checks. From the pinned tree this is **`dbb151d3…`**; 12
+  of 13 systems are kept. `OFFLINE_RECORDS["V2"]` points to r4.
+* **`v1/p9_v2_record.py`:** `REVISION` r4, `PREVIOUS` r3 (`387f82cf…`). `governed_by` names "§17: F2b".
+* **Tests: 209 pass** (197 before; the three H1 tests are replaced, and 15 are new). They cover the drop and its
+  refusals, `gz_env`, the binding, the environment, the readback and boot check (14 refusals), the console parsing,
+  the field model at 7 headings, and the pinned files.
+  * **Field model:** offset 0 within 0.0015°, with r1's 5.97° as the contrast.
+  * **Pinned files:** the four hashes of the table above, what F2b relies on in each, and the build's defaults
+    (`SENS_EN_MAGSIM` 0, `EKF2_DECL_TYPE` 3, `EKF2_MAG_DECL` 0, `EKF2_MAG_TYPE` 0).
+  * `p9_nodes.py check` and `p9_specs.py check` pass (specs `83037c29…`, no differences).
+* **Unchanged:** the package is still `60761030…`, so the V1 record r3 (`ee8d6f40…`) still binds it. The V2
+  evaluator, every threshold, the worlds, the vehicle model and every P2–P8 file are also unchanged.
+* **Not covered offline:** whether gz-sim really leaves the magnetometer silent without its system, and whether PX4
+  boots with `sensor_mag_sim` as its only magnetometer. The boot check stops the flight if either fails. The noise
+  risk above is measured only by the V2 flights.

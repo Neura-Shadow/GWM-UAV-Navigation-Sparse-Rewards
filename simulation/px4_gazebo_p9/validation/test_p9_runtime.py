@@ -6,10 +6,13 @@ synthetic stand-in for PX4's `default.sdf` (the pinned one is checked read-only 
 """
 import hashlib
 import json
+import math
+import os
 from pathlib import Path
 import sys
 import types
 
+import numpy as np
 import pytest
 
 P9 = Path(__file__).resolve().parents[1]
@@ -30,7 +33,15 @@ GZ_ENV = "\n".join(["#!/usr/bin/env bash", "export PX4_GZ_MODELS=/px4/Tools/simu
                     "export PX4_GZ_WORLDS=/px4/Tools/simulation/gz/worlds", "export PX4_GZ_PLUGINS=/px4/plugins",
                     "export PX4_GZ_SERVER_CONFIG=/px4/server.config", "",
                     "export GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:$PX4_GZ_MODELS:$PX4_GZ_WORLDS",
-                    "export GZ_SIM_SYSTEM_PLUGIN_PATH=$GZ_SIM_SYSTEM_PLUGIN_PATH:$PX4_GZ_PLUGINS"]) + "\n"
+                    "export GZ_SIM_SYSTEM_PLUGIN_PATH=$GZ_SIM_SYSTEM_PLUGIN_PATH:$PX4_GZ_PLUGINS",
+                    "export GZ_SIM_SERVER_CONFIG_PATH=$PX4_GZ_SERVER_CONFIG"]) + "\n"
+PLUGIN = '    <plugin entity_name="*" entity_type="world" filename="gz-sim-%s-system" name="gz::sim::systems::%s"/>\n'
+SERVER_CONFIG = ("<server_config>\n  <plugins>\n" + PLUGIN % ("physics", "Physics") + PLUGIN % ("imu", "Imu")
+                 + PLUGIN % ("navsat", "NavSat") + PLUGIN % ("magnetometer", "Magnetometer")
+                 + '    <plugin entity_name="*" entity_type="world" filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">\n'
+                   "      <render_engine>ogre2</render_engine>\n    </plugin>\n"
+                   '    <!-- <plugin entity_name="*" entity_type="world" filename="libTemplatePlugin.so" name="custom::TemplateSystem"/> -->\n'
+                   "  </plugins>\n</server_config>\n")
 
 
 def sha(text):
@@ -95,18 +106,57 @@ def test_the_vehicle_is_v0b_c3_and_the_bridge_feeds_the_stack_scan_topic():
 
 
 def test_gz_env_points_px4_at_the_run_and_exports_the_obstacle_system_only_with_obstacles():
-    text, pinned = FA.gz_env(GZ_ENV, "/run/world", "/run/models")
+    text, pinned = FA.gz_env(GZ_ENV, "/run/world", "/run/models", server_config="/run/p9_gz_server.config")
     assert pinned == "/px4/Tools/simulation/gz/models"
     assert "export PX4_GZ_WORLDS=/run/world" in text and "export PX4_GZ_MODELS=/run/models" in text
     assert "GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:$PX4_GZ_MODELS:/px4/Tools/simulation/gz/models:$PX4_GZ_WORLDS" in text
     assert "GWM_P9_OBSTACLES" not in text and "PYTHONPATH" not in text
-    moving, _ = FA.gz_env(GZ_ENV, "/run/world", "/run/models", "/run/world/systems", "/run/world/obstacles.json")
+    moving, _ = FA.gz_env(GZ_ENV, "/run/world", "/run/models", "/run/world/systems", "/run/world/obstacles.json",
+                          server_config="/run/p9_gz_server.config")
     assert "export PYTHONPATH=/run/world/systems${PYTHONPATH:+:$PYTHONPATH}" in moving
     assert "export GWM_P9_OBSTACLES=/run/world/obstacles.json" in moving
     with pytest.raises(ValueError):
-        FA.gz_env(GZ_ENV, "/run/world", "/run/models", "/run/world/systems")
+        FA.gz_env(GZ_ENV, "/run/world", "/run/models", "/run/world/systems", server_config="/s")
     with pytest.raises(ValueError):
-        FA.gz_env(GZ_ENV.replace("$PX4_GZ_MODELS:$PX4_GZ_WORLDS", "$PX4_GZ_WORLDS"), "/w", "/m")
+        FA.gz_env(GZ_ENV.replace("$PX4_GZ_MODELS:$PX4_GZ_WORLDS", "$PX4_GZ_WORLDS"), "/w", "/m", server_config="/s")
+    with pytest.raises(TypeError):  # the server configuration is never left to PX4's pinned file
+        FA.gz_env(GZ_ENV, "/w", "/m")
+
+
+def test_gz_env_gives_gazebo_the_runs_server_configuration():
+    """F2b (the V2 design §17): PX4_GZ_SERVER_CONFIG is the run's copy, and GZ_SIM_SERVER_CONFIG_PATH follows it."""
+    text, _ = FA.gz_env(GZ_ENV, "/run/world", "/run/models", server_config="/run/p9_gz_server.config")
+    lines = text.splitlines()
+    assert lines.count("export PX4_GZ_SERVER_CONFIG=/run/p9_gz_server.config") == 1
+    assert "/px4/server.config" not in text
+    assert lines.index("export PX4_GZ_SERVER_CONFIG=/run/p9_gz_server.config") < \
+        lines.index("export GZ_SIM_SERVER_CONFIG_PATH=$PX4_GZ_SERVER_CONFIG")
+    for bad in (GZ_ENV.replace("export GZ_SIM_SERVER_CONFIG_PATH=$PX4_GZ_SERVER_CONFIG\n", ""),
+                GZ_ENV.replace("GZ_SIM_SERVER_CONFIG_PATH=$PX4_GZ_SERVER_CONFIG", "GZ_SIM_SERVER_CONFIG_PATH=/px4/server.config"),
+                GZ_ENV.replace("export PX4_GZ_SERVER_CONFIG=/px4/server.config\n", ""),
+                GZ_ENV + "export PX4_GZ_SERVER_CONFIG=/other\n"):
+        with pytest.raises(ValueError, match="SERVER_CONFIG"):
+            FA.gz_env(bad, "/w", "/m", server_config="/s")
+
+
+def test_the_server_configuration_drops_exactly_the_magnetometer_system():
+    """F2b: one line fewer, every other line byte for byte, every other system kept in order."""
+    out = FA.server_config(SERVER_CONFIG)
+    dropped = [line for line in SERVER_CONFIG.splitlines(keepends=True) if line not in out.splitlines(keepends=True)]
+    assert dropped == [PLUGIN % ("magnetometer", "Magnetometer")]
+    assert out == SERVER_CONFIG.replace(PLUGIN % ("magnetometer", "Magnetometer"), "")
+    assert FA._plugin_names(out) == ["gz::sim::systems::Physics", "gz::sim::systems::Imu", "gz::sim::systems::NavSat",
+                                     "gz::sim::systems::Sensors"]
+    assert "TemplateSystem" in out and "<render_engine>ogre2</render_engine>" in out
+    with pytest.raises(ValueError, match="exactly once"):
+        FA.server_config(out)  # none left
+    with pytest.raises(ValueError, match="exactly once"):
+        FA.server_config(SERVER_CONFIG.replace(PLUGIN % ("imu", "Imu"), PLUGIN % ("magnetometer", "Magnetometer")))
+    with pytest.raises(ValueError, match="exactly once"):  # a commented-out declaration is not the system
+        FA.server_config(out.replace("custom::TemplateSystem", FA.MAGNETOMETER_SYSTEM))
+    split = SERVER_CONFIG.replace('filename="gz-sim-magnetometer-system" name', 'filename="gz-sim-magnetometer-system"\n      name')
+    with pytest.raises(ValueError):
+        FA.server_config(split)
 
 
 # ---- the manifest ---------------------------------------------------------------------------------------------
@@ -127,6 +177,26 @@ def test_world_bindings_cover_the_flown_scenarios_and_are_pure():
     assert sorted(b) == sorted(flown) and len(b) == 34 and b == M.world_bindings(BASE_WORLD, DOC)
     assert all((r["trajectories_sha256"] is None) == (not scenario(k)["obstacles"]) for k, r in b.items())
     assert b["D1-1"]["world_sha256"] == sha(FA.world(scenario("D1-1"), BASE_WORLD, DOC["envelope"])[0])
+
+
+def test_the_candidate_binds_the_derived_server_configuration(tmp_path, monkeypatch):
+    """F2b: the worlds identity carries the SHA-256 of the pinned server.config without its Magnetometer system, from
+    the same PX4 tree whose pins it checks; a pinned file without that system cannot be bound."""
+    tree = tmp_path / "px4"
+    (tree / "worlds").mkdir(parents=True)
+    (tree / "worlds/default.sdf").write_text(BASE_WORLD)
+    (tree / FA.SERVER_CONFIG).parent.mkdir(parents=True)
+    (tree / FA.SERVER_CONFIG).write_text(SERVER_CONFIG)
+    monkeypatch.setattr(M, "px4_gz_dirs", lambda root: (tree / "worlds", tree / "models", tree))
+    monkeypatch.setattr(M, "asset_differences", lambda t, pins=None: [])
+    ident = M.worlds_identity(tmp_path, ("v2",))
+    assert ident["server_config_sha256"] == sha(FA.server_config(SERVER_CONFIG)) == M.server_config_sha256(tree)
+    assert ident["server_config_sha256"] != M.digest(tree / FA.SERVER_CONFIG)
+    (tree / FA.SERVER_CONFIG).write_text(FA.server_config(SERVER_CONFIG))
+    with pytest.raises(ValueError, match="Magnetometer"):
+        M.worlds_identity(tmp_path, ("v2",))
+    pins = json.loads(FA.V0B_PLAN.read_text())["pinned_assets_sha256"]
+    assert pins[FA.SERVER_CONFIG] == "60871c73e32ecde05e008aaf995e1b9c09906ca3dacb143c595522c68d399172"  # V0b pin
 
 
 def test_offline_records_must_exist_and_pass(tmp_path, monkeypatch):
@@ -277,7 +347,8 @@ def test_the_controller_command_is_the_accepted_one_with_p9_control(tmp_path):
 
 
 def px4_flight(tmp_path, shown):
-    """A P9 flight over a stand-in for the accepted chain: `shown[name]` is what `param show name` prints."""
+    """A P9 flight over a stand-in for the accepted chain: `shown[command]` is what PX4's console prints for it (a list
+    gives one reply per call)."""
     launched = []
 
     class Accepted:
@@ -291,9 +362,13 @@ def px4_flight(tmp_path, shown):
     class Runner(R.P9Flight, Accepted):
         pass
 
+    def reply(command):
+        value = shown[command]
+        return value.pop(0) if isinstance(value, list) else value
+
     r = object.__new__(Runner)
     r.run, r.summary = tmp_path, {"p9": {}}
-    r.console = types.SimpleNamespace(command=lambda cmd: shown[cmd.split()[-1]])
+    r.console = types.SimpleNamespace(command=reply)
     return r, launched
 
 
@@ -302,58 +377,190 @@ def shown_param(name, value):
             "pxh> " % (name, value))
 
 
-def test_px4_alone_gets_the_simulators_declination(tmp_path):
-    """H1 (F-HD-1, F-V2-5): EKF2_MAG_DECL the gz-sim 8 declination at the world with its sign reversed, EKF2_DECL_TYPE 2
-    (use that parameter) and EKF2_MAG_TYPE 6 (the magnetometer sets only the initial heading)."""
-    sys.path.insert(0, str(REPO / "diagnostics/p9"))
-    import p9_heading_study as HS
-    assert R.P9_PX4_PARAMS == {"EKF2_DECL_TYPE": 2,
-                               "EKF2_MAG_DECL": -round(HS.gz_sim8_declination(47.397971, 8.546163), 3),
-                               "EKF2_MAG_TYPE": 6}
+ESC = "\x1b[0m\x1b[0m"  # as PX4's console colours the listener's fields
+
+
+def shown_mag(*instances):
+    """What `listener sensor_mag -n 1` prints for these (device ID, timestamp) instances (PX4 v1.17 listener_main.cpp;
+    timestamp None: advertised, nothing to copy yet)."""
+    head = "listener sensor_mag -n 1\r\n"
+
+    def message(device, stamp):
+        if stamp is None:
+            return ""
+        return (ESC + " sensor_mag\r\n" + ESC + "    timestamp: " + ESC + "%d" % stamp + ESC + " (0.004000 seconds ago)\r\n"
+                + ESC + "    timestamp_sample: " + ESC + "%d" % stamp + ESC + " (0 us before timestamp)\r\n"
+                + ESC + "    device_id: " + ESC + "%d" % device + ESC + " (Type: 0x03, SIMULATION:1 (0x03))\r\n"
+                + ESC + "    x: " + ESC + "0.21000" + ESC + "\r\n")
+
+    if not instances:
+        return head + "never published\r\npxh> "
+    if len(instances) == 1:
+        return head + "\r\nTOPIC: sensor_mag\r\n" + message(*instances[0]) + "pxh> "
+    return head + "\r\nTOPIC: sensor_mag %d instances\r\n" % len(instances) + "".join(
+        "\r\nInstance %d:\r\n" % i + message(*m) for i, m in enumerate(instances)) + "pxh> "
+
+
+def good_px4(**changes):
+    """PX4's console at boot under F2b: what P9 sets, EKF2's defaults, sensor_mag_sim running, and one magnetometer
+    whose readings advance (a fresh list each call)."""
+    shown = {"param show SENS_EN_MAGSIM": shown_param("SENS_EN_MAGSIM", "1"),
+             "param show EKF2_DECL_TYPE": shown_param("EKF2_DECL_TYPE", "3"),
+             "param show EKF2_MAG_DECL": shown_param("EKF2_MAG_DECL", "0.0000"),
+             "param show EKF2_MAG_TYPE": shown_param("EKF2_MAG_TYPE", "0"),
+             "sensor_mag_sim status": "sensor_mag_sim status\r\n\x1b[0mINFO  [sensor_mag_sim] running\r\npxh> ",
+             "listener sensor_mag -n 1": [shown_mag((197388, 6431360)), shown_mag((197388, 6451360))]}
+    shown.update(changes)
+    return shown
+
+
+def test_px4_alone_gets_its_own_magnetometer_and_ekf2_keeps_its_defaults(tmp_path):
+    """F2b (the V2 design §17): PX4's launch alone gets SENS_EN_MAGSIM 1; no EKF2 parameter is set (H1's are gone)."""
+    assert R.P9_PX4_PARAMS == {"SENS_EN_MAGSIM": 1}
+    assert R.PX4_DEFAULTS == {"EKF2_DECL_TYPE": (3,), "EKF2_MAG_DECL": (0.0, 3.4058), "EKF2_MAG_TYPE": (0,)}
     r, _ = px4_flight(tmp_path, {})
     px4 = r.environment({"PX4_SIM_MODEL": "gz_x500_depth", "PX4_PARAM_SDLOG_MODE": "1"})
-    assert px4["PX4_PARAM_EKF2_DECL_TYPE"] == "2" and px4["PX4_PARAM_EKF2_MAG_DECL"] == "-2.564"
-    assert px4["PX4_PARAM_EKF2_MAG_TYPE"] == "6"
-    assert px4["PX4_PARAM_SDLOG_MODE"] == "1" and px4["PATH"] == "/usr/bin"
+    assert {k: v for k, v in px4.items() if k.startswith("PX4_PARAM_")} == {"PX4_PARAM_SENS_EN_MAGSIM": "1",
+                                                                            "PX4_PARAM_SDLOG_MODE": "1"}
+    assert px4["PATH"] == "/usr/bin" and not [k for k in px4 if k.startswith("PX4_PARAM_EKF2")]
     for extra in (None, {}, {"FASTRTPS_DEFAULT_PROFILES_FILE": "p3_fastdds.xml"}, {"LD_LIBRARY_PATH": "/agent"}):
         assert not [k for k in r.environment(extra) if k.startswith("PX4_PARAM_")]
 
 
-def test_the_chosen_values_are_those_px4_v1_17_reads():
-    """H1 rests on PX4 v1.17's code as the heading residual study recorded it (F-V2-5, findings §8): the parameter is
-    used with bit 1 and without bit 0 (bit 0 would take PX4's table), and Init mode (6) is neither of the two modes in
-    which the heading follows EKF2's table-seeded earth field (Auto 0, heading 1)."""
-    decl_type, mag_type = R.P9_PX4_PARAMS["EKF2_DECL_TYPE"], R.P9_PX4_PARAMS["EKF2_MAG_TYPE"]
-    assert decl_type & 2 and not decl_type & 1 and mag_type == 6
-    study = json.loads((REPO / "docs/evidence/v3_sim_p9_heading_residual_study.json").read_text())
-    for check in ("declination_bit0_wmm_bit1_parameter_else_0", "heading_reset_uses_getMagDeclination",
-                  "heading_fusion_only_in_auto_or_heading_mode", "in_flight_alignment_resets_the_field_states"):
-        assert study["code_checks"][check]["found"] is True, check
-
-
-def test_the_declination_is_read_back_before_the_first_ros_process(tmp_path):
-    good = {"EKF2_DECL_TYPE": shown_param("EKF2_DECL_TYPE", "2"), "EKF2_MAG_DECL": shown_param("EKF2_MAG_DECL", "-2.5640"),
-            "EKF2_MAG_TYPE": shown_param("EKF2_MAG_TYPE", "6")}
-    r, launched = px4_flight(tmp_path / "good", good)
+def test_the_magnetometer_setup_is_checked_before_the_first_ros_process(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "MAG_CHECK_WAIT_S", 0)
     (tmp_path / "good").mkdir()
+    shown = good_px4()
+    r, launched = px4_flight(tmp_path / "good", dict(shown, **{"listener sensor_mag -n 1": list(shown["listener sensor_mag -n 1"])}))
     assert r.launch("dds-agent", [], {}) == "dds-agent" and not r.summary["p9"]  # nothing read before PX4's boot
     assert r.launch("clock-bridge", [], {}) == "clock-bridge" and launched == ["dds-agent", "clock-bridge"]
-    assert r.summary["p9"]["px4_params"] == {"expected": R.P9_PX4_PARAMS, "applied": True,
-                                             "effective": {"EKF2_DECL_TYPE": 2.0, "EKF2_MAG_DECL": -2.564,
-                                                           "EKF2_MAG_TYPE": 6.0}}
-    assert (tmp_path / "good/console-param_show_EKF2_MAG_DECL.txt").read_bytes() == good["EKF2_MAG_DECL"].encode()
-    assert (tmp_path / "good/console-param_show_EKF2_MAG_TYPE.txt").read_bytes() == good["EKF2_MAG_TYPE"].encode()
-    for name, bad in (("default", dict(good, EKF2_DECL_TYPE=shown_param("EKF2_DECL_TYPE", "3"))),
-                      ("f1", dict(good, EKF2_DECL_TYPE=shown_param("EKF2_DECL_TYPE", "0"))),
-                      ("table", dict(good, EKF2_MAG_DECL=shown_param("EKF2_MAG_DECL", "3.4058"))),
-                      ("auto", dict(good, EKF2_MAG_TYPE=shown_param("EKF2_MAG_TYPE", "0"))),
-                      ("missing", dict(good, EKF2_MAG_DECL="pxh> ")),
-                      ("missing_type", dict(good, EKF2_MAG_TYPE="pxh> "))):
+    params = r.summary["p9"]["px4_params"]
+    assert params["applied"] is True and params["set"] == {"SENS_EN_MAGSIM": 1}
+    assert params["effective"] == {"SENS_EN_MAGSIM": 1.0, "EKF2_DECL_TYPE": 3.0, "EKF2_MAG_DECL": 0.0, "EKF2_MAG_TYPE": 0.0}
+    assert r.summary["p9"]["magnetometer"] == {"sensor_mag_sim_running": True,
+                                               "readings": [[1, 197388, 6431360], [1, 197388, 6451360]],
+                                               "expected_device_id": 197388, "ok": True}
+    saved = {"param show " + n: "param_show_" + n for n in R.px4_readback_expected()}
+    saved.update({"sensor_mag_sim status": "sensor_mag_sim_status"})
+    for command, name in saved.items():
+        assert (tmp_path / "good" / ("console-" + name + ".txt")).read_bytes() == shown[command].encode()
+    for i, text in enumerate(shown["listener sensor_mag -n 1"]):
+        assert (tmp_path / "good" / ("console-listener_sensor_mag-%d.txt" % (i + 1))).read_bytes() == text.encode()
+    # under EKF2_DECL_TYPE 3 PX4 writes its table's declination into EKF2_MAG_DECL itself (findings §9)
+    (tmp_path / "table").mkdir()
+    r, launched = px4_flight(tmp_path / "table", good_px4(**{"param show EKF2_MAG_DECL": shown_param("EKF2_MAG_DECL", "3.4058")}))
+    assert r.launch("clock-bridge", [], {}) == "clock-bridge"
+    # an instance appears at its first message; the check waits for two readings in a row with data
+    (tmp_path / "late").mkdir()
+    replies = [shown_mag(), shown_mag((197388, None)), shown_mag((197388, 6431360)), shown_mag((197388, 6451360))]
+    r, launched = px4_flight(tmp_path / "late", good_px4(**{"listener sensor_mag -n 1": replies}))
+    assert r.launch("clock-bridge", [], {}) == "clock-bridge" and len(r.summary["p9"]["magnetometer"]["readings"]) == 4
+    one, two = shown_mag((197388, 6431360)), shown_mag((197388, 6451360), (197388, 6450000))
+    bad = {"magsim_off": {"param show SENS_EN_MAGSIM": shown_param("SENS_EN_MAGSIM", "0")},
+           "magsim_missing": {"param show SENS_EN_MAGSIM": "pxh> "},
+           "h1_decl_type": {"param show EKF2_DECL_TYPE": shown_param("EKF2_DECL_TYPE", "2")},
+           "f1_decl_type": {"param show EKF2_DECL_TYPE": shown_param("EKF2_DECL_TYPE", "0")},
+           "h1_decl": {"param show EKF2_MAG_DECL": shown_param("EKF2_MAG_DECL", "-2.5640")},
+           "h1_init": {"param show EKF2_MAG_TYPE": shown_param("EKF2_MAG_TYPE", "6")},
+           "decl_missing": {"param show EKF2_MAG_DECL": "pxh> "},
+           "not_running": {"sensor_mag_sim status": "sensor_mag_sim status\r\nINFO  [sensor_mag_sim] not running\r\npxh> "},
+           "two_magnetometers": {"listener sensor_mag -n 1": shown_mag((197388, 6431360), (197388, 6431000))},
+           "second_appears": {"listener sensor_mag -n 1": [one, two]},  # the gz bridge's first message came later
+           "stalled": {"listener sensor_mag -n 1": one},  # the same message twice: nothing is publishing
+           "never_published": {"listener sensor_mag -n 1": shown_mag()},
+           "advertised_only": {"listener sensor_mag -n 1": shown_mag((197388, None))},
+           "other_device": {"listener sensor_mag -n 1": [shown_mag((197644, 6431360)), shown_mag((197644, 6451360))]}}
+    attempts = {}
+    for name, change in bad.items():
         (tmp_path / name).mkdir()
-        r, launched = px4_flight(tmp_path / name, bad)
-        with pytest.raises(R.base.Abort, match="declination"):
+        r, launched = px4_flight(tmp_path / name, good_px4(**change))
+        with pytest.raises(R.base.Abort, match="p9_px4_magnetometer_setup_not_applied"):
             r.launch("clock-bridge", [], {})
-        assert launched == [] and r.summary["p9"]["px4_params"]["applied"] is False, name
+        assert launched == [], name
+        assert not (r.summary["p9"]["px4_params"]["applied"] and r.summary["p9"]["magnetometer"]["ok"]), name
+        attempts[name] = len(r.summary["p9"]["magnetometer"]["readings"])
+    assert attempts["two_magnetometers"] == 1 and attempts["second_appears"] == attempts["stalled"] == 2
+    assert attempts["never_published"] == attempts["advertised_only"] == R.MAG_CHECK_ATTEMPTS
+
+
+def test_the_console_readings_are_parsed_as_px4_prints_them():
+    assert R.sensor_mag_reading(shown_mag((197388, 6431360))) == (1, 197388, 6431360)
+    assert R.sensor_mag_reading(shown_mag((197388, 5), (197388, 6), (1, 7))) == (3, None, None)
+    assert R.sensor_mag_reading(shown_mag()) == (0, None, None)
+    assert R.sensor_mag_reading(shown_mag((197388, None))) == (1, None, None)
+    assert R.sensor_mag_reading("pxh> ") == (None, None, None)
+    assert R.sensor_mag_reading("TOPIC: sensor_mag_extra\r\n") == (None, None, None)
+    assert R.px4_module_running("INFO  [sensor_mag_sim] running\r\n")
+    assert not R.px4_module_running("INFO  [sensor_mag_sim] not running\r\n") and not R.px4_module_running("pxh> ")
+    assert R.px4_param_value(shown_param("EKF2_MAG_DECL", "3.4058"), "EKF2_MAG_DECL") == 3.4058
+
+
+def mag_sim_body(declination_deg, inclination_deg, strength, heading_ned):
+    """`SensorMagSim::Run` (SensorMagSim.cpp), noise left out: Dcmf(Eulerf(0, -inclination, declination)) * (strength,
+    0, 0) from PX4's table at the ground-truth position, turned into the body by the ground-truth attitude (level)."""
+    d, i, h = math.radians(declination_deg), math.radians(-inclination_deg), heading_ned
+
+    def rz(a):
+        return np.array([[math.cos(a), -math.sin(a), 0.0], [math.sin(a), math.cos(a), 0.0], [0.0, 0.0, 1.0]])
+
+    ry = np.array([[math.cos(i), 0.0, math.sin(i)], [0.0, 1.0, 0.0], [-math.sin(i), 0.0, math.cos(i)]])
+    earth = rz(d) @ ry @ np.array([strength, 0.0, 0.0])  # Euler 3-2-1, roll 0
+    return rz(h).T @ earth
+
+
+@pytest.mark.parametrize("true_heading_deg", [-170.0, -90.0, -30.0, 0.0, 45.0, 120.0, 179.0])
+def test_in_the_study_field_model_px4s_own_magnetometer_leaves_no_heading_offset(true_heading_deg):
+    """F2b's prediction (the V2 design §17): EKF2 takes the heading at which the sensed field shows PX4's declination.
+    With the field from PX4's table that is the true heading at every heading; with gz-sim 8 and the bridge (r1) it is
+    5.97 deg off (findings F-HD-1). Inclination and strength as in the heading study."""
+    sys.path.insert(0, str(REPO / "diagnostics/p9"))
+    import p9_heading_study as HS
+    px4_declination, h = 3.4058, math.radians(true_heading_deg)
+    grid = h + np.radians(np.linspace(-10.0, 10.0, 10001))
+
+    def ekf2_heading(m):
+        return grid[int(np.argmin([abs(HS.wrap_deg(HS.apparent_field(m, g)[0] - px4_declination)) for g in grid]))]
+
+    sensed = mag_sim_body(px4_declination, 63.2, 0.48, h)
+    assert HS.apparent_field(sensed, h)[0] == pytest.approx(px4_declination)
+    assert HS.apparent_field(sensed, h)[1] == pytest.approx(63.2)
+    assert math.degrees(ekf2_heading(sensed) - h) == pytest.approx(0.0, abs=1.5e-3)
+    gz = HS.px4_bridge(HS.gz_harmonic_body(2.5638, 63.2, 0.48, math.pi / 2 - h))
+    assert math.degrees(ekf2_heading(gz) - h) == pytest.approx(HS.predicted_offset_deg(px4_declination, 2.5638), abs=1.5e-3)
+
+
+PINNED_F2B = {"src/modules/simulation/sensor_mag_sim/SensorMagSim.cpp": "edf78345a7edbcb649b60b2c92f4919f7f5c9e4330551f2fe88660d2cc6a2053",
+              "src/modules/simulation/sensor_mag_sim/SensorMagSim.hpp": "0581ec7a73d0d517feb57b8bd78a6083b6a2234022c1c7cc1cdf185a03529d11",
+              "ROMFS/px4fmu_common/init.d-posix/px4-rc.gzsim": "dba9b8e3bfd4a5e7fef6cdb6ba7d6a23d593884886b6b91d132568f0ea4038eb",
+              FA.SERVER_CONFIG: "60871c73e32ecde05e008aaf995e1b9c09906ca3dacb143c595522c68d399172"}
+
+
+def test_f2b_rests_on_the_pinned_px4_files():
+    """When the PX4 tree P9 flies from is on this host: the files F2b was specified from are the files there, and they
+    hold what F2b relies on; the build's parameter defaults are the ones the readback requires."""
+    root = Path(os.environ.get("GWM_SIM_ROOT", str(Path.home() / "uav_autonomy")))
+    if not (root / M.PX4_RECEIPT).exists():
+        pytest.skip("the pinned PX4 tree is not on this host")
+    _worlds, _models, tree = M.px4_gz_dirs(root)
+    assert {rel: M.digest(tree / rel) for rel in PINNED_F2B} == PINNED_F2B
+    hpp = (tree / "src/modules/simulation/sensor_mag_sim/SensorMagSim.hpp").read_text()
+    assert "PX4Magnetometer _px4_mag{%d, ROTATION_NONE};" % R.MAGSIM_DEVICE_ID in hpp
+    assert "ORB_ID(vehicle_attitude_groundtruth)" in hpp and "ORB_ID(vehicle_global_position_groundtruth)" in hpp
+    cpp = (tree / "src/modules/simulation/sensor_mag_sim/SensorMagSim.cpp").read_text()
+    assert "_mag_earth_pred = Dcmf(Eulerf(0, -inclination_rad, declination_rad)) * Vector3f(field_strength_gauss, 0, 0);" in cpp
+    assert "Vector3f expected_field = Dcmf{Quatf{attitude.q}} .transpose() * _mag_earth_pred;" in cpp
+    rc = (tree / "ROMFS/px4fmu_common/init.d-posix/px4-rc.gzsim").read_text()
+    assert "if param compare -s SENS_EN_MAGSIM 1\nthen\n\tsensor_mag_sim start\nfi" in rc
+    pinned = (tree / FA.SERVER_CONFIG).read_text()
+    out = FA.server_config(pinned)
+    assert FA.MAGNETOMETER_SYSTEM not in out and len(pinned.splitlines()) - len(out.splitlines()) == 1
+    assert M.server_config_sha256(tree) == sha(out)
+    build = Path(json.loads((root / M.PX4_RECEIPT).read_text())["build"])
+    defaults = {q["name"]: q["default"] for q in json.loads((build / "parameters.json").read_text())["parameters"]}
+    assert defaults["SENS_EN_MAGSIM"] == 0  # off unless P9 sets it
+    assert {name: (defaults[name],) for name in R.PX4_DEFAULTS} == {"EKF2_DECL_TYPE": (3,), "EKF2_MAG_DECL": (0.0,),
+                                                                    "EKF2_MAG_TYPE": (0,)}
+    assert all(defaults[name] == R.PX4_DEFAULTS[name][0] for name in R.PX4_DEFAULTS)
 
 
 def test_stop_order_consumers_before_sources_and_truth_through_landing(tmp_path):
@@ -386,10 +593,13 @@ def world_runner(tmp_path, monkeypatch, item):
     worlds = tmp_path / "px4/worlds"
     worlds.mkdir(parents=True)
     (worlds / "default.sdf").write_text(BASE_WORLD)
+    (tmp_path / "px4" / FA.SERVER_CONFIG).parent.mkdir(parents=True)
+    (tmp_path / "px4" / FA.SERVER_CONFIG).write_text(SERVER_CONFIG)
     monkeypatch.setattr(M, "px4_gz_dirs", lambda root: (worlds, tmp_path / "px4/models", tmp_path / "px4"))
     monkeypatch.setattr(M, "asset_differences", lambda tree, pins=None: [])
     r.frozen = {"runtime": {"assets": {"Tools/simulation/gz/worlds/default.sdf": M.digest(worlds / "default.sdf")}}}
-    r.p9_frozen = {"worlds": {"scenarios": M.world_bindings(BASE_WORLD, DOC), "vehicle": M.vehicle_identity()}}
+    r.p9_frozen = {"worlds": {"scenarios": M.world_bindings(BASE_WORLD, DOC), "vehicle": M.vehicle_identity(),
+                              "server_config_sha256": M.server_config_sha256(tmp_path / "px4")}}
     for name, rel in M.PARAM_FILES.items():
         (r.run / Path(rel).name).write_text((P9 / rel).read_text())
     return r
@@ -403,9 +613,14 @@ def test_prepare_world_writes_the_bound_world_model_and_system(tmp_path, monkeyp
     assert json.loads((r.run / "p9/scenario.json").read_text())["scenario"] == "D5-2"
     (r.run / "rootfs").mkdir()
     (r.run / "rootfs/gz_env.sh").write_text(GZ_ENV)
+    copy = r.run / "p9_gz_server.config"
+    assert copy.read_text() == FA.server_config(SERVER_CONFIG) and r.summary["p9"]["world"]["checks"]["server_config"]
+    assert r.summary["p9"]["world"]["server_config_sha256"] == M.digest(copy)
     r.point_px4_at_world()
     text = (r.run / "rootfs/gz_env.sh").read_text()
     assert "PX4_GZ_MODELS=" + str(r.run / "models") in text and "GWM_P9_OBSTACLES=" + str(r.run / "world/obstacles.json") in text
+    assert ("export PX4_GZ_SERVER_CONFIG=%s" % copy) in text.splitlines() and "/px4/server.config" not in text
+    assert r.summary["px4_world"]["server_config_sha256"] == M.digest(copy) == r.p9_frozen["worlds"]["server_config_sha256"]
 
 
 def test_prepare_world_refuses_a_world_the_candidate_does_not_bind(tmp_path, monkeypatch):
@@ -414,6 +629,15 @@ def test_prepare_world_refuses_a_world_the_candidate_does_not_bind(tmp_path, mon
     with pytest.raises(R.base.Abort, match="world"):
         r.prepare_world()
     assert not (r.run / "world/systems").exists()  # a static scenario has no obstacle system
+
+
+def test_prepare_world_refuses_a_server_configuration_the_candidate_does_not_bind(tmp_path, monkeypatch):
+    r = world_runner(tmp_path, monkeypatch, "S-2")
+    r.p9_frozen["worlds"]["server_config_sha256"] = M.digest(tmp_path / "px4" / FA.SERVER_CONFIG)  # the pinned file
+    with pytest.raises(R.base.Abort, match="server_config"):
+        r.prepare_world()
+    assert r.summary["p9"]["world"]["checks"] == {"world": True, "vehicle_model": True, "bridge": True,
+                                                  "obstacle_system": True, "server_config": False}
 
 
 # ---- classification, assessment and block rules -------------------------------------------------------------------

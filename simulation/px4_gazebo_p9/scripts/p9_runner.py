@@ -18,20 +18,23 @@ and the accepted P5, P4 and P3 runners. These stay exactly as accepted:
   two P9 parameter files; `p9/flight.json`.
 * `prepare_world` (`p9_flight_assets`): the scenario world from the pinned PX4 `default.sdf` (static boxes and moving
   obstacles, **every contact topic under `<contact>`**, addendum F-CT-1 §5), V0b C3's composed vehicle model, the
-  trajectory file and the obstacle system. The world must equal the hash the candidate binds, and the PX4 assets the
-  V0b pins.
-* `point_px4_at_world`: the run-local `gz_env.sh` points PX4's world and model folders at the run. The obstacle
-  system's module path and trajectory file are exported there, for Gazebo only (B4).
+  trajectory file, the obstacle system, and F2b's server configuration (the V2 design §17: the pinned `server.config`
+  without the Magnetometer system). The world and the server configuration must equal the hashes the candidate
+  binds, and the PX4 assets the V0b pins.
+* `point_px4_at_world`: the run-local `gz_env.sh` points PX4's world and model folders, and Gazebo's server
+  configuration, at the run. The obstacle system's module path and trajectory file are exported there, for Gazebo
+  only (B4).
 * `launch_p4_sensing`: the P9 truth observer, the lidar recorder (Recorder V2), the lidar bridge, then
   `p9_perception`. Nothing of the truth side is bridged to ROS.
 * `p4_controller_command`: the accepted P4 command with `p9_control` from the P9 install, the bound parameters and the
   mode (`v2` for the V2 flights, else `transit`).
 * `stop`: perception, then the lidar bridge, before the depth bridge; truth and the lidar recorder after the clock
   bridge, so both record through landing.
-* `environment` and `launch` (H1, findings F-HD-1 and F-V2-5; the V2 design §14, replacing F1 of §10): PX4's own launch
-  gets `P9_PX4_PARAMS` as `PX4_PARAM_*` (PX4's `rcS` sets them after the parameter import, before the airframe). After
-  PX4 boots and before the first ROS process (the clock bridge), each is read back with `param show`, and the flight
-  stops if any differs.
+* `environment` and `launch` (F2b, findings F-HD-1, F-V2-6 and §10; the V2 design §17, replacing H1 of §14): PX4's
+  own launch gets `P9_PX4_PARAMS` (`SENS_EN_MAGSIM` 1) as `PX4_PARAM_*` (PX4's `rcS` sets them after the parameter
+  import, before `px4-rc.gzsim` starts `sensor_mag_sim`); EKF2 keeps PX4's defaults. After PX4 boots and before the
+  first ROS process (the clock bridge), the parameters and EKF2's defaults are read back with `param show`, and
+  `sensor_mag_sim` must run as the one magnetometer publishing; otherwise the flight stops.
 * `execute`: the P8 sequence, with a `p9` block in the summary.
 """
 import argparse
@@ -69,13 +72,20 @@ SUMMARY_CONTRACT = "p9-runtime-summary-v1"
 EVIDENCE_LINE = "P9 evidence: "
 PY = ["/usr/bin/python3", "-s", "-P"]  # as the accepted probes: no user site or cwd, the sourced ROS path kept
 P9_RUNTIME_ENV = {"GWM_ALLOW_P9_RUNTIME": "1", "GWM_P9_OWNED_NAMESPACE": "1"}
-# H1 (findings F-HD-1 and F-V2-5, docs/v3_sim_p9_heading_offset_findings.md §2 and §8): gz-sim 8's magnetometer and
-# PX4's gz_bridge reverse the simulated field's declination (gz-sim 8's table: +2.5638 deg at the world), and EKF2 took
-# PX4's table (+3.4058 deg), so its heading was 5.97 deg off truth. In PX4 v1.17 EKF2 uses EKF2_MAG_DECL only with
-# EKF2_DECL_TYPE bit 1 (bit 0 clear), and in its Auto mode it seeds its earth field from its table and follows it (so F1,
-# DECL_TYPE 0, left 3-4.6 deg). Init mode (EKF2_MAG_TYPE 6) uses the magnetometer only for the initial heading.
-P9_PX4_PARAMS = {"EKF2_DECL_TYPE": 2, "EKF2_MAG_DECL": -2.564, "EKF2_MAG_TYPE": 6}
+# F2b (findings F-HD-1, F-V2-6 and §10, docs/v3_sim_p9_heading_offset_findings.md; the V2 design §17, replacing H1 of
+# §14): gz-sim 8's magnetometer and PX4's gz_bridge reverse the simulated field's declination, and PX4 v1.17's EKF2 always
+# uses PX4's table (+3.4058 deg at the world), so the heading was 5.97 deg off truth, and no EKF2 parameter changes that.
+# F2b makes the sensed field PX4's table: SENS_EN_MAGSIM 1 starts sensor_mag_sim (px4-rc.gzsim), which turns PX4's table
+# at the ground-truth position by the ground-truth attitude, and the run's server.config has no Magnetometer system, so
+# the gz magnetometer is silent. EKF2 keeps PX4's defaults, as in P3-P8 (the P2 reference lock needs the Auto mode).
+P9_PX4_PARAMS = {"SENS_EN_MAGSIM": 1}
+# Read back only. Under EKF2_DECL_TYPE 3 PX4 itself writes its table's declination into EKF2_MAG_DECL once the table
+# exists (EKF2.cpp UpdateMagCalibration, findings §9: 3.4058 at this world), so either 0 or that value is PX4's own.
+PX4_DEFAULTS = {"EKF2_DECL_TYPE": (3,), "EKF2_MAG_DECL": (0.0, 3.4058), "EKF2_MAG_TYPE": (0,)}
 PX4_PARAM_TOLERANCE = 5e-5  # `param show` prints four decimals
+MAGSIM_DEVICE_ID = 197388  # SensorMagSim.hpp line 81 (the gz bridge's magnetometer uses the same ID)
+MAG_CHECK_ATTEMPTS, MAG_CHECK_WAIT_S = 10, 0.5
+RUN_SERVER_CONFIG = "p9_gz_server.config"  # F2b: the run's copy, without the Magnetometer system
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 
 
@@ -90,9 +100,52 @@ def px4_param_value(text, name):
     return float(found.group(1)) if found else None
 
 
+def px4_readback_expected():
+    """{name: accepted values}: the parameters P9 sets, and EKF2's defaults."""
+    return dict({name: (value,) for name, value in P9_PX4_PARAMS.items()}, **PX4_DEFAULTS)
+
+
 def px4_params_applied(values):
-    return all(values.get(name) is not None and abs(values[name] - value) <= PX4_PARAM_TOLERANCE
-               for name, value in P9_PX4_PARAMS.items())
+    return all(values.get(name) is not None and any(abs(values[name] - v) <= PX4_PARAM_TOLERANCE for v in accepted)
+               for name, accepted in px4_readback_expected().items())
+
+
+def px4_module_running(text):
+    """`<module> status` prints `running` (ModuleBase::print_status) or `not running`."""
+    text = ANSI.sub("", text)
+    return re.search(r"\brunning\b", text) is not None and "not running" not in text
+
+
+def sensor_mag_reading(text):
+    """(instances, device ID, timestamp) from `listener sensor_mag -n 1`: `never published` is 0 instances; more than
+    one prints `TOPIC: sensor_mag N instances`; one prints `TOPIC: sensor_mag` and the message (timestamp 0 or absent:
+    advertised, not yet published)."""
+    text = ANSI.sub("", text).replace("\r", "")
+    if "never published" in text:
+        return 0, None, None
+    many = re.search(r"TOPIC: sensor_mag (\d+) instances", text)
+    if many:
+        return int(many.group(1)), None, None
+    if not re.search(r"^TOPIC: sensor_mag$", text, re.M):
+        return None, None, None
+    device = re.search(r"^\s*device_id: (\d+)", text, re.M)
+    stamp = re.search(r"^\s*timestamp: (\d+)", text, re.M)
+    return 1, int(device.group(1)) if device else None, int(stamp.group(1)) if stamp else None
+
+
+def magnetometer_settled(readings):
+    """A second instance settles the check (it fails); so do two readings in a row of one instance with data."""
+    if (readings[-1][0] or 0) > 1:
+        return True
+    return len(readings) >= 2 and all(r[0] == 1 and r[2] for r in readings[-2:])
+
+
+def magnetometer_ok(running, readings):
+    """`sensor_mag_sim` running, and the last two readings (MAG_CHECK_WAIT_S apart) each one instance of its device ID,
+    the second newer: one magnetometer, still alone after a second publisher would have appeared."""
+    last = readings[-2:]
+    return bool(running and len(last) == 2 and all(r[0] == 1 and r[1] == MAGSIM_DEVICE_ID and r[2] for r in last)
+                and last[1][2] > last[0][2])
 
 
 def profile_for(item, dry, doc=None):
@@ -235,6 +288,8 @@ class P9Flight(p7er.P7EFlight):
             (self.world_dir / "systems").mkdir()
             shutil.copyfile(P9 / "gz/p9_obstacle_system.py", self.world_dir / "systems/p9_obstacle_system.py")
         (self.run / "p9_lidar_bridge.yaml").write_text(FA.bridge(strict_json(self.run / "p9_impl_params.json")))
+        self.server_config = self.run / RUN_SERVER_CONFIG
+        self.server_config.write_text(FA.server_config((tree / FA.SERVER_CONFIG).read_text()))  # F2b
         base.atomic_json(self.run / "p9/scenario.json", declaration, exclusive=True)
         self.declaration = declaration
         bound = p9_manifest.world_record(self.p9_frozen, self.item)
@@ -245,9 +300,11 @@ class P9Flight(p7er.P7EFlight):
         checks = {"world": got == bound, "vehicle_model": model_files == vehicle["model_files_sha256"],
                   "bridge": digest(self.run / "p9_lidar_bridge.yaml") == vehicle["bridge_sha256"],
                   "obstacle_system": not self.scn["obstacles"]
-                  or digest(self.world_dir / "systems/p9_obstacle_system.py") == vehicle["obstacle_system_sha256"]}
+                  or digest(self.world_dir / "systems/p9_obstacle_system.py") == vehicle["obstacle_system_sha256"],
+                  "server_config": digest(self.server_config) == self.p9_frozen["worlds"]["server_config_sha256"]}
         self.summary.update(scenario=declaration, generated_world_sha256=got["world_sha256"])
-        self.summary["p9"]["world"] = {"generated": got, "bound": bound, "model_files_sha256": model_files, "checks": checks}
+        self.summary["p9"]["world"] = {"generated": got, "bound": bound, "model_files_sha256": model_files,
+                                       "server_config_sha256": digest(self.server_config), "checks": checks}
         if not all(checks.values()):
             raise base.Abort("p9_world_differs_from_the_bound_world:" + ",".join(k for k, v in checks.items() if not v))
 
@@ -257,13 +314,16 @@ class P9Flight(p7er.P7EFlight):
         moving = bool(self.scn["obstacles"])
         text, pinned = FA.gz_env(path.read_text(), self.world_dir, self.run / "models",
                                  self.world_dir / "systems" if moving else None,
-                                 self.world_dir / "obstacles.json" if moving else None)
+                                 self.world_dir / "obstacles.json" if moving else None,
+                                 server_config=self.server_config)
         path.write_text(text)
         self.summary["px4_world"] = {"worlds_dir": str(self.world_dir), "sha256": digest(self.world_dir / "default.sdf"),
                                      "models_dir": str(self.run / "models"), "pinned_models_dir": pinned,
+                                     "server_config": str(self.server_config),
+                                     "server_config_sha256": digest(self.server_config),
                                      "gz_env_sha256": digest(path), "obstacle_system": moving}
 
-    # ---- PX4's heading parameters (H1) -----------------------------------------------------------------------
+    # ---- PX4's magnetometer (F2b) ---------------------------------------------------------------------------
     def environment(self, extra=None):
         env = super().environment(extra)
         if extra and "PX4_SIM_MODEL" in extra:  # PX4's own launch (the accepted P3 `px4_stack`) and no other
@@ -272,19 +332,37 @@ class P9Flight(p7er.P7EFlight):
 
     def launch(self, name, command, env, stop_method="SIGINT", grace=None, cwd=None):
         if name == "clock-bridge":  # PX4 has booted; nothing of ROS runs yet
-            self.check_px4_params()
+            self.check_px4_magnetometer()
         return super().launch(name, command, env, stop_method, grace, cwd)
 
-    def check_px4_params(self):
-        values = {}
-        for name in P9_PX4_PARAMS:
-            text = self.console.command("param show " + name)
-            (self.run / ("console-param_show_" + name + ".txt")).write_text(text)
-            values[name] = px4_param_value(text, name)
-        self.summary["p9"]["px4_params"] = {"expected": dict(P9_PX4_PARAMS), "effective": values,
-                                            "applied": px4_params_applied(values)}
-        if not self.summary["p9"]["px4_params"]["applied"]:
-            raise base.Abort("p9_px4_declination_parameters_not_applied")
+    def console_record(self, command, name=None):
+        text = self.console.command(command)
+        (self.run / ("console-" + (name or command.replace(" ", "_")) + ".txt")).write_text(text)
+        return text
+
+    def check_px4_magnetometer(self):
+        """F2b at boot: `SENS_EN_MAGSIM` 1 and EKF2's defaults read back; `sensor_mag_sim` running; exactly one
+        `sensor_mag` instance, with its device ID, publishing. A uORB instance appears at its publisher's first message
+        (`sensor_mag_sim`'s and the gz bridge's alike, with the same device ID), so `sensor_mag` is read every
+        MAG_CHECK_WAIT_S (at most MAG_CHECK_ATTEMPTS readings) until a second instance appears or two readings in a row
+        show one instance with data; the second must be newer."""
+        values = {name: px4_param_value(self.console_record("param show " + name), name) for name in px4_readback_expected()}
+        self.summary["p9"]["px4_params"] = {"set": dict(P9_PX4_PARAMS), "accepted": px4_readback_expected(),
+                                            "effective": values, "applied": px4_params_applied(values)}
+        running = px4_module_running(self.console_record("sensor_mag_sim status"))
+        readings = []
+        for attempt in range(MAG_CHECK_ATTEMPTS):
+            if attempt:
+                time.sleep(MAG_CHECK_WAIT_S)
+            text = self.console_record("listener sensor_mag -n 1", "listener_sensor_mag-%d" % (attempt + 1))
+            readings.append(sensor_mag_reading(text))
+            if magnetometer_settled(readings):
+                break
+        self.summary["p9"]["magnetometer"] = {
+            "sensor_mag_sim_running": running, "readings": [list(r) for r in readings],
+            "expected_device_id": MAGSIM_DEVICE_ID, "ok": magnetometer_ok(running, readings)}
+        if not (self.summary["p9"]["px4_params"]["applied"] and self.summary["p9"]["magnetometer"]["ok"]):
+            raise base.Abort("p9_px4_magnetometer_setup_not_applied")
 
     # ---- the P9 sensing side ------------------------------------------------------------------------------------
     def launch_p4_sensing(self):

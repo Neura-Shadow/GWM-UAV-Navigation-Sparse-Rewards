@@ -12,7 +12,8 @@ B1, B5, B6, §8, §13). Nothing here starts runtime.
 * **The scenario worlds** (B5): for every scenario the candidate flies (V3 and V4; a V2 candidate the 5 V2 worlds), the
   SHA-256 of the generated world, of the obstacle trajectory file and of the scenario record, computed from the pinned
   PX4 base world. The vehicle model (V0b C3) and the lidar bridge, by file SHA-256, with the V0b asset pins checked
-  against the PX4 tree PX4 runs from.
+  against the PX4 tree PX4 runs from. Gazebo's server configuration (F2b, the V2 design §17): the SHA-256 of the
+  pinned `server.config` without its Magnetometer system.
 * **The V1 and V2 records** (H11), which must exist, record a pass and name the current package hash (a V2 candidate
   binds the V1 record only, since V2 produces the other).
 * **The P9 tree** (configs, gz, owner, scripts, specs, validation, v1 and the ROS package), file by file. The tests
@@ -64,7 +65,7 @@ SPEC_PATHS = {"files_sha256": {"scenarios": P9 / "configs/p9_scenarios.json", "s
                                "hold_error_record_a2": REPO / "docs/evidence/v3_sim_p9_a2_hold_error.json"}}
 PARAM_FILES = {"stack": "configs/p9_stack_params.json", "impl": "configs/p9_impl_params.json"}
 OFFLINE_RECORDS = {"V1": "docs/evidence/v3_sim_p9_v1_record_r3.json",
-                   "V2": "docs/evidence/v3_sim_p9_v2_record_r3.json"}  # V2 r3: H1 (the V2 design §14); r1, r2 not passed
+                   "V2": "docs/evidence/v3_sim_p9_v2_record_r4.json"}  # V2 r4: F2b (the V2 design §17); r1-r3 not passed
 V2_STAGE, V2_SCOPE = "V2", "p9-v2-5"
 SCOPE = "p9-validation-32"
 BLOCKS = {1: "A", 2: "B"}
@@ -226,13 +227,20 @@ def vehicle_identity(impl=None):
             "obstacle_system_sha256": digest(P9 / "gz/p9_obstacle_system.py")}
 
 
+def server_config_sha256(tree):
+    """F2b (the V2 design §17): the SHA-256 of the run's server configuration, derived from the pinned (hash-checked)
+    `server.config` without its Magnetometer system."""
+    return hashlib.sha256(FA.server_config((Path(tree) / FA.SERVER_CONFIG).read_text()).encode()).hexdigest()
+
+
 def worlds_identity(root, kinds=("v3", "v4")):
     worlds, _models, tree = px4_gz_dirs(root)
     bad = asset_differences(tree)
     if bad:
         raise ValueError("PX4 assets differ from the V0b pins: " + ", ".join(bad))
     return {"px4_tree": str(tree), "base_world_sha256": digest(worlds / "default.sdf"),
-            "scenarios": world_bindings((worlds / "default.sdf").read_text(), kinds=kinds), "vehicle": vehicle_identity()}
+            "scenarios": world_bindings((worlds / "default.sdf").read_text(), kinds=kinds), "vehicle": vehicle_identity(),
+            "server_config_sha256": server_config_sha256(tree)}
 
 
 # ---- the candidate --------------------------------------------------------------------------------------------

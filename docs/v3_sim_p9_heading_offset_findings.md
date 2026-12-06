@@ -3,7 +3,7 @@
 **Status: INVESTIGATED, cause identified; F1 CHOSEN by the operator (2026-12-05, "Choose F1"; the change is
 specified in the [V2 design](v3_sim_p9_v2_plan.md) §10). F1 was flown and left a residual. That residual is
 INVESTIGATED (§8): in PX4 v1.17.0, F1's parameters do not make EKF2 use −2.564°, and E-10's failure is the heading
-rotation alone. H1 CHOSEN by the operator (2026-12-05, "Choose H1"; specified in the V2 design §14). H1 was flown on 2026-12-06 and failed (§8, V2 design §16): the frozen P2 controller never locked its reference, and the heading stayed 5.9° off. Why is INVESTIGATED (§9): bit 1 makes PX4 overwrite `EKF2_MAG_DECL` with its table, so no EKF2 parameter setting gives both the P2 lock and a correct heading. H3 ASSESSED (§10): F5, moving P9's worlds to where the two tables cancel, is recommended. The operator decides.** The choice authorizes nothing further: each step of §6
+rotation alone. H1 CHOSEN by the operator (2026-12-05, "Choose H1"; specified in the V2 design §14). H1 was flown on 2026-12-06 and failed (§8, V2 design §16): the frozen P2 controller never locked its reference, and the heading stayed 5.9° off. Why is INVESTIGATED (§9): bit 1 makes PX4 overwrite `EKF2_MAG_DECL` with its table, so no EKF2 parameter setting gives both the P2 lock and a correct heading. H3 ASSESSED (§10). F2b CHOSEN by the operator (2026-12-06, "Choose F2b"; specified in the V2 design §17); its step-2 code is written and tested offline (2026-12-06).** The choice authorizes nothing further: each step of §6
 after step 1 needs its own authorization. Investigated at the operator's request
 ("Investigate the offset") after the V2 record did not pass on E-10 (F-V2-3, [V2 design](v3_sim_p9_v2_plan.md) §9).
 * The investigation was read-only: it changed no run, frozen file, candidate, accepted record or threshold, and it
@@ -502,3 +502,13 @@ best-tested part of this work: the table model, which predicted 367 flights to w
   4. the 5 V2 flights and the V2 record r4.
 
 **M3 stays stopped (P9-C9).** Nothing here is authorized.
+
+**Decision: F2b CHOSEN by the operator on 2026-12-06 ("Choose F2b"),** in place of the F5 recommended above. The
+operator wants a fix that does not depend on location.
+* The change is specified in the V2 design §17.
+* While writing it, a smaller route was found. The gz magnetometer is silenced by leaving gz's Magnetometer system
+  out of a P9-owned server.config, so no copy of the vehicle model is needed and the V0b C3 identity is unchanged.
+* Steps 2–4 each need their own authorization.
+* **Step 2 written and tested offline on 2026-12-06 ("Authorize step 2"; V2 design §17).** 209 tests pass, and the
+  package `60761030…` is unchanged. The candidate will bind the derived server.config `dbb151d3…`. Next: a new V2
+  candidate, which needs its own authorization.

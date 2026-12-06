@@ -14,7 +14,11 @@ give the same bytes. The runner records their SHA-256, and the candidate binds t
 * **Lidar bridge:** one `ros_gz` entry from the model's lidar topic to the stack's scan topic (`p9_impl_params.json`).
 * **`gz_env.sh`:** the run-local copy PX4 sources before it starts Gazebo. Its world and model folders point at the
   run, the pinned models stay on the resource path, and the obstacle system's module path and trajectory file are
-  exported there only, so no stack process receives them (B4).
+  exported there only, so no stack process receives them (B4). Its server configuration is the run's copy below.
+* **Server configuration (F2b, the V2 design §17; findings F-HD-1 and §10):** the pinned PX4 `server.config` without
+  its one Magnetometer system. gz-sim creates magnetometer sensors only in that system, so the vehicle's
+  `magnetometer_sensor` publishes nothing, and PX4's own `sensor_mag_sim` (from PX4's table) is the only magnetometer.
+  Every other line is kept byte for byte; the vehicle model is unchanged.
 """
 import json
 from pathlib import Path
@@ -31,6 +35,8 @@ VEHICLE = "x500_depth_71"
 MODEL_FOLDER = "x500_depth"  # PX4_SIM_MODEL gz_x500_depth
 BOX_CONTACT_PREFIX = p9_worlds.CONTACT_PREFIX
 DECLARATION_CONTRACT = "p9-flight-world-v1"
+SERVER_CONFIG = "src/modules/simulation/gz_bridge/server.config"  # in the PX4 tree; a V0b asset pin
+MAGNETOMETER_SYSTEM = "gz::sim::systems::Magnetometer"
 
 
 def _num(v):
@@ -125,9 +131,31 @@ def bridge(impl, plan=None):
                                  gz_type="gz.msgs.LaserScan")
 
 
-def gz_env(text, worlds, models, systems=None, obstacles=None):
-    """The run-local `gz_env.sh`: world and model folders in the run, the pinned models still on the resource path, and
-    (with moving obstacles) the obstacle system's module folder and trajectory file, exported for Gazebo only."""
+def _plugin_names(text):
+    return [p.get("name") for p in ET.fromstring(text).iter("plugin")]
+
+
+def server_config(pinned_text):
+    """F2b: the pinned `server.config` without its single Magnetometer-system line, every other line kept as it is.
+    Refused unless that system is declared exactly once, on a line of its own."""
+    names = _plugin_names(pinned_text)
+    lines = pinned_text.splitlines(keepends=True)
+    hits = [i for i, line in enumerate(lines) if MAGNETOMETER_SYSTEM in line]
+    if names.count(MAGNETOMETER_SYSTEM) != 1 or len(hits) != 1:
+        raise ValueError("server.config: the Magnetometer system is not declared exactly once")
+    line = lines[hits[0]].strip()
+    if not (line.startswith("<plugin ") and line.endswith("/>")):
+        raise ValueError("server.config: the Magnetometer system is not a plugin line of its own")
+    text = "".join(lines[:hits[0]] + lines[hits[0] + 1:])
+    if _plugin_names(text) != [n for n in names if n != MAGNETOMETER_SYSTEM]:
+        raise ValueError("server.config: dropping the Magnetometer system changed other systems")
+    return text
+
+
+def gz_env(text, worlds, models, systems=None, obstacles=None, *, server_config):
+    """The run-local `gz_env.sh`: world and model folders in the run, the pinned models still on the resource path,
+    Gazebo's server configuration the run's copy (F2b), and (with moving obstacles) the obstacle system's module folder
+    and trajectory file, exported for Gazebo only."""
     lines = text.splitlines()
 
     def only(prefix):
@@ -139,6 +167,9 @@ def gz_env(text, worlds, models, systems=None, obstacles=None):
     pinned = lines[only("export PX4_GZ_MODELS=")].split("=", 1)[1]
     lines[only("export PX4_GZ_WORLDS=")] = "export PX4_GZ_WORLDS=" + str(worlds)
     lines[only("export PX4_GZ_MODELS=")] = "export PX4_GZ_MODELS=" + str(models)
+    lines[only("export PX4_GZ_SERVER_CONFIG=")] = "export PX4_GZ_SERVER_CONFIG=" + str(server_config)
+    if lines[only("export GZ_SIM_SERVER_CONFIG_PATH=")] != "export GZ_SIM_SERVER_CONFIG_PATH=$PX4_GZ_SERVER_CONFIG":
+        raise ValueError("gz_env.sh: unexpected GZ_SIM_SERVER_CONFIG_PATH line")
     resource = only("export GZ_SIM_RESOURCE_PATH=")
     if lines[resource] != "export GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:$PX4_GZ_MODELS:$PX4_GZ_WORLDS":
         raise ValueError("gz_env.sh: unexpected GZ_SIM_RESOURCE_PATH line")

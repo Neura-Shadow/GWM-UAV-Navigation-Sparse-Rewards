@@ -364,6 +364,13 @@ No threshold changes in response to any risk.
      * **H3 was ASSESSED on 2026-12-06 ("Assess H3 options"; findings §10).** F5 is recommended: P9's generated worlds
        move to 47.397971° N, 1.604092° W, where gz's mirrored declination equals PX4's table. No PX4, gz, model or
        P2–P8 file changes. F2b is the fallback. The operator decides.
+     * **F2b CHOSEN on 2026-12-06 ("Choose F2b"; V2 design §17).** PX4's simulated magnetometer, built from PX4's
+       own table, is the only magnetometer: `SENS_EN_MAGSIM` 1, with gz's Magnetometer system left out of a P9-owned
+       server.config. EKF2 runs on its defaults. Each of these needs its own authorization: the step-2 code, a new
+       V2 candidate, and the V2 flights with record r4.
+     * **F2b step 2 WRITTEN on 2026-12-06 ("Authorize step 2"; V2 design §17).** It was written and tested offline:
+       209 tests pass, and the package `60761030…` is unchanged. Next: a new V2 candidate, which needs its own
+       authorization.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
