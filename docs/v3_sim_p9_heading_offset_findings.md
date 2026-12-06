@@ -3,7 +3,7 @@
 **Status: INVESTIGATED, cause identified; F1 CHOSEN by the operator (2026-12-05, "Choose F1"; the change is
 specified in the [V2 design](v3_sim_p9_v2_plan.md) §10). F1 was flown and left a residual. That residual is
 INVESTIGATED (§8): in PX4 v1.17.0, F1's parameters do not make EKF2 use −2.564°, and E-10's failure is the heading
-rotation alone. H1 CHOSEN by the operator (2026-12-05, "Choose H1"; specified in the V2 design §14). H1 was flown on 2026-12-06 and failed (§8, V2 design §16): the frozen P2 controller never locked its reference, and the heading stayed 5.9° off.** The choice authorizes nothing further: each step of §6
+rotation alone. H1 CHOSEN by the operator (2026-12-05, "Choose H1"; specified in the V2 design §14). H1 was flown on 2026-12-06 and failed (§8, V2 design §16): the frozen P2 controller never locked its reference, and the heading stayed 5.9° off. Why is INVESTIGATED (§9): bit 1 makes PX4 overwrite `EKF2_MAG_DECL` with its table, so no EKF2 parameter setting gives both the P2 lock and a correct heading.** The choice authorizes nothing further: each step of §6
 after step 1 needs its own authorization. Investigated at the operator's request
 ("Investigate the offset") after the V2 record did not pass on E-10 (F-V2-3, [V2 design](v3_sim_p9_v2_plan.md) §9).
 * The investigation was read-only: it changed no run, frozen file, candidate, accepted record or threshold, and it
@@ -285,8 +285,103 @@ first flight.** The V2 record r3 (`387f82cf…`) is NOT PASSED, and M3 stays sto
 * **The heading was not corrected.**
   * With all three values read back, EKF2 set its field state from the table (+3.41°) at the initial yaw alignment.
   * The heading was 5.93–5.97° off truth on the ground, the same as r1 without any fix.
-  * "Bit 1 makes EKF2 use −2.564° for the initial heading" (above) did not hold in this flight. Why is not
-    established.
+  * "Bit 1 makes EKF2 use −2.564° for the initial heading" (above) did not hold in this flight. Why is
+    established in §9: PX4 overwrites the parameter with its table.
 * **Where the parameter routes stand.** F1 and H1 both failed on predictions from PX4's code and documentation. H2
   rests on the same reading and would keep the Auto mode, so the table's field returns at the in-flight alignment.
+  §9 withdraws H2.
   H3 (F3, F5, F6) and H4 are unchanged from the table above. The operator decides.
+
+## 9. Why H1 did not correct the heading (F-V2-6), investigated 2026-12-06
+
+Investigated at the operator's request ("Investigate code path") after the H1 V2 flights stopped (V2 design §16). It
+was read-only: nothing was launched, re-run or changed, and no threshold was touched. The PX4 tree is the one the
+flights ran from (v1.17.0, `d6f12ad1`).
+
+**The finding.** Bit 1 of `EKF2_DECL_TYPE` does not make EKF2 use the operator's `EKF2_MAG_DECL`. It makes EKF2 overwrite
+that value with PX4's own table (+3.41° here) as soon as the table is computed, early on the ground. So in v1.17,
+with GNSS, EKF2's declination is the table's value or 0, whatever the parameters say. And the mode that the frozen P2
+controller needs (Auto) takes the table's field at the in-flight alignment in every case. **No EKF2 parameter setting
+gives both the P2 reference lock and a heading that agrees with the simulated field.**
+
+### The code
+
+| File (sha256) | Lines | What it does |
+|---|---|---|
+| `src/modules/ekf2/EKF2.cpp` (`1984b373…`) | 2751–2763, called every cycle from 854 | `UpdateMagCalibration`: once per boot, as soon as `get_mag_decl_deg` succeeds, it sets `_param_ekf2_mag_decl` to the table's declination and commits it with `commit_no_notification()`. |
+| `src/modules/ekf2/EKF/estimator_interface.h` (`304d897d…`) | 269–278 | `get_mag_decl_deg` succeeds when the table's declination is finite **and bit 1 (SAVE_GEO_DECL) is set**. |
+| `src/modules/ekf2/EKF2.hpp` (`7e83931f…`) 590, `EKF2.cpp` 136 | | `_param_ekf2_mag_decl` is a `ParamExtFloat` bound to EKF2's own `_params->ekf2_mag_decl`. |
+| `platforms/common/include/px4_platform_common/param.h` (`41295830…`) | 170–211 | For a `ParamExt`, `set()` writes through that reference, so EKF2 sees the new value at once. `commit_no_notification()` stores it without a parameter-update notification. |
+| `src/modules/ekf2/EKF/aid_sources/magnetometer/mag_control.cpp` (`71cae9f1…`) | 602–624 | `getMagDeclination()`: bit 1 returns `_params.ekf2_mag_decl`, which by then holds the table's value. |
+| the same | 284–303, 381–419, 568–596 | The initial yaw alignment happens when magnetometer fusion starts: `resetMagStates(…, reset_heading=true)` sets the field state from the table, then `resetMagHeading` sets the heading with `getMagDeclination()`. |
+| the same | 187–193 | `mag_3D` is set only in the Auto mode, and only after the in-flight alignment. |
+| `src/modules/ekf2/params_magnetometer.yaml` (`37a84d1b…`) | 73–88 | It says bit 1 saves the value "when the vehicle disarms". The code saves it as soon as the table exists. |
+
+* **What each `EKF2_DECL_TYPE` gives with GNSS** (before the in-flight alignment; after it, the field state):
+
+| `EKF2_DECL_TYPE` | Declination EKF2 uses | Flown as |
+|---|---|---|
+| 3 (bit 0 and bit 1; PX4's default) | the table | r1 (P3–P8 and the first V2 flights) |
+| 2 (bit 1) | `EKF2_MAG_DECL`, overwritten with the table before magnetometer fusion starts | H1 |
+| 0 (no bit) | 0 | F1 (r2) |
+| 1 (bit 0) | the table | not flown |
+
+* **The P2 lock** (`estimator_reference.py`, `d19316d1…`, lines 50–55, 91, 158, 173–174, 184–187) needs `cs_mag_3d`
+  and `cs_mag_aligned_in_flight`. Only the Auto mode sets them (`mag_control.cpp` 187–189).
+* **In the Auto mode the in-flight alignment** resets the field state from the table, whatever `EKF2_DECL_TYPE` is
+  (`resetMagStates`, 390–419). From then on `getMagDeclination()` returns the field state's declination (605–607),
+  and 3-axis fusion turns the heading toward it. This is r2's 3.4–4.6° in flight (§8).
+
+### The flights
+
+The saved parameter file (`rootfs/parameters.bson`) of each V2 flight holds the value PX4 stored:
+
+| Flights | `EKF2_DECL_TYPE` | `EKF2_MAG_DECL` set at boot | `EKF2_MAG_DECL` stored by PX4 |
+|---|---|---|---|
+| r1, V2-D1..D5 | 3 | 0 | **3.4058** (the table) |
+| r2, V2-D1..D5 | 0 | −2.564 | −2.564 (unchanged) |
+| H1, V2-D1 | 2 | −2.564 | **3.4058** (the table) |
+
+* The V2-D1 files are `7fe2b448…` (r1), `70f6930d…` (r2) and `5136f225…` (H1).
+* **Why the readback and the PX4 log missed it.**
+  * The readback ran at 00:41:27.8Z, at boot, before PX4 had a GNSS position.
+  * The ULog records parameter changes only when notified, and `commit_no_notification()` sends none. So the log shows
+    −2.564 from start to end.
+* **The timings match the code.** The start branch sets the yaw alignment and starts magnetometer fusion in one step,
+  and the flags that depend on fusion follow at the next magnetometer sample. The logs show the yaw alignment at
+  6.364 s (r1), 6.224 s (r2) and 6.332 s (H1), and the first magnetometer flag 64–72 ms later.
+  * In H1 the field state is 0 at 6.0 s and +3.41° at 6.5 s.
+* **The heading on the ground is EKF2's declination minus the sensed one**, within ±0.5°. Per V2-D1, with the
+  residual study's method:
+
+| V2-D1 | EKF2's declination (field state) | Sensed | Predicted | Measured heading − truth |
+|---|---|---|---|---|
+| r1 | +3.41° | −2.64° | 6.05° | 6.07° |
+| r2 | +0.14° (0, fused into the field at rest) | −2.44° | 2.58° | 2.92° |
+| H1 | +3.40° (the overwritten parameter) | −2.88° | 6.28° | 5.95° |
+
+### PX4's own simulated magnetometer (F2 of §5), checked again
+
+* `sensor_mag_sim` (`SensorMagSim.cpp` `edf78345…`, `.hpp` `0581ec7a…`) computes the field from PX4's table and
+  the ground-truth attitude. On its own it would agree with EKF2's table.
+* But it publishes with device ID 197388 (`.hpp` line 81). The gz bridge's magnetometer uses the same ID
+  (`GZBridge.cpp` `8f6f1d7e…`, 383–391: simulation bus 1, address 3, type MAGSIM).
+  * Calibration priorities (`CAL_MAGn_PRIO`) are per device ID, so a parameter cannot keep one and drop the other.
+  * EKF2 would see two magnetometers about 6° apart. **F2 stays rejected.**
+
+### What this changes
+
+* **The parameter routes are closed.** F1, H1 and H2 all rest on `EKF2_MAG_DECL` reaching the heading, and in v1.17
+  with GNSS it never does. H2 is withdrawn.
+* **My errors.** §5 and §8 followed the parameter documentation for bit 1 ("on disarm"). The residual study read
+  `mag_control.cpp` but not `EKF2.cpp`, where the overwrite is. The H1 recommendation also missed the P2 lock (V2
+  design §16).
+* **What remains** (the operator decides; nothing is authorized):
+  * **H3:** change the simulated field or PX4 (§5):
+    * F6, patching the gz bridge's mapping, fixes the root cause, but rebuilds the PX4 that P2–P8 are bound to.
+    * F3 (`use_earth_frame_ned`) and F5 (moving the world) touch shared models or worlds.
+    * The magnetometer is in the pinned PX4 tree's `x500_base` model. P9 already serves its own vehicle model
+      (`x500_depth`, V0b C3) from the run, so F3 might be done on a P9-owned copy instead. That would change the P9
+      package. F3's vertical-component problem (§5) is not re-examined here.
+  * **H4:** amend E-10. Not recommended (§8).
+* **M3 stays stopped (P9-C9).**

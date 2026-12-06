@@ -357,6 +357,10 @@ No threshold changes in response to any risk.
        in-flight alignment. The vehicle hovered and landed. V2-D2..D5 were not flown. The heading was also still
        5.6–6.1° off truth, as without any fix. The V2 record r3 (`387f82cf…`) is NOT PASSED. **M3 stays stopped
        (P9-C9)**, and the operator decides.
+     * **The code path was INVESTIGATED on 2026-12-06 ("Investigate code path"; findings §9, F-V2-6).** Bit 1 of
+       `EKF2_DECL_TYPE` makes PX4 overwrite `EKF2_MAG_DECL` with its own table, and the Auto mode that the P2 lock
+       needs takes the table's field at the in-flight alignment. No EKF2 parameter setting gives both the lock and a
+       correct heading. H2 is withdrawn; H3 (F3, F5, F6) and H4 remain. The operator decides.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

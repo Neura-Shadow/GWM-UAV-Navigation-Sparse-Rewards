@@ -711,7 +711,8 @@ at once. Nothing was retried. The host was kept quiet, and only the PID watcher 
   * At the initial yaw alignment (6.3–6.4 s) EKF2 set its earth-field state from PX4's table (+3.41°).
   * The heading was 5.93–5.97° off truth on the ground, and 4.4–7.1° (window means 4.90–6.14°) in the air.
   * That is the r1 offset without any fix (5.99° on the ground). `EKF2_MAG_DECL` had no visible effect.
-  * Why the parameter did not act on the initial heading is **not established**.
+  * Why the parameter did not act was **investigated afterwards** (findings §9, F-V2-6): bit 1 makes PX4
+    overwrite `EKF2_MAG_DECL` with its table (+3.41°) before magnetometer fusion starts.
 * **The evaluation** (`p9/v2-evaluation.json`, `7a12f45e…`):
   * V2-1, V2-2 and V2-3 are met for obstacle o1, and V2-7 is met (RTF 0.951).
   * V2-0 is unmet: the runtime abort, a nonzero controller exit, a missing RGB snapshot at the window end, the P2
@@ -736,3 +737,9 @@ at once. Nothing was retried. The host was kept quiet, and only the PID watcher 
 
 **M3 stays stopped (P9-C9).** The operator decides. The next V2 record revision would be r4. Nothing further is
 authorized.
+
+**F-V2-6 investigated (2026-12-06, "Investigate code path"; findings §9).** In PX4 v1.17 with GNSS, EKF2's declination
+is PX4's table or 0, whatever `EKF2_DECL_TYPE` and `EKF2_MAG_DECL` say: bit 1 overwrites the parameter with the table.
+The P2 lock needs the Auto mode, whose in-flight alignment takes the table's field in every case. So no EKF2 parameter
+setting gives both. H2 is withdrawn, and F2 stays rejected (PX4's simulated magnetometer has the gz magnetometer's
+device ID). What remains is H3 (F3, F5, F6) or H4. The operator decides.
