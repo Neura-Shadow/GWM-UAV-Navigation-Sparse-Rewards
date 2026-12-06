@@ -31,6 +31,8 @@ not a property of D4. **K1 with N2 is chosen, and its offline step is written (�
 runner records a Gazebo hang before the kill. The V2 candidate for r5 is FROZEN (`c6a8964c…`, §23). **Its 5 flights
 were all valid, with RTF 0.974–0.979 and E-10 met, but V2-D1 and V2-D2 ended early on the P2 controller's
 `observation_gap` abort (F-V2-9). So record r5 is NOT PASSED: E-11 is unmet there, and M3 is stopped (P9-C9, §24).**
+F-V2-9 was investigated (§25): WSL's disk blocked every writer at once, and the P2 controller stopped inside a write
+of its own rosbag for longer than P2's 0.2 s rule allows. P7's two aborts were the same event. The operator decides.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -1285,3 +1287,135 @@ run at about 0.93–0.94.
   * Which observation went stale, and for how long.
   * What the host and the stack did at that moment, from the timing trace and the resource samples.
   * Whether P7's earlier case looks the same.
+
+## 25. F-V2-9 investigated: the `observation_gap` aborts in V2-D1 and V2-D2 (2026-12-06)
+
+**"Investigate F-V2-9."** The investigation was read-only.
+* **Tool:** `diagnostics/p9/p9_observation_gap_study.py`, with 3 tests.
+* **Record:** `docs/evidence/v3_sim_p9_observation_gap_study.json` (`bfc96849…`, written once). It reads the
+  controller's timing trace in all 398 runs that still have one (P2–P9).
+* **Checked by hand, not in the record:**
+  * the kernel log and Windows' event logs at both moments;
+  * the rosbag writer's settings and a write probe;
+  * a write-stall probe on WSL's disk, run for 5 seconds and then 5 minutes (finding 7).
+
+  These used scratch files only; no SITL was run.
+
+**The rule that fired.** The P2 rule is unchanged; in P9 it runs through P4's mission in the controller.
+* Each control tick takes the latest PX4 `vehicle_local_position` sample.
+* If that sample's PX4 timestamp is more than `max_sample_gap_sim_s` (0.2 s) after the previous tick's sample, the
+  controller aborts with `observation_gap` and enters RECOVERY, which sends LAND.
+* The evaluator's `p2_integrity_error: stale_state:vehicle_local_position` fits the same event. The first records
+  after the stall carry a new ROS time (177.028 s in D1) but an old PX4 time (176.544 s). They are 0.48 s apart, over
+  the 0.25 s freshness limit.
+
+**Findings**
+1. **The controller stopped inside one write of its own evidence: 0.553 s in D1 and 0.296 s in D2.**
+   * The controller node runs on one thread. It writes every received message to its rosbag (sqlite3) and its event
+     log before it handles the next message.
+   * Both stalls are a single `bag_write:/clock` call inside the `/clock` callback, at 176.54 s and 142.96 s
+     simulated. Nothing else ran meanwhile.
+   * In each of the two flights, this is the only span over 50 ms.
+   * Afterwards the first tick still used the old sample. The queued messages then drained within about 10 ms, and
+     the following tick took a sample 0.552 s (D1) and 0.304 s (D2) newer than the previous tick's.
+   * That is over 0.2 s, so the controller aborted with `observation_gap`, 49 ms (D1) and 20 ms (D2) after the stall
+     ended.
+2. **PX4 and the simulator did not stop.**
+   * PX4's timestamps continued in 16–32 ms steps across the stall.
+   * ROS time advanced 0.508 s in D1 (in 0.583 s) and 0.296 s in D2 (in 0.311 s).
+   * The `/clock` bridge kept publishing. The controller's queue held only the last 50 messages (0.2 s). So the first
+     `/clock` message it handled after the stall was newer than the last one before it by 0.300 s in D1, and by
+     0.088 s in D2.
+3. **Every process that writes a record per message stopped at the same moment, and all resumed together.**
+   * Eight files of five other processes, in each flight:
+     * the sensor adapter's two files;
+     * the source probe's three files;
+     * the truth observer's file;
+     * the lidar recorder's file;
+     * the MAVLink packet log.
+
+     The controller's own P4 decision log is a ninth file. Each file's receipt gap covers most of the stall, and it
+     ends within about 15 ms of the stall's end.
+   * In D1 the resource sampler was late: its interval was 1.448 s instead of 1.0 s. The 1-minute load rose from 4.88
+     to 5.29. Linux counts tasks waiting on I/O in that load.
+   * The processes that write nothing per message kept running: Gazebo, PX4 and the clock bridge.
+   * **So the stall was in the file system.** Writes to WSL's virtual disk (ext4) blocked for every writer at once.
+     Its cause inside the kernel or on Windows is **not recorded**:
+     * no kernel message near either moment (only the usual GPU `dxg` lines);
+     * no event in Windows' System, Application, Defender or Hyper-V logs in either minute;
+     * no write burst: disk allocation was steady at 7–11 MB/s across both stalls;
+     * no memory pressure: 6.7 GB was available.
+   * The rosbag writer has no cache (`max_cache_size` 0) and does not sync per message. A probe measured about 14 µs
+     per write, with no journal file. So these were ordinary writes that blocked; one probe write also took 67 ms.
+4. **P7's two `observation_gap` aborts were the same event.** Both were in the M5 pilot (2026-11-21): `p7p-5000016`
+   and `p7p-5000010`.
+   * Their stalls were 0.292 s and 0.253 s, in the same `bag_write:/clock`.
+   * The writers present blocked with them: 7 of 7 in `p7p-5000016`. In `p7p-5000010` it was 6 of 7; the MAVLink log
+     paused only for the stall's last 0.16 s.
+   * PX4 time was continuous, and the sample jumps were 0.32 s and 0.28 s.
+   * **A correction to P7's reading.** The P7 pilot record took a minimum interval RTF of 0.013 to mean that the
+     simulator "briefly almost stalled". The simulator ran: ROS time advanced 0.308 s in 0.309 s. A recorder that was
+     itself blocked receives a queued `/clock` message late, and that gives such a reading. In D1, the source probe's
+     `/clock` records give 0.042 across the stall. The P7 record stays as written.
+5. **How often, across 398 runs with the controller's trace (P2–P9):**
+   * 376 runs had no span over 50 ms. 15 had a largest stall of 0.05–0.2 s, and none of the stalls over 0.1 s
+     (0.198, 0.131 and 0.114 s) caused an abort.
+   * **7 runs had a stall of 0.2 s or more, and all 7 ended in a controller failure:**
+     * **4 are this event,** the shared file-system stall in `bag_write:/clock`: P7's two, and r5's D1 and D2. All 4
+       ended in `observation_gap`.
+     * 1 in P8 (`p8h-6000033`): 0.787 s, while rewriting `ros-graph.json`. It ended in `stale_action`, raised at the
+       end of the same callback, so the record has no detail for it. Checked by hand with the tool's functions, only
+       the controller stalled.
+     * 2 in P2's ground runs of 2026-09-12 (`publish:offboard_control_mode`): the shared-memory wait that P2-R3 fixed.
+   * **The rate of the shared stall:** 4 in the 196 runs since P7, about 2 %. The stalls come in clusters:
+     * P7's two came 20 minutes apart in one block;
+     * r5's two came 3.5 minutes apart;
+     * r1–r4's 16 V2 flights had none.
+   * **What the rate means for a re-fly.** At 2 % per flight, a 5-flight sequence meets at least one stall with about
+     10 % chance. Two in five, as in r5, has a chance under 0.5 % at that rate, so the rate that morning was higher.
+     Together with the Gazebo cleanup kill (§21, about 8 %), an unchanged re-fly fails from these two causes alone
+     with about 17 % chance.
+6. **P6's prediction does not hold.** P6's M3 offline report (§3 item 1, fault F5.02, a 0.3 s controller stall)
+   concluded from the source that a stall below `COM_OF_LOSS_T` "most likely goes undetected in flight". Its reason:
+   the queues drain one message per subscription per pass, so consecutive ticks would see small steps.
+   * The first tick after the stall does see the old sample, as P6 said. But the queues then drain within about
+     10 ms, before the following tick, and that tick sees the whole jump. So any stall longer than 0.2 s simulated
+     ends in an abort.
+   * The characterization flight X-F5.02 was never flown. P6's records stay as written.
+7. **The host's disk, probed now.**
+   * **The probe:** scratch files on WSL's ext4, with no SITL running.
+     * Six writers each appended 250 lines a second, and one bulk writer wrote about 9 MB a second, about the
+       flights' rate.
+     * I/O pressure and dirty pages were sampled every 50 ms.
+   * **In a 5-second trial, all seven writers blocked together for 0.204–0.208 s.**
+     * Linux's I/O pressure counter recorded 208 ms of "full" stall in that window: every running task was waiting
+       on I/O.
+     * Only 6 MB of data was dirty.
+     * So the stall is below the page cache: in the virtual disk, or in ext4's journal waiting on it.
+   * **In the 5-minute trial that followed,** no write took over 12 ms, though dirty data reached 300 MB.
+   * **So the host reproduces the event, but rarely and not on demand.**
+   * **The disk:** WSL's disk is a 380 GB file on D:, an NVMe SSD with 1.08 of 1.9 TB used. Windows Defender's
+     real-time scanning is on, and reading its exclusions needs an administrator.
+   * **One more observation:** during the 5-minute trial, new WSL connections timed out for a while
+     (`Wsl/Service/WSAETIMEDOUT`). The trial's writers ran normally meanwhile.
+
+**What it means**
+* **P2's freshness rule worked as designed.** It failed closed when the controller had not seen PX4 for more than
+  0.2 s, and both flights landed and disarmed. No safety event occurred.
+* **The cause is outside P9.**
+  * The frozen P2 controller writes its evidence on its control thread.
+  * WSL's disk sometimes blocks all writers for 0.25–0.55 s.
+* **Neither can be changed under the contract.** The 0.2 s rule is a frozen threshold, and the P2 node is frozen
+  source.
+
+**Options (the operator decides):**
+
+| | Option | Assessment |
+|---|---|---|
+| **W1** | **Re-fly unchanged, as record r6, on a prepared host.** The r6 step is only the revision, then a candidate, then the flights. Each needs its own authorization. | **Recommended, with W4 if the operator wishes.** The stall is random and rare. An unchanged re-fly fails from it with about 10 % chance, and about 17 % together with the Gazebo kill (§21). The stalls came in clusters, so a stall early in the sequence may mean a bad episode. |
+| W4 | **Host checks by the operator before the flights:** exclude WSL's disk file (`D:\WSL\Ubuntu-24.04\ext4.vhdx`) from Defender's real-time scanning; run no backup, sync or indexing on D: during the flights; keep space free on D:. | These are the operator's security settings; this investigation can neither read nor change them. It is not shown that any of them causes the stall. Goes with W1. |
+| W3 | **Keep the run's files in memory during the flight:** a tmpfs run directory, copied to WSL's disk after the run. | The only option that removes the cause without touching the frozen P2 node or its threshold: no writer would wait on the disk. But it changes where P3's runner writes, and needs 1.3–2.0 GB of memory per flight (6.7 GB was available). The evidence is lost if the host fails mid-flight. It needs its own design, tests and verification. Worth it if the stall recurs. |
+| W2 | **Record the I/O state during the flights,** with W1: I/O pressure, dirty and writeback pages, and the disk's counters, every 50 ms. | Record-only. The probe already places the stall at the disk, so this would mostly confirm it. Optional. |
+| — | Relax `max_sample_gap_sim_s`, exempt `observation_gap`, or make P2's node write in the background. | Not allowed: the first two relax a frozen threshold, and the third changes frozen P2 source. |
+
+**M3 stays stopped** until a V2 record passes (H11). Nothing further is authorized.

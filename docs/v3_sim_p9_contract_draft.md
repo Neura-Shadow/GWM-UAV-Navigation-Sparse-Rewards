@@ -404,6 +404,16 @@ No threshold changes in response to any risk.
          investigated).
        * So the V2 record r5 (`34eec40c…`) is **NOT PASSED**: V2-0, and **E-11 (V2-6) unmet**.
        * **M3 is stopped (P9-C9).** The operator decides.
+     * **F-V2-9 was investigated on 2026-12-06 ("Investigate F-V2-9"; V2 design §25).**
+       * The P2 controller stopped inside one write of its own rosbag: 0.553 s in D1 and 0.296 s in D2. Every
+         process that writes per message blocked at the same moment, while Gazebo and PX4 kept running. The next
+         sample was over 0.2 s newer, so P2's rule aborted, as designed.
+       * P7's two `observation_gap` aborts were the same event. Every stall of 0.2 s or more in 398 runs ended in a
+         controller failure.
+       * A write probe on the host reproduced the stall once: all writers blocked for 0.2 s at full I/O pressure,
+         with little dirty data. Five minutes of flight-like load had none, so the host's disk stalls rarely.
+       * Study record `bfc96849…`. Options W1–W4; W1, a re-fly unchanged as record r6, is recommended.
+       * Options are in §25. The operator decides; M3 stays stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
