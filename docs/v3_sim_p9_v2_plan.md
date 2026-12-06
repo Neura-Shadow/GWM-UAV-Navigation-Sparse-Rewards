@@ -28,7 +28,9 @@ r4 still did NOT pass: RTF was 0.914–0.945, under V2-7's 0.95, in all five fli
 23 % slower per unit of work for the whole sequence. F2b's own cost is not visible. V2-D4's cleanup kill was
 investigated (§21). It is a random hang in Gazebo's own SIGINT shutdown (7 of 414 runs since P6, in other worlds too),
 not a property of D4. **K1 with N2 is chosen, and its offline step is written (§22):** record revision r5, and the
-runner records a Gazebo hang before the kill. Next: a new V2 candidate.
+runner records a Gazebo hang before the kill. The V2 candidate for r5 is FROZEN (`c6a8964c…`, §23). **Its 5 flights
+were all valid, with RTF 0.974–0.979 and E-10 met, but V2-D1 and V2-D2 ended early on the P2 controller's
+`observation_gap` abort (F-V2-9). So record r5 is NOT PASSED: E-11 is unmet there, and M3 is stopped (P9-C9, §24).**
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -1194,3 +1196,92 @@ run at about 0.93–0.94.
   development-only approval; it needs its own authorization.
 
 **M3 stays stopped** until a V2 record passes (H11).
+
+## 23. The V2 candidate for r5 frozen (2026-12-06)
+
+**"Authorize V2 candidate"** (answering "Authorize the V2 candidate for r5?").
+
+**The candidate: `c6a8964c05929572a33bdf672ea05ab9272b4bd21003816643755f10a075d6eb`**
+* File: `state/p9-candidate-v2-dev-3b643c4.json` (`f1d44fa4…`).
+* Development only, stage V2, scope `p9-v2-5`, replacement cap 2, no credit.
+* It was frozen with the absolute approval path and verified from `/tmp`: same hash, drift [].
+
+**The approval:** `state/p9-policy-A-approval-v2r5-dev.json` (`02c345eb…`).
+* Development only, Policy A `bf1ef9b1…` (unchanged).
+* It covers the 81 P9 files with digest `0d5d0eed…` at commit `3b643c4`.
+* It allows the 5 V2 flights only, at most 7 live runs, simulated flight only.
+* Its keys are those of the r4 approval.
+
+**What it binds:**
+* P8 `fe2a0c6e…`, specs `83037c29…`, V1 record r3 `ee8d6f40…`;
+* package `60761030…`, build receipt `6b62c0dc…`;
+* base world `457a363a22c4`, the 5 V2 worlds and the vehicle as in `7e51333e`, and the derived server configuration
+  `dbb151d3…`.
+
+**Against `7e51333e`, only these differ:**
+* 5 P9 files, those of §22: `p9_runner.py`, `p9_manifest.py`, `v1/p9_v2_record.py`, and the two test files;
+* the approval inside `runtime`;
+* the frozen head and time.
+
+**Next:** the 5 V2 flights and record r5 need their own authorization.
+* The operator prepares the host first: best-performance power mode, AC power, and no other heavy work.
+* During the flights, this session runs only the PID watcher.
+* The sequence took about 26 min last time.
+
+## 24. The V2 flights for r5, and the V2 record r5 (2026-12-06): E-11 UNMET in V2-D1 and V2-D2 (P9-C9 stop)
+
+**"Authorize V2 flights."**
+
+**The host before the launch**
+* AC power, the best-performance power overlay, host CPU about 1 %.
+* The P7 host check requires that overlay. It recorded the same overlay and AC power in r2's and r4's sequences too, so
+  K1's preparation changed nothing on power. The only difference was an idle host.
+
+**The sequence**
+* Authorization `state/p9-authorization-p9-v2-5-c6a8964c0592.json` (`94595a90…`).
+* Flown 04:38:49–05:01:24Z (21.9 min). Result `316ccb0b…`, ledger `603d1f26…`.
+* 5 of 5 valid, with no replacement and no stop. The candidate was unchanged at the end, with drift [].
+
+| Flight | Outcome | Wall (s) | RTF | Position p95 (m) | E-11 stops: n, t_stop max (s), d_stop max (m) | Heading vs truth, mean |
+|---|---|---|---|---|---|---|
+| V2-D1 | failure (`observation_gap` at 177.06 s) | 223.3 | 0.9766 | 0.112 | 2, 1.44, 0.196 | +0.15° |
+| V2-D2 | failure (`observation_gap` at 143.26 s) | 188.4 | 0.9772 | 0.081 | 0 | −0.19° |
+| V2-D3 | goal_success | 257.7 | 0.9779 | 0.067 | 3, 1.64, 0.235 | +0.12° |
+| V2-D4 | goal_success | 257.7 | 0.9785 | 0.056 | 3, 1.72, 0.285 | −0.16° |
+| V2-D5 | goal_success | 258.7 | 0.9745 | 0.059 | 3, 1.66, 0.241 | −0.02° |
+
+**Record r5:** `docs/evidence/v3_sim_p9_v2_record_r5.json` (`34eec40c…`) is **NOT PASSED**.
+* V2-0 and V2-6 are unmet, in V2-D1 and V2-D2.
+* V2-1..V2-5 and V2-7 are met in all five flights.
+* `p9_c9_stop` is true: E-11 (V2-6) is unmet.
+
+**Findings**
+1. **RTF recovered:** 0.974–0.979 in every flight, against 0.914–0.945 in r4, so V2-7 is met. This fits §20: the
+   slowdown was the host's, and it was transient.
+2. **F2b holds:** E-10 is met in all five flights, and the heading is within 0.19° of truth on average.
+3. **N2 worked:**
+   * every flight kept Gazebo's console log, found as its open file;
+   * every shutdown followed the normal order;
+   * no hang occurred, so no thread record was made, and V2-D4 stopped cleanly.
+4. **F-V2-9: V2-D1 and V2-D2 ended early.**
+   * **What happened.** The P2 controller aborted on `observation_gap` and entered RECOVERY: D1 at 177.06 s
+     simulated, D2 at 143.26 s. The P2 integrity error is `stale_state:vehicle_local_position`.
+   * **Why E-11 is unmet.** E-11's scripted stops come at about 150, 166 and 182 s, so the flights were cut short
+     before all of them. D1's two measured stops met E-11 (t_stop ≤ 1.44 s, d_stop ≤ 0.196 m). D2 had none.
+   * **Why V2-0 is unmet.** The abort and the integrity items with it.
+     * In both flights: `p2:timing`, depth state association, the RGB-absence snapshot, `mc_causal_yaw:p2_integrity_missing`.
+     * In D1 also: depth delivery loss, depth receipts missing from the native ledger, and an RGB-absence monitor
+       gap.
+   * **Safety.** Neither flight had a safety event or a safety-unverified item.
+   * **Whole-flight RTF** was 0.977 in both. Whether the stack stalled briefly, and why `vehicle_local_position` went
+     stale, are **not investigated**.
+   * **Not new.** An `observation_gap` abort also happened once in P7's M5 pilot (40 flights).
+
+**What it means**
+* **P9-C9:** E-11 is unmet, so M3 stops, and the operator decides.
+* **What stays as written:** the candidate `c6a8964c…`, its result and ledger, and record r5. Nothing is retried
+  automatically.
+* **What could follow, only on the operator's authorization:** a read-only investigation of F-V2-9.
+  * Which observation went stale, and for how long.
+  * What the host and the stack did at that moment, from the timing trace and the resource samples.
+  * Whether P7's earlier case looks the same.

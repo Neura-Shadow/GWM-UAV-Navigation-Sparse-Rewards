@@ -396,6 +396,14 @@ No threshold changes in response to any risk.
        * 222 tests pass, and the package `60761030…` is unchanged.
        * Next: a new V2 candidate, which needs its own authorization. The flights are flown on a host the operator
          has prepared.
+     * **The V2 candidate for r5 was FROZEN on 2026-12-06 (`c6a8964c…`, development only; V2 design §23).** The 5
+       V2 flights and record r5 need their own authorization.
+     * **The r5 V2 flights were flown on 2026-12-06 (V2 design §24).** All 5 were valid. RTF was 0.974–0.979 and
+       E-10 is met in every flight.
+       * V2-D1 and V2-D2 ended early: the P2 controller aborted on `observation_gap` (F-V2-9, not
+         investigated).
+       * So the V2 record r5 (`34eec40c…`) is **NOT PASSED**: V2-0, and **E-11 (V2-6) unmet**.
+       * **M3 is stopped (P9-C9).** The operator decides.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
