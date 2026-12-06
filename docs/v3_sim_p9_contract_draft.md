@@ -413,6 +413,13 @@ No threshold changes in response to any risk.
        * A write probe on the host reproduced the stall once: all writers blocked for 0.2 s at full I/O pressure,
          with little dirty data. Five minutes of flight-like load had none, so the host's disk stalls rarely.
        * Study record `bfc96849…`. Options W1–W4; W1, a re-fly unchanged as record r6, is recommended.
+     * **W1 was chosen on 2026-12-06 ("Choose W1"; V2 design §25).** The next re-fly is unchanged, as V2 record r6.
+       * The r6 step changes only the record's revision and its tests.
+       * The step, a new V2 candidate and the flights each need their own authorization. M3 stays stopped.
+     * **The r6 step was written on 2026-12-06 ("Authorize r6 step"; V2 design §25).**
+       * The V2 record revision is r6, with previous record r5.
+       * 225 tests pass, and the package `60761030…` is unchanged.
+       * Next: a new V2 candidate, which needs its own authorization.
        * Options are in §25. The operator decides; M3 stays stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.

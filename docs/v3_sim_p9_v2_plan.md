@@ -32,7 +32,9 @@ runner records a Gazebo hang before the kill. The V2 candidate for r5 is FROZEN 
 were all valid, with RTF 0.974–0.979 and E-10 met, but V2-D1 and V2-D2 ended early on the P2 controller's
 `observation_gap` abort (F-V2-9). So record r5 is NOT PASSED: E-11 is unmet there, and M3 is stopped (P9-C9, §24).**
 F-V2-9 was investigated (§25): WSL's disk blocked every writer at once, and the P2 controller stopped inside a write
-of its own rosbag for longer than P2's 0.2 s rule allows. P7's two aborts were the same event. The operator decides.
+of its own rosbag for longer than P2's 0.2 s rule allows. P7's two aborts were the same event. **The operator chose W1
+(§25): re-fly unchanged, as V2 record r6. The r6 step is written (§25, "Authorize r6 step").** A new candidate and
+the flights each need their own authorization.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -1418,4 +1420,44 @@ run at about 0.93–0.94.
 | W2 | **Record the I/O state during the flights,** with W1: I/O pressure, dirty and writeback pages, and the disk's counters, every 50 ms. | Record-only. The probe already places the stall at the disk, so this would mostly confirm it. Optional. |
 | — | Relax `max_sample_gap_sim_s`, exempt `observation_gap`, or make P2's node write in the background. | Not allowed: the first two relax a frozen threshold, and the third changes frozen P2 source. |
 
-**M3 stays stopped** until a V2 record passes (H11). Nothing further is authorized.
+### W1 chosen (2026-12-06, "Choose W1")
+
+The operator chose W1: the next re-fly is unchanged, and it becomes V2 record **r6** (the previous record is r5,
+`34eec40c…`). Choosing W1 authorizes nothing yet.
+
+**The r6 step** is offline, and it needs its own authorization:
+* `v1/p9_v2_record.py`:
+  * `REVISION = "r6"`;
+  * `PREVIOUS` is record r5;
+  * `governed_by` gains "§25: W1".
+* `p9_manifest.OFFLINE_RECORDS["V2"]` → `docs/evidence/v3_sim_p9_v2_record_r6.json`.
+* The V2 tests assert r6, and r5's hash as the previous record.
+* Nothing else changes. The runner, N2's records, the controller and the package (`60761030…`) stay as they are.
+
+**After the step:**
+* A new V2 candidate, then the 5 V2 flights. Each needs its own authorization.
+* The flights are flown on a host the operator has prepared, as for K1:
+  * AC power and the best-performance power mode;
+  * no other heavy work;
+  * this session idle during the flights, except for the PID watcher.
+* W4's host checks are the operator's to make or to skip.
+* **The two random risks remain:**
+  * the disk stall, about 10 % per 5-flight sequence;
+  * the Gazebo cleanup kill, about 8 % (§21), which N2 still records if it happens.
+
+**Step done (2026-12-06, "Authorize r6 step"):**
+* **Code:**
+  * `v1/p9_v2_record.py`: `REVISION = "r6"`, `PREVIOUS` is record r5 (`34eec40c…`), and `governed_by` ends
+    "§22: N2, §25: W1". The revisions list records r5 as not passed and names r6.
+  * `p9_manifest.OFFLINE_RECORDS["V2"]` → `docs/evidence/v3_sim_p9_v2_record_r6.json`.
+* **Tests:** the V2 record test asserts r6, r5's path and hash, and the new `governed_by`. The compile-once refusal
+  is still tested.
+* **Checks:**
+  * 225 tests pass with no failure: the 222 of §22 and the 3 of the observation-gap study.
+  * The nodes check passes.
+  * The specs are `83037c29…`, with no differences.
+  * The package is unchanged (`60761030…`).
+* **Not done:** no candidate is frozen and nothing is flown. The next step is a new V2 candidate under a new
+  development-only approval, and it needs its own authorization.
+
+**M3 stays stopped** until a V2 record passes (H11).
