@@ -28,9 +28,10 @@ and the accepted P5, P4 and P3 runners. These stay exactly as accepted:
   mode (`v2` for the V2 flights, else `transit`).
 * `stop`: perception, then the lidar bridge, before the depth bridge; truth and the lidar recorder after the clock
   bridge, so both record through landing.
-* `environment` and `launch` (F1, finding F-HD-1; the V2 design §10): PX4's own launch gets `P9_PX4_PARAMS` as
-  `PX4_PARAM_*` (PX4's `rcS` sets them after the parameter import, before the airframe). After PX4 boots and before the
-  first ROS process (the clock bridge), both are read back with `param show`, and the flight stops if either differs.
+* `environment` and `launch` (H1, findings F-HD-1 and F-V2-5; the V2 design §14, replacing F1 of §10): PX4's own launch
+  gets `P9_PX4_PARAMS` as `PX4_PARAM_*` (PX4's `rcS` sets them after the parameter import, before the airframe). After
+  PX4 boots and before the first ROS process (the clock bridge), each is read back with `param show`, and the flight
+  stops if any differs.
 * `execute`: the P8 sequence, with a `p9` block in the summary.
 """
 import argparse
@@ -68,10 +69,12 @@ SUMMARY_CONTRACT = "p9-runtime-summary-v1"
 EVIDENCE_LINE = "P9 evidence: "
 PY = ["/usr/bin/python3", "-s", "-P"]  # as the accepted probes: no user site or cwd, the sourced ROS path kept
 P9_RUNTIME_ENV = {"GWM_ALLOW_P9_RUNTIME": "1", "GWM_P9_OWNED_NAMESPACE": "1"}
-# F1 (finding F-HD-1, docs/v3_sim_p9_heading_offset_findings.md): gz-sim 8's magnetometer and PX4's gz_bridge reverse the
-# simulated field's declination (gz-sim 8's table: +2.5638 deg at the world), so EKF2 is given the declination the
-# vehicle senses instead of PX4's table (+3.4058 deg), which put its heading 5.97 deg off truth.
-P9_PX4_PARAMS = {"EKF2_DECL_TYPE": 0, "EKF2_MAG_DECL": -2.564}
+# H1 (findings F-HD-1 and F-V2-5, docs/v3_sim_p9_heading_offset_findings.md §2 and §8): gz-sim 8's magnetometer and
+# PX4's gz_bridge reverse the simulated field's declination (gz-sim 8's table: +2.5638 deg at the world), and EKF2 took
+# PX4's table (+3.4058 deg), so its heading was 5.97 deg off truth. In PX4 v1.17 EKF2 uses EKF2_MAG_DECL only with
+# EKF2_DECL_TYPE bit 1 (bit 0 clear), and in its Auto mode it seeds its earth field from its table and follows it (so F1,
+# DECL_TYPE 0, left 3-4.6 deg). Init mode (EKF2_MAG_TYPE 6) uses the magnetometer only for the initial heading.
+P9_PX4_PARAMS = {"EKF2_DECL_TYPE": 2, "EKF2_MAG_DECL": -2.564, "EKF2_MAG_TYPE": 6}
 PX4_PARAM_TOLERANCE = 5e-5  # `param show` prints four decimals
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 
@@ -260,7 +263,7 @@ class P9Flight(p7er.P7EFlight):
                                      "models_dir": str(self.run / "models"), "pinned_models_dir": pinned,
                                      "gz_env_sha256": digest(path), "obstacle_system": moving}
 
-    # ---- PX4's declination (F1) --------------------------------------------------------------------------------
+    # ---- PX4's heading parameters (H1) -----------------------------------------------------------------------
     def environment(self, extra=None):
         env = super().environment(extra)
         if extra and "PX4_SIM_MODEL" in extra:  # PX4's own launch (the accepted P3 `px4_stack`) and no other

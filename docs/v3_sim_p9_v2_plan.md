@@ -14,7 +14,10 @@ the declination, and EKF2 adds its own. **The operator chose F1 ("Choose F1", §
 declination in P9's flights. **The step-2 code is written and tested offline (§10, "Authorize step 2")**; the five recorded flights re-evaluated with it meet V2-0 and V2-3, not V2-5 (diagnostic only). **F-V2-4 was investigated (§11), and G1 was
 chosen. The V2 candidate with F1 is FROZEN (`2937b0da…`, §12). Its 5 V2 flights were valid, but the V2 record r2 did
 NOT pass. F1 was applied, yet the heading is still about −0.06 rad off truth, and E-10 is unmet in all five flights.
-M3 stopped again (P9-C9; §13). The operator decides.**
+M3 stopped again (P9-C9; §13).** The residual was investigated (findings §8). F1's parameters do not take effect in
+PX4 v1.17, and E-10's failure is the rotation alone. **The operator chose H1 ("Choose H1", §14):** the magnetometer
+sets only the initial heading, with the simulator's declination. **The step-2 code is written and tested offline (§14,
+"Authorize step 2").** A new V2 candidate and the V2 flights each need their own authorization.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -587,3 +590,69 @@ It was read-only. The study tool is `diagnostics/p9/p9_heading_residual_study.py
   flights meet E-10 (position p95 0.044–0.062 m, no missed confirmation). This is diagnostic and credits nothing.
 * **Options H1–H4.** H1 is recommended: `EKF2_DECL_TYPE` 2, `EKF2_MAG_DECL` −2.564, `EKF2_MAG_TYPE` 6 (Init), a
   prediction from the code that is not yet measured. The operator decides, and M3 stays stopped.
+
+## 14. The heading change H1, chosen 2026-12-05
+
+**Decision: H1 CHOSEN by the operator on 2026-12-05 ("Choose H1")**, in answer to "Which option should P9 take for
+the heading?" ([findings](v3_sim_p9_heading_offset_findings.md) §8). H1 replaces F1 (§10).
+* The choice authorizes nothing further. The code below, the new V2 candidate and the V2 flights each need their own
+  explicit authorization.
+* M3 stays stopped (P9-C9) until V2 is flown again.
+
+**What H1 changes in P9's flights.** PX4's environment gets three values instead of F1's two:
+
+| Parameter | F1 (r2 flights) | H1 |
+|---|---|---|
+| `EKF2_DECL_TYPE` | 0 | **2** (bit 1 only: EKF2 uses `EKF2_MAG_DECL`, not its table) |
+| `EKF2_MAG_DECL` | −2.564 | −2.564 (unchanged) |
+| `EKF2_MAG_TYPE` | (default 0, Auto) | **6** (Init: the magnetometer sets only the initial heading) |
+
+* **What the code predicts** (findings §8; not yet measured):
+  * the initial heading is set with −2.564°, so it is within the study's ground residual of truth;
+  * after that, magnetometer fusion moves only EKF2's field states, and no in-flight alignment runs, so PX4's table
+    (+3.41°) no longer turns the heading;
+  * the heading then comes from the gyros and GNSS.
+* **The risk** is heading drift without a magnetometer over the 210 s flight, with its 360° hover turn. The V2
+  flights measure it: the evaluation's `heading_vs_truth`, and the residual study's method on the PX4 logs.
+* **Where it applies.** It applies to every P9 flight from the next V2 candidate on: V2, the V3 dry run and the V4
+  blocks. It does not apply to P8's flights (B1).
+
+**Code for step 2** (offline, with tests; to be authorized separately):
+
+| Where | Change |
+|---|---|
+| `scripts/p9_runner.py` | `P9_PX4_PARAMS` = {`EKF2_DECL_TYPE`: 2, `EKF2_MAG_DECL`: −2.564, `EKF2_MAG_TYPE`: 6}. The readback after PX4's boot (`check_px4_params`) then reads all three, and the flight aborts if any differs, as now. The docstrings name H1. |
+| `v1/p9_v2_record.py`, `scripts/p9_manifest.py` | V2 record revision r3: `docs/evidence/v3_sim_p9_v2_record_r3.json`, naming r2 (`b632c787…`, NOT PASSED). `OFFLINE_RECORDS["V2"]` → r3. Written once. |
+| tests | PX4's launch alone gets the three values. −2.564 stays tied to the gz-sim 8 value at the world. The chosen bits are those the code reads (bit 1 set, bit 0 clear, Init mode). The readback refuses a wrong or missing value of each. The record revision path and its refusal to overwrite. |
+
+* **What does not change:**
+  * the V2 evaluator (contract `p9-v2-evaluation-v2`);
+  * the 17-file package (`60761030…`), and therefore the V1 record r3 (`ee8d6f40…`);
+  * the build receipt, the worlds, the parameter files, and every P2–P8 file.
+* **What stays as written:** the V2 candidates `e2d28887…` and `2937b0da…` and their records r1 and r2.
+* **Next (each separately authorized):**
+  1. step 2 (the code above);
+  2. a new V2 candidate under a new development-only Policy A approval;
+  3. the 5 V2 flights, and the V2 record r3.
+
+**Step 2 implemented (offline, 2026-12-06, "Authorize step 2").** Nothing was launched, built or frozen.
+* **`scripts/p9_runner.py`.** `P9_PX4_PARAMS` = {`EKF2_DECL_TYPE`: 2, `EKF2_MAG_DECL`: −2.564, `EKF2_MAG_TYPE`: 6}.
+  * `check_px4_params` is unchanged. It now reads three values into `console-param_show_EKF2_*.txt` and
+    `summary.p9.px4_params`.
+  * The abort reason is unchanged: `p9_px4_declination_parameters_not_applied`.
+  * The docstring and comment name H1 and the reason.
+* **`v1/p9_v2_record.py`.** `REVISION` is r3, and `PREVIOUS` is r2 (`docs/evidence/v3_sim_p9_v2_record_r2.json`). The
+  docstring lists r2 as NOT PASSED and adds r3.
+* **`scripts/p9_manifest.py`.** `OFFLINE_RECORDS["V2"]` points to `…_v2_record_r3.json`.
+* **Tests.** 197 pass in `validation/` and `diagnostics/p9/` (one new). The node and specs checks are unchanged
+  (specs `83037c29…`, no difference).
+  * PX4's launch alone gets the three values, and −2.564 stays tied to the gz-sim 8 value.
+  * A new test ties the values to the residual study's record: bit 1 set, bit 0 clear, Init mode, and the four code
+    passages it rests on found.
+  * The readback refuses PX4's default type, F1's type 0, PX4's table declination, Auto mode, and a missing value.
+  * The record test checks r3, r2 bound as the previous record, and the r3 path.
+* **What did not change:**
+  * the package hash, still `60761030…` (= the build receipt), so the V1 record r3 stands;
+  * the V2 evaluator (`p9-v2-evaluation-v2`).
+* **Next (each separately authorized):** a new V2 candidate under a new development-only Policy A approval, then the
+  5 V2 flights and the V2 record r3.

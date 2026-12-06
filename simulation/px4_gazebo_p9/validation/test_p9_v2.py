@@ -518,9 +518,10 @@ def test_the_v2_record_binds_the_flights_and_passes_only_on_all_five(tmp_path, m
     changed = compile_(fr=dict(frozen, build={"package_hash": "q" * 64}))["summary"]
     assert not changed["passed"] and changed["problems"] == ["package_changed_since_the_freeze"]
     assert compile_(dict(result, manifest_sha256="t" * 64))["summary"]["problems"] == ["result_not_of_this_candidate"]
-    assert rec["revision"] == "r2" and rec["previous"]["path"] == "docs/evidence/v3_sim_p9_v2_record.json"
+    assert rec["revision"] == "r3" and rec["previous"]["path"] == "docs/evidence/v3_sim_p9_v2_record_r2.json"
+    assert rec["previous"]["sha256"] == M.digest(V2R.REPO / V2R.PREVIOUS)  # r2 exists and is bound
     assert rec["evaluator_contract"] == V2E.CONTRACT == "p9-v2-evaluation-v2"
-    assert V2R.RECORD == M.OFFLINE_RECORDS["V2"] == "docs/evidence/v3_sim_p9_v2_record_r2.json" != V2R.PREVIOUS
+    assert V2R.RECORD == M.OFFLINE_RECORDS["V2"] == "docs/evidence/v3_sim_p9_v2_record_r3.json" != V2R.PREVIOUS
     monkeypatch.setattr(V2R, "REPO", tmp_path)
     write_json(tmp_path / V2R.RECORD, {})
     with pytest.raises(SystemExit, match="compiled once"):

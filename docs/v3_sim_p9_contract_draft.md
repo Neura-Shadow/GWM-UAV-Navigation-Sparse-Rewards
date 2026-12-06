@@ -343,6 +343,11 @@ No threshold changes in response to any risk.
        state comes from PX4's table.
      * E-10's failure is the rotation alone: with the tracks turned back, all ten V2 flights meet E-10.
      * H1 is recommended (`EKF2_DECL_TYPE` 2, `EKF2_MAG_DECL` −2.564, `EKF2_MAG_TYPE` Init). The operator decides.
+     * **H1 CHOSEN on 2026-12-05 ("Choose H1"; V2 design §14).** It replaces F1. Each of these needs its own
+       authorization: the step-2 code, a new V2 candidate, and the V2 flights with record r3.
+     * **Step 2 for H1 was written and tested offline on 2026-12-06 ("Authorize step 2"; V2 design §14).** The
+       runner sets and reads back the three values, and the V2 record moves to revision r3. The package is unchanged
+       (`60761030…`), and 197 tests pass.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

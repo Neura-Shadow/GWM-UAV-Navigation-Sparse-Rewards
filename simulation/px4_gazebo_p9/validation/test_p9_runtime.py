@@ -303,31 +303,52 @@ def shown_param(name, value):
 
 
 def test_px4_alone_gets_the_simulators_declination(tmp_path):
-    """F1 (F-HD-1): EKF2_DECL_TYPE 0 and EKF2_MAG_DECL the gz-sim 8 declination at the world with its sign reversed."""
+    """H1 (F-HD-1, F-V2-5): EKF2_MAG_DECL the gz-sim 8 declination at the world with its sign reversed, EKF2_DECL_TYPE 2
+    (use that parameter) and EKF2_MAG_TYPE 6 (the magnetometer sets only the initial heading)."""
     sys.path.insert(0, str(REPO / "diagnostics/p9"))
     import p9_heading_study as HS
-    assert R.P9_PX4_PARAMS == {"EKF2_DECL_TYPE": 0,
-                               "EKF2_MAG_DECL": -round(HS.gz_sim8_declination(47.397971, 8.546163), 3)}
+    assert R.P9_PX4_PARAMS == {"EKF2_DECL_TYPE": 2,
+                               "EKF2_MAG_DECL": -round(HS.gz_sim8_declination(47.397971, 8.546163), 3),
+                               "EKF2_MAG_TYPE": 6}
     r, _ = px4_flight(tmp_path, {})
     px4 = r.environment({"PX4_SIM_MODEL": "gz_x500_depth", "PX4_PARAM_SDLOG_MODE": "1"})
-    assert px4["PX4_PARAM_EKF2_DECL_TYPE"] == "0" and px4["PX4_PARAM_EKF2_MAG_DECL"] == "-2.564"
+    assert px4["PX4_PARAM_EKF2_DECL_TYPE"] == "2" and px4["PX4_PARAM_EKF2_MAG_DECL"] == "-2.564"
+    assert px4["PX4_PARAM_EKF2_MAG_TYPE"] == "6"
     assert px4["PX4_PARAM_SDLOG_MODE"] == "1" and px4["PATH"] == "/usr/bin"
     for extra in (None, {}, {"FASTRTPS_DEFAULT_PROFILES_FILE": "p3_fastdds.xml"}, {"LD_LIBRARY_PATH": "/agent"}):
         assert not [k for k in r.environment(extra) if k.startswith("PX4_PARAM_")]
 
 
+def test_the_chosen_values_are_those_px4_v1_17_reads():
+    """H1 rests on PX4 v1.17's code as the heading residual study recorded it (F-V2-5, findings §8): the parameter is
+    used with bit 1 and without bit 0 (bit 0 would take PX4's table), and Init mode (6) is neither of the two modes in
+    which the heading follows EKF2's table-seeded earth field (Auto 0, heading 1)."""
+    decl_type, mag_type = R.P9_PX4_PARAMS["EKF2_DECL_TYPE"], R.P9_PX4_PARAMS["EKF2_MAG_TYPE"]
+    assert decl_type & 2 and not decl_type & 1 and mag_type == 6
+    study = json.loads((REPO / "docs/evidence/v3_sim_p9_heading_residual_study.json").read_text())
+    for check in ("declination_bit0_wmm_bit1_parameter_else_0", "heading_reset_uses_getMagDeclination",
+                  "heading_fusion_only_in_auto_or_heading_mode", "in_flight_alignment_resets_the_field_states"):
+        assert study["code_checks"][check]["found"] is True, check
+
+
 def test_the_declination_is_read_back_before_the_first_ros_process(tmp_path):
-    good = {"EKF2_DECL_TYPE": shown_param("EKF2_DECL_TYPE", "0"), "EKF2_MAG_DECL": shown_param("EKF2_MAG_DECL", "-2.5640")}
+    good = {"EKF2_DECL_TYPE": shown_param("EKF2_DECL_TYPE", "2"), "EKF2_MAG_DECL": shown_param("EKF2_MAG_DECL", "-2.5640"),
+            "EKF2_MAG_TYPE": shown_param("EKF2_MAG_TYPE", "6")}
     r, launched = px4_flight(tmp_path / "good", good)
     (tmp_path / "good").mkdir()
     assert r.launch("dds-agent", [], {}) == "dds-agent" and not r.summary["p9"]  # nothing read before PX4's boot
     assert r.launch("clock-bridge", [], {}) == "clock-bridge" and launched == ["dds-agent", "clock-bridge"]
     assert r.summary["p9"]["px4_params"] == {"expected": R.P9_PX4_PARAMS, "applied": True,
-                                             "effective": {"EKF2_DECL_TYPE": 0.0, "EKF2_MAG_DECL": -2.564}}
+                                             "effective": {"EKF2_DECL_TYPE": 2.0, "EKF2_MAG_DECL": -2.564,
+                                                           "EKF2_MAG_TYPE": 6.0}}
     assert (tmp_path / "good/console-param_show_EKF2_MAG_DECL.txt").read_bytes() == good["EKF2_MAG_DECL"].encode()
+    assert (tmp_path / "good/console-param_show_EKF2_MAG_TYPE.txt").read_bytes() == good["EKF2_MAG_TYPE"].encode()
     for name, bad in (("default", dict(good, EKF2_DECL_TYPE=shown_param("EKF2_DECL_TYPE", "3"))),
+                      ("f1", dict(good, EKF2_DECL_TYPE=shown_param("EKF2_DECL_TYPE", "0"))),
                       ("table", dict(good, EKF2_MAG_DECL=shown_param("EKF2_MAG_DECL", "3.4058"))),
-                      ("missing", dict(good, EKF2_MAG_DECL="pxh> "))):
+                      ("auto", dict(good, EKF2_MAG_TYPE=shown_param("EKF2_MAG_TYPE", "0"))),
+                      ("missing", dict(good, EKF2_MAG_DECL="pxh> ")),
+                      ("missing_type", dict(good, EKF2_MAG_TYPE="pxh> "))):
         (tmp_path / name).mkdir()
         r, launched = px4_flight(tmp_path / name, bad)
         with pytest.raises(R.base.Abort, match="declination"):

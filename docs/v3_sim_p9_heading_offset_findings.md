@@ -3,7 +3,7 @@
 **Status: INVESTIGATED, cause identified; F1 CHOSEN by the operator (2026-12-05, "Choose F1"; the change is
 specified in the [V2 design](v3_sim_p9_v2_plan.md) §10). F1 was flown and left a residual. That residual is
 INVESTIGATED (§8): in PX4 v1.17.0, F1's parameters do not make EKF2 use −2.564°, and E-10's failure is the heading
-rotation alone. The operator decides (options H1–H4).** The choice authorizes nothing further: each step of §6
+rotation alone. H1 CHOSEN by the operator (2026-12-05, "Choose H1"; specified in the V2 design §14).** The choice authorizes nothing further: each step of §6
 after step 1 needs its own authorization. Investigated at the operator's request
 ("Investigate the offset") after the V2 record did not pass on E-10 (F-V2-3, [V2 design](v3_sim_p9_v2_plan.md) §9).
 * The investigation was read-only: it changed no run, frozen file, candidate, accepted record or threshold, and it
@@ -270,3 +270,8 @@ This is diagnostic only and credits nothing. It uses the V2 evaluator's `trackin
 4. the 5 V2 flights again, and the V2 record r3.
 
 The flights would show the heading drift. If E-10 is unmet again, M3 stops again (P9-C9).
+
+**Decision: H1 CHOSEN by the operator on 2026-12-05 ("Choose H1").** It replaces F1, and the change is specified in
+the V2 design §14. The choice authorizes nothing further: steps 2–4 above each need their own authorization.
+**Step 2 done on 2026-12-06 ("Authorize step 2"; V2 design §14):** the runner sets the three values and reads them
+back, and the V2 record moves to revision r3. The package is unchanged.

@@ -18,7 +18,10 @@ The P9 manifest requires this record, with a pass, for the development and produ
 the one before it.
 * r1, `docs/evidence/v3_sim_p9_v2_record.json`: V2 candidate `e2d28887…`; NOT PASSED (E-10, F-V2-3; P9-C9).
 * r2, `docs/evidence/v3_sim_p9_v2_record_r2.json`: the next V2 candidate, with F1 (EKF2 given the simulator's
-  declination, finding F-HD-1) and the evaluator's revision 2 (F-V2-1, F-V2-2); the V2 design §10.
+  declination, finding F-HD-1) and the evaluator's revision 2 (F-V2-1, F-V2-2); the V2 design §10. NOT PASSED
+  (E-10: F1 did not take effect in PX4 v1.17, finding F-V2-5; P9-C9).
+* r3, `docs/evidence/v3_sim_p9_v2_record_r3.json`: the next V2 candidate, with H1 (EKF2 uses the simulator's
+  declination for the initial heading only, finding F-V2-5) and the same evaluator; the V2 design §14.
 
   p9_v2_record.py --manifest FROZEN_V2_MANIFEST --result V2_RESULT [--root SIM_ROOT]
 """
@@ -38,8 +41,8 @@ import p9_v2_evaluate as V2E  # noqa: E402
 CONTRACT = "p9-v2-record-v1"
 RESULT_CONTRACT = "p9-v2-result-v1"
 RECORD = M.OFFLINE_RECORDS["V2"]
-REVISION = "r2"  # F1 and the evaluator's revision 2 (the V2 design §10)
-PREVIOUS = "docs/evidence/v3_sim_p9_v2_record.json"  # r1: not passed (E-10)
+REVISION = "r3"  # H1 (the V2 design §14)
+PREVIOUS = "docs/evidence/v3_sim_p9_v2_record_r2.json"  # r2: not passed (E-10, F-V2-5)
 CRITERIA = ("V2-0", "V2-1", "V2-2", "V2-3", "V2-4", "V2-5", "V2-6", "V2-7")
 P9_C9 = ("V2-5", "V2-6")  # E-10 and E-11
 
