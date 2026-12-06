@@ -794,3 +794,188 @@ def test_the_truth_side_uses_the_p9_ledger_with_the_accepted_limits(tmp_path):
 
 def test_evaluation_json_has_no_infinity():
     assert FE.finite({"a": float("inf"), "b": [1.0, float("nan")], "c": "x"}) == {"a": None, "b": [1.0, None], "c": "x"}
+
+
+# ---- N2: Gazebo's shutdown (the V2 design §22) ----------------------------------------------------------------------
+GZ_LINE = "(t) (t) [Dbg] [X.cc:1] %s\n"
+GZ_NORMAL = ["Received signal[2].", "SensorsPrivate::Stop", "SensorsPrivate::RenderThread stopped",
+             "Shutting down gz-sim-server", "Exiting postupdate worker thread (1)", "Exiting postupdate worker thread (2)",
+             "SensorsPrivate::Stop"]
+GZ_HUNG = ["Received signal[2].", "SensorsPrivate::Stop", "Shutting down gz-sim-server", "SensorsPrivate::Stop",
+           "SensorsPrivate::RenderThread stopped"]
+
+
+def gz_log(folder, name, tail):
+    path = folder / name / R.GZ_CONSOLE
+    path.parent.mkdir(parents=True)
+    path.write_text("".join(GZ_LINE % line for line in ["Exiting postupdate worker thread (8)"] + tail))
+    return path
+
+
+def test_gazebos_console_log_is_found_open_or_by_start_time_and_its_order_read(tmp_path):
+    import datetime
+    logs = tmp_path / "gzlog"
+    log = gz_log(logs, "2026-12-06T11:06:42.181304962", GZ_HUNG)
+    gz_log(logs, "2026-12-06T11:01:40.419831745", GZ_NORMAL)  # the flight before
+    gz_log(logs, "2026-12-06T11:11:54.537998244", GZ_NORMAL)  # the flight after
+    (tmp_path / "proc/5083/fd").mkdir(parents=True)
+    (tmp_path / "proc/5083/fd/1").symlink_to("/dev/null")
+    (tmp_path / "proc/5083/fd/7").symlink_to(log)
+    assert R.gz_console_open(5083, tmp_path / "proc") == log
+    assert R.gz_console_open(5084, tmp_path / "proc") is None
+    start = datetime.datetime(2026, 12, 6, 11, 6, 37).timestamp()  # local time, as Gazebo names its logs
+    assert R.gz_console_by_start(start, logs) == log
+    assert R.gz_console_by_start(start - 300, logs).parent.name.startswith("2026-12-06T11:01:40")  # 11:01:37
+    assert R.gz_console_by_start(start + 3600, logs) is None
+    assert R.gz_shutdown_order(log.read_text()) == ["signal", "sensors_stop", "main_loop_returned", "sensors_stop",
+                                                    "render_stopped"]
+    assert R.gz_shutdown_order(GZ_LINE % "Exiting postupdate worker thread (8)") is None
+    run = tmp_path / "run"
+    run.mkdir()
+    kept = R.keep_gz_console(logs / "2026-12-06T11:11:54.537998244" / R.GZ_CONSOLE, "open_file", run)
+    assert kept["copied"] == R.RUN_GZ_CONSOLE and kept["normal_order"] and kept["shutdown_order"] == R.GZ_NORMAL_ORDER
+    assert kept["sha256"] == M.digest(run / R.RUN_GZ_CONSOLE)
+    assert R.keep_gz_console(None, "start_time", run) == {"source": None, "found_by": None, "copied": None}
+
+
+def fake_proc_thread(root, tid, comm, state, blocked, syscall=True):
+    task = root / "task" / str(tid)
+    task.mkdir(parents=True)
+    (task / "stat").write_text("%d (%s) %s 1 2 3" % (tid, comm, state))
+    (task / "status").write_text("Name:\t%s\nSigPnd:\t0000000000000000\nSigBlk:\t%s\n" % (comm, blocked))
+    (task / "wchan").write_text("futex_wait_queue")
+    if syscall:
+        (task / "syscall").write_text("202 0x1 0x2")
+
+
+def test_gazebos_threads_name_the_one_with_sigint_blocked(tmp_path):
+    import subprocess
+    root = tmp_path / "proc/77"
+    root.mkdir(parents=True)
+    (root / "status").write_text("Name:\tgz\nShdPnd:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000000004002\n")
+    fake_proc_thread(root, 77, "gz", "S", "0000000000000000")
+    fake_proc_thread(root, 78, "gz:render (x)", "D", "0000000000000002", syscall=False)  # inside the SIGINT handler
+    out = R.gz_threads(77, tmp_path / "proc")
+    assert [t["tid"] for t in out["threads"]] == [77, 78] and out["threads"][1]["comm"] == "gz:render (x)"
+    assert [t["sigint_blocked"] for t in out["threads"]] == [False, True] and out["threads"][1]["state"] == "D"
+    assert out["threads"][0]["syscall"] == "202 0x1 0x2" and out["threads"][1]["syscall"].startswith("unreadable:")
+    assert out["caught"] == "0000000000004002" and R.has_sigint(out["caught"]) and not out["sigint_shared_pending"]
+    assert R.has_sigint(None) is None
+    child = subprocess.Popen(["sleep", "5"])
+    try:  # the real /proc of a process this test owns
+        real = R.gz_threads(child.pid)
+        assert [(t["tid"], t["comm"]) for t in real["threads"]] == [(child.pid, "sleep")]
+        assert real["threads"][0]["sigint_blocked"] is False and real["threads"][0]["state"] in "SR"
+    finally:
+        child.kill()
+        child.wait()
+
+
+def test_the_backtrace_is_batch_bounded_and_fetches_nothing(tmp_path):
+    import subprocess
+    seen = {}
+
+    def ran(command, **kwargs):
+        seen.update(command=command, **kwargs)
+        return subprocess.CompletedProcess(command, 0, "Thread 2 (Thread 0x7f) ...\n#0 futex_wait\n"
+                                           "[Inferior 1 (process 77) detached]\n", "")
+
+    out = R.gdb_backtrace(77, tmp_path / "a.txt", run=ran, which=lambda name: "/usr/bin/gdb")
+    c = seen["command"]
+    assert c[:3] == ["/usr/bin/gdb", "-nx", "-batch"] and c[c.index("-p") + 1] == "77" and c[-1] == "thread apply all bt"
+    assert c[c.index("-iex") + 1] == "set debuginfod enabled off" and seen["env"]["DEBUGINFOD_URLS"] == ""
+    assert seen["timeout"] == R.GDB_TIMEOUT_S and out["exit_code"] == 0 and not out["timed_out"]
+    assert out["sha256"] == M.digest(tmp_path / "a.txt") and out["attached"] and not out["attach_refused"]
+
+    def refused(command, **kwargs):  # as gdb 15 prints it under ptrace_scope 1, exiting 0
+        return subprocess.CompletedProcess(command, 0, "", "Could not attach to process.  If your uid matches the uid "
+                                           "of the target\nptrace: Inappropriate ioctl for device.\n")
+
+    no = R.gdb_backtrace(77, tmp_path / "b.txt", run=refused, which=lambda n: "gdb")
+    assert no["attach_refused"] and not no["attached"] and no["exit_code"] == 0
+
+    def hangs(command, **kwargs):
+        raise subprocess.TimeoutExpired(command, kwargs["timeout"], output=b"Thread 1", stderr=None)
+
+    late = R.gdb_backtrace(77, tmp_path / "c.txt", run=hangs, which=lambda n: "gdb")
+    assert late["timed_out"] and late["exit_code"] is None and (tmp_path / "c.txt").read_text() == "Thread 1"
+    assert R.gdb_backtrace(77, tmp_path / "d.txt", run=ran, which=lambda n: None) == {"ran": False,
+                                                                                        "reason": "gdb_not_found"}
+
+
+def test_recording_a_hang_never_raises(tmp_path):
+    def threads(pid):
+        return {"threads": [{"tid": 1, "sigint_blocked": False}, {"tid": 2, "sigint_blocked": True}]}
+
+    out = R.record_gz_hang(9, tmp_path, threads=threads, backtrace=lambda pid, out: {"ran": True})
+    assert out["sigint_blocked_tids"] == [2] and out["threads"]["count"] == 2 and out["gdb"] == {"ran": True}
+    assert out["threads"]["sha256"] == M.digest(tmp_path / R.RUN_GZ_THREADS) and out["errors"] == []
+
+    def broken(*args):
+        raise OSError("gone")
+
+    out = R.record_gz_hang(9, tmp_path / "missing", threads=broken, backtrace=broken)
+    assert out["threads"] is None and out["gdb"] is None and len(out["errors"]) == 2
+
+
+def gazebo_runner(tmp_path, monkeypatch, alive=True, exits_in_grace=True, log=True):
+    r = object.__new__(R.P9Runner)
+    r.run = tmp_path / "run"
+    r.run.mkdir(parents=True)
+    r.summary = {"p9": {}, "started_unix_ns": 0}
+    events = []
+
+    class Owned:
+        name, pid, record = "gazebo", 4242, {"grace_s": 15.0}
+
+        def poll(self):
+            return None if alive else 0
+
+        def request_stop(self, sig):
+            events.append(("signal", sig))
+
+        def wait(self, grace):
+            events.append(("wait", grace))
+            return exits_in_grace
+
+        def force(self):
+            events.append("kill")
+
+    r.owned = [Owned()]
+    source = gz_log(tmp_path / "gzlog", "2026-12-06T11:06:42.1", GZ_NORMAL if exits_in_grace else GZ_HUNG)
+    monkeypatch.setattr(R, "gz_console_open", lambda pid: source if log else None)
+    monkeypatch.setattr(R, "gz_console_by_start", lambda started: source)
+    monkeypatch.setattr(R, "record_gz_hang", lambda pid, run: events.append(("record", pid)) or {"sigint_blocked_tids": []})
+    return r, events
+
+
+def test_gazebos_stop_is_p3s_with_the_records_added(tmp_path, monkeypatch):
+    import signal
+    r, events = gazebo_runner(tmp_path / "a", monkeypatch)
+    r.stop("gazebo")  # graceful: P3's signal and grace, no record, no kill
+    assert events == [("signal", signal.SIGINT), ("wait", 15.0)]
+    g = r.summary["p9"]["gazebo_shutdown"]
+    assert g["hang"] is None and g["console_log"]["normal_order"] and g["console_log"]["found_by"] == "open_file"
+    assert (r.run / R.RUN_GZ_CONSOLE).exists() and g["errors"] == []
+    r, events = gazebo_runner(tmp_path / "b", monkeypatch, exits_in_grace=False)
+    r.stop("gazebo")  # a hang: the record, then P3's kill
+    assert events == [("signal", signal.SIGINT), ("wait", 15.0), ("record", 4242), "kill"]
+    g = r.summary["p9"]["gazebo_shutdown"]
+    assert g["hang"] == {"sigint_blocked_tids": []} and g["console_log"]["normal_order"] is False
+    r, events = gazebo_runner(tmp_path / "c", monkeypatch, alive=False, log=False)
+    r.stop("gazebo")  # already gone: nothing sent, the log still kept (found by its start time)
+    assert events == [] and r.summary["p9"]["gazebo_shutdown"]["console_log"]["found_by"] == "start_time"
+
+
+def test_a_failed_log_copy_never_fails_the_stop(tmp_path, monkeypatch):
+    r, events = gazebo_runner(tmp_path, monkeypatch, exits_in_grace=False)
+
+    def broken(*args):
+        raise OSError("disk")
+
+    monkeypatch.setattr(R, "keep_gz_console", broken)
+    monkeypatch.setattr(R, "gz_console_open", broken)
+    r.stop("gazebo")
+    assert events[-1] == "kill"
+    errors = r.summary["p9"]["gazebo_shutdown"]["errors"]
+    assert [e.split(":")[0] for e in errors] == ["console_log_locate", "console_log_copy"]

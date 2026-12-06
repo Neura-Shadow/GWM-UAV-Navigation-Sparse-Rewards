@@ -25,7 +25,10 @@ the one before it.
   (stopped after V2-D1, FC-5: Init mode breaks the P2 reference lock; finding F-V2-6; P9-C9).
 * r4, `docs/evidence/v3_sim_p9_v2_record_r4.json`: the next V2 candidate, with F2b (PX4's `sensor_mag_sim` the only
   magnetometer, the gz Magnetometer system left out of the run's server configuration, EKF2 on PX4's defaults;
-  findings §10) and the same evaluator; the V2 design §17.
+  findings §10) and the same evaluator; the V2 design §17. NOT PASSED (V2-7: RTF under 0.95 in all five flights, a
+  host slowdown, §20; V2-0: V2-D4's Gazebo cleanup kill, a random Gazebo shutdown hang, §21).
+* r5, `docs/evidence/v3_sim_p9_v2_record_r5.json`: the next V2 candidate, F2b flown again unchanged on a prepared host
+  (K1), with the runner recording a Gazebo shutdown hang (N2); the same evaluator; the V2 design §22.
 
   p9_v2_record.py --manifest FROZEN_V2_MANIFEST --result V2_RESULT [--root SIM_ROOT]
 """
@@ -45,8 +48,8 @@ import p9_v2_evaluate as V2E  # noqa: E402
 CONTRACT = "p9-v2-record-v1"
 RESULT_CONTRACT = "p9-v2-result-v1"
 RECORD = M.OFFLINE_RECORDS["V2"]
-REVISION = "r4"  # F2b (the V2 design §17)
-PREVIOUS = "docs/evidence/v3_sim_p9_v2_record_r3.json"  # r3 (387f82cf…): not passed (FC-5 stop, F-V2-6)
+REVISION = "r5"  # K1 with N2 (the V2 design §22)
+PREVIOUS = "docs/evidence/v3_sim_p9_v2_record_r4.json"  # r4 (5f15b724…): not passed (V2-7 F-V2-8, V2-0)
 CRITERIA = ("V2-0", "V2-1", "V2-2", "V2-3", "V2-4", "V2-5", "V2-6", "V2-7")
 P9_C9 = ("V2-5", "V2-6")  # E-10 and E-11
 
@@ -101,7 +104,7 @@ def compile_record(frozen, sha, result, result_sha, evaluate=flight_evaluation, 
     passed = not problems and sequence_ok and all(f["passed"] for f in flights.values())
     return {
         "contract": CONTRACT,
-        "governed_by": "p9-dynamic-fusion-v1 §6 V2, H11, FC-8, P9-C9; V2 design (I-V2-1..I-V2-5, F-V2-1, F-V2-2, §17: F2b)",
+        "governed_by": "p9-dynamic-fusion-v1 §6 V2, H11, FC-8, P9-C9; V2 design (I-V2-1..I-V2-5, F-V2-1, F-V2-2, §17: F2b, §22: N2)",
         "revision": REVISION,
         "previous": {"path": PREVIOUS, "sha256": M.digest(REPO / PREVIOUS) if (REPO / PREVIOUS).exists() else None},
         "compiler_sha256": M.digest(Path(__file__)), "evaluator_sha256": M.digest(Path(V2E.__file__)),

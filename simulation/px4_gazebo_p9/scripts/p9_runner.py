@@ -29,7 +29,10 @@ and the accepted P5, P4 and P3 runners. These stay exactly as accepted:
 * `p4_controller_command`: the accepted P4 command with `p9_control` from the P9 install, the bound parameters and the
   mode (`v2` for the V2 flights, else `transit`).
 * `stop`: perception, then the lidar bridge, before the depth bridge; truth and the lidar recorder after the clock
-  bridge, so both record through landing.
+  bridge, so both record through landing. Gazebo (N2, the V2 design §22): P3's stop, unchanged (SIGINT, the grace,
+  then the kill). If Gazebo outlives the grace, its threads (`gz-hang-threads.json`) and a gdb backtrace
+  (`gz-hang-gdb.txt`) are recorded before the kill. Its console log is copied into the run (`gz-server-console.log`)
+  with its shutdown order. The records never change the stop or its outcome.
 * `environment` and `launch` (F2b, findings F-HD-1, F-V2-6 and §10; the V2 design §17, replacing H1 of §14): PX4's
   own launch gets `P9_PX4_PARAMS` (`SENS_EN_MAGSIM` 1) as `PX4_PARAM_*` (PX4's `rcS` sets them after the parameter
   import, before `px4-rc.gzsim` starts `sensor_mag_sim`); EKF2 keeps PX4's defaults. After PX4 boots and before the
@@ -38,6 +41,7 @@ and the accepted P5, P4 and P3 runners. These stay exactly as accepted:
 * `execute`: the P8 sequence, with a `p9` block in the summary.
 """
 import argparse
+import datetime
 import importlib.util
 import json
 import os
@@ -87,6 +91,18 @@ MAGSIM_DEVICE_ID = 197388  # SensorMagSim.hpp line 81 (the gz bridge's magnetome
 MAG_CHECK_ATTEMPTS, MAG_CHECK_WAIT_S = 10, 0.5
 RUN_SERVER_CONFIG = "p9_gz_server.config"  # F2b: the run's copy, without the Magnetometer system
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+# N2 (the V2 design §21, §22): Gazebo's own console log, and a record of its threads when it outlives its grace.
+GZ_LOG = Path.home() / ".gz/sim/log"
+GZ_CONSOLE = "server_console.log"
+GZ_LOG_WINDOW_S = 240.0  # a log that started this long after the run's start at most (§21)
+RUN_GZ_CONSOLE, RUN_GZ_THREADS, RUN_GZ_GDB = "gz-server-console.log", "gz-hang-threads.json", "gz-hang-gdb.txt"
+GDB_TIMEOUT_S = 60.0
+GZ_EVENTS = (("signal", "Received signal"), ("sensors_stop", "SensorsPrivate::Stop"),
+             ("render_stopped", "SensorsPrivate::RenderThread stopped"),
+             ("main_loop_returned", "Shutting down gz-sim-server"),
+             ("postupdate_exit", "Exiting postupdate worker thread"))
+GZ_NORMAL_ORDER = ["signal", "sensors_stop", "render_stopped", "main_loop_returned", "postupdate_exit", "sensors_stop"]
+SIGINT_BIT = 1 << (signal.SIGINT - 1)
 
 
 def px4_param_env():
@@ -162,6 +178,143 @@ def param_args(run):
             "--p9-stack-params-sha256", digest(P9 / p9_manifest.PARAM_FILES["stack"]),
             "--p9-impl-params", str(run / "p9_impl_params.json"),
             "--p9-impl-params-sha256", digest(P9 / p9_manifest.PARAM_FILES["impl"])]
+
+
+# ---- N2: Gazebo's shutdown (the V2 design §22) ----------------------------------------------------------------------
+def gz_console_open(pid, proc=Path("/proc")):
+    """The `server_console.log` Gazebo holds open, or None."""
+    try:
+        fds = list((Path(proc) / str(pid) / "fd").iterdir())
+    except OSError:
+        return None
+    for fd in fds:
+        try:
+            target = os.readlink(fd)
+        except OSError:
+            continue
+        if target.endswith("/" + GZ_CONSOLE):
+            return Path(target)
+    return None
+
+
+def gz_console_by_start(started_unix_s, logs=GZ_LOG):
+    """The first Gazebo log (named by its local start time) that started within GZ_LOG_WINDOW_S of `started_unix_s`."""
+    start = datetime.datetime.fromtimestamp(started_unix_s).replace(microsecond=0)
+    end = start + datetime.timedelta(seconds=GZ_LOG_WINDOW_S)
+    found = []
+    for path in Path(logs).iterdir() if Path(logs).is_dir() else ():
+        try:
+            began = datetime.datetime.strptime(path.name[:19], "%Y-%m-%dT%H:%M:%S")
+        except ValueError:
+            continue
+        if start <= began <= end and (path / GZ_CONSOLE).is_file():
+            found.append((began, path / GZ_CONSOLE))
+    return min(found)[1] if found else None
+
+
+def gz_shutdown_order(text):
+    """The GZ_EVENTS after the log's last "Received signal" line (repeated worker exits once); None without one."""
+    start = text.rfind(GZ_EVENTS[0][1])
+    if start < 0:
+        return None
+    names = {needle: name for name, needle in GZ_EVENTS}
+    order = []
+    for match in re.finditer("|".join(re.escape(needle) for _, needle in GZ_EVENTS), text[start:]):
+        name = names[match.group(0)]
+        if not (name == "postupdate_exit" and order and order[-1] == name):
+            order.append(name)
+    return order
+
+
+def keep_gz_console(source, found_by, run):
+    """Copy Gazebo's console log into the run, with its shutdown order."""
+    if source is None or not Path(source).is_file():
+        return {"source": str(source) if source else None, "found_by": found_by if source else None, "copied": None}
+    dest = Path(run) / RUN_GZ_CONSOLE
+    shutil.copyfile(source, dest)
+    order = gz_shutdown_order(dest.read_text(errors="replace"))
+    return {"source": str(source), "found_by": found_by, "copied": RUN_GZ_CONSOLE, "sha256": digest(dest),
+            "bytes": dest.stat().st_size, "shutdown_order": order, "normal_order": order == GZ_NORMAL_ORDER}
+
+
+def proc_status(text):
+    return {key.strip(): value.strip() for key, _, value in (line.partition(":") for line in text.splitlines()) if key}
+
+
+def has_sigint(mask):
+    try:
+        return bool(int(mask, 16) & SIGINT_BIT)
+    except (TypeError, ValueError):
+        return None
+
+
+def gz_threads(pid, proc=Path("/proc")):
+    """Each thread's id, name, state, wait channel and signal masks (and system call where readable)."""
+    root = Path(proc) / str(pid)
+    status = proc_status((root / "status").read_text())
+    threads = []
+    for tid in sorted(os.listdir(root / "task"), key=int):
+        task = root / "task" / tid
+        try:
+            raw = (task / "stat").read_text()
+            own = proc_status((task / "status").read_text())
+            wchan = (task / "wchan").read_text().strip()
+        except OSError:
+            continue  # the thread ended meanwhile
+        try:
+            syscall = (task / "syscall").read_text().strip()
+        except OSError as exc:
+            syscall = "unreadable:" + type(exc).__name__
+        threads.append({"tid": int(tid), "comm": raw[raw.index("(") + 1:raw.rindex(")")],
+                        "state": raw.rsplit(")", 1)[1].split()[0], "wchan": wchan, "syscall": syscall,
+                        "sig_blocked": own.get("SigBlk"), "sig_pending": own.get("SigPnd"),
+                        "sigint_blocked": has_sigint(own.get("SigBlk")), "sigint_pending": has_sigint(own.get("SigPnd"))})
+    return {"pid": int(pid), "monotonic_s": time.monotonic(), "shared_pending": status.get("ShdPnd"),
+            "caught": status.get("SigCgt"), "ignored": status.get("SigIgn"),
+            "sigint_shared_pending": has_sigint(status.get("ShdPnd")), "threads": threads}
+
+
+def gdb_backtrace(pid, out, run=subprocess.run, which=shutil.which):
+    """A backtrace of every thread, at most GDB_TIMEOUT_S; debuginfod off (nothing fetched from the network)."""
+    gdb = which("gdb")
+    if gdb is None:
+        return {"ran": False, "reason": "gdb_not_found"}
+    command = [gdb, "-nx", "-batch", "-iex", "set debuginfod enabled off", "-ex", "set pagination off",
+               "-p", str(pid), "-ex", "thread apply all bt"]
+    env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": str(Path.home()), "LANG": "C", "DEBUGINFOD_URLS": ""}
+    began = time.monotonic()
+    try:
+        done = run(command, env=env, text=True, capture_output=True, timeout=GDB_TIMEOUT_S)
+        text, code, timed_out = (done.stdout or "") + (done.stderr or ""), done.returncode, False
+    except subprocess.TimeoutExpired as exc:
+        parts = [p.decode(errors="replace") if isinstance(p, bytes) else p for p in (exc.stdout, exc.stderr) if p]
+        text, code, timed_out = "".join(parts), None, True
+    with Path(out).open("x") as stream:
+        stream.write(text)
+    # gdb exits 0 even when it cannot attach; its own lines tell (checked 2026-12-06, the V2 design §22).
+    return {"ran": True, "command": command, "exit_code": code, "timed_out": timed_out,
+            "seconds": round(time.monotonic() - began, 2), "file": Path(out).name, "sha256": digest(out),
+            "attached": bool(re.search(r"\[Inferior \d+ \(process %d\) detached\]" % int(pid), text)),
+            "attach_refused": "Could not attach to process" in text or "ptrace: Operation not permitted" in text}
+
+
+def record_gz_hang(pid, run, threads=gz_threads, backtrace=gdb_backtrace):
+    """Gazebo outlived its grace: its threads, then a backtrace. Never raises (the kill must follow)."""
+    out = {"threads": None, "sigint_blocked_tids": None, "gdb": None, "errors": []}
+    try:
+        record = threads(pid)
+        with (Path(run) / RUN_GZ_THREADS).open("x") as stream:
+            stream.write(json.dumps(record, indent=1) + "\n")
+        out["threads"] = {"file": RUN_GZ_THREADS, "sha256": digest(Path(run) / RUN_GZ_THREADS),
+                          "count": len(record["threads"])}
+        out["sigint_blocked_tids"] = [t["tid"] for t in record["threads"] if t["sigint_blocked"]]
+    except Exception as exc:
+        out["errors"].append("threads:" + type(exc).__name__ + ":" + str(exc)[:200])
+    try:
+        out["gdb"] = backtrace(pid, Path(run) / RUN_GZ_GDB)
+    except Exception as exc:
+        out["errors"].append("gdb:" + type(exc).__name__ + ":" + str(exc)[:200])
+    return out
 
 
 class P9Flight(p7er.P7EFlight):
@@ -390,6 +543,8 @@ class P9Flight(p7er.P7EFlight):
         return [str(lib / "p9_control")] + command[1:] + param_args(self.run) + mode, env
 
     def stop(self, name, sig=signal.SIGINT):
+        if name == "gazebo":
+            return self.stop_gazebo(sig)
         if name == "sensor-bridge":
             base.Runner.stop(self, "p9-perception")  # the lidar and second depth subscriber stop before their sources
             base.Runner.stop(self, "p9-lidar-bridge")
@@ -397,6 +552,35 @@ class P9Flight(p7er.P7EFlight):
         if name == "clock-bridge":
             base.Runner.stop(self, "p9-truth-observer")  # truth and the lidar record through landing
             base.Runner.stop(self, "p9-lidar-recorder")
+
+    def stop_gazebo(self, sig):
+        """N2 (the V2 design §22): P3's stop of Gazebo, unchanged (the signal, the grace, then the kill), with two
+        records added. If Gazebo outlives its grace, its threads and a backtrace are recorded before the kill. Its
+        console log, located while it runs, is copied into the run after it ends."""
+        item = next((o for o in self.owned if o.name == "gazebo"), None)
+        if item is None:
+            return
+        record = self.summary["p9"].setdefault("gazebo_shutdown", {"console_log": None, "hang": None, "errors": []})
+        source = found_by = None
+        try:  # the records never change the stop or its outcome
+            source, found_by = gz_console_open(item.pid), "open_file"
+            if source is None:
+                source, found_by = gz_console_by_start(self.summary["started_unix_ns"] / 1e9), "start_time"
+        except Exception as exc:
+            record["errors"].append("console_log_locate:" + type(exc).__name__ + ":" + str(exc)[:200])
+        try:
+            if item.poll() is None:
+                item.request_stop(sig)
+                if not item.wait(item.record["grace_s"]):
+                    try:
+                        record["hang"] = record_gz_hang(item.pid, self.run)
+                    finally:
+                        item.force()
+        finally:
+            try:
+                record["console_log"] = keep_gz_console(source, found_by, self.run)
+            except Exception as exc:
+                record["errors"].append("console_log_copy:" + type(exc).__name__ + ":" + str(exc)[:200])
 
     # ---- entry ----------------------------------------------------------------------------------------------
     def execute(self):

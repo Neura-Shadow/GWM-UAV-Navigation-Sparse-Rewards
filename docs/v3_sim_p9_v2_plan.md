@@ -27,7 +27,8 @@ r4 still did NOT pass: RTF was 0.914–0.945, under V2-7's 0.95, in all five fli
 (V2-0). This is not a P9-C9 stop. The operator decides.** The RTF loss was investigated (§20): the host ran about
 23 % slower per unit of work for the whole sequence. F2b's own cost is not visible. V2-D4's cleanup kill was
 investigated (§21). It is a random hang in Gazebo's own SIGINT shutdown (7 of 414 runs since P6, in other worlds too),
-not a property of D4.
+not a property of D4. **K1 with N2 is chosen, and its offline step is written (§22):** record revision r5, and the
+runner records a Gazebo hang before the kill. Next: a new V2 candidate.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -1121,3 +1122,75 @@ run at about 0.93–0.94.
 | G5 | Exempt the cleanup kill from V2-0. | Not recommended: it relaxes a criterion. |
 
 **M3 stays stopped** until a V2 record passes (H11). Nothing further is authorized.
+
+## 22. K1 with N2 chosen: record revision r5 and recording a Gazebo hang (2026-12-06)
+
+**"Authorize r5 with N2."**
+* **The plan:** K1 (§20), with N2 (§21). F2b is flown again unchanged, on a prepared host. The P9 runner records a
+  Gazebo shutdown hang if one happens.
+* **This step is offline:** code and tests only. Each of the following needs its own authorization:
+  * a new V2 candidate, under a new development-only approval;
+  * its 5 V2 flights;
+  * record r5.
+
+**Record revision r5**
+* `v1/p9_v2_record.py`: `REVISION` r5, `PREVIOUS` r4 (`5f15b724…`). `governed_by` ends "§17: F2b, §22: N2".
+* `p9_manifest.OFFLINE_RECORDS["V2"]` → `docs/evidence/v3_sim_p9_v2_record_r5.json`.
+* The stale test line (§20) is replaced. The test no longer asserts that the record is absent, which held only before
+  a revision's flights. The compile-once refusal is still tested.
+
+**N2: the P9 runner's stop of Gazebo** (`stop_gazebo`, called by P3's shutdown through `stop("gazebo")`):
+1. **Before the SIGINT,** while Gazebo runs, its console log is located:
+   * first, the `server_console.log` it holds open (`/proc/<pid>/fd`);
+   * otherwise, the first log under `~/.gz/sim/log` that started within 240 s of the run's start, as in the study
+     (§21).
+2. **The SIGINT and the 15 s grace,** as in P3.
+3. **If Gazebo still runs after the grace,** before the kill:
+   * **a. Thread states** → `gz-hang-threads.json`. For each Gazebo thread: id, name, state, wait channel, the
+     blocked and pending signal masks, and the system call where the kernel allows it to be read. The process's shared
+     pending, caught and ignored masks are also recorded.
+     * A thread inside the SIGINT handler has SIGINT in its blocked mask, because `std::signal` blocks the signal
+       while its handler runs.
+     * So the record names the thread that took the signal. The list of such threads goes into the summary.
+   * **b. A backtrace of every thread** → `gz-hang-gdb.txt`, with its exit code.
+     * The command is `gdb -nx -batch -p <pid>` with `thread apply all bt`, and at most 60 s.
+     * debuginfod is off (`set debuginfod enabled off`, `DEBUGINFOD_URLS` empty), so nothing is fetched from the
+       network.
+     * **Checked offline** (no SITL), with `ptrace_scope` 1:
+       * Outside a namespace, gdb could not attach to a sibling process. It printed "Could not attach to process"
+         and still exited 0.
+       * In a namespace made as the runner's (`unshare --user --map-current-user --keep-caps --mount --pid --fork
+         --mount-proc`), the ambient capabilities were full. gdb attached to a sibling, printed its backtrace and
+         detached.
+     * gdb's lines are recorded: `attached` (gdb's "detached" line) and `attach_refused`. The exit code alone does
+       not tell.
+   * **c. The kill,** as in P3.
+   * An error in a or b is recorded and never prevents the kill.
+4. **After Gazebo has exited or been killed,** its console log is copied into the run as `gz-server-console.log`. Its
+   shutdown order is recorded, with the six lines of §21.
+5. **The summary's `p9.gazebo_shutdown`:**
+   * `console_log`: source, how it was found, the hash, the order, and whether it is the normal order;
+   * `hang`: null, or the thread record, the threads with SIGINT blocked, and the gdb result.
+
+**What does not change**
+* The stop signal, the grace, the kill and the process record P3 classifies. A hang stays
+  `cleanup:gazebo:forced_kill_after_grace`.
+* **Time:** the record adds at most about 60 s to the cleanup, and only when Gazebo hangs.
+* **One edge case:** if Gazebo exits during the record, it is not killed. P3 then classifies the late exit as
+  `graceful_deadline_exceeded`, which is still a failure.
+
+**The flights (K1): the operator prepares the host**
+* Windows power mode set to best performance.
+* The laptop on AC power, with no other heavy work.
+* This session idle during the flights, except for the PID watcher.
+
+§20's host-speed index can then be read from each flight afterwards.
+
+**Step done (2026-12-06):**
+* **Code:** `p9_runner.py` has `stop_gazebo` and its helpers; `p9_manifest.py` and `v1/p9_v2_record.py` carry r5.
+* **Tests:** 6 new runtime tests, and the §20 stale line is replaced. 222 tests pass, with no failure. The nodes
+  check passes, specs are `83037c29…` with no differences, and the package is unchanged (`60761030…`).
+* **Not done:** no candidate is frozen and nothing is flown. The next step is a new V2 candidate under a new
+  development-only approval; it needs its own authorization.
+
+**M3 stays stopped** until a V2 record passes (H11).

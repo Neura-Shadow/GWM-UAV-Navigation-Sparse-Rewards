@@ -388,6 +388,14 @@ No threshold changes in response to any risk.
        * It hit 7 of 414 runs since P6 (1.7 %), in other worlds too, so it is not a property of D4. A 5-flight
          sequence meets it with about 8 % chance.
        * Option N2 is recommended with K1: record the hang the next time it happens. The operator decides.
+     * **K1 with N2 was chosen, and the r5 step was written, on 2026-12-06 ("Authorize r5 with N2"; V2 design
+       §22).**
+       * The V2 record revision is r5 (previous r4).
+       * When Gazebo outlives its grace, the P9 runner records Gazebo's threads and a gdb backtrace before P3's kill,
+         and copies Gazebo's console log into every run. The stop and its classification are unchanged.
+       * 222 tests pass, and the package `60761030…` is unchanged.
+       * Next: a new V2 candidate, which needs its own authorization. The flights are flown on a host the operator
+         has prepared.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
