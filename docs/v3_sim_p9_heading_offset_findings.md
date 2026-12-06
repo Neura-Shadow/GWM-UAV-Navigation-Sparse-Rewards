@@ -512,3 +512,11 @@ operator wants a fix that does not depend on location.
 * **Step 2 written and tested offline on 2026-12-06 ("Authorize step 2"; V2 design §17).** 209 tests pass, and the
   package `60761030…` is unchanged. The candidate will bind the derived server.config `dbb151d3…`. Next: a new V2
   candidate, which needs its own authorization.
+* **The V2 candidate with F2b was FROZEN on 2026-12-06 (`7e51333e…`; V2 design §18).** The V2 flights need their own
+  authorization.
+* **F2b flown on 2026-12-06 (V2 design §19): the heading offset is gone.**
+  * The stack's heading is within −0.26° to +0.34° of truth on average, in all five V2 flights. It was −5.7° in r1
+    and −3.2 to −3.8° with F1.
+  * E-10 is met in every flight (position p95 0.056–0.085 m).
+  * The V2 record r4 did not pass, for reasons other than the heading: RTF under 0.95 in all five flights (V2-7), and
+    a Gazebo cleanup kill in V2-D4 (V2-0).

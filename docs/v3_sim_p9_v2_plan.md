@@ -21,7 +21,10 @@ sets only the initial heading, with the simulator's declination. **The step-2 co
 first (§16): H1 left the frozen P2 controller without its estimator reference, and did not correct the heading. The
 V2 record r3 did NOT pass. M3 stays stopped (P9-C9).** **The operator chose F2b ("Choose F2b", §17):** PX4's
 simulated magnetometer, built from PX4's own table, is the only magnetometer. **The step-2 code is written and
-tested offline (§17, "Authorize step 2").** The new V2 candidate needs its own authorization.
+tested offline (§17, "Authorize step 2"), and the V2 candidate with F2b is FROZEN (`7e51333e…`, §18). Its 5 V2
+flights were all valid (§19). E-10 and E-11 are MET in every flight, and F2b removed the heading offset. The V2 record
+r4 still did NOT pass: RTF was 0.914–0.945, under V2-7's 0.95, in all five flights, and V2-D4 had a Gazebo cleanup kill
+(V2-0). This is not a P9-C9 stop. The operator decides.**
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -863,3 +866,100 @@ The code and tests above are written, offline. Nothing was launched, built or fr
 * **Not covered offline:** whether gz-sim really leaves the magnetometer silent without its system, and whether PX4
   boots with `sensor_mag_sim` as its only magnetometer. The boot check stops the flight if either fails. The noise
   risk above is measured only by the V2 flights.
+
+## 18. The V2 candidate with F2b (2026-12-06)
+
+**The V2 candidate with F2b was FROZEN on 2026-12-06 ("Authorize V2 candidate")**, in answer to "Authorize the new V2
+candidate with F2b?". It is development only.
+* **The approval** is development only: `state/p9-policy-A-approval-v2r4-dev.json` (`f833a810…`).
+  * It approves Policy A `bf1ef9b1…`, the same native-command content as P3–P8 and the earlier V2 candidates.
+  * It names commit `75c1cdf`, the 81 P9 source and test files (digest `424a9ae2…`), and the 5 V2 flights only, with
+    at most 7 live runs.
+* **The manifest** is `state/p9-candidate-v2-dev-75c1cdf.json`, sha256
+  **`7e51333ee61fdd3089e3da2ba83f181d9a32aedea8e87ce5573aa2c24b59ffa8`** (file `0ecba591…`).
+  * It was frozen with the absolute approval path and verified from /tmp, with drift [].
+  * It is stage V2, scope `p9-v2-5`, with no credit and a replacement cap of 2.
+  * It binds P8 `fe2a0c6e…`, specs `83037c29…`, the V1 record r3 `ee8d6f40…`, package `60761030…` and build receipt
+    `6b62c0dc…`.
+  * Its five V2 worlds and its vehicle are those of the earlier V2 candidates (base world `457a363a22c4`). It also binds
+    F2b's server configuration, `dbb151d3…` (§17).
+* **The read-only readiness check** before the freeze found:
+  * HEAD `75c1cdf`, with nothing uncommitted;
+  * no live lock, no V2 record r4, and no simulator process running.
+* **What differs from `95ccfc54…`:**
+  * the six step-2 files (§17);
+  * the approval;
+  * the new `server_config_sha256` binding.
+* **Next.** The 5 V2 flights need their own authorization ("authorize P9 V2 7e51333e… running 5 flights"; about 25
+  minutes). After them come the evaluation and the V2 record r4. The host is kept quiet during the flights.
+  * Each flight first passes F2b's boot check (§17), or it stops before any ROS process starts.
+
+## 19. The V2 flights with F2b, and the V2 record r4 (2026-12-06): E-10 and E-11 MET, NOT PASSED (V2-7, V2-0)
+
+**The flights were authorized on 2026-12-06 ("Authorize V2 flights")** on the candidate `7e51333e…`.
+* **The authorization** is `state/p9-authorization-p9-v2-5-7e51333ee61f.json` (`d39f288b…`).
+* **The sequence** ran from 02:50:26Z to 03:16:41Z (25.4 min) without a stop. The host check passed before the
+  launch. The host was kept quiet, and only the PID watcher ran.
+* **The result** is `state/p9-p9-v2-5-7e51333e….result.json` (`36b57132…`; ledger `a8805bc8…`). All 5 flights were
+  flown and valid, with goal_success. There were no replacements, and the candidate was unchanged at the end
+  (drift []).
+* **F2b's boot check passed in every flight:**
+  * the readback found `SENS_EN_MAGSIM` 1 and EKF2 on its defaults (`EKF2_MAG_DECL` read 0);
+  * `sensor_mag_sim` was running;
+  * one `sensor_mag` instance (device 197388) was read twice, at 3.4–4.1 s sim time, with an advancing timestamp;
+  * the run's server.config was the bound `dbb151d3…`.
+* **The V2 record r4** is `docs/evidence/v3_sim_p9_v2_record_r4.json` (`5f15b724…`), compiled once (03:17:00Z to
+  03:18:51Z). It names r3 (`387f82cf…`) as the previous record. It is **NOT PASSED**, and P9-C9 does not apply
+  (`p9_c9_stop` false).
+
+| | V2-D1 | V2-D2 | V2-D3 | V2-D4 | V2-D5 (o1 / o2) | Met |
+|---|---|---|---|---|---|---|
+| V2-0 flight state | valid, goal_success | valid | valid | valid, **integrity event** | valid | **no (D4)** |
+| V2-1 truth vs formula (≤ 1 mm) | 0.0 mm | 0.0 | 0.0 | 0.0 | 0.0 / 0.0 | yes |
+| V2-2 truth interval (≤ 0.05 s) | 0.04 s | 0.04 | 0.04 | 0.04 | 0.04 | yes |
+| V2-3 lidar beams within 2 cm (≥ 99 %) | 99.58 % | 100 % | 99.50 % | 99.53 % | 99.54 / 100 % | yes |
+| V2-4 depth frames within 5 cm (≥ 95 %) | 100 % | 100 % | 100 % | 99.93 % | 100 / 100 % | yes |
+| **V2-5 E-10 position p95 (≤ 0.15 m)** | **0.056 m** | **0.063** | **0.067** | **0.085** | **0.079** | **yes** |
+| V2-5 velocity / radius p95 | 0.014 / 0.007 | 0.022 / 0.014 | 0.019 / 0.010 | 0.012 / 0.010 | 0.011 / 0.008 | (within) |
+| V2-5 missed confirmations | 0 | 0 | 0 | 0 | 0 | yes |
+| V2-6 E-11, 3 probe stops each | met | met | met | met | met | yes: 15 events, t_stop ≤ 1.772 s, d_stop ≤ 0.256 m |
+| **V2-7 RTF (≥ 0.95)** | **0.914** | **0.939** | **0.939** | **0.945** | **0.945** | **no** |
+| wall s for about 216 sim s | 236.2 | 230.3 | 229.8 | 228.8 | 228.6 | |
+| heading vs truth, mean (sd), rad (descriptive) | −0.0046 (0.0025) | +0.0014 (0.0032) | −0.0020 (0.0025) | +0.0011 (0.0015) | +0.0059 (0.0019) | |
+| the same with F1 (r2 flights, §13) | −0.0553 | −0.0598 | −0.0610 | −0.0589 | −0.0659 | |
+
+**Findings.** They are read from the record, the evaluations and the runs' summaries. Nothing else was analysed, and
+nothing was changed.
+* **F2b works as predicted (E-10, E-11).**
+  * The stack's heading is within −0.26° to +0.34° of truth on average, and within 0.58° at worst. With F1 it was
+    3.2–3.8° off (r2), and before any fix 5.7° (r1).
+  * E-10 is met in all five flights with a wide margin: position p95 0.056–0.085 m against 0.15 m, and no missed
+    confirmation. The figures are close to the residual study's diagnostic with the heading turned back (0.044–0.062
+    m, findings §8).
+  * The noise of `sensor_mag_sim` (§17's risk) left the heading's sd at 0.0015–0.0032 rad. That is below F1's
+    0.006–0.013 rad.
+  * E-11 is met as before (15 probe stops).
+* **F-V2-8 (V2-7): RTF 0.914–0.945, under 0.95 in all five flights.**
+  * **The loss.** Each flight took 228.6–236.2 s of wall time for about 216 s of sim time. In r1 and r2, 8 of the 10
+    flights ran at RTF 0.970–0.980 (r2: 221.4–223.3 s). H1's V2-D1 ran at 0.951.
+  * **A common cause is likely.** A shift across all five flights points to something they share, but the cause is
+    not investigated. F2b adds `sensor_mag_sim` (50 Hz in PX4's work queue) and removes gz's Magnetometer system.
+    Both look small, but neither cost is measured. Whether the Windows host stayed quiet is not known; the host check
+    passed before the launch.
+  * **Not run:** §11's method, which can tell a host slowdown from a stack cost.
+* **V2-0, V2-D4: `cleanup:gazebo:forced_kill_after_grace` again.** Gazebo did not exit within its grace period after
+  the flight and was force-killed. It is the same event as in r2's V2-D4 (§13), and V2-D4 is the only world with it in
+  both sequences. The flight is valid and reached its goal; the event is the only failure in its flight evaluation.
+  The cause is not investigated.
+
+**What it means**
+* **No V2 record has passed,** so no candidate for V3 can be frozen (H11). V2-7 and V2-0 are not P9-C9 items, so this
+  is not a P9-C9 stop: the miss returns to the operator.
+* **What stays as written:**
+  * the candidate `7e51333e…`, its approval, result and ledger, and the record r4;
+  * the records r1–r3, the package `60761030…`, the V1 record r3, and every P2–P8 file;
+  * the evaluator, the thresholds and the stop rules.
+* **Nothing is retried automatically.** What could follow, each only on the operator's authorization (none is started):
+  * the RTF loss, with §11's method on these five flights. It would tell a host slowdown from a cost of F2b;
+  * V2-D4's Gazebo cleanup, which has now happened twice in the same world;
+  * a re-fly, which would need a new candidate and a V2 record r5.

@@ -371,6 +371,13 @@ No threshold changes in response to any risk.
      * **F2b step 2 WRITTEN on 2026-12-06 ("Authorize step 2"; V2 design §17).** It was written and tested offline:
        209 tests pass, and the package `60761030…` is unchanged. Next: a new V2 candidate, which needs its own
        authorization.
+     * **The V2 candidate with F2b was FROZEN on 2026-12-06 (`7e51333e…`, development only; V2 design §18).** The 5 V2
+       flights and record r4 need their own authorization.
+     * **The F2b V2 flights were flown on 2026-12-06 (V2 design §19).** All 5 were valid. **E-10 and E-11 are MET** in
+       every flight, and the heading is within 0.34° of truth on average.
+       * The V2 record r4 (`5f15b724…`) is **NOT PASSED**: V2-7 (RTF 0.914–0.945 < 0.95, all five flights) and V2-0
+         (V2-D4 Gazebo cleanup kill).
+       * This is not a P9-C9 stop. The operator decides.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
