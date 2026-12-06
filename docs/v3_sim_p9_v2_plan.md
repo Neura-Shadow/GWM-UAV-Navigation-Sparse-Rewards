@@ -37,8 +37,9 @@ of its own rosbag for longer than P2's 0.2 s rule allows. P7's two aborts were t
 for r6 is FROZEN (`ab38d1e6…`, §26).** **Its V2 flights STOPPED after V2-D3 on a safety event (§27).** The disk
 stall of F-V2-9 came back in V2-D1 and V2-D3. In D3 it ended on P2's freshness rule, so P2 sent no LAND. PX4's
 offboard-loss failsafe then flew RTL and landed the vehicle at home with no contact, which the frozen classification
-counts as a safety event. RTF was 0.890–0.950. **Record r6 is NOT PASSED, and M3 stays stopped (P9-C9).** The operator
-decides (options Y1, Y2, W3 and W1 in §27).
+counts as a safety event. RTF was 0.890–0.950. **Record r6 is NOT PASSED, and M3 stays stopped (P9-C9).** **The operator
+chose Y1 (§27):** end the host's episode, then re-fly unchanged as V2 record r7. **The r7 step is written (§27,
+"Authorize r7 step").** A new candidate and the flights each need their own authorization.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -1614,5 +1615,63 @@ watcher.
 | W3 | **A tmpfs run directory** (§25). | It removes the disk from the controller's path without touching frozen P2. It does not address RTF, and it needs its own design, tests and verification. |
 | W1 | **Re-fly unchanged now.** | **Not recommended:** stalls hit 4 of the last 8 flights, and RTF was under 0.95 in 8 of the last 13. |
 | — | Relax a threshold, exempt the safety classification, or change P2. | Not allowed. |
+
+### Y1 chosen (2026-12-06, "Choose Y1")
+
+The operator chose Y1. The host's episode is ended first, and the next re-fly is unchanged, as V2 record **r7** (the
+previous record is r6, `0f1a3b57…`). Choosing Y1 authorizes nothing yet.
+
+**The r7 step** is offline, and it needs its own authorization:
+* `v1/p9_v2_record.py`:
+  * `REVISION = "r7"`;
+  * `PREVIOUS` is record r6;
+  * `governed_by` gains "§27: Y1".
+* `p9_manifest.OFFLINE_RECORDS["V2"]` → `docs/evidence/v3_sim_p9_v2_record_r7.json`.
+* The V2 tests assert r7, and r6's hash as the previous record.
+* Nothing else changes. The runner, N2's records, the controller and the package (`60761030…`) stay as they are.
+
+**The host, prepared by the operator.** These are the operator's actions; this session neither reads nor changes the
+security settings.
+* W4 (§25):
+  * exclude WSL's disk file `D:\WSL\Ubuntu-24.04\ext4.vhdx` from Defender's real-time scanning;
+  * run no backup, sync or indexing on D: during the flights.
+* Restart Windows, which restarts WSL. Let the activity after the boot settle before the flights.
+* As before: AC power, the best-performance power mode, and no other heavy work.
+
+**The quiet-host check.** It is read-only, and it runs after the operator reports the host ready, before the flights.
+* The P7 host check, as before every sequence.
+* Three minutes of Windows' counters, with no simulation running:
+  * D:'s write latency (`\PhysicalDisk(*)\Avg. Disk sec/Write`);
+  * the CPU's performance (`\Processor Information(_Total)\% Processor Performance`);
+  * the busiest processes.
+* The readings are reported, not judged against a new threshold. The operator decides whether to fly.
+
+**The order:**
+1. The r7 step.
+2. A new V2 candidate under a new development-only approval.
+3. The operator prepares the host, and the quiet-host check runs.
+4. The 5 V2 flights and record r7.
+
+Steps 1, 2 and 4 each need their own authorization. Steps 1 and 2 can come before the restart.
+
+**The risks that remain:**
+* A disk stall can still come, and since V2-D3 it can end in PX4's failsafe and a safety-event stop (finding 4).
+* The Gazebo cleanup kill, about 8 % per sequence (§21). N2 still records it if it happens.
+
+**Step done (2026-12-06, "Authorize r7 step"):**
+* **Code:**
+  * `v1/p9_v2_record.py`: `REVISION = "r7"`, `PREVIOUS` is record r6 (`0f1a3b57…`), and `governed_by` ends
+    "§25: W1, §27: Y1". The revisions list records r6 as not passed and names r7.
+  * `p9_manifest.OFFLINE_RECORDS["V2"]` → `docs/evidence/v3_sim_p9_v2_record_r7.json`.
+* **Tests:** the V2 record test asserts r7, r6's path and hash, and the new `governed_by`. The compile-once refusal
+  is still tested.
+* **Checks:**
+  * 225 tests pass with no failure.
+  * The nodes check passes.
+  * The specs are `83037c29…`, with no differences.
+  * The package is unchanged (`60761030…`).
+* **Not done:** no candidate is frozen, the host is not prepared, and nothing is flown. The next step is a new V2
+  candidate under a new development-only approval, and it needs its own authorization. It can come before the
+  restart.
 
 **M3 stays stopped** until a V2 record passes (H11).

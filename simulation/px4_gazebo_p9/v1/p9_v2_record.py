@@ -31,7 +31,10 @@ the one before it.
   (K1), with the runner recording a Gazebo shutdown hang (N2); the same evaluator; the V2 design §22. NOT PASSED
   (V2-D1 and V2-D2 ended on the P2 controller's `observation_gap` abort, E-11 unmet; a WSL disk stall, §25; P9-C9).
 * r6, `docs/evidence/v3_sim_p9_v2_record_r6.json`: the next V2 candidate, flown again unchanged (W1); the same
-  runner and evaluator; the V2 design §25.
+  runner and evaluator; the V2 design §25. NOT PASSED (STOPPED after V2-D3 on a safety event: a WSL disk stall ended
+  on P2's `stale_state`, P2 sent no LAND and PX4's failsafe landed the vehicle; V2-7 unmet; §27; P9-C9).
+* r7, `docs/evidence/v3_sim_p9_v2_record_r7.json`: the next V2 candidate, flown again unchanged after the operator
+  ends the host's episode (Y1); the same runner and evaluator; the V2 design §27.
 
   p9_v2_record.py --manifest FROZEN_V2_MANIFEST --result V2_RESULT [--root SIM_ROOT]
 """
@@ -51,8 +54,8 @@ import p9_v2_evaluate as V2E  # noqa: E402
 CONTRACT = "p9-v2-record-v1"
 RESULT_CONTRACT = "p9-v2-result-v1"
 RECORD = M.OFFLINE_RECORDS["V2"]
-REVISION = "r6"  # W1: flown again unchanged (the V2 design §25)
-PREVIOUS = "docs/evidence/v3_sim_p9_v2_record_r5.json"  # r5 (34eec40c…): not passed (E-11, F-V2-9; P9-C9)
+REVISION = "r7"  # Y1: flown again unchanged on a restarted, checked host (the V2 design §27)
+PREVIOUS = "docs/evidence/v3_sim_p9_v2_record_r6.json"  # r6 (0f1a3b57…): not passed (safety-event stop, V2-7; P9-C9)
 CRITERIA = ("V2-0", "V2-1", "V2-2", "V2-3", "V2-4", "V2-5", "V2-6", "V2-7")
 P9_C9 = ("V2-5", "V2-6")  # E-10 and E-11
 
@@ -107,7 +110,7 @@ def compile_record(frozen, sha, result, result_sha, evaluate=flight_evaluation, 
     passed = not problems and sequence_ok and all(f["passed"] for f in flights.values())
     return {
         "contract": CONTRACT,
-        "governed_by": "p9-dynamic-fusion-v1 §6 V2, H11, FC-8, P9-C9; V2 design (I-V2-1..I-V2-5, F-V2-1, F-V2-2, §17: F2b, §22: N2, §25: W1)",
+        "governed_by": "p9-dynamic-fusion-v1 §6 V2, H11, FC-8, P9-C9; V2 design (I-V2-1..I-V2-5, F-V2-1, F-V2-2, §17: F2b, §22: N2, §25: W1, §27: Y1)",
         "revision": REVISION,
         "previous": {"path": PREVIOUS, "sha256": M.digest(REPO / PREVIOUS) if (REPO / PREVIOUS).exists() else None},
         "compiler_sha256": M.digest(Path(__file__)), "evaluator_sha256": M.digest(Path(V2E.__file__)),

@@ -431,6 +431,15 @@ No threshold changes in response to any risk.
        * RTF was 0.890–0.950, under V2-7 in all three.
        * So the V2 record r6 (`0f1a3b57…`) is **NOT PASSED**, and **M3 stays stopped (P9-C9)**. The operator decides;
          Y1 (end the host's episode, then re-fly as r7) is recommended.
+     * **Y1 was chosen on 2026-12-06 ("Choose Y1"; V2 design §27).**
+       * The operator prepares the host: W4's checks, and a restart of Windows and WSL. A read-only quiet-host check
+         runs before the flights, and the operator decides whether to fly.
+       * The next re-fly is unchanged, as V2 record r7. The r7 step changes only the record's revision and its tests.
+       * The step, a new V2 candidate and the flights each need their own authorization. M3 stays stopped.
+     * **The r7 step was written on 2026-12-06 ("Authorize r7 step"; V2 design §27).**
+       * The V2 record revision is r7, with previous record r6.
+       * 225 tests pass, and the package `60761030…` is unchanged.
+       * Next: a new V2 candidate, which needs its own authorization.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
