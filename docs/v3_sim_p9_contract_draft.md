@@ -361,6 +361,9 @@ No threshold changes in response to any risk.
        `EKF2_DECL_TYPE` makes PX4 overwrite `EKF2_MAG_DECL` with its own table, and the Auto mode that the P2 lock
        needs takes the table's field at the in-flight alignment. No EKF2 parameter setting gives both the lock and a
        correct heading. H2 is withdrawn; H3 (F3, F5, F6) and H4 remain. The operator decides.
+     * **H3 was ASSESSED on 2026-12-06 ("Assess H3 options"; findings §10).** F5 is recommended: P9's generated worlds
+       move to 47.397971° N, 1.604092° W, where gz's mirrored declination equals PX4's table. No PX4, gz, model or
+       P2–P8 file changes. F2b is the fallback. The operator decides.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

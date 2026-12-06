@@ -3,7 +3,7 @@
 **Status: INVESTIGATED, cause identified; F1 CHOSEN by the operator (2026-12-05, "Choose F1"; the change is
 specified in the [V2 design](v3_sim_p9_v2_plan.md) §10). F1 was flown and left a residual. That residual is
 INVESTIGATED (§8): in PX4 v1.17.0, F1's parameters do not make EKF2 use −2.564°, and E-10's failure is the heading
-rotation alone. H1 CHOSEN by the operator (2026-12-05, "Choose H1"; specified in the V2 design §14). H1 was flown on 2026-12-06 and failed (§8, V2 design §16): the frozen P2 controller never locked its reference, and the heading stayed 5.9° off. Why is INVESTIGATED (§9): bit 1 makes PX4 overwrite `EKF2_MAG_DECL` with its table, so no EKF2 parameter setting gives both the P2 lock and a correct heading.** The choice authorizes nothing further: each step of §6
+rotation alone. H1 CHOSEN by the operator (2026-12-05, "Choose H1"; specified in the V2 design §14). H1 was flown on 2026-12-06 and failed (§8, V2 design §16): the frozen P2 controller never locked its reference, and the heading stayed 5.9° off. Why is INVESTIGATED (§9): bit 1 makes PX4 overwrite `EKF2_MAG_DECL` with its table, so no EKF2 parameter setting gives both the P2 lock and a correct heading. H3 ASSESSED (§10): F5, moving P9's worlds to where the two tables cancel, is recommended. The operator decides.** The choice authorizes nothing further: each step of §6
 after step 1 needs its own authorization. Investigated at the operator's request
 ("Investigate the offset") after the V2 record did not pass on E-10 (F-V2-3, [V2 design](v3_sim_p9_v2_plan.md) §9).
 * The investigation was read-only: it changed no run, frozen file, candidate, accepted record or threshold, and it
@@ -383,5 +383,122 @@ The saved parameter file (`rootfs/parameters.bson`) of each V2 flight holds the 
     * The magnetometer is in the pinned PX4 tree's `x500_base` model. P9 already serves its own vehicle model
       (`x500_depth`, V0b C3) from the run, so F3 might be done on a P9-owned copy instead. That would change the P9
       package. F3's vertical-component problem (§5) is not re-examined here.
+      **Correction (§10):** the flag belongs to the Magnetometer system (server.config), not the model.
   * **H4:** amend E-10. Not recommended (§8).
 * **M3 stays stopped (P9-C9).**
+
+## 10. H3 assessed (2026-12-06)
+
+Assessed at the operator's request ("Assess H3 options"). It was read-only: nothing was launched, built or changed, and
+no threshold was touched. Sources:
+* the pinned PX4 tree (v1.17.0);
+* the installed gz-sim (8.15.0, `ros-jazzy-gz-sim-vendor` 0.0.13). Its magnetometer plugin has both `use_units_gauss`
+  and `use_earth_frame_ned`;
+* gz-sim's `src/systems/magnetometer/Magnetometer.cc` on the gz-sim8 branch, and PX4's `GZBridge.cpp` on its main
+  branch (both read from GitHub).
+
+### What E-10 can tolerate
+
+This is diagnostic only and credits nothing. The ten recorded V2 flights (r1, r2) were re-evaluated with every track
+turned back as in §8, except for a fixed residual heading error that was left in. The evaluator's `tracking()` is
+unchanged.
+
+| Residual left in (NED, + = the current offset's direction) | Position p95 | E-10 met |
+|---|---|---|
+| 0 (§8) | 0.044–0.062 m | 10/10 |
+| ±0.25° | 0.057–0.108 m | 10/10 |
+| ±0.35° | 0.071–0.130 m | 10/10 |
+| −0.5° | 0.103–0.145 m | 10/10 |
+| +0.5° | 0.115–0.165 m | 7/10 |
+| +0.84° (F3 + F6 below) | 0.194–0.246 m | 0/10 |
+
+**E-10 needs PX4's heading within about 0.35–0.5° of truth.** The tracks reach 15 m, where 0.01 rad is 0.15 m. So
+any route must make the sensed field agree with PX4's own table to within a few tenths of a degree, because EKF2
+always uses that table (§9).
+
+### The options
+
+**F6 alone (patch the gz bridge's mapping; gz unchanged) cannot work.**
+* With `use_earth_frame_ned` true, gz-sim puts the north, east and down components on the world's x, y and z axes,
+  then turns them into the body frame. Its output is the body field of a mirror-image world.
+* Any fixed remapping either keeps the field turning correctly with the heading and keeps the mirror, or removes the
+  mirror and breaks the turning. The map needed changes with the heading: it is a rotation by 90° − 2ψ.
+* PX4's main branch agrees. It keeps the current mapping for this "legacy" output and warns that the heading will be
+  wrong.
+
+**F3 alone (the gz frame flag) makes it worse.**
+* `use_earth_frame_ned` is a parameter of the Magnetometer *system* (server.config), not of the vehicle model.
+  * §5 and §9 placed it in the model files; that was wrong.
+  * The pinned server.config loads the system with no parameters, so the default (true) applies.
+* Set to false, the field is in true east-north-up axes. v1.17's bridge (x = −y, y = −x, z = z) then reports it
+  turned by 90°, with the vertical reversed.
+  * With `use_units_gauss` false as well, it also reports tesla as gauss, so the field is 10⁴ times too weak.
+
+**F3 + F6 together (PX4 main's fix) gives the true field, but not E-10.**
+* **The fix:** gz-sim with both flags false, plus the bridge from PX4's main branch, which maps FLU tesla to FRD gauss:
+  (x, −y, −z) × 10⁴.
+* **It leaves the gap between the two tables.** The sensed declination becomes +2.56° (gz's table), and EKF2 still
+  uses +3.41° (PX4's). That leaves 0.84°, and E-10 is predicted unmet in 10/10 (above).
+* **What it would take:**
+  * a second, P9-only PX4 build with the patch. The bound build stays untouched (B1).
+  * a new MC-overhead benchmark for that exact build. P3's runtime identity requires one, and P9 now binds P5's run.
+  * separate build selection, so that P8's verification inside the P9 candidate still finds P8's build.
+  * a P9-owned server.config, and a contract amendment.
+  * Removing the 0.84° on top of that would also need a location where the two tables agree.
+
+**F5 (move P9's worlds) is predicted to remove the offset.**
+* **Where.** With the mirror in place, EKF2 is right where −D_gz = D_px4. On the world's latitude that is
+  **47.397971° N, 1.604092° W** (765 km west): PX4 +0.5999°, gz −0.5999°.
+  * The same tables give 5.9696° at the present location, which is exactly the study's prediction (§3).
+* **The rest of the field agrees there too.**
+  * Inclination: gz 62.36°, PX4 62.48°. At the present location it is 63.25° against 63.16°.
+  * Strength: gz 0.472 G. EKF2's default check tests strength only, with a 0.2 G tolerance.
+* **Why the heading should hold in flight.** The table field that the in-flight alignment seeds is the field sensed.
+  So nothing pulls the heading, unlike F1 and H1. The study's ground residual at the present location has sd 0.07°.
+* **What changes:**
+  * `p9_flight_assets.world()` sets the generated worlds' latitude and longitude. The pinned base world, the V0b
+    pins and every P2–P8 world are unchanged.
+  * `P9_PX4_PARAMS` goes back to PX4's defaults (the readback can check the defaults), and tests.
+  * Not changed: the 17-file package and so the V1 record r3 (it binds the package, parameters and specs, not
+    worlds), the specs (no location in them), and PX4 and gz.
+  * The world hashes change, so a new V2 candidate follows.
+* **Limits.**
+  * It cancels two defects at one place rather than removing either. It holds only near that location, which all P9
+    worlds share.
+  * P9's GNSS reference differs from P3–P8's. P9 makes no comparison with P8 (contract §1).
+  * Its in-flight residual is unmeasured at the new location. The V2 flights would measure it.
+
+**F2b (PX4's simulated magnetometer instead of gz's) is predicted to be exact anywhere, but changes the vehicle.**
+* `sensor_mag_sim` builds the field from PX4's table at the ground-truth position and attitude. The gz bridge publishes
+  both ground truths.
+* Its device ID equals gz's (§9), so the gz magnetometer would have to be removed from a P9-owned copy of
+  `x500` / `x500_base`. P9 already serves its own composed vehicle (V0b C3).
+* **Costs:**
+  * The V0b C3 vehicle identity changes.
+  * The simulated noise is 0.02–0.03 G per axis, far above the gz sensor's (`stddev` 0.0001 per axis in
+    `x500_base`). Its effect on the heading is unmeasured.
+  * `SENS_EN_MAGSIM` 1 is set through the runner's environment, which PX4 applies before `px4-rc.simulator` starts it.
+
+| | Heading predicted | Changes | Re-validation | Main risk |
+|---|---|---|---|---|
+| F6 alone | wrong (mirror stays) | PX4 build | — | cannot work |
+| F3 alone | 90° off | server.config | — | cannot work |
+| F3 + F6 | 0.84° off | PX4 build, benchmark, server.config, contract | build, benchmark, V2 | E-10 predicted unmet |
+| **F5** | **≈ 0** | P9 world generation, runner parameters | new V2 candidate, V2 flights | in-flight residual unmeasured |
+| F2b | 0 by construction | P9 vehicle model copy, runner parameters | V0b identity, V2 candidate and flights | noisier magnetometer, vehicle change |
+| H4 | — | contract | — | relaxes a limit; not recommended |
+
+**Recommendation: F5.** It is the smallest change and touches no PX4, gz, model or P2–P8 file. It also rests on the
+best-tested part of this work: the table model, which predicted 367 flights to within 0.015° on average (§3).
+* Unlike F1 and H1, it does not depend on how EKF2 handles its parameters. EKF2 runs with its defaults, as in P3–P8,
+  so the P2 lock is as before.
+* **The weak point** is the in-flight heading at the new location, which only flights can show. If E-10 is unmet
+  again, M3 stops again (P9-C9).
+* **F2b** is the fallback if F5 fails.
+* **The path, each step separately authorized:**
+  1. the decision;
+  2. the offline code and tests;
+  3. a new V2 candidate;
+  4. the 5 V2 flights and the V2 record r4.
+
+**M3 stays stopped (P9-C9).** Nothing here is authorized.

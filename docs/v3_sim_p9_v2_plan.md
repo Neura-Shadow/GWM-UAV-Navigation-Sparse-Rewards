@@ -743,3 +743,12 @@ is PX4's table or 0, whatever `EKF2_DECL_TYPE` and `EKF2_MAG_DECL` say: bit 1 ov
 The P2 lock needs the Auto mode, whose in-flight alignment takes the table's field in every case. So no EKF2 parameter
 setting gives both. H2 is withdrawn, and F2 stays rejected (PX4's simulated magnetometer has the gz magnetometer's
 device ID). What remains is H3 (F3, F5, F6) or H4. The operator decides.
+
+**H3 assessed (2026-12-06, "Assess H3 options"; findings §10).** E-10 needs PX4's heading within about 0.35–0.5° of
+truth (diagnostic, on the recorded flights).
+* F6 alone and F3 alone cannot work.
+* F3 + F6 (PX4 main's fix) still leaves the 0.84° gap between gz's table and PX4's, and E-10 is predicted unmet.
+* **F5 is recommended:** generate P9's worlds at 47.397971° N, 1.604092° W, where the mirrored gz declination equals
+  PX4's table (0.60°). PX4 then runs with its defaults.
+* F2b (PX4's simulated magnetometer, the gz one removed from a P9 vehicle copy) is the fallback.
+* The operator decides.
