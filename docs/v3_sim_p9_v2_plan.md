@@ -17,7 +17,9 @@ NOT pass. F1 was applied, yet the heading is still about −0.06 rad off truth, 
 M3 stopped again (P9-C9; §13).** The residual was investigated (findings §8). F1's parameters do not take effect in
 PX4 v1.17, and E-10's failure is the rotation alone. **The operator chose H1 ("Choose H1", §14):** the magnetometer
 sets only the initial heading, with the simulator's declination. **The step-2 code is written and tested offline (§14,
-"Authorize step 2").** A new V2 candidate and the V2 flights each need their own authorization.
+"Authorize step 2"), and the V2 candidate with H1 is FROZEN (`95ccfc54…`, §15). Its V2 flights STOPPED after the
+first (§16): H1 left the frozen P2 controller without its estimator reference, and did not correct the heading. The
+V2 record r3 did NOT pass. M3 stays stopped (P9-C9).** The operator decides.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -656,3 +658,81 @@ the heading?" ([findings](v3_sim_p9_heading_offset_findings.md) §8). H1 replace
   * the V2 evaluator (`p9-v2-evaluation-v2`).
 * **Next (each separately authorized):** a new V2 candidate under a new development-only Policy A approval, then the
   5 V2 flights and the V2 record r3.
+
+## 15. The V2 candidate with H1 (2026-12-06)
+
+**The V2 candidate with H1 was FROZEN on 2026-12-06 ("Authorize V2 candidate")**, in answer to "Authorize the new V2
+candidate freeze (with H1)?". It is development only.
+* **The approval** is development only: `state/p9-policy-A-approval-v2r3-dev.json` (`9e8e0a2a…`).
+  * It approves Policy A `bf1ef9b1…`, the same native-command content as P3–P8 and the earlier V2 candidates.
+  * It names commit `5928bd4`, the 81 P9 source and test files (digest `5ac79a58…`), and the 5 V2 flights only, with
+    at most 7 live runs.
+* **The manifest** is `state/p9-candidate-v2-dev-5928bd4.json`, sha256
+  **`95ccfc5432d61017653fcdeaa4f45972824db7dc20b8d633ed2550ec31e40d27`** (file `124559ea…`).
+  * It was verified from /tmp, with drift [].
+  * It is stage V2, scope `p9-v2-5`, with no credit and a replacement cap of 2.
+  * It binds P8 `fe2a0c6e…`, specs `83037c29…`, the V1 record r3 `ee8d6f40…`, package `60761030…` and build receipt
+    `6b62c0dc…`.
+  * Its five V2 worlds are those of the earlier V2 candidates (base world `457a363a22c4`).
+* **The read-only readiness check** before the freeze found HEAD `5928bd4`, nothing uncommitted under P9, no live lock,
+  and no V2 record r3.
+* **What differs from `2937b0da…`:** the five step-2 files only (§14).
+* **Next.** The 5 V2 flights need their own authorization ("authorize P9 V2 95ccfc54… running 5 flights"; about 25
+  minutes). After them come the evaluation and the V2 record r3. The host is kept quiet during the flights.
+
+## 16. The V2 flights with H1, and the V2 record r3 (2026-12-06): STOPPED after the first flight, NOT PASSED
+
+**The flights were authorized on 2026-12-06 ("Authorize V2 flights")** on the candidate `95ccfc54…`. The sequence
+ran from 00:41:14Z to 00:43:07Z (2.1 min). It **STOPPED after V2-D1** under §4: a safety-unverified flight stops V2
+at once. Nothing was retried. The host was kept quiet, and only the PID watcher ran.
+* **The result** is `state/p9-p9-v2-5-95ccfc54….result.json` (`01fe4317…`). It records:
+  * stop reason `stop_rule:safety_unverified:fc5_decision_ledger`;
+  * 1 flown and 4 not flown (V2-D2..D5), with no replacements;
+  * the candidate unchanged at the end (drift []).
+* **The V2 record r3** is `docs/evidence/v3_sim_p9_v2_record_r3.json` (`387f82cf…`), compiled once at 00:44:12Z. It
+  names r2 (`b632c787…`) as the previous record. It is **NOT PASSED**: no criterion is met over the sequence, and
+  P9-C9 applies.
+  * Its `governed_by` text still names "§10: F1". The compiler's string was not updated in step 2 (§14). The record is
+    not rewritten; this section is the correction.
+
+**V2-D1** (`20261206T004114Z-p9v2-V2-D1-a5904d57`) was valid but failed.
+* **H1 was applied.** The readback found `EKF2_DECL_TYPE` 2, `EKF2_MAG_DECL` −2.564 and `EKF2_MAG_TYPE` 6, and the PX4
+  log shows the same values from start to end.
+* **What happened.** The vehicle took off and climbed. The controller entered STABILIZE_REFERENCE at 23.9 s and timed
+  out there at 69.0 s (`state_transition_timeout:STABILIZE_REFERENCE`). It then went to RECOVERY, and PX4 landed and
+  disarmed. The mission never started.
+* **Why** (the PX4 log and the frozen P2 controller, `gwm_px4_control/estimator_reference.py`):
+  * The P2 estimator reference (`p2-estimator-reference-v3`) is stable only with `cs_mag_3d`,
+    `cs_mag_aligned_in_flight`, `cs_in_air` and a good heading. It is ready only with an alignment at preparation
+    (which also needs `cs_mag_3d`) or an accepted in-flight-alignment heading reset.
+  * In Init mode EKF2 never set `cs_mag_hdg`, `cs_mag_3d` or `cs_mag_aligned_in_flight` in this flight. So the
+    controller logged `aligned_at_preparation` false, no accepted reset, and `stable_since_sim_s` null.
+* **The heading was not corrected either.**
+  * At the initial yaw alignment (6.3–6.4 s) EKF2 set its earth-field state from PX4's table (+3.41°).
+  * The heading was 5.93–5.97° off truth on the ground, and 4.4–7.1° (window means 4.90–6.14°) in the air.
+  * That is the r1 offset without any fix (5.99° on the ground). `EKF2_MAG_DECL` had no visible effect.
+  * Why the parameter did not act on the initial heading is **not established**.
+* **The evaluation** (`p9/v2-evaluation.json`, `7a12f45e…`):
+  * V2-1, V2-2 and V2-3 are met for obstacle o1, and V2-7 is met (RTF 0.951).
+  * V2-0 is unmet: the runtime abort, a nonzero controller exit, a missing RGB snapshot at the window end, the P2
+    timing and integrity checks (`vehicle_health_invalid`), and the FC-5 stop.
+  * V2-4, V2-5 and V2-6 are unmet with no data: no frame was checked and the tracker gave no output, because the
+    mission never started.
+  * No safety event was recorded, and the E-11 list is empty.
+
+**My errors.** Both are in my assessments, not in the code or the flights.
+* **H1's assessment (findings §8) missed the frozen P2 controller.** Its reference lock needs 3-axis magnetometer
+  fusion and an alignment, which Init mode never provides. Reading `estimator_reference.py` before recommending H1
+  would have shown this.
+* **H1's prediction for the initial heading was also wrong.** The flight shows the table's field and the full offset
+  from the first alignment on.
+* Together with F1 (findings §5), two parameter-only routes have now failed on predictions from PX4's code and
+  documentation.
+
+**What stays as written:**
+* the candidate `95ccfc54…` and its approval;
+* the records r1 and r2, the package `60761030…`, the V1 record r3, and every P2–P8 file;
+* the evaluator, the thresholds and the stop rules.
+
+**M3 stays stopped (P9-C9).** The operator decides. The next V2 record revision would be r4. Nothing further is
+authorized.

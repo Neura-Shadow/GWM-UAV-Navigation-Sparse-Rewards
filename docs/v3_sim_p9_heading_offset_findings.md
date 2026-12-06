@@ -3,7 +3,7 @@
 **Status: INVESTIGATED, cause identified; F1 CHOSEN by the operator (2026-12-05, "Choose F1"; the change is
 specified in the [V2 design](v3_sim_p9_v2_plan.md) §10). F1 was flown and left a residual. That residual is
 INVESTIGATED (§8): in PX4 v1.17.0, F1's parameters do not make EKF2 use −2.564°, and E-10's failure is the heading
-rotation alone. H1 CHOSEN by the operator (2026-12-05, "Choose H1"; specified in the V2 design §14).** The choice authorizes nothing further: each step of §6
+rotation alone. H1 CHOSEN by the operator (2026-12-05, "Choose H1"; specified in the V2 design §14). H1 was flown on 2026-12-06 and failed (§8, V2 design §16): the frozen P2 controller never locked its reference, and the heading stayed 5.9° off.** The choice authorizes nothing further: each step of §6
 after step 1 needs its own authorization. Investigated at the operator's request
 ("Investigate the offset") after the V2 record did not pass on E-10 (F-V2-3, [V2 design](v3_sim_p9_v2_plan.md) §9).
 * The investigation was read-only: it changed no run, frozen file, candidate, accepted record or threshold, and it
@@ -275,3 +275,18 @@ The flights would show the heading drift. If E-10 is unmet again, M3 stops again
 the V2 design §14. The choice authorizes nothing further: steps 2–4 above each need their own authorization.
 **Step 2 done on 2026-12-06 ("Authorize step 2"; V2 design §14):** the runner sets the three values and reads them
 back, and the V2 record moves to revision r3. The package is unchanged.
+
+**H1 flown on 2026-12-06 ("Authorize V2 flights"; V2 design §16): it failed on two counts, and V2 stopped after the
+first flight.** The V2 record r3 (`387f82cf…`) is NOT PASSED, and M3 stays stopped (P9-C9).
+* **The frozen P2 controller never locked its reference.** Its estimator reference needs `cs_mag_3d`, the in-flight
+  alignment, or an accepted in-flight heading reset. In Init mode EKF2 set none of them, so the controller timed out
+  in STABILIZE_REFERENCE and the vehicle landed (FC-5, safety-unverified).
+  * The risks listed for H1 above missed this. The P2 controller was not read before H1 was recommended.
+* **The heading was not corrected.**
+  * With all three values read back, EKF2 set its field state from the table (+3.41°) at the initial yaw alignment.
+  * The heading was 5.93–5.97° off truth on the ground, the same as r1 without any fix.
+  * "Bit 1 makes EKF2 use −2.564° for the initial heading" (above) did not hold in this flight. Why is not
+    established.
+* **Where the parameter routes stand.** F1 and H1 both failed on predictions from PX4's code and documentation. H2
+  rests on the same reading and would keep the Auto mode, so the table's field returns at the in-flight alignment.
+  H3 (F3, F5, F6) and H4 are unchanged from the table above. The operator decides.

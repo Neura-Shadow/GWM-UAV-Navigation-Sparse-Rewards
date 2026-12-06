@@ -348,6 +348,15 @@ No threshold changes in response to any risk.
      * **Step 2 for H1 was written and tested offline on 2026-12-06 ("Authorize step 2"; V2 design §14).** The
        runner sets and reads back the three values, and the V2 record moves to revision r3. The package is unchanged
        (`60761030…`), and 197 tests pass.
+     * **The V2 candidate with H1 was FROZEN on 2026-12-06 ("Authorize V2 candidate")**: manifest `95ccfc54…`,
+       development only, under a new development-only Policy A approval (V2 design §15). The 5 V2 flights need their
+       own authorization.
+     * **The V2 flights on `95ccfc54…` were authorized on 2026-12-06 ("Authorize V2 flights") and STOPPED after the
+       first** (V2 design §16). V2-D1 was valid but ended as safety-unverified (FC-5): the frozen P2 controller never
+       locked its estimator reference, because in Init mode EKF2 never starts 3-axis magnetometer fusion or the
+       in-flight alignment. The vehicle hovered and landed. V2-D2..D5 were not flown. The heading was also still
+       5.6–6.1° off truth, as without any fix. The V2 record r3 (`387f82cf…`) is NOT PASSED. **M3 stays stopped
+       (P9-C9)**, and the operator decides.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
