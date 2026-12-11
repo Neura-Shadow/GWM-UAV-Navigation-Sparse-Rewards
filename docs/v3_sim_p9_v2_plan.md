@@ -68,7 +68,9 @@ Gazebo-alone measurement (§35).** As flown, Gazebo alone reproduced the flights
 With both sensors, a render step took about 4 ms while the GPU was in P5, and about 8.5 ms while it sat in its lowest
 power state, P8. The NVIDIA driver chose P8 for 63 % of one run and 35 % of the next. So V2-7 depends on the GPU's
 power management, not on P9. **The operator chose R1 (§36):** the operator sets the NVIDIA driver's "Prefer maximum
-performance", and a short re-measurement, separately authorized, checks it before any re-fly.
+performance", and a short re-measurement, separately authorized, checks it before any re-fly. **The check (§37)
+did not meet its rule.** The GPU was still in P8 27 % of the time, and the excess was 25–28 ms per simulated second
+(rule: at most 17.2). No re-fly follows; the operator decides the next means.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -2505,5 +2507,84 @@ V2-7 is unchanged.
 * Two tests: the choice of settings, and an analysis over chosen settings.
 * 71 diagnostics tests pass.
 * Nothing was launched. No candidate, V2 record, P9 file, threshold or evidence changed.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 37. The R1 check: the GPU still drops to P8, so the setting does not meet the rule (2026-12-12)
+
+### Run (2026-12-12, "Authorize R1 check")
+
+**Host before the run** (16:06Z):
+* Docker Desktop not running, AC power, CPU about 2 %, GPU idle in P8.
+* The driver's profile database (`nvdrsdb0.bin`) was last written at 16:01:53Z, after Q1′. That fits the operator's
+  change, but the session cannot read the setting's value.
+* The Epic Games Launcher and its overlay renderer were registered as GPU clients. They had been running since 13:53Z,
+  before Q1′ (15:42Z), so they were present in both measurements and the two compare under the same conditions.
+
+**The run:** 16:06–16:13Z, `--settings as_flown as_flown_again`, both completed.
+* Gazebo stopped on SIGINT each time (no kill), and no process was left running.
+* The listener had no errors, and the D3D12 libraries matched P3's profile.
+
+**Data:** `~/uav_autonomy/diagnostics/p9-r1-20261211T160651Z/`.
+
+**Record:** `docs/evidence/v3_sim_p9_r1_check.json` (`5ca7b4a4…`), written once by the analysis as committed (no
+change after the run).
+
+### Findings
+
+| Setting | RTF | Excess (ms per sim s) | GPU in P8 / P5 | Step after a render in P5 | Step after a render in P8 |
+|---|---|---|---|---|---|
+| Q1′ as flown (no setting) | 0.930 | 88.0 | 63 % / 37 % | 3.98 ms, 1 % long | 8.73 ms, 84 % long |
+| Q1′ as flown again (no setting) | 0.963 | 46.7 | 35 % / 65 % | 3.99 ms, 1 % long | 8.39 ms, 80 % long |
+| R1 as flown | 0.980 | 27.8 | 27.5 % / 72.5 % | 3.95 ms, 1 % long | 7.18 ms, 66 % long |
+| R1 as flown again | 0.982 | 25.1 | 27.0 % / 73.0 % | 3.93 ms, 1 % long | 6.91 ms, 64 % long |
+
+**Against the rule stated in §36:**
+* **The setting reaches the GPU: not met.** The GPU was sampled in P8 in both measurements, 27.5 % and 27.0 % of the
+  time.
+* **The setting removes the wait: not met.** The excess was 27.8 and 25.1 ms per simulated second, above 17.2.
+
+**What is not concluded.**
+* Whether the setting had any partial effect cannot be told.
+  * The P8 share (27 %) and the excess were lower and steadier than in Q1′.
+  * But Q1′ alone, with no setting, varied between 63 % and 35 % within six minutes.
+  * The two measurements were not paired back to back.
+* The mechanism of §35 held again. About 95 % of the long render-wait steps fell in P8 (625 of 657 and 598 of 627,
+  from the record's grouping), and steps in P5 averaged 3.93–3.95 ms.
+* The excess no longer followed the GPU's median clock (r +0.17 to +0.19). In this run, as in Q1′, the P8 samples
+  during rendering carried clocks of 300–499 MHz, the same range as P5's. So the power state, not the clock,
+  separated the steps (a read-only grouping outside the record, as in §35).
+
+**What follows (as §36 stated).** No re-fly. The operator chooses the next means.
+
+### Options (the operator decides; M3 stays stopped)
+
+* **The R1 setting itself.** It showed no measured effect under the rule, so the operator may set "Power management
+  mode" back to the value noted before. That would also keep any next check free of it. Leaving it on changes nothing
+  in P9.
+* **R3 (recommended): lock the GPU's graphics clocks for P9's runs, then run the same 6-minute check.**
+  * **What the operator runs.** In an administrator PowerShell on Windows, `nvidia-smi --lock-gpu-clocks=<min>,<max>`.
+    Locking the minimum above P8's clocks keeps the driver from dropping the GPU there.
+    * One possible minimum is 1500 MHz with the maximum at 3105. The values are the operator's choice; P5's samples
+      ran at 345–435 MHz, so any minimum well above P8's range would serve.
+  * **Undo.** `nvidia-smi --reset-gpu-clocks`. A reboot or driver reload also clears it.
+  * **The check.** The same check as §36, under the same rule, separately authorized, with the clocks locked.
+  * **Cost.** The GPU runs at higher clocks and power while locked. The driver's thermal and power limits still apply.
+  * **Unknown until tried.**
+    * Whether this laptop GPU, under Windows' display driver model, accepts the lock. If it is refused, nothing
+      changes.
+    * Whether the lock also holds for GPU work coming from WSL.
+* **R2: de-phase the two sensors in P9's model so that they never render on the same step.** Each sensor alone never
+  waited, even in P8.
+  * This removes the dependence on the host's power management. It is the robust choice for the V2 re-fly and for the
+    two V4 blocks.
+  * But it changes the vehicle model of the approved specs (both sensors at 30 Hz, `83037c29…`). Gazebo has no phase
+    setting for a sensor, so it would need a design (for example, the lidar's rate). It would also need a specs
+    amendment and its own measurement.
+* **Q2: re-fly unchanged.** Not recommended. Gazebo alone now reached RTF 0.98, but the P8 share is still not
+  controlled, and §36 rules out a re-fly on this outcome.
+* Amending V2-7 is not offered (§11, §20, G4).
+
+**What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence.
 
 **M3 stays stopped** until a V2 record passes (H11).

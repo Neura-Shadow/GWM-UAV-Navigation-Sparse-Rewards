@@ -523,6 +523,13 @@ No threshold changes in response to any risk.
            largest of the 134 depth-only flights of P6–P8.
        * This is a diagnostic rule, not an acceptance threshold. V2-7 is unchanged.
        * Nothing has been launched. M3 stays stopped.
+     * **The R1 check was authorized and run on 2026-12-12 (V2 design §37; record `5ca7b4a4…`).** It did not meet its
+       rule.
+       * Both settings completed cleanly.
+       * The GPU was in P8 27.5 % and 27.0 % of the time.
+       * The render-wait excess was 27.8 and 25.1 ms per simulated second, above 17.2. RTF was 0.980 and 0.982.
+       * No re-fly follows. Options R3 (lock the GPU's clocks with `nvidia-smi`, set by the operator; recommended),
+         R2 (de-phase the sensors, a spec change) and Q2. The operator decides. M3 stays stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
