@@ -63,8 +63,12 @@ host with the least Gazebo CPU; why it waited is not determined. F-V2-11 was a o
 process. **The operator chose Q1 (§33).** Preparing it showed that the flights render on the host's GPU through
 D3D12, not in software as §32 first said (corrected there), so Q1's settings would not test the cause; nothing was
 launched. A read-only study then found that the depth camera alone (134 flights of P6–P8, the same GPU) never made
-Gazebo wait, so the wait is the lidar's render on the GPU path. **The operator chose Q1′ (§34).** Its Gazebo-alone
-measurement is written and tested offline; nothing has been launched. Running it needs its own authorization.
+Gazebo wait, so the wait is the lidar's render on the GPU path. **The operator chose Q1′ (§34) and authorized its
+Gazebo-alone measurement (§35).** As flown, Gazebo alone reproduced the flights' wait. Neither sensor alone waited.
+With both sensors, a render step took about 4 ms while the GPU was in P5, and about 8.5 ms while it sat in its lowest
+power state, P8. The NVIDIA driver chose P8 for 63 % of one run and 35 % of the next. So V2-7 depends on the GPU's
+power management, not on P9. The operator decides; R1 is the driver's "Prefer maximum performance" setting, checked by
+a short re-measurement before any re-fly.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -2349,5 +2353,91 @@ GPU-heavy application open. The GPU's state is recorded either way.
 
 **Next:** running the measurement, separately authorized ("Authorize Q1′ measurement"). Then the offline analysis and
 its findings are reported to the operator.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 35. The Q1′ measurement: the lidar and the depth camera together wait on the GPU's lowest power state (2026-12-11)
+
+### Run (2026-12-11, "Authorize Q1′ measurement")
+
+The operator authorized the measurement.
+* **Host before the run:** Docker Desktop not running, GPU idle (P8, 210 MHz), AC power, CPU about 1 %.
+* **First attempt:** the launch script stopped while loading the ROS environment, before anything started (a shell
+  setting, `set -u`, that ROS's setup file does not allow). Nothing was launched or created. With that setting
+  removed, the same authorized run started.
+* **Run:** 15:42–15:58Z, all five settings completed.
+  * Gazebo stopped on SIGINT each time (no kill), and no process was left running.
+  * The listener had no errors, and no CPU was stolen from the VM.
+  * The five D3D12 libraries matched P3's profile.
+  * Each setting's `ogre2.log` named the renderer it was meant to use.
+* **Data:** under `~/uav_autonomy/diagnostics/p9-q1-20261211T154217Z/` (the record hashes its meta, GPU and host
+  files).
+
+**Record:** `docs/evidence/v3_sim_p9_q1_render_measurement.json` (`db2be451…`), written once by the analysis.
+
+**Two analysis additions, made after a preview and before the record was written.**
+* **The GPU power state of each render-wait step.** Each step is grouped by the GPU's power state at the nearest
+  sample, because the power state separated the steps more clearly than the clock.
+* **The pooled fit over the two as-flown settings only.** The pooled excess-on-clock fit now takes only the settings
+  that render both sensors. The first version also pooled the lidar-only setting, which never waits; that gave a
+  positive slope that meant nothing.
+
+### Findings
+
+| Setting | Renderer | RTF | Excess (ms per sim s) | GPU in P8 / P5 | Step after a render in P5 | Step after a render in P8 |
+|---|---|---|---|---|---|---|
+| as flown | D3D12 | 0.930 | 88.0 | 63 % / 37 % | 3.98 ms, 1 % long | 8.73 ms, 84 % long |
+| depth camera only | D3D12 | 1.000 | 1.2 | 100 % / 0 | — | 3.89 ms, 0 % long |
+| lidar only | D3D12 | 1.000 | 1.2 | 100 % / 0 | — | 3.90 ms, 0.1 % long |
+| software reference | llvmpipe | 0.685 | 456 | (GPU unused) | — | 19.1 ms, 100 % long |
+| as flown again | D3D12 | 0.963 | 46.7 | 35 % / 65 % | 3.99 ms, 1 % long | 8.39 ms, 80 % long |
+
+"Long" means over 5 ms. Gazebo alone used 0.67–0.92 cores on D3D12 and 2.06 on llvmpipe. The GPU's graphics clock
+never had a 90th percentile above 435 MHz in any setting, out of a 3,105 MHz maximum.
+
+1. **Gazebo alone reproduces the flights' wait.** As flown, RTF was 0.930 with 88 ms of excess per simulated second.
+   r7's flights had 64–87 ms (§32), and no PX4, ROS or stack process was running here.
+2. **Neither sensor alone makes Gazebo wait.** With only the depth camera, or only the lidar, RTF was 1.000. The GPU
+   stayed in its lowest power state (P8, 210 MHz) and still kept up.
+3. **Together, the wait follows the GPU's power state.**
+   * When the GPU was in P5, the step after a render took 3.98–3.99 ms.
+   * When it was in P8, the step took 8.4–8.7 ms, and 80–84 % of those steps were long.
+   * The two as-flown settings differed only in how long the GPU sat in P8: 63 % with 88 ms of excess, then 35 %
+     with 47 ms, six minutes apart.
+   * Over 5 s windows the excess fell as the GPU clock rose: r = −0.82 and −0.75 within the two settings, and −0.876
+     pooled over 48 windows.
+4. **Software rendering is no way out.** On llvmpipe every render step was long (19 ms), and RTF was 0.685.
+
+**What this means.**
+* The flights' RTF loss comes from the GPU's power management.
+  * The depth camera and the lidar render together on the same step 30 times a second, in short bursts.
+  * Between bursts the NVIDIA driver on Windows lets the GPU drop to P8. There, the two renders together do not
+    finish within a 4 ms step. In P5 they do.
+* How much of a flight the GPU spends in P8 is decided by the driver, not by P9. It varied twofold within minutes.
+* This explains the flight-to-flight variation (§32) and why r7 could lose RTF on a fast host.
+* That a quieter host leaves the GPU in P8 more often would fit r7, but it is not measured for the flights.
+
+### Options (the operator decides; M3 stays stopped)
+
+* **R1 (recommended): keep the GPU out of its lowest power state while P9 flies, through the NVIDIA driver's own
+  setting, then check it with a short measurement before any re-fly.**
+  * **The setting.** "Power management mode: Prefer maximum performance", as the global setting in the NVIDIA Control
+    Panel.
+  * **Who changes it.** The operator changes it, because it is a Windows driver setting. It is set back by choosing
+    "Normal" (or the previous value).
+  * **Cost.** The GPU idles at a higher power while the setting is on.
+  * **The check.** Whether the setting reaches the GPU work that WSL sends is not known. The check is a short re-run
+    of the Q1′ harness's as-flown setting (about 6 minutes), separately authorized. It would show the GPU's power
+    state and whether the wait is gone.
+  * **If the check confirms it.** A V2 re-fly would then run with the setting as part of the host's preparation, as
+    quitting Docker was for r7. The stack, the candidate's files and every threshold stay as they are. The re-fly
+    would be separately authorized, as record r8.
+* **R2: change P9's sensor schedule so that the two sensors do not render on the same step.** For example, a lidar
+  rate whose steps do not coincide with the camera's. Each sensor alone does not wait. But this changes the approved
+  specs' vehicle model (`…lidar_30hz…`, specs `83037c29…`). Not recommended before R1 is tried.
+* **Q2: re-fly unchanged, as V2 record r8.** Not recommended: the GPU's P8 share is not controlled.
+* Amending V2-7 is not offered (§11 and §20, G4).
+
+**What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence.
 
 **M3 stays stopped** until a V2 record passes (H11).

@@ -95,11 +95,21 @@ def test_each_setting_inside_its_window(tmp_path):
 def test_the_excess_follows_the_gpu_clock(tmp_path):
     synthetic(tmp_path)
     doc = A.analyse(tmp_path)
-    line = doc["d3d12_lidar_excess_on_gpu_clock"]
+    line = doc["d3d12_both_sensors_excess_on_gpu_clock"]
     assert line["r"] < -0.9 and line["slope_per_mhz"] < 0 and line["windows"] >= 10
     assert doc["settings"]["as_flown"]["excess_on_gpu_clock"]["r"] < -0.9
     assert doc["settings"]["depth_only"]["excess_on_gpu_clock"] is None  # no excess to follow
     assert doc["authorization"] == "Authorize Q1′ measurement"
+    pooled_from = sum(len(doc["settings"][n].get("subwindows") or []) for n in ("as_flown",))
+    assert line["windows"] == pooled_from  # lidar_only renders one sensor: not pooled
+
+
+def test_the_render_wait_by_gpu_power_state(tmp_path):
+    synthetic(tmp_path)
+    states = A.analyse(tmp_path)["settings"]["as_flown"]["render_wait_by_gpu_state"]
+    assert set(states) == {"P5", "P8"}
+    assert states["P5"]["mean_ms"] == pytest.approx(6.0, abs=0.05) and states["P8"]["mean_ms"] == pytest.approx(8.0, abs=0.05)
+    assert states["P5"]["steps"] + states["P8"]["steps"] == A.analyse(tmp_path)["settings"]["as_flown"]["render_wait"]["steps"]
 
 
 def test_it_is_written_once(tmp_path):

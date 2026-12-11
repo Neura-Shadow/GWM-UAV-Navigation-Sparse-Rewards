@@ -1,0 +1,870 @@
+{
+ "authorization": "Authorize Q1\u2032 measurement",
+ "contract": "p9-q1-render-analysis-v1",
+ "copies": {
+  "copy_sha256": {
+   "models-as_flown/x500_depth/model.sdf": "751f51d0450d0d7ade6ced6aa25bf727648afd6183b39ece5f139248a2268aeb",
+   "models-no_camera/x500_depth/model.sdf": "3c280e11160712d0c25a424588c5f732d69fc10c3daa446fde9634a6c34656e4",
+   "models-no_lidar/x500_depth/model.sdf": "e4b2ef7253584a7989491f32c5630973511b200d39846c6fdc5a7c92cda9738b",
+   "p9_gz_server.config": "dbb151d3ad82f29d48a9a2c350b1db9da0a4ef615c374c15f2f322cc46fd800f",
+   "world/default.sdf": "08968461b6b64b2a779878c0df645634f72095acd45619b6c7611c26e1dae9af",
+   "world/obstacles.json": "660325b9df66764cc6f2567c6ce87501246be562efed9bcf306d889a08fe5c42"
+  },
+  "source_run": "20261211T140621Z-p9v2-V2-D1-f6bc5309",
+  "source_sha256": {
+   "models/x500_depth/model.sdf": "751f51d0450d0d7ade6ced6aa25bf727648afd6183b39ece5f139248a2268aeb",
+   "p9_gz_server.config": "dbb151d3ad82f29d48a9a2c350b1db9da0a4ef615c374c15f2f322cc46fd800f",
+   "rootfs/gz_env.sh": "fc2ce245279729dc0e990a0c296bc65f8f2ed63039ffa1a1e5e42e2228f5c4f5",
+   "world/default.sdf": "08968461b6b64b2a779878c0df645634f72095acd45619b6c7611c26e1dae9af",
+   "world/obstacles.json": "660325b9df66764cc6f2567c6ce87501246be562efed9bcf306d889a08fe5c42"
+  }
+ },
+ "d3d12_both_sensors_excess_on_gpu_clock": {
+  "intercept": 473.421,
+  "r": -0.876,
+  "slope_per_mhz": -1.01382,
+  "windows": 48
+ },
+ "d3d12_libraries_match_profile": {
+  "/usr/lib/wsl/drivers/nvacui.inf_amd64_8221be02e2df3771/libnvwgf2umx.so": true,
+  "/usr/lib/wsl/lib/libd3d12.so": true,
+  "/usr/lib/wsl/lib/libd3d12core.so": true,
+  "/usr/lib/wsl/lib/libdxcore.so": true,
+  "/usr/lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so": true
+ },
+ "files_sha256": {
+  "gpu.jsonl": "5004ce3cdeb7e34eeea46254309a44d5f8c5a6c4be3b9acb3d72b4c6c7a275f8",
+  "host.jsonl": "3fd55906f144428d6fda7221eb6800c1fc8699b8d68c466edc029c8c08826d58",
+  "meta.json": "87f8ae049caa5ed6a415a172e9c5d29eee891027dd00cb5901fab312f0f5d263"
+ },
+ "measurement_contract": "p9-q1-render-measurement-v1",
+ "measurement_dir": "/home/joker0625/uav_autonomy/diagnostics/p9-q1-20261211T154217Z",
+ "probe_tool_sha256": "4e6abc01a8aedfec3a942243e5e44867374be86257408acb7657472ecdc5b65a",
+ "settings": {
+  "as_flown": {
+   "completed": true,
+   "error": null,
+   "excess_on_gpu_clock": {
+    "intercept": 425.986,
+    "r": -0.82,
+    "slope_per_mhz": -0.88011,
+    "windows": 24
+   },
+   "gazebo_stop": {
+    "exit_code": 0,
+    "killed": false,
+    "stop_wall_s": 0.314
+   },
+   "gpu": {
+    "clock_gr_mhz": {
+     "median": 375.0,
+     "p10": 330.0,
+     "p90": 420.0
+    },
+    "power_w_median": 6.62,
+    "pstate_share": {
+     "P5": 0.3749,
+     "P8": 0.6251
+    },
+    "samples": 1091,
+    "utilization_median": 38.0
+   },
+   "host": {
+    "gazebo_cores": 0.896,
+    "gazebo_threads": 48,
+    "loadavg_1min_end": 3.51,
+    "samples": 120,
+    "steal_share": 0.0
+   },
+   "left_running": [],
+   "listener": {
+    "counts": {
+     "camera_info": 3975,
+     "clock": 32879,
+     "depth": 3975,
+     "lidar": 3975
+    },
+    "errors": [],
+    "subscribed": {
+     "camera_info": true,
+     "clock": true,
+     "depth": true,
+     "lidar": true
+    }
+   },
+   "other_steps": {
+    "long_share": 0.002,
+    "mean_ms": 3.9513,
+    "steps": 24507
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 88.03,
+    "long_share": 0.5139,
+    "mean_ms": 6.851,
+    "median_ms": 5.322,
+    "p90_ms": 12.061,
+    "share_of_positive_excess": 0.8153,
+    "steps": 3380
+   },
+   "render_wait_by_gpu_state": {
+    "P5": {
+     "long_share": 0.0112,
+     "mean_ms": 3.976,
+     "steps": 1337
+    },
+    "P8": {
+     "long_share": 0.8429,
+     "mean_ms": 8.732,
+     "steps": 2043
+    }
+   },
+   "renderer": "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+   "rtf": 0.9296,
+   "sensors": {
+    "both_steps": 3380,
+    "depth_per_sim_s": 30.3,
+    "lidar_per_sim_s": 30.3,
+    "render_steps": 3380
+   },
+   "setting": {
+    "model": "as_flown",
+    "name": "as_flown",
+    "renderer": "d3d12"
+   },
+   "sim_s": 111.556,
+   "subwindows": [
+    {
+     "clock_gr_mhz": 360.0,
+     "excess_ms_per_sim_s": 103.37
+    },
+    {
+     "clock_gr_mhz": 375.0,
+     "excess_ms_per_sim_s": 80.53
+    },
+    {
+     "clock_gr_mhz": 375.0,
+     "excess_ms_per_sim_s": 84.0
+    },
+    {
+     "clock_gr_mhz": 375.0,
+     "excess_ms_per_sim_s": 97.79
+    },
+    {
+     "clock_gr_mhz": 390.0,
+     "excess_ms_per_sim_s": 50.91
+    },
+    {
+     "clock_gr_mhz": 345.0,
+     "excess_ms_per_sim_s": 135.34
+    },
+    {
+     "clock_gr_mhz": 330.0,
+     "excess_ms_per_sim_s": 146.11
+    },
+    {
+     "clock_gr_mhz": 360.0,
+     "excess_ms_per_sim_s": 133.58
+    },
+    {
+     "clock_gr_mhz": 405.0,
+     "excess_ms_per_sim_s": 105.0
+    },
+    {
+     "clock_gr_mhz": 375.0,
+     "excess_ms_per_sim_s": 76.27
+    },
+    {
+     "clock_gr_mhz": 360.0,
+     "excess_ms_per_sim_s": 87.88
+    },
+    {
+     "clock_gr_mhz": 360.0,
+     "excess_ms_per_sim_s": 116.94
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 43.68
+    },
+    {
+     "clock_gr_mhz": 375.0,
+     "excess_ms_per_sim_s": 121.56
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 66.96
+    },
+    {
+     "clock_gr_mhz": 360.0,
+     "excess_ms_per_sim_s": 90.68
+    },
+    {
+     "clock_gr_mhz": 360.0,
+     "excess_ms_per_sim_s": 131.15
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 55.86
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 60.05
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 70.15
+    },
+    {
+     "clock_gr_mhz": 360.0,
+     "excess_ms_per_sim_s": 86.77
+    },
+    {
+     "clock_gr_mhz": 375.0,
+     "excess_ms_per_sim_s": 102.3
+    },
+    {
+     "clock_gr_mhz": 435.0,
+     "excess_ms_per_sim_s": 49.1
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 35.02
+    }
+   ],
+   "wall_s": 119.998
+  },
+  "as_flown_again": {
+   "completed": true,
+   "error": null,
+   "excess_on_gpu_clock": {
+    "intercept": 436.744,
+    "r": -0.752,
+    "slope_per_mhz": -0.93494,
+    "windows": 24
+   },
+   "gazebo_stop": {
+    "exit_code": 0,
+    "killed": false,
+    "stop_wall_s": 0.365
+   },
+   "gpu": {
+    "clock_gr_mhz": {
+     "median": 420.0,
+     "p10": 345.0,
+     "p90": 435.0
+    },
+    "power_w_median": 8.094999999999999,
+    "pstate_share": {
+     "P5": 0.6487,
+     "P8": 0.3513
+    },
+    "samples": 1096,
+    "utilization_median": 29.0
+   },
+   "host": {
+    "gazebo_cores": 0.921,
+    "gazebo_threads": 48,
+    "loadavg_1min_end": 2.94,
+    "samples": 120,
+    "steal_share": 0.0
+   },
+   "left_running": [],
+   "listener": {
+    "counts": {
+     "camera_info": 4100,
+     "clock": 33912,
+     "depth": 4100,
+     "lidar": 4099
+    },
+    "errors": [],
+    "subscribed": {
+     "camera_info": true,
+     "clock": true,
+     "depth": true,
+     "lidar": true
+    }
+   },
+   "other_steps": {
+    "long_share": 0.003,
+    "mean_ms": 3.9725,
+    "steps": 25392
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 46.72,
+    "long_share": 0.2755,
+    "mean_ms": 5.455,
+    "median_ms": 4.039,
+    "p90_ms": 10.154,
+    "share_of_positive_excess": 0.6944,
+    "steps": 3503
+   },
+   "render_wait_by_gpu_state": {
+    "P5": {
+     "long_share": 0.0141,
+     "mean_ms": 3.987,
+     "steps": 2334
+    },
+    "P8": {
+     "long_share": 0.7973,
+     "mean_ms": 8.387,
+     "steps": 1169
+    }
+   },
+   "renderer": "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+   "rtf": 0.9633,
+   "sensors": {
+    "both_steps": 3502,
+    "depth_per_sim_s": 30.3,
+    "lidar_per_sim_s": 30.3,
+    "render_steps": 3503
+   },
+   "setting": {
+    "model": "as_flown",
+    "name": "as_flown_again",
+    "renderer": "d3d12"
+   },
+   "sim_s": 115.596,
+   "subwindows": [
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 30.55
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 28.47
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 41.04
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 44.65
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 53.81
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 43.68
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 66.61
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 51.86
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 41.3
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 43.21
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 26.64
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 36.22
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 42.49
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 31.03
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 47.94
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 55.34
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 22.47
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 64.6
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 71.2
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 37.09
+    },
+    {
+     "clock_gr_mhz": 345.0,
+     "excess_ms_per_sim_s": 114.19
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 51.43
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 47.39
+    },
+    {
+     "clock_gr_mhz": 420.0,
+     "excess_ms_per_sim_s": 34.58
+    }
+   ],
+   "wall_s": 119.996
+  },
+  "depth_only": {
+   "completed": true,
+   "error": null,
+   "excess_on_gpu_clock": null,
+   "gazebo_stop": {
+    "exit_code": 0,
+    "killed": false,
+    "stop_wall_s": 0.568
+   },
+   "gpu": {
+    "clock_gr_mhz": {
+     "median": 210.0,
+     "p10": 210.0,
+     "p90": 210.0
+    },
+    "power_w_median": 5.64,
+    "pstate_share": {
+     "P8": 1.0
+    },
+    "samples": 1086,
+    "utilization_median": 20.0
+   },
+   "host": {
+    "gazebo_cores": 0.669,
+    "gazebo_threads": 48,
+    "loadavg_1min_end": 2.65,
+    "samples": 120,
+    "steal_share": 0.0
+   },
+   "left_running": [],
+   "listener": {
+    "counts": {
+     "camera_info": 4247,
+     "clock": 35121,
+     "depth": 4247,
+     "lidar": 0
+    },
+    "errors": [],
+    "subscribed": {
+     "camera_info": true,
+     "clock": true,
+     "depth": true,
+     "lidar": true
+    }
+   },
+   "other_steps": {
+    "long_share": 0.0069,
+    "mean_ms": 4.0159,
+    "steps": 26362
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 1.22,
+    "long_share": 0.0003,
+    "mean_ms": 3.886,
+    "median_ms": 3.916,
+    "p90_ms": 4.147,
+    "share_of_positive_excess": 0.0464,
+    "steps": 3636
+   },
+   "render_wait_by_gpu_state": {
+    "P8": {
+     "long_share": 0.0003,
+     "mean_ms": 3.886,
+     "steps": 3636
+    }
+   },
+   "renderer": "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+   "rtf": 1.0,
+   "sensors": {
+    "both_steps": 0,
+    "depth_per_sim_s": 30.3,
+    "lidar_per_sim_s": 0.0,
+    "render_steps": 3636
+   },
+   "setting": {
+    "model": "no_lidar",
+    "name": "depth_only",
+    "renderer": "d3d12"
+   },
+   "sim_s": 119.992,
+   "subwindows": [
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.16
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.35
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.49
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.0
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.2
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.14
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.03
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 0.86
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.24
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.35
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.28
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.36
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.05
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 0.93
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.09
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.01
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.65
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.36
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 0.8
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.09
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 2.21
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 0.97
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.36
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.31
+    }
+   ],
+   "wall_s": 119.996
+  },
+  "lidar_only": {
+   "completed": true,
+   "error": null,
+   "excess_on_gpu_clock": null,
+   "gazebo_stop": {
+    "exit_code": 0,
+    "killed": false,
+    "stop_wall_s": 0.518
+   },
+   "gpu": {
+    "clock_gr_mhz": {
+     "median": 210.0,
+     "p10": 210.0,
+     "p90": 210.0
+    },
+    "power_w_median": 5.95,
+    "pstate_share": {
+     "P8": 1.0
+    },
+    "samples": 1092,
+    "utilization_median": 25.0
+   },
+   "host": {
+    "gazebo_cores": 0.753,
+    "gazebo_threads": 48,
+    "loadavg_1min_end": 2.04,
+    "samples": 119,
+    "steal_share": 0.0
+   },
+   "left_running": [],
+   "listener": {
+    "counts": {
+     "camera_info": 0,
+     "clock": 35170,
+     "depth": 0,
+     "lidar": 4253
+    },
+    "errors": [],
+    "subscribed": {
+     "camera_info": true,
+     "clock": true,
+     "depth": true,
+     "lidar": true
+    }
+   },
+   "other_steps": {
+    "long_share": 0.0044,
+    "mean_ms": 4.0135,
+    "steps": 26363
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 1.22,
+    "long_share": 0.0011,
+    "mean_ms": 3.902,
+    "median_ms": 3.932,
+    "p90_ms": 4.15,
+    "share_of_positive_excess": 0.054,
+    "steps": 3636
+   },
+   "render_wait_by_gpu_state": {
+    "P8": {
+     "long_share": 0.0011,
+     "mean_ms": 3.902,
+     "steps": 3636
+    }
+   },
+   "renderer": "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+   "rtf": 1.0,
+   "sensors": {
+    "both_steps": 0,
+    "depth_per_sim_s": 0.0,
+    "lidar_per_sim_s": 30.3,
+    "render_steps": 3636
+   },
+   "setting": {
+    "model": "no_camera",
+    "name": "lidar_only",
+    "renderer": "d3d12"
+   },
+   "sim_s": 119.996,
+   "subwindows": [
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.0
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.2
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.41
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.25
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.51
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.24
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.05
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.36
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.19
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.23
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.3
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.36
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.29
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 0.77
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.54
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.51
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.21
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 0.97
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.2
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.18
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.0
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.14
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 1.44
+    },
+    {
+     "clock_gr_mhz": 210.0,
+     "excess_ms_per_sim_s": 0.96
+    }
+   ],
+   "wall_s": 119.996
+  },
+  "software_reference": {
+   "completed": true,
+   "error": null,
+   "gazebo_stop": {
+    "exit_code": 0,
+    "killed": false,
+    "stop_wall_s": 0.065
+   },
+   "gpu": {
+    "clock_gr_mhz": {
+     "median": 210.0,
+     "p10": 210.0,
+     "p90": 210.0
+    },
+    "power_w_median": 5.53,
+    "pstate_share": {
+     "P8": 1.0
+    },
+    "samples": 1108,
+    "utilization_median": 0.0
+   },
+   "host": {
+    "gazebo_cores": 2.064,
+    "gazebo_threads": 91,
+    "loadavg_1min_end": 4.33,
+    "samples": 120,
+    "steal_share": 0.0
+   },
+   "left_running": [],
+   "listener": {
+    "counts": {
+     "camera_info": 2916,
+     "clock": 24098,
+     "depth": 2916,
+     "lidar": 2915
+    },
+    "errors": [],
+    "subscribed": {
+     "camera_info": true,
+     "clock": true,
+     "depth": true,
+     "lidar": true
+    }
+   },
+   "other_steps": {
+    "long_share": 0.0008,
+    "mean_ms": 4.0129,
+    "steps": 18067
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 456.32,
+    "long_share": 1.0,
+    "mean_ms": 19.059,
+    "median_ms": 19.282,
+    "p90_ms": 21.778,
+    "share_of_positive_excess": 0.9634,
+    "steps": 2492
+   },
+   "render_wait_by_gpu_state": {
+    "P8": {
+     "long_share": 1.0,
+     "mean_ms": 19.059,
+     "steps": 2492
+    }
+   },
+   "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+   "rtf": 0.6853,
+   "sensors": {
+    "both_steps": 2491,
+    "depth_per_sim_s": 30.3,
+    "lidar_per_sim_s": 30.29,
+    "render_steps": 2492
+   },
+   "setting": {
+    "model": "as_flown",
+    "name": "software_reference",
+    "renderer": "llvmpipe"
+   },
+   "sim_s": 82.236,
+   "wall_s": 119.996
+  }
+ },
+ "tool_sha256": "794482b906ddfe7108c185cfe3f6cadd778b3006e13ac3be9bd32550e8765f13",
+ "uname": "6.18.58.1-microsoft-standard-WSL2"
+}

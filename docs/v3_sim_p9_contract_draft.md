@@ -501,6 +501,17 @@ No threshold changes in response to any risk.
        * The analysis (`p9_q1_render_analysis.py`, 3 tests) is offline. Its record is written once.
        * Nothing has been launched. It creates no candidate and no V2 record, and changes no P9 file.
        * Running it needs its own authorization. M3 stays stopped.
+     * **The Q1′ measurement was authorized and run on 2026-12-11 (V2 design §35; record `db2be451…`).**
+       * All five settings completed cleanly.
+       * As flown, Gazebo alone reproduced the flights' wait: RTF 0.930, then 0.963.
+       * Neither sensor alone waited (RTF 1.000).
+       * With both sensors rendering on the same step, the step after a render took about 4 ms with the GPU in P5,
+         and 8.4–8.7 ms in its lowest power state, P8. The driver chose P8 for 63 % of one run and 35 % of the next.
+       * llvmpipe was far slower (RTF 0.685).
+       * So V2-7 depends on the GPU's power management on Windows, not on P9.
+       * Options R1 (the NVIDIA driver's "Prefer maximum performance" setting, changed by the operator and checked
+         by a short re-measurement before any re-fly; recommended), R2 (de-phase the sensors, a spec change) and Q2
+         (re-fly unchanged). The operator decides. M3 stays stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

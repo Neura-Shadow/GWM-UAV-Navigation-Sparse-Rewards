@@ -11,14 +11,18 @@ Per setting, inside its 120 s measurement window (the harness's monotonic marks)
 * **The host:** Gazebo's CPU in cores per wall second, and the share of CPU time stolen from the VM.
 * **The renderer** Gazebo reported (`GL_RENDERER` in its `ogre2.log`), and how the setting ended.
 
-In each D3D12 setting, and pooled over the D3D12 settings that render the lidar, 5 s windows pair the render-wait
-excess with the GPU's median graphics clock.
+In each D3D12 setting, and pooled over the D3D12 settings that render both sensors, 5 s windows pair the render-wait
+excess with the GPU's median graphics clock. Each render-wait step is also grouped by the GPU's power state at the
+nearest sample. (Both were settled after a preview of the measurement, before this record was written: pooling with
+the lidar-only setting mixed in a setting with no wait, and the power state separated the steps more clearly than the
+clock; V2 design §35.)
 
 It sets or relaxes no threshold. The record is written once (exclusive create).
 
 Usage (WSL): /usr/bin/python3 -B p9_q1_render_analysis.py MEASUREMENT_DIR [--out PATH]
 """
 import argparse
+import bisect
 import json
 import os
 from pathlib import Path
@@ -120,6 +124,21 @@ def subwindows(clock, renders, gpu, lo, hi):
     return out
 
 
+def by_gpu_state(clock, renders, gpu):
+    """Each render-wait step against the GPU sample nearest its end: {power state: count, mean, long share}."""
+    times = [g["mono_ns"] for g in gpu]
+    groups = {}
+    if not times:
+        return groups
+    for k in sorted(clock):
+        if k - 1 in clock and k - 1 in renders:
+            i = bisect.bisect_left(times, clock[k] * 1e9)
+            i = min(range(max(0, i - 1), min(len(times), i + 1)), key=lambda j: abs(times[j] - clock[k] * 1e9))
+            groups.setdefault(gpu[i]["pstate"], []).append(clock[k] - clock[k - 1])
+    return {state: {"steps": len(v), "mean_ms": round(1e3 * statistics.mean(v), 3),
+                    "long_share": round(sum(d > RW.LONG_S for d in v) / len(v), 4)} for state, v in sorted(groups.items())}
+
+
 def line_of(pairs):
     """The render-wait excess (ms per sim s) on the GPU's median graphics clock (MHz) over 5 s windows, or None."""
     if len(pairs) < 3 or len({c for c, _ in pairs}) < 2 or len({e for _, e in pairs}) < 2:
@@ -159,11 +178,12 @@ def analyse(folder):
                               "both_steps": len(depth & lidar), "render_steps": len(renders)}
             out["gpu"] = gpu_stats(inside(gpu, lo, hi))
             out["host"] = host_stats(inside(host, lo, hi))
+            out["render_wait_by_gpu_state"] = by_gpu_state(clock, renders, gpu)
             if setting["renderer"] == "d3d12":
                 found = [(c, e) for e, c in subwindows(clock, renders, gpu, lo, hi)]
                 out["subwindows"] = [{"excess_ms_per_sim_s": e, "clock_gr_mhz": c} for c, e in found]
                 out["excess_on_gpu_clock"] = line_of(found)
-                if lidar:
+                if lidar and depth:
                     pairs.extend(found)
         settings[setting["name"]] = out
     line = line_of(pairs)
@@ -171,7 +191,7 @@ def analyse(folder):
             "authorization": meta.get("authorization"), "probe_tool_sha256": meta.get("tool_sha256"),
             "d3d12_libraries_match_profile": meta.get("d3d12_libraries_match_profile"), "copies": meta.get("copies"),
             "uname": meta.get("uname"), "settings": settings,
-            "d3d12_lidar_excess_on_gpu_clock": line,
+            "d3d12_both_sensors_excess_on_gpu_clock": line,
             "files_sha256": {rel: RS.digest(folder / rel) for rel in ("meta.json", "gpu.jsonl", "host.jsonl")}}
 
 
@@ -186,9 +206,9 @@ def main(argv=None):
     doc["tool_sha256"] = RS.digest(__file__)
     with args.out.open("x") as stream:
         stream.write(json.dumps(doc, indent=1, sort_keys=True, allow_nan=False) + "\n")
-    brief = {k: None if v is None else {x: v.get(x) for x in ("completed", "renderer", "rtf", "render_wait", "sensors", "gpu")}
+    brief = {k: None if v is None else {x: v.get(x) for x in ("completed", "renderer", "rtf", "render_wait", "render_wait_by_gpu_state", "sensors", "gpu")}
              for k, v in doc["settings"].items()}
-    print(json.dumps({"settings": brief, "d3d12_lidar_excess_on_gpu_clock": doc["d3d12_lidar_excess_on_gpu_clock"]}, indent=1))
+    print(json.dumps({"settings": brief, "d3d12_both_sensors_excess_on_gpu_clock": doc["d3d12_both_sensors_excess_on_gpu_clock"]}, indent=1))
     return 0
 
 
