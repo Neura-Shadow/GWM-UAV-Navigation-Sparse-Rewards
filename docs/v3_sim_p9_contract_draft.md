@@ -474,14 +474,26 @@ No threshold changes in response to any risk.
        * Options Z1 (read-only investigation of F-V2-10, recommended), Z2 (re-fly unchanged as r8) and Z3 (return WSL
          to its previous version). The operator decides. M3 stays stopped.
      * **Z1 was chosen and done on 2026-12-11 (V2 design §32; study `ec50f097…`, read-only).**
-       * RTF is lost in the step after each lidar scan, where Gazebo waits for the lidar's software render. All other
-         steps took 3.92–3.98 ms on average in every flight.
+       * RTF is lost in the step after each lidar scan, where Gazebo waits for the render. All other steps took
+         3.92–3.98 ms on average in every flight.
        * That wait explains the RTF of all 28 V2 flights (r = −0.998), including F-V2-4 and F-V2-7.
        * In r7 the render waited as long as on r4's slow host, but on the fastest host and with the least Gazebo CPU.
-         Why it waited is not determined; the scheduling of the renderer's threads on this hybrid CPU is plausible.
+         Why it waited is not determined.
        * F-V2-11 was a one-off cost in the perception thread, on no larger input. Its cause is not recorded.
        * Options Q1 (a short diagnostic measurement of the render wait with Gazebo alone, recommended), Q2 (re-fly
          unchanged as r8) and Q3 (return WSL). The operator decides. M3 stays stopped.
+       * §32 first said the render was in software on the CPU; it was corrected on 2026-12-11 (§33).
+     * **Q1 was chosen on 2026-12-11 and revised before anything was launched (V2 design §33; study `3349c02a…`,
+       read-only).**
+       * The flights render on the host's GPU (D3D12 on the RTX 4060 Laptop GPU, P3's pinned profile), not in
+         software. Q1's settings applied only to the software renderer.
+       * The depth camera and the lidar render on the same steps (67,900 of 67,900 scans).
+       * The depth camera alone never made Gazebo wait: 134 depth-only flights of P6–P8 on the same GPU had a 4.00 ms
+         step after each render and a median RTF of 0.9996–0.9999 (lowest 0.978). So the wait is the lidar's render on the GPU path. It varied
+         from about 30 to 127 ms per simulated second across V2 sequences on the same code.
+       * Options Q1′ (Q1 revised for the GPU renderer: Gazebo alone, as flown, depth only, lidar only, a
+         software-renderer reference, with the GPU's state sampled; recommended), Q2 (re-fly as r8) and Q3 (return
+         WSL). The operator decides. M3 stays stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

@@ -57,10 +57,14 @@ first P9 flights on it. **The r7 flights were authorized and flown (§31): 5/5 v
 flight and no disk stall.** But RTF was 0.919–0.943 in all five, under V2-7's 0.95 (F-V2-10). This was not the host's
 speed: its index was the fastest yet, and CPU per simulated second fell. V2-D3 also had one perception frame over
 P4's 0.090 s limit (F-V2-11). **So record r7 is NOT PASSED**, but not a P9-C9 stop. **The operator chose Z1, a
-read-only investigation (§32).** It found that RTF is lost waiting for the lidar's software render, in the step after
-each scan; that wait explains the RTF of all 28 V2 flights (r = −0.998). In r7 the render waited longer on the
-fastest host with the least Gazebo CPU; why it waited is not determined. F-V2-11 was a one-off cost in the perception
-process. The operator decides; Q1 is a short diagnostic measurement of the render wait.
+read-only investigation (§32).** It found that RTF is lost waiting for the lidar's render, in the step after each
+scan; that wait explains the RTF of all 28 V2 flights (r = −0.998). In r7 the render waited longer on the fastest
+host with the least Gazebo CPU; why it waited is not determined. F-V2-11 was a one-off cost in the perception
+process. **The operator chose Q1 (§33).** Preparing it showed that the flights render on the host's GPU through
+D3D12, not in software as §32 first said (corrected there), so Q1's settings would not test the cause; nothing was
+launched. A read-only study then found that the depth camera alone (134 flights of P6–P8, the same GPU) never made
+Gazebo wait, so the wait is the lidar's render on the GPU path. The operator decides; Q1′ is Q1 revised for the GPU
+renderer.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -2076,6 +2080,16 @@ no threshold. Its results are §32.
 
 ## 32. F-V2-10 investigated: the RTF is lost waiting for the lidar's render (2026-12-11)
 
+**Correction (2026-12-11, §33).** The first version of this section (commit `77754e4`) said that the lidar was the
+vehicle's only rendered sensor and that Gazebo rendered it on Mesa's software device; finding 6 reasoned from that.
+Both statements were wrong:
+* every flight recorded its renderer as D3D12 on the host's NVIDIA RTX 4060 Laptop GPU (P3's pinned D3D12 profile,
+  `renderer.software: false`);
+* the depth camera renders on the same steps as the lidar.
+
+The measurements, the study and its record are unchanged. The text below is corrected, and §33 adds what the
+depth-only flights of P6–P8 show.
+
 **Study:** `diagnostics/p9/p9_render_wait_study.py` (5 tests), record
 `docs/evidence/v3_sim_p9_render_wait_study.json` (`ec50f097…`), written once.
 * Offline and read-only, over the six V2 sequences with flights (r1, r2, r4, r5, r6, r7; 28 flights), 60–140 s
@@ -2086,8 +2100,11 @@ no threshold. Its results are §32.
 * Gazebo steps physics every 4 ms (250 Hz) and holds RTF at most 1.0.
 * The P2 controller serializes every `/clock` message (`cdr_serialize:/clock`), so the wall time between consecutive
   records is one step's duration as delivered.
-* The only rendered sensor on the vehicle is the lidar (`gpu_lidar`, 30 Hz: every 8 or 9 steps). Gazebo renders it on
-  Mesa's software device. Each scan is stamped with the step it was rendered for.
+* Two sensors on the vehicle render, both at 30 Hz and on the same steps (every 8 or 9 steps; §33):
+  * the depth camera (640 × 480, since P3);
+  * the lidar (`gpu_lidar`, 1080 samples, since P9).
+* Gazebo renders them through Mesa's D3D12 driver on the host's GPU, as P3 pinned. Each scan is stamped with the step
+  it was rendered for. (Corrected, §33.)
 * The study calls the step right after a scan's step the *render-wait step*, and compares it with every other step.
 
 **Findings**
@@ -2119,15 +2136,13 @@ no threshold. Its results are §32.
    * In r4 and r6, the render was slow on a slow host. The index was slow, and Gazebo used more CPU.
    * In r7, the render was as slow on the fastest host, and Gazebo used the least CPU. So the render waited more
      without computing more.
-6. **What the runs cannot show is why the render waited.**
-   * Mesa's software renderer splits each frame over a pool of worker threads, by default about one per CPU (24 in
-     the VM). A frame finishes only when its slowest share does.
-   * The host's CPU is an i7-13700HX: 8 performance cores with two threads each, and 8 efficiency cores, 24 logical
-     processors in all. WSL gets all 24, as virtual CPUs that Windows schedules onto either kind of core.
-   * So how quickly every worker gets a core, and which kind, is a plausible cause. It would fit a faster
-     single-thread index and a slower render. It would also fit a host that runs differently when quieter, or the WSL
-     update.
-   * None of these is measured in the runs, so the cause is not determined.
+6. **What the runs cannot show is why the render waited.** (Corrected, §33.)
+   * The render runs on the host's GPU, reached through WSL's GPU paravirtualization. Gazebo waits until each render
+     step's results are back.
+   * How quickly they come back depends on the GPU and the path to it: its power and clock state, Windows' GPU
+     scheduling, and other work on the GPU. The runs record none of these.
+   * A render that waits on the GPU fits a slower render with less Gazebo CPU.
+   * So the cause is not determined.
 7. **The WSL update is not needed for slow renders.** r4 and r6 had them on the previous WSL.
 8. **The guest clock is ruled out again.** Real time over monotonic time, between consecutive runs:
    * r1 0.998, r2 1.001, r4 1.004, r5 1.005, r7 0.995–1.001;
@@ -2143,6 +2158,8 @@ no threshold. Its results are §32.
 **What this means for V2-7.** RTF in these flights is about 1.0 minus the lidar's render wait. Whether V2-7 is met
 depends on how quickly the host completes the render's work, which varied from flight to flight on this host and is
 not controlled by P9.
+
+(Q1 below, as first offered, assumed the software renderer; §33 revises it.)
 
 **Options (the operator decides; M3 stays stopped)**
 * **Q1 (recommended): a short diagnostic measurement of the render wait.**
@@ -2163,5 +2180,91 @@ not controlled by P9.
 * Amending V2-7 is not offered (§11 and §20, G4).
 
 **What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 33. Q1 chosen; the flights render on the GPU, and the lidar's render is what waits (2026-12-11)
+
+### Q1 chosen (2026-12-11, "Choose Q1")
+
+The operator chose Q1. Before designing it, a read-only look at how the flights launched Gazebo found that §32 had the
+renderer wrong (corrected there).
+* The flights rendered on the host's GPU through Mesa's D3D12 driver, as P3's D3D12 profile pins
+  (`configs/p3_d3d12_profile.json`: `GALLIUM_DRIVER=d3d12`, the NVIDIA adapter). They did not use Mesa's software
+  renderer.
+* Q1's settings, Mesa's `LP_NUM_THREADS` and a CPU load, apply only to the software renderer. Q1 as written would not
+  test the cause.
+* Nothing was launched. A read-only study then checked which render makes Gazebo wait.
+
+### What the render-source study found
+
+**Study:** `diagnostics/p9/p9_render_source_study.py` (4 tests), record
+`docs/evidence/v3_sim_p9_render_source_study.json` (`3349c02a…`), written once.
+* Offline and read-only, over 20–100 s simulated. It uses the render-wait study's functions unchanged.
+* Flights:
+  * the 28 V2 flights;
+  * the retained depth-only flights: 12 of P6's accepted blocks, 63 of P7-E and 59 of P8.
+  * 12 retained runs with under 40 s in the window were skipped; the record lists them.
+* Every timing trace was unchanged afterwards (by size and time). The smaller files are hashed in the record.
+
+**Findings**
+1. **Every flight rendered on the GPU.** All 162 recorded `D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)`, not
+   software.
+2. **The depth camera and the lidar render on the same steps.** In the 28 V2 flights, 67,900 of 67,900 lidar scans
+   fall on a depth frame's step.
+3. **The depth camera alone makes Gazebo wait for nothing.** The depth-only flights rendered the same camera on the
+   same GPU, with no lidar.
+
+   | Flights | Count | Step after a render (median of flights) | Excess (ms per sim s, median; max) | RTF (median; min) |
+   |---|---|---|---|---|
+   | P6 | 12 | 4.00 ms | 6.0; 17.2 | 0.9996; 0.978 |
+   | P7-E | 63 | 4.01 ms | 6.7; 14.6 | 0.9998; 0.996 |
+   | P8 | 59 | 4.00 ms | 6.4; 8.9 | 0.9999; 0.997 |
+   | V2 r5 | 5 | 4.83 ms | 27.8; 29.3 | 0.983; 0.981 |
+   | V2 r1, r2 | 10 | 4.97–5.08 ms | 32–35; 96 | 0.976–0.978; 0.923 |
+   | V2 r4, r7 | 10 | 6.27–6.44 ms | 71–76; 122 | 0.943; 0.905 |
+   | V2 r6 | 3 | 8.16 ms | 127; 128 | 0.902; 0.901 |
+
+4. **So the wait is the lidar's render.**
+   * The same steps cost nothing extra before the lidar was added (P6–P8). They cost 28–127 ms per simulated second
+     once it was (P9).
+   * P9 also added other processes (the lidar bridge and recorder, the obstacle system). But the long steps fall
+     only on the render steps, and every other step is unchanged (3.93–4.00 ms).
+5. **How long the lidar's render waits varied on the same code and GPU.** It was about 30 ms per simulated second in
+   r1, r2 and r5, about 75 in r4 and r7, and about 127 in r6. The GPU's state at the time is not recorded.
+   * Read now, the GPU is idle in its lowest power state (P8, 210 MHz of 3,105) on AC power, with Windows'
+     hardware GPU scheduling setting at its default. This says nothing about flight time.
+
+**What this means.** V2-7 depends on how quickly the host's GPU path returns the lidar's render, about 30 times a
+second, through WSL. P3–P8 never rendered a lidar; P9 is the first phase to put one on this path.
+
+### Options (the operator decides; M3 stays stopped)
+
+* **Q1′ (recommended): Q1 revised for the GPU renderer, as a short diagnostic measurement.**
+  * Gazebo alone: headless, the V2-D1 world and the flown vehicle model, no PX4 or ROS, the flown D3D12 renderer.
+  * About 2 minutes per setting. It reads the render-wait step and RTF from Gazebo's own clock. It subscribes to the
+    depth and lidar topics as the flights' bridges did, because Gazebo may skip a sensor with no subscriber.
+  * The GPU's power state, clock and load are sampled throughout with `nvidia-smi`, read-only.
+  * Settings:
+    * as flown;
+    * depth camera only (a diagnostic copy of the model without the lidar);
+    * lidar only (a diagnostic copy without the camera);
+    * as flown on Mesa's software renderer (`GALLIUM_DRIVER=llvmpipe`), as a reference;
+    * as flown again, last.
+  * This would show:
+    * whether Gazebo alone reproduces the flights' wait;
+    * whether the lidar alone waits;
+    * whether the wait follows the GPU's clock state;
+    * whether the wait belongs to the D3D12 path.
+  * It launches Gazebo, so it needs its own authorization. It creates no candidate and no V2 record, and changes no P9
+    file.
+  * Any remedy it suggests would be a separate decision: for example, the lidar's rendering settings (part of P9's
+    frozen vehicle model), or the GPU's power settings on Windows.
+* **Q2: re-fly unchanged, as V2 record r8.** Not recommended: the lidar's render wait is not controlled.
+* **Q3: return WSL to its previous version.** Not recommended: r4 and r6 had slow renders on it.
+* Amending V2-7 is not offered (§11 and §20, G4).
+
+**What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence, including the
+render-wait study's record `ec50f097…`.
 
 **M3 stays stopped** until a V2 record passes (H11).
