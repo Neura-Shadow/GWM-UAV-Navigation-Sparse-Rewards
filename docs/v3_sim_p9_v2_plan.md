@@ -39,7 +39,25 @@ stall of F-V2-9 came back in V2-D1 and V2-D3. In D3 it ended on P2's freshness r
 offboard-loss failsafe then flew RTL and landed the vehicle at home with no contact, which the frozen classification
 counts as a safety event. RTF was 0.890–0.950. **Record r6 is NOT PASSED, and M3 stays stopped (P9-C9).** **The operator
 chose Y1 (§27):** end the host's episode, then re-fly unchanged as V2 record r7. **The r7 step is written (§27,
-"Authorize r7 step").** A new candidate and the flights each need their own authorization.
+"Authorize r7 step"), and the V2 candidate for r7 is FROZEN (`7bcd4783…`, §28).** **The host was diagnosed read-only
+before any change (§29):**
+* No measurable Defender, Search or backup involvement, and no CPU throttling.
+* Memory pressure on the host and in the VM.
+* Docker Desktop's Kubernetes shares the VM (7.5 GB) and the D: drive, and its disk path showed latency events of
+  40–90 ms.
+
+The recommended minimum preparation is to quit Docker Desktop and run `wsl --shutdown`, with no Defender exclusion
+and no Windows restart. **The operator chose it (§30).** Docker Desktop was already quit, and WSL was shut down and
+restarted. **But the quiet-host check found the host not quiet:** Docker Desktop and its Kubernetes started again
+33 s into the check, launched outside this session. The host's available memory then fell to 14 MB, and the guest's
+I/O was fully stalled for 24 s of 180. **On the operator's yes, Docker Desktop was quit again and WSL restarted, and
+the recheck found the host quiet:** guest I/O fully stalled for 268 ms in 180 s, and 12.5–14.8 GB available on the
+host. Between the checks, Windows Update installed WSL 3.0.5.0 (kernel 6.18.54.1 to 6.18.58.1), so r7 would be the
+first P9 flights on it. **The r7 flights were authorized and flown (§31): 5/5 valid, with E-10 and E-11 met in every
+flight and no disk stall.** But RTF was 0.919–0.943 in all five, under V2-7's 0.95 (F-V2-10). This was not the host's
+speed: its index was the fastest yet, and CPU per simulated second fell. V2-D3 also had one perception frame over
+P4's 0.090 s limit (F-V2-11). **So record r7 is NOT PASSED**, but not a P9-C9 stop. The operator decides; Z1 is a
+read-only investigation of F-V2-10.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -1673,5 +1691,377 @@ Steps 1, 2 and 4 each need their own authorization. Steps 1 and 2 can come befor
 * **Not done:** no candidate is frozen, the host is not prepared, and nothing is flown. The next step is a new V2
   candidate under a new development-only approval, and it needs its own authorization. It can come before the
   restart.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 28. The V2 candidate for r7 frozen (2026-12-06)
+
+**"Authorize V2 candidate"** (answering "Authorize the V2 candidate for r7?").
+
+**The candidate: `7bcd47835ce1186dbe6f3ac945c313ae92c920070dde76ab75dfa836b764eecc`**
+* File: `state/p9-candidate-v2-dev-d980208.json` (`62033cb7…`).
+* Development only, stage V2, scope `p9-v2-5`, replacement cap 2, no credit.
+* It was frozen with the absolute approval path and verified from `/tmp`: same hash, drift [].
+
+**The approval:** `state/p9-policy-A-approval-v2r7-dev.json` (`6d55d85a…`).
+* Development only, Policy A `bf1ef9b1…` (unchanged).
+* It covers the 81 P9 files with digest `33fd2eef…` at commit `d980208`.
+* It allows the 5 V2 flights only, at most 7 live runs, simulated flight only.
+* Its keys are those of the r6 approval (`4c434b0c…`). Only the channel, the time, the digest, the commit, the phase
+  and the scope text differ.
+
+**What it binds:**
+* P8 `fe2a0c6e…`, specs `83037c29…`, V1 record r3 `ee8d6f40…`;
+* package `60761030…`, build receipt `6b62c0dc…`;
+* base world `457a363a22c4`, the 5 V2 worlds and the vehicle as in `ab38d1e6`, and the derived server configuration
+  `dbb151d3…`.
+
+**Against `ab38d1e6`, only these differ:**
+* the 3 P9 files of the r7 step (§27): `p9_manifest.py`, `v1/p9_v2_record.py` and `validation/test_p9_v2.py`;
+* the approval inside `runtime`;
+* the frozen head and time.
+
+**Next (Y1, §27):**
+1. The operator prepares the host: W4's checks, then a restart of Windows and WSL. Let the activity after the boot
+   settle.
+2. Once the operator reports the host ready, the read-only quiet-host check runs: the P7 host check, and three
+   minutes of Windows' counters (D:'s write latency, the CPU's performance, the busiest processes). The readings are
+   reported, and the operator decides whether to fly.
+3. The 5 V2 flights and record r7, which need their own authorization. During the flights this session runs only
+   the PID watcher. The r5 sequence took about 22 min.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 29. The host diagnosed before the r7 flights (2026-12-06, read-only)
+
+**Asked by the operator before any Windows security change or restart:**
+* attribute the disk stalls only on measured evidence;
+* separate CPU scheduling, memory pressure, storage latency and antivirus overhead;
+* say whether `wsl --shutdown` is enough instead of restarting Windows;
+* change no Defender setting, no P9 file, no threshold, no manifest and no evidence. The candidate `7bcd4783…` is
+  unchanged.
+
+**What was done:**
+* An inventory of Defender, services and processes, and of the WSL VM.
+* Windows' event logs, all 128 with records, from 15 s before to 75 s after each of the four V2 stalls (r5 D1 and D2,
+  r6 D1 and D3).
+* Docker Desktop's own logs.
+* A measured session with no SITL, 08:01–08:16Z:
+  * Windows' counters every second: the D: disk, the CPU and its frequency, the thermal limit, the hypervisor's vCPU
+    wait, memory, and per-process CPU (Defender, Search, the VM, Memory Compression).
+  * The guest every 50 ms: pressure stall information (PSI), reclaim and compaction, CPU steal, and each virtual
+    disk's writes, flushes and in-flight requests.
+* The session's phases:
+  * 3 minutes idle;
+  * 5 minutes of the flight-like write probe (§25);
+  * six 5-second probes;
+  * 2 more idle minutes for the flush latency.
+* **Not available:**
+  * Defender's Performance Analyzer (`New-MpPerformanceRecording`) and Defender's exclusions need an
+    administrator. This session is not elevated.
+  * The Hyper-V per-VHDX latency counters returned no data without elevation.
+
+**Findings**
+1. **The past stalls cannot be attributed to any Windows process from the existing evidence.**
+   * No event in any Windows log at any of the four stalls: no Defender, Search, backup, scheduled-task, storage or
+     kernel event.
+   * The runs record nothing on the Windows side.
+   * The guest's available memory at the stalls was 6.7–7.1 GB, as in every phase since P3.
+2. **Defender: no measurable involvement.**
+   * Real-time protection is on, with tamper protection.
+   * `MsMpEng` used 0.3–0.7 % of one core on average.
+   * Its CPU did not rise with 9 MB/s of WSL writes (idle 0.67 %, probe 0.34 %).
+   * It was at 0 in every second with a latency event below.
+   * Its scans (2026-12-05 03:32Z, finished; 2026-12-06 03:23Z, stopped) are far from every stall.
+   * In these measurements, Defender's activity did not follow the VM's writes to its VHDX.
+3. **Windows Search, backup and sync: idle.**
+   * `SearchIndexer` was at 0 % CPU, with about 0 KB/s of I/O.
+   * No backup software is installed. File History and Windows Backup are stopped, and OneDrive's sync service used
+     no measurable CPU.
+   * The storage optimizer's analysis runs about every 2 hours, at none of the stalls.
+4. **CPU scheduling: no delay at this load.**
+   * The host's CPU utility was 8–10 %, and its frequency 99–162 % of nominal.
+   * No thermal throttling: passive limit 100 %, throttle reasons 0, at most 90 °C.
+   * The hypervisor's vCPU wait per dispatch was about 2.6 µs (worst vCPU at most 24 µs), and the guest's steal
+     was 0.
+   * The flights' own CPU load (about 5 cores) was not reproduced, because no SITL was launched.
+5. **Memory: pressure on both sides.**
+   * **The host:**
+     * 31.7 GB of RAM, with 49.4 of 70.8 GB committed and about 7 GB available.
+     * Memory Compression held 5.8–7.0 GB.
+     * WSL's VM (`vmmemWSL`) has 16.2 GB committed but only 3.7–5.4 GB resident.
+     * Under the probe, the VM's page faults reached 29,000/s and the host's page reads 4,150/s. Memory
+       Compression's CPU reached 41 %.
+   * **The guest:** under the probe it had 1,566 compaction stalls and direct reclaim, and memory PSI "full" for
+     1.75 s in 5 minutes.
+   * **Not shown to stall a write:** no probe write took over 8 ms.
+6. **A second workload shares the VM and the disk: Docker Desktop's Kubernetes.**
+   * Running since 2026-12-04T16:12:03Z, so through all of r1–r6. Whether it ran on 2026-11-21 (P7's two stalls)
+     cannot be told: those logs have rotated away.
+   * It holds 7.5 GB of the VM's 15.85 GB and uses about 0.2 cores around the clock.
+   * It writes about 12 times and flushes about 4.5 times a second, to `docker_data.vhdx`. That file is on D:, the
+     same NVMe drive as Ubuntu's `ext4.vhdx`.
+   * At idle it accounts for nearly all of the guest's I/O "full" pressure: 2.65 s in 3 minutes.
+7. **Storage: rare latency events on D:, one of them in the host's flush or virtual-disk path.**
+   * **Usually fast:** D:'s write latency averaged 1.6–1.9 ms (at most 9 ms in a second) at idle and under the
+     probe. In 2 idle minutes, 538 flushes from Docker's disk and 10 from Ubuntu's took at most 5 ms each.
+   * **Three events in 15 minutes:**
+     * 08:08:31Z: two Ubuntu writes took 67 ms each while D: wrote nothing in that second. The delay was in the
+       host's flush or virtual-disk path, not in the drive's writes.
+     * 08:09:01Z: Docker's writes took 16 ms each.
+     * 08:10:13–17Z: Docker's writes took 39–61 ms each, and D:'s average write latency reached 91 ms in one
+       second. The guest's I/O was fully stalled for 193 ms and 284 ms in two of those seconds. This came 8–12 s
+       after the probe deleted a 1.5 GB file. Ubuntu's ext4 is mounted with online `discard`, so the deletion was
+       passed to the VHDX as TRIM.
+   * **No stall of 0.2 s or more was reproduced** in any probe writer.
+   * **What this supports.** The flights' stalls (0.25–0.55 s, every writer blocked below the page cache, §25) fit
+     this path, the shared D: virtual-disk and flush path, but are larger and rarer than anything measured here.
+     That fit is consistent with the evidence, not proven.
+8. **Not a cause, but noted:** the guest's monotonic clock (clocksource `tsc`) runs about 3 % slower than real time,
+   and its real-time clock is corrected periodically.
+   * The guest drifted 5.66 s in 185 s and 9.48 s in 310 s.
+   * V2-7's RTF is measured on that monotonic clock (P3's `native_rtf`).
+   * Its relation to Gazebo's pacing is not investigated.
+
+**`wsl --shutdown` or a Windows restart:**
+* `wsl --shutdown` resets everything measured as degraded:
+  * the VM's memory (Kubernetes' 7.5 GB, its page cache and fragmentation);
+  * the 16.2 GB the VM holds in host commit and compression;
+  * the virtual-disk path.
+* Nothing measured on the host itself needs a restart: the CPU, the thermal limit, the drive, Defender and Search
+  were all normal. Windows has been up since 2026-11-13.
+* **`wsl --shutdown` alone is not enough while Docker Desktop runs.** It starts its distro and Kubernetes again in
+  the same VM. So Docker Desktop must be quit first.
+
+**The minimum host preparation recommended before the five V2 flights** (it replaces §27's W4 checks and Windows
+restart, if the operator agrees):
+1. **Quit Docker Desktop**, or at least turn off its Kubernetes, before the flights and until they end.
+   * It is the only measured, removable contributor: 7.5 GB of the VM, and constant writes and flushes on the same
+     drive, with latency events on its disk path.
+   * Security: no setting changes. The operator's own containers and Kubernetes workloads stop meanwhile.
+2. **Then `wsl --shutdown`, and start Ubuntu again.** This frees the VM's committed memory and resets its memory and
+   disk state.
+3. **Optional:** close large host applications not needed during the flights (browsers, game launchers), to lower
+   the host's commit and compression.
+4. As before: AC power, the best-performance mode, and no other heavy work.
+5. Then the read-only quiet-host check (§27): the P7 host check, Windows' counters for three minutes, and confirmation
+   that only Ubuntu runs in WSL.
+
+**Not recommended:**
+* **A Defender exclusion.** No benefit was measured: Defender was idle at every event and did not follow WSL's
+  writes.
+  * If the operator wants proof, run in an elevated PowerShell during a probe:
+    `New-MpPerformanceRecording -RecordTo <file>.etl`, then `Get-MpPerformanceReport -Path <file>.etl -TopFiles 20
+    -TopProcesses 10`.
+  * An exclusion would be justified only if that report shows `ext4.vhdx` or the VM's process with significant scan
+    time.
+* **Excluding all of D:, or turning real-time protection off.** Not allowed (the operator's instruction), and not
+  supported by evidence.
+* **A Windows restart.** Optional only; nothing measured needs it.
+* **Persistent changes:** turning off online `discard`, or changing `.wslconfig`. Changing them is the operator's
+  call, and they are worth considering only if a stall recurs after the steps above.
+
+**What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence. The flights
+still need their own authorization.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 30. The host prepared and checked before the r7 flights (2026-12-11): NOT QUIET
+
+**The operator chose the recommended preparation of §29** (2026-12-11, "Quit Docker + wsl shutdown"): quit Docker
+Desktop, then `wsl --shutdown`, then the read-only quiet-host check. It replaces §27's W4 checks and Windows restart.
+
+**State found at 13:25Z:**
+* Docker Desktop was already quit. Its last log line is "engine stopping" at 2026-12-06T11:15:39Z, with Kubernetes
+  off, and no Docker process ran.
+* All three WSL distros were stopped. Windows had not been restarted (up since 2026-11-13).
+
+**Done:**
+* `wsl --shutdown` at about 13:25:30Z (exit 0). The VM process was gone afterwards.
+* Ubuntu was started at 13:26:21Z on a fresh VM.
+* The read-only pre-check:
+  * the candidate verifies as `7bcd4783…`, unchanged;
+  * the selected MC-trace build is the frozen one;
+  * the V2 items are `V2-D1`..`V2-D5`;
+  * there is no result and no marker for it, no live lock and no source drift;
+  * the P7 host check passed (AC power online, the power overlay, host CPU, no simulator process, the workspace lock
+    free, the disk floor);
+  * HEAD is `d980208`.
+* **Measured 13:27:30–13:30:30Z, with no SITL:** Windows' counters every second (§29's set) and the guest every 50 ms.
+
+**Findings**
+1. **Docker Desktop started again at 13:28:03Z, 33 s into the check.**
+   * It was launched by a short-lived process (PID 8160, already gone when looked up), not by this session.
+   * Its distro started, and its 256 GB data disk was attached at 13:28:04Z.
+   * Its Kubernetes (kind, one node) was running at 13:28:41Z.
+   * Docker Desktop is also set to start at sign-in, so a Windows restart would start it again too.
+2. **Before that, the host was quiet.** In the first 33 s, the guest's I/O was fully stalled for 0–33 ms per 10 s,
+   and D: wrote at most 34 times a second, at most 7.7 ms per write.
+3. **After Docker started, the VM and the host were under heavy pressure:**
+   * The VM grew from 3.5 to 10.9 GB resident.
+   * The host's available memory fell from about 4 GB to 14 MB (13:29:10Z). Its page reads reached 98,000/s.
+   * Docker's disk took 39,130 writes in 2.5 minutes, with up to 2,155 in flight, 8.2 ms on average and 65 ms at
+     worst in a 50 ms interval.
+   * The guest's I/O was fully stalled for 2.4–6.2 s of every 10 s from 13:28:00 to 13:28:50Z, and for 24.3 s in all
+     180 s. §29 measured 2.65 s in its 3 idle minutes.
+   * Ubuntu's own disk stayed fast (551 writes, 2.7 ms on average).
+4. **Other host activity during the check:**
+   * a code-editor update installing, from 13:27:16Z;
+   * Windows' compatibility appraiser (`CompatTelRunner`), at up to 6.6 cores;
+   * System Restore's tasks (`SrTasks`);
+   * Defender at up to 1.6 cores (0.12 on average) while these ran.
+5. **The host's memory before Docker started:** about 4 GB available, with 44 GB committed. §29 measured about 7 GB
+   available. The host's applications held most of it.
+6. **The guest's monotonic clock now keeps time.** It drifted −0.04 s in 180 s on the fresh VM, against +5.66 s in 185 s
+   in §29. So §29's 3 % slowdown belonged to the long-running VM, and the VM restart removed it.
+7. **CPU:** no thermal limit (passive limit 100 % throughout). The temperature averaged 81 °C, at most 91 °C.
+
+**Result: the host was not quiet.** The check has no threshold and is reported only. Docker Desktop and its Kubernetes
+run again, so the chosen preparation is undone.
+
+**What remains before the flights** (the operator's):
+1. Quit Docker Desktop again, and keep it closed until the five flights end. If it starts again, find what launches it.
+2. Let the editor update and Windows' maintenance tasks finish.
+3. Optional (§29 step 3): close large applications. The host had only about 4 GB available before Docker started.
+4. Then `wsl --shutdown`, and the quiet-host check again.
+
+### The recheck (2026-12-11, "Yes, quit and recheck"): QUIET
+
+**Between the two checks, Windows Update installed WSL 3.0.5.0** (13:41:09–13:44:10Z). This changed the WSL kernel
+from 6.18.54.1 to 6.18.58.1, and it ended the VM of the first check.
+* The previous WSL version was installed more than 40 days earlier: no install of it is in the logs. So every
+  earlier P9 flight ran on that version.
+* No P9 run records the kernel, and nothing in the contract binds it. **The r7 flights would be the first on the new
+  WSL.** This is the operator's to weigh.
+
+**Done:**
+* A read-only process watcher ran from 13:47:52 to 13:53:58Z. It recorded each new process with its parent, to catch
+  a relaunch of Docker Desktop.
+* Docker Desktop was stopped with `docker desktop stop` (13:47:57–13:48:14Z).
+  * No Docker process remained, its service was stopped, and its distro was stopped.
+  * One container of the operator's stopped with it.
+* `wsl --shutdown` at 13:48:26Z (exit 0). The host then had 15.9 of 31.7 GB free.
+* Ubuntu was started at 13:48:35Z, on kernel 6.18.58.1.
+* The pre-check was as in the first check: the candidate verifies as `7bcd4783…`, with no result, marker, lock or
+  drift. The P7 host check passed.
+* **Measured 13:50:04–13:53:04Z, with no SITL,** as in the first check.
+
+**Findings**
+1. **Docker Desktop did not start again.**
+   * Only Ubuntu ran in WSL, before and after the measurement.
+   * The code editor's container extension ran the `docker` command-line tool six times (13:51:15–13:51:26Z). Each
+     ran and exited without starting Docker Desktop.
+   * The first check's relaunch (13:28:03Z) came 47 s after the editor's update began, from a process that exited at
+     once. The editor is the likely launcher, but that is not shown.
+2. **The guest was quiet:**
+   * Its I/O was fully stalled for 268 ms in 180 s, at most 36 ms in any 50 ms interval and at most 70 ms in any
+     10 s. This compares with 2.65 s in §29's idle minutes and 24.3 s in the first check.
+   * Ubuntu's disk took 170 writes. They came in batches of up to 95 every 30 s or so (its periodic writeback), and
+     each batch finished within about 30 ms.
+   * No memory pressure, no reclaim, no swap and no CPU steal. The VM used 0.014 cores.
+   * The sampler's longest gap was 58 ms, and the monotonic clock did not drift.
+3. **The host:**
+   * 12.5–14.8 GB available, with 30–33 GB committed. In the first check it had about 4 GB available, with 44 GB
+     committed. Memory Compression held 0.3 GB.
+   * CPU 1.6 % on average, with no thermal limit (passive limit 100 %). The temperature averaged 43 °C.
+   * D: wrote 5 times a second on average. Its worst second was 29 ms (5 seconds over 20 ms, none over 50 ms).
+   * The VM held 1.2–3.6 GB.
+4. **Background activity during the measurement:**
+   * A game launcher updated itself from 13:52:31Z, through an installer. Defender scanned it at up to 3 cores
+     (6 % of one core on average), with page reads up to 18,000/s.
+   * Windows Search used at most 37 % of one core.
+   * Guest I/O was not affected by either: the update's seconds show no guest I/O stall.
+
+**Result: the host was quiet.** The check has no threshold and is reported only.
+
+**Before the flights (the operator's):**
+* Keep Docker Desktop closed until the five flights end. It also starts at sign-in.
+* Optionally close the code editor, or its container extension, so nothing can start Docker Desktop.
+* Avoid application updates during the flights.
+* Weigh the WSL update.
+
+**What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence. The flights
+still need their own authorization.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 31. The V2 flights for r7, and the V2 record r7 (2026-12-11): E-10 and E-11 MET, NOT PASSED (V2-7, V2-0)
+
+**"Authorize V2 flights."** The operator authorized the flights on the rechecked host (§30), on the new WSL.
+
+**The host before the launch:**
+* A code-editor update was installing. The launch waited until it ended (14:02:46Z).
+* 75 s later, Docker Desktop was still not running, and only Ubuntu ran in WSL.
+* The pre-check passed again: the candidate verifies as `7bcd4783…`, with no result, marker, lock or drift. The P7
+  host check passed. HEAD was `d980208`, on kernel 6.18.58.1.
+* During the flights, this session ran only the PID watcher.
+* Afterwards: Docker Desktop did not start during the flights. Windows' logs show no installation and no power, disk
+  or update event between 14:05 and 14:31Z.
+
+**The sequence**
+* Authorization `state/p9-authorization-p9-v2-5-7bcd47835ce1.json` (`d3899490…`).
+* Launched at 14:05:22Z, ended at 14:30:48Z (24.7 min). Result `5eb30c38…`, ledger `84a2e467…`.
+* **Complete:** 5 flights flown, all valid, with no stop, no replacement and no missing pair. The candidate was
+  unchanged at the end, with drift [].
+
+| Flight | Outcome | Wall (s) | RTF | Position p95 (m) | E-11 stops: n, t_stop max (s), d_stop max (m) | Heading vs truth, mean |
+|---|---|---|---|---|---|---|
+| V2-D1 | goal_success | 266.4 | 0.9427 | 0.079 | 3, 1.64, 0.240 | −0.05° |
+| V2-D2 | goal_success | 268.8 | 0.9364 | 0.070 | 3, 1.62, 0.226 | −0.16° |
+| V2-D3 | goal_success, integrity event `performance:compute_max` | 271.1 | 0.9186 | 0.144 | 3, 1.48, 0.229 | −0.14° |
+| V2-D4 | goal_success | 270.1 | 0.9311 | 0.049 | 3, 1.69, 0.253 | +0.05° |
+| V2-D5 | goal_success | 271.3 | 0.9253 | 0.105 | 3, 1.61, 0.211 | +0.10° |
+
+**Record r7:** `docs/evidence/v3_sim_p9_v2_record_r7.json` (`0a909974…`) is **NOT PASSED**. It was compiled once
+(log `logs/p9-v2-record-7bcd47835ce1.log`). Its previous record is r6 (`0f1a3b57…`).
+* The sequence is complete (`sequence_ok` true), with no problems.
+* V2-1..V2-6 are met in all five flights, so **`p9_c9_stop` is false.**
+* **V2-7 is unmet in all five.**
+* **V2-0 is unmet in V2-D3.**
+
+**Findings**
+1. **E-10 and E-11 held in every flight.**
+   * Position p95 was 0.049–0.144 m (limit 0.15), radius p95 at most 0.011 m and velocity p95 at most 0.025 m/s.
+     Every interval was confirmed at once, and none was missed.
+   * The heading was within 0.16° of truth on average.
+   * All 15 scripted stops met E-11: t_stop 1.24–1.69 s (limit 2.5) and d_stop 0.173–0.253 m (limit 0.30).
+2. **F-V2-9 did not recur.** No flight had a stall of 0.05 s or more (the observation-gap study's functions, run
+   read-only). No controller failed, and every flight completed its landing.
+3. **F-V2-10 (V2-7): RTF was 0.919–0.943, under 0.95 in all five flights, though the host was faster than ever.**
+   * Measured with the RTF studies' functions, read-only (§11, §20).
+   * **The host-speed index was the fastest of any V2 sequence:** a median of 20.2 µs, against 22.4 µs for r1 and r2
+     (ratio 0.897). r5 was 22.7 µs, and r4 and r6 27.7–27.9 µs.
+   * **Every process used less CPU per simulated second** than in r1 and r2 (ratios 0.88–1.00). r5's were 0.96–1.01.
+   * **So RTF fell below the line fitted on r1 and r2 by 0.054–0.065.** The line predicts 0.991–0.999 at r7's index.
+     r4's and r5's flights were within ±0.016 of it.
+   * **The loss is throughout each flight, not in dips.** The median 10 s window was 0.930–0.949, against
+     0.979–0.982 in r5. The start-up stall was as before (1.7–2.1 s).
+   * **The guest's clock does not explain it.** Each run pairs real time with the monotonic clock at its start.
+     Between consecutive runs, real time advanced 1.000 (±0.005) times the monotonic clock in r7, and 0.998–1.005
+     in r1, r2, r4 and r5. So V2-7 read r7 on the same clock basis as r5.
+   * Gazebo used the same renderer as in r5: Mesa 25.2.8's software device.
+   * **The cause is not determined.** Wall time grew while CPU per simulated second fell, so the stack waited more
+     rather than computed more. The one known change since r5 is the WSL update (§30: WSL 3.0.5.0, kernel 6.18.58.1),
+     but no measurement links it to the loss.
+   * **Noted:** in r6 the monotonic clock ran 2.7–2.9 % slow against real time. So r6's RTF readings (0.890–0.950)
+     overstate its real-time rate by that much.
+4. **F-V2-11 (V2-0, V2-D3): one perception frame took 0.116 s, over P4's inherited limit of 0.090 s.**
+   * The frame was acquired at 150.62 s simulated, 0.6 s after V2-D3's first scripted stop. Its compute thread used
+     0.126 s of CPU, with no involuntary context switch. So the frame computed for that long; it was not preempted.
+   * In V2-D3, the p99 was 0.022 s. Across all 29 V2 flights since r1, the next-largest maximum is 0.069 s.
+   * The cause is not investigated.
+5. **No safety event** in any flight.
+
+**Options (the operator decides; M3 stays stopped)**
+* **Z1 (recommended): investigate F-V2-10 read-only, before any re-fly.** From the five r7 runs and the earlier
+  sequences, find where the extra wall time goes: the processes' waiting against running, and Gazebo's step and
+  render timing. F-V2-11's frame would be included. No SITL, no change to P9, no threshold.
+* **Z2: re-fly unchanged, as V2 record r8.** Not recommended: the cause is unknown, and the same host would likely
+  repeat it.
+* **Z3: return WSL to its previous version, then re-fly.** A system change, and the operator's call. Not recommended
+  until evidence links the update to the loss.
+* Amending V2-7 is not offered: it would relax a limit (§11 and §20, G4).
+
+**What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence.
 
 **M3 stays stopped** until a V2 record passes (H11).

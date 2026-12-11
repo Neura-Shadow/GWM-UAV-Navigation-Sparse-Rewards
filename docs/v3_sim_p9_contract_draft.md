@@ -440,6 +440,39 @@ No threshold changes in response to any risk.
        * The V2 record revision is r7, with previous record r6.
        * 225 tests pass, and the package `60761030…` is unchanged.
        * Next: a new V2 candidate, which needs its own authorization.
+     * **The V2 candidate for r7 was FROZEN on 2026-12-06 (`7bcd4783…`, development only; V2 design §28).** The
+       operator prepares the host, and a read-only quiet-host check runs. The 5 V2 flights and record r7 need their
+       own authorization. M3 stays stopped.
+     * **The host was diagnosed read-only on 2026-12-06, before any change (V2 design §29).**
+       * No measurable Defender, Search or backup involvement, and no CPU or thermal throttling.
+       * Memory pressure on the host and in the VM.
+       * Docker Desktop's Kubernetes shares the WSL VM (7.5 GB) and the D: drive, with latency events of 40–90 ms on
+         that disk path. No stall of 0.2 s or more was reproduced.
+       * Recommended minimum preparation: quit Docker Desktop, then `wsl --shutdown`; no Defender exclusion and no
+         Windows restart. The operator decides. Nothing in P9 changed.
+     * **The operator chose that preparation on 2026-12-11, and the quiet-host check found the host NOT QUIET (V2
+       design §30).**
+       * Docker Desktop was already quit. WSL was shut down and Ubuntu restarted, and the P7 host check passed.
+       * Docker Desktop and its Kubernetes started again 33 s into the check, launched outside this session.
+       * The host's available memory then fell to 14 MB, and the guest's I/O was fully stalled for 24 s of 180.
+       * The operator quits Docker Desktop again, and the check is repeated. The flights need their own
+         authorization. M3 stays stopped.
+     * **On the operator's yes ("Yes, quit and recheck"), Docker Desktop was stopped and WSL restarted. The recheck
+       found the host QUIET (V2 design §30).**
+       * Guest I/O was fully stalled for 268 ms in 180 s, and the host had 12.5–14.8 GB available. Docker Desktop did
+         not start again.
+       * Between the checks, Windows Update installed WSL 3.0.5.0 (kernel 6.18.54.1 to 6.18.58.1). No P9 run records
+         the kernel, so r7 would be the first P9 flights on the new WSL. The operator weighs it.
+       * The 5 V2 flights and record r7 need their own authorization. M3 stays stopped.
+     * **The r7 flights were flown on 2026-12-11 ("Authorize V2 flights"; V2 design §31). Record r7 (`0a909974…`) is
+       NOT PASSED, but not a P9-C9 stop.**
+       * All 5 flights were valid and reached the goal. E-10 and E-11 were met in all five, with all 15 stops, and
+         there was no disk stall.
+       * V2-7 is unmet in all five: RTF 0.919–0.943 (F-V2-10). The host's speed index was the fastest yet, and CPU per
+         simulated second fell, so the cause is not the host's speed. It is not determined.
+       * V2-0 is unmet in V2-D3: one perception frame took 0.116 s, over P4's 0.090 s limit (F-V2-11).
+       * Options Z1 (read-only investigation of F-V2-10, recommended), Z2 (re-fly unchanged as r8) and Z3 (return WSL
+         to its previous version). The operator decides. M3 stays stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
