@@ -2,6 +2,7 @@
 measurement window, the sensors, the GPU and host summaries, the renderer, the excess against the GPU clock, an
 incomplete setting and the single write."""
 import json
+import shutil
 from pathlib import Path
 import sys
 
@@ -117,3 +118,18 @@ def test_it_is_written_once(tmp_path):
     out.write_text("{}")
     with pytest.raises(SystemExit, match="written once"):
         A.main([str(tmp_path), "--out", str(out)])
+
+
+def test_a_run_of_chosen_settings(tmp_path):
+    """R1's check (V2 design §36) runs only the as-flown settings; the others are absent, not failed."""
+    synthetic(tmp_path)
+    for name in ("depth_only", "lidar_only", "software_reference"):
+        shutil.rmtree(tmp_path / name, ignore_errors=True)
+    doc = A.analyse(tmp_path)
+    assert doc["settings"]["depth_only"] is None and doc["settings"]["software_reference"] is None
+    assert doc["settings"]["as_flown"]["completed"] and set(doc["settings"]["as_flown"]["render_wait_by_gpu_state"])
+    assert doc["d3d12_both_sensors_excess_on_gpu_clock"]["windows"] == len(doc["settings"]["as_flown"]["subwindows"])
+    out = tmp_path / "record.json"
+    assert A.main([str(tmp_path), "--out", str(out)]) in (0, None) and out.exists()
+    with pytest.raises(SystemExit):
+        A.main([str(tmp_path), "--out", str(out)])  # written once

@@ -190,3 +190,27 @@ def test_the_refusals(tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match="simulator processes are running"):
         P.run(tmp_path, tmp_path / "new", "Authorize")
     assert not (tmp_path / "new").exists()
+
+
+def test_the_settings_choice(tmp_path, monkeypatch):
+    assert P.selected() == P.SETTINGS
+    chosen = P.selected(["as_flown_again", "as_flown"])  # kept in the table's order
+    assert [s["name"] for s in chosen] == ["as_flown", "as_flown_again"]
+    for bad in (["as_flown", "as_flown"], ["nonsense"], []):
+        with pytest.raises(SystemExit, match="--settings"):
+            P.selected(bad)
+    with pytest.raises(SystemExit, match="--settings"):
+        P.main(["run", "--authorization", "Authorize", "--root", str(tmp_path), "--settings", "depth"])
+    assert list(tmp_path.iterdir()) == []  # refused before anything was made
+    ran = []
+    monkeypatch.setattr(P, "simulator_processes", lambda pattern: [])
+    monkeypatch.setattr(P, "prepare", lambda root, out: (Path(out).mkdir(), ({}, {}))[1])
+    monkeypatch.setattr(P, "NVIDIA_SMI", "true")
+    monkeypatch.setattr(P, "PAUSE_BETWEEN_S", 0)
+    monkeypatch.setattr(P, "run_setting", lambda setting, out, profile, host: ran.append(setting["name"]) or
+                        {"setting": setting, "completed": True, "left_running": []})
+    assert P.main(["run", "--authorization", "Authorize", "--root", str(tmp_path), "--out", str(tmp_path / "o"),
+                   "--settings", "as_flown", "as_flown_again"]) == 0
+    assert ran == ["as_flown", "as_flown_again"]
+    meta = json.loads((tmp_path / "o" / "meta.json").read_text())
+    assert [s["name"] for s in meta["settings"]] == ran and meta["completed"] == ran

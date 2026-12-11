@@ -67,8 +67,8 @@ Gazebo wait, so the wait is the lidar's render on the GPU path. **The operator c
 Gazebo-alone measurement (§35).** As flown, Gazebo alone reproduced the flights' wait. Neither sensor alone waited.
 With both sensors, a render step took about 4 ms while the GPU was in P5, and about 8.5 ms while it sat in its lowest
 power state, P8. The NVIDIA driver chose P8 for 63 % of one run and 35 % of the next. So V2-7 depends on the GPU's
-power management, not on P9. The operator decides; R1 is the driver's "Prefer maximum performance" setting, checked by
-a short re-measurement before any re-fly.
+power management, not on P9. **The operator chose R1 (§36):** the operator sets the NVIDIA driver's "Prefer maximum
+performance", and a short re-measurement, separately authorized, checks it before any re-fly.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -2439,5 +2439,71 @@ never had a 90th percentile above 435 MHz in any setting, out of a 3,105 MHz max
 * Amending V2-7 is not offered (§11 and §20, G4).
 
 **What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 36. R1 chosen: the GPU kept out of its lowest power state, checked before any re-fly (2026-12-12)
+
+The operator chose R1 (§35).
+
+### The setting (the operator changes it)
+
+**Where.**
+* NVIDIA Control Panel (installed, 8.1.969.0) → Manage 3D settings → Global Settings → Power management mode →
+  **Prefer maximum performance** → Apply.
+* The NVIDIA App (11.0.6.383) has the same global setting under Graphics.
+* Driver: 571.96, RTX 4060 Laptop GPU.
+
+**The operator, not the session, changes it.** It is a Windows driver setting. The operator notes the previous value
+(normally "Normal") before changing it.
+
+**Restoring it.** Set the previous value back the same way, once P9's flights no longer need it.
+
+**What it costs.** While it is set, 3D applications keep the GPU at higher clocks, so the laptop draws more power and
+runs warmer. The setting changes nothing in the repository, the WSL guest or any P9 file.
+
+**Unknown until measured.** Whether this setting reaches GPU work that comes from WSL is not known. That work is
+submitted through the D3D12 user-mode driver inside the guest, not from a Windows program the driver's profiles name.
+The check measures it.
+
+### The check (separately authorized; nothing launched yet)
+
+**What runs.** The Q1′ harness, unchanged except for a new `--settings` option. It runs only the two as-flown
+settings, `as_flown` and `as_flown_again`, with the setting on.
+* Each setting: a fresh Gazebo, 20 s of warm-up and 120 s of measurement, the GPU sampled every 100 ms. About 6
+  minutes in all.
+* The same refusals and stops apply: it does not start if any simulator process runs, and it stops at the first setting
+  that fails.
+* Output: a new directory under `~/uav_autonomy/diagnostics/`.
+
+**The analysis.** `p9_q1_render_analysis.py`, unchanged, writes a new record once,
+`docs/evidence/v3_sim_p9_r1_check.json`. Settings not run are recorded as absent.
+
+**Host preparation.** As for Q1′: Docker Desktop not running, AC power, nothing else using the GPU. During the run,
+nothing else runs.
+
+**Reading rule (stated before the run).** This is a diagnostic rule for this check, not an acceptance threshold.
+V2-7 is unchanged.
+* **The setting reaches the GPU** if the GPU is never sampled in P8 while either setting measures. In Q1′ it was in
+  P8 63 % and 35 % of the time.
+* **The setting removes the wait** if, in both settings, the render-wait excess is at most 17.2 ms per simulated
+  second. That is the largest excess of the 134 depth-only flights of P6, P7-E and P8 (§33), in which V2-7 was never at
+  risk. In Q1′, P5 steps averaged 3.98 ms and the as-flown settings had 88 and 47 ms of excess.
+
+**What follows each outcome.**
+* **Both hold:** the recommended next step is the V2 re-fly as record r8. Its preparation adds this setting to
+  r7's host preparation (Docker Desktop quit, `wsl --shutdown`, the quiet-host check). The stack, the candidate's files
+  and every threshold stay as they are. The r8 step is written and authorized as r7's was.
+* **P8 still appears:** the setting does not reach WSL's GPU work. The results are reported, and the operator chooses
+  among R2 or another host-side means, without a re-fly.
+* **No P8, but the excess stays above 17.2 ms:** the results are reported, and the operator decides.
+
+### Done offline for this step
+
+* `p9_q1_render_probe.py` gained `--settings`. Without it, all five settings run, as before. The names are checked
+  before anything is made, and `meta.json` records the settings chosen.
+* Two tests: the choice of settings, and an analysis over chosen settings.
+* 71 diagnostics tests pass.
+* Nothing was launched. No candidate, V2 record, P9 file, threshold or evidence changed.
 
 **M3 stays stopped** until a V2 record passes (H11).

@@ -28,7 +28,10 @@ only read, and its world, model and server configuration are copied. It refuses 
 running. The analysis (`p9_q1_render_analysis.py`) is separate and offline.
 
 Usage (WSL, with ROS Jazzy sourced for Gazebo and its Python bindings):
-  python3 -B p9_q1_render_probe.py run --authorization TEXT [--root SIM_ROOT] [--out DIR]
+  python3 -B p9_q1_render_probe.py run --authorization TEXT [--settings NAME ...] [--root SIM_ROOT] [--out DIR]
+
+`--settings` runs only the named settings, in the table's order (R1's check, V2 design §36, runs `as_flown` and
+`as_flown_again`); without it, all five run.
 """
 import argparse
 import hashlib
@@ -453,7 +456,18 @@ def run_setting(setting, out, profile, host):
     return record
 
 
-def run(root, out, authorization):
+def selected(names=None):
+    """The settings to run, in the table's order: all of them, or the named ones (each known, none twice)."""
+    if names is None:
+        return SETTINGS
+    known = [s["name"] for s in SETTINGS]
+    if not names or len(set(names)) != len(names) or any(n not in known for n in names):
+        raise SystemExit("--settings takes distinct names from %s" % known)
+    return tuple(s for s in SETTINGS if s["name"] in names)
+
+
+def run(root, out, authorization, names=None):
+    chosen = selected(names)
     pattern = process_pattern()
     busy = simulator_processes(pattern)
     if busy:
@@ -463,7 +477,7 @@ def run(root, out, authorization):
     copied, gz_pins = prepare(root, out)
     meta = {"contract": CONTRACT, "authorization": authorization, "tool_sha256": sha256(__file__),
             "started_unix_ns": time.time_ns(), "started_mono_ns": time.monotonic_ns(),
-            "settings": list(SETTINGS), "warmup_wall_s": WARMUP_WALL_S, "measure_wall_s": MEASURE_WALL_S,
+            "settings": list(chosen), "warmup_wall_s": WARMUP_WALL_S, "measure_wall_s": MEASURE_WALL_S,
             "d3d12_profile_sha256": sha256(D3D12_PROFILE), "d3d12_libraries_match_profile":
                 {p: pins[p] == want for p, want in profile["pinned_libraries"].items()},
             "copies": copied, "px4_paths": gz_pins, "uname": os.uname().release, "nproc": os.cpu_count()}
@@ -490,7 +504,7 @@ def run(root, out, authorization):
         t.start()
     records = []
     try:
-        for i, setting in enumerate(SETTINGS):
+        for i, setting in enumerate(chosen):
             if i:
                 time.sleep(PAUSE_BETWEEN_S)
             records.append(run_setting(setting, out, profile, host))
@@ -507,7 +521,7 @@ def run(root, out, authorization):
         host_rows.close()
         meta.update(finished_mono_ns=time.monotonic_ns(), completed=[r["setting"]["name"] for r in records if r["completed"]])
         (Path(out) / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
-    return 0 if len(meta["completed"]) == len(SETTINGS) else 3
+    return 0 if len(meta["completed"]) == len(chosen) else 3
 
 
 def main(argv=None):
@@ -517,6 +531,7 @@ def main(argv=None):
     r.add_argument("--authorization", required=True, help="the operator's authorization, quoted as given")
     r.add_argument("--root", type=Path, default=Path(os.environ.get("GWM_SIM_ROOT", str(Path.home() / "uav_autonomy"))))
     r.add_argument("--out", type=Path)
+    r.add_argument("--settings", nargs="+", metavar="NAME", help="run only these settings (default: all five)")
     listen_parser = sub.add_parser("listen")
     listen_parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -524,10 +539,11 @@ def main(argv=None):
         return listen(args.out)
     if not args.authorization.strip():
         raise SystemExit("run needs the operator's authorization")
+    selected(args.settings)
     out = args.out or args.root / "diagnostics" / time.strftime("p9-q1-%Y%m%dT%H%M%SZ", time.gmtime())
     if out.exists():
         raise SystemExit("The output directory exists: %s" % out)
-    return run(args.root, out, args.authorization)
+    return run(args.root, out, args.authorization, args.settings)
 
 
 if __name__ == "__main__":

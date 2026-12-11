@@ -512,6 +512,17 @@ No threshold changes in response to any risk.
        * Options R1 (the NVIDIA driver's "Prefer maximum performance" setting, changed by the operator and checked
          by a short re-measurement before any re-fly; recommended), R2 (de-phase the sensors, a spec change) and Q2
          (re-fly unchanged). The operator decides. M3 stays stopped.
+     * **R1 was chosen on 2026-12-12 (V2 design §36).**
+       * The operator sets the NVIDIA driver's global "Power management mode" to "Prefer maximum performance" and
+         notes the previous value, to restore it.
+       * The Q1′ harness gained `--settings`. R1's check runs only the two as-flown settings, about 6 minutes, and
+         needs its own authorization.
+       * Its reading rule is stated before the run:
+         * The setting reaches the GPU if no P8 sample falls in either measurement.
+         * It removes the wait if the render-wait excess is at most 17.2 ms per simulated second in both. That is the
+           largest of the 134 depth-only flights of P6–P8.
+       * This is a diagnostic rule, not an acceptance threshold. V2-7 is unchanged.
+       * Nothing has been launched. M3 stays stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
