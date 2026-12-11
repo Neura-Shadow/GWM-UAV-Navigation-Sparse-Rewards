@@ -473,6 +473,15 @@ No threshold changes in response to any risk.
        * V2-0 is unmet in V2-D3: one perception frame took 0.116 s, over P4's 0.090 s limit (F-V2-11).
        * Options Z1 (read-only investigation of F-V2-10, recommended), Z2 (re-fly unchanged as r8) and Z3 (return WSL
          to its previous version). The operator decides. M3 stays stopped.
+     * **Z1 was chosen and done on 2026-12-11 (V2 design §32; study `ec50f097…`, read-only).**
+       * RTF is lost in the step after each lidar scan, where Gazebo waits for the lidar's software render. All other
+         steps took 3.92–3.98 ms on average in every flight.
+       * That wait explains the RTF of all 28 V2 flights (r = −0.998), including F-V2-4 and F-V2-7.
+       * In r7 the render waited as long as on r4's slow host, but on the fastest host and with the least Gazebo CPU.
+         Why it waited is not determined; the scheduling of the renderer's threads on this hybrid CPU is plausible.
+       * F-V2-11 was a one-off cost in the perception thread, on no larger input. Its cause is not recorded.
+       * Options Q1 (a short diagnostic measurement of the render wait with Gazebo alone, recommended), Q2 (re-fly
+         unchanged as r8) and Q3 (return WSL). The operator decides. M3 stays stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

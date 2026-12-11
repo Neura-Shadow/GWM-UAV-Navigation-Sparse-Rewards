@@ -1,0 +1,1320 @@
+{
+ "contract": "p9-render-wait-study-v1",
+ "f_v2_11_frame": {
+  "flight_frames": 2128,
+  "frames": [
+   {
+    "acquisition_sim_s": 150.448,
+    "compute_thread_cpu_s": 0.02154,
+    "compute_wall_s": 0.01974,
+    "counts": {
+     "free": 10196,
+     "occupied": 0,
+     "unknown": 4304
+    },
+    "grid_nx_ny": [
+     145,
+     100
+    ],
+    "involuntary_context_switches": 0,
+    "observation_id": 1443,
+    "tracks": 1
+   },
+   {
+    "acquisition_sim_s": 150.548,
+    "compute_thread_cpu_s": 0.01937,
+    "compute_wall_s": 0.01776,
+    "counts": {
+     "free": 10219,
+     "occupied": 0,
+     "unknown": 4281
+    },
+    "grid_nx_ny": [
+     145,
+     100
+    ],
+    "involuntary_context_switches": 0,
+    "observation_id": 1444,
+    "tracks": 1
+   },
+   {
+    "acquisition_sim_s": 150.616,
+    "compute_thread_cpu_s": 0.12615,
+    "compute_wall_s": 0.11564,
+    "counts": {
+     "free": 10233,
+     "occupied": 0,
+     "unknown": 4267
+    },
+    "grid_nx_ny": [
+     145,
+     100
+    ],
+    "involuntary_context_switches": 0,
+    "observation_id": 1445,
+    "tracks": 1
+   },
+   {
+    "acquisition_sim_s": 150.748,
+    "compute_thread_cpu_s": 0.01596,
+    "compute_wall_s": 0.01463,
+    "counts": {
+     "free": 10250,
+     "occupied": 0,
+     "unknown": 4250
+    },
+    "grid_nx_ny": [
+     145,
+     100
+    ],
+    "involuntary_context_switches": 0,
+    "observation_id": 1446,
+    "tracks": 1
+   },
+   {
+    "acquisition_sim_s": 150.812,
+    "compute_thread_cpu_s": 0.01439,
+    "compute_wall_s": 0.01319,
+    "counts": {
+     "free": 10264,
+     "occupied": 0,
+     "unknown": 4236
+    },
+    "grid_nx_ny": [
+     145,
+     100
+    ],
+    "involuntary_context_switches": 0,
+    "observation_id": 1447,
+    "tracks": 1
+   }
+  ],
+  "next_largest_compute_wall_s": 0.03269,
+  "run": "20261211T141609Z-p9v2-V2-D3-8e217acb"
+ },
+ "first_study_tool_sha256": "8800bcb550aebc16ec0f77f61b98df00fbb92f57ad266fc9e895116ec472e295",
+ "flights": [
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 43955282545110,
+    "started_unix_ns": 1796464281333917216
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "7edb015f9332b152fb08ff2e0a050016911668a9efdf7b765786f04d6b8ac739",
+    "resources.jsonl": "d480cb078479282223279ec0b253dddaee11b8b1893c1bf108f89cffc40cbb28",
+    "summary.json": "029770160c932d59c5fc33c6dd7a81037ce174ae5ac3522ed7566f7098d3b88b",
+    "timing-trace.jsonl": "840425cd0ed6f6caebbd91acf15a16195546ae2c74ed3ff3b5a78241d3dc646a"
+   },
+   "gazebo_cores": 1.146,
+   "index_us": 21.85,
+   "item": "V2-D1",
+   "other_steps": {
+    "long_share": 0.0216,
+    "mean_ms": 3.9728,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 32.44,
+    "long_share": 0.2063,
+    "mean_ms": 4.972,
+    "median_ms": 4.058,
+    "p90_ms": 8.748,
+    "share_of_positive_excess": 0.5405,
+    "steps": 2424
+   },
+   "rtf_window": 0.9771,
+   "run": "20261205T095121Z-p9v2-V2-D1-3f333347",
+   "scan_latency_ms": {
+    "median": 30.54,
+    "p90": 44.12
+   },
+   "sequence": "r1",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 44241198831800,
+    "started_unix_ns": 1796464566707417486
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "2ba93e201041defed7e2162b42ab7ca4c922d64107b85cb66720a97fc98ceb30",
+    "resources.jsonl": "6d4787a05d17a2bf53b7351d43be2d8f6a10e0278febd3414a23c075084db1fc",
+    "summary.json": "ce3ca16109b1cd6604db0e2192e747f54985bff0a881ad46048450b5443fc495",
+    "timing-trace.jsonl": "513e10ffee40f2f47f3112da61fbcce3a61daeaa52216179ef57719e8a462678"
+   },
+   "gazebo_cores": 1.167,
+   "index_us": 23.25,
+   "item": "V2-D2",
+   "other_steps": {
+    "long_share": 0.0262,
+    "mean_ms": 3.9658,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 44.22,
+    "long_share": 0.2607,
+    "mean_ms": 5.369,
+    "median_ms": 4.096,
+    "p90_ms": 9.868,
+    "share_of_positive_excess": 0.5931,
+    "steps": 2424
+   },
+   "rtf_window": 0.9671,
+   "run": "20261205T095606Z-p9v2-V2-D2-7ed4d0ab",
+   "scan_latency_ms": {
+    "median": 31.05,
+    "p90": 46.28
+   },
+   "sequence": "r1",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 44527176857746,
+    "started_unix_ns": 1796464852025363151
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "1f7cd179ddb39873acf6ea15f00601df36105295e8e1eda7be501ec2efa1ae67",
+    "resources.jsonl": "6c63e888643f90c5cf8013be806b430d7d92ff74c5289f1b3f9d81d14a022744",
+    "summary.json": "c99ec8ceb0506988e04cb2d32fb0754bb28d01e8e0305443099a872561791e2e",
+    "timing-trace.jsonl": "814cb70d3f5b4d3e2db607095cef7cead27ec99ace98df1cbee378cbaacf3434"
+   },
+   "gazebo_cores": 1.143,
+   "index_us": 21.3,
+   "item": "V2-D3",
+   "other_steps": {
+    "long_share": 0.0267,
+    "mean_ms": 3.9678,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 31.36,
+    "long_share": 0.2096,
+    "mean_ms": 4.932,
+    "median_ms": 4.072,
+    "p90_ms": 8.376,
+    "share_of_positive_excess": 0.5177,
+    "steps": 2424
+   },
+   "rtf_window": 0.9793,
+   "run": "20261205T100051Z-p9v2-V2-D3-230a22d9",
+   "scan_latency_ms": {
+    "median": 30.59,
+    "p90": 43.58
+   },
+   "sequence": "r1",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 44812688397693,
+    "started_unix_ns": 1796465136932376535
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "ef9ef13e2011dc90fbd54752cca2422ed7a3edcf4bcaa3d31addfd587d901ed3",
+    "resources.jsonl": "d48ba8f0f7692deb692eef67112787950ceff57ea1e1d33909eef343ebfe35bd",
+    "summary.json": "39a45429fba333b55259653b9c9ba8b5ae6dc3177e8a021bddd1d7b8b5aab08b",
+    "timing-trace.jsonl": "d547c36699e2b7f2f733b9e5984909c3b407058bb46f22ca606f3f605c173b3d"
+   },
+   "gazebo_cores": 1.145,
+   "index_us": 22.53,
+   "item": "V2-D4",
+   "other_steps": {
+    "long_share": 0.0211,
+    "mean_ms": 3.9701,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 30.47,
+    "long_share": 0.2005,
+    "mean_ms": 4.91,
+    "median_ms": 4.063,
+    "p90_ms": 8.241,
+    "share_of_positive_excess": 0.5235,
+    "steps": 2424
+   },
+   "rtf_window": 0.9794,
+   "run": "20261205T100536Z-p9v2-V2-D4-59a5a37c",
+   "scan_latency_ms": {
+    "median": 30.33,
+    "p90": 43.6
+   },
+   "sequence": "r1",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 45099467531575,
+    "started_unix_ns": 1796465422991934501
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "069227bf1190522c3c9ec6941bd3cf406dc00842dcead839a4c0c97b573580e0",
+    "resources.jsonl": "5a053f9c0767d473833c99482f0dcb7cd85e44b1ee0a233a6e0e20f6a13b1599",
+    "summary.json": "d5569aa1db3c69e7da15d16cd7d9b0f9117a6aadb36499c00e59299eb4e5c7cb",
+    "timing-trace.jsonl": "b5f9d2df1fd6c3027186a0feef3553fe818772ff2b31ae84ef4bf1cf85d981c1"
+   },
+   "gazebo_cores": 1.301,
+   "index_us": 31.66,
+   "item": "V2-D5",
+   "other_steps": {
+    "long_share": 0.038,
+    "mean_ms": 3.9346,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 120.12,
+    "long_share": 0.6064,
+    "mean_ms": 7.89,
+    "median_ms": 7.119,
+    "p90_ms": 13.428,
+    "share_of_positive_excess": 0.7624,
+    "steps": 2424
+   },
+   "rtf_window": 0.9062,
+   "run": "20261205T101022Z-p9v2-V2-D5-b9c1480b",
+   "scan_latency_ms": {
+    "median": 42.66,
+    "p90": 52.6
+   },
+   "sequence": "r1",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 56200587629988,
+    "started_unix_ns": 1796476517206827310
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "42e487d0f840e57fcf6c59bc63d45e011175332c6eec7ba31c89773d1e314d6e",
+    "resources.jsonl": "15bc4590fc5164ab259468e63a8d13db73b897598c384a29a4c93dbfbdab6646",
+    "summary.json": "9c1c165b9388b3944b7c40856dabdec3f5d3442e4c4de7855baea9cbf79ef45b",
+    "timing-trace.jsonl": "ca805186eff39d12d8d2868fd39933ca13cd1c0bce3aba470b53087c2410af57"
+   },
+   "gazebo_cores": 1.205,
+   "index_us": 24.07,
+   "item": "V2-D1",
+   "other_steps": {
+    "long_share": 0.0336,
+    "mean_ms": 3.9683,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 57.2,
+    "long_share": 0.2954,
+    "mean_ms": 5.797,
+    "median_ms": 4.116,
+    "p90_ms": 10.668,
+    "share_of_positive_excess": 0.6059,
+    "steps": 2424
+   },
+   "rtf_window": 0.9546,
+   "run": "20261205T131517Z-p9v2-V2-D1-e4f6a58f",
+   "scan_latency_ms": {
+    "median": 31.53,
+    "p90": 47.98
+   },
+   "sequence": "r2",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 56499301542405,
+    "started_unix_ns": 1796476816285142878
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "69ed3987e4f070140568b9198c9cfd695ea6be8a5c15a86693c213a58008205f",
+    "resources.jsonl": "270c527b5aeda762bf5919d119ce1c33dd09855f9acfe1787194bd2e7fe903b2",
+    "summary.json": "985eb25782bb722e1d63e3a5af1121f993d3d3c60d3180b24005d6e3e317a277",
+    "timing-trace.jsonl": "f27938df1e89637e7eb50465fbedd63410871a7640861fc9cdd2b57956bdb01a"
+   },
+   "gazebo_cores": 1.168,
+   "index_us": 22.46,
+   "item": "V2-D2",
+   "other_steps": {
+    "long_share": 0.0302,
+    "mean_ms": 3.9697,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 29.58,
+    "long_share": 0.2013,
+    "mean_ms": 4.883,
+    "median_ms": 4.065,
+    "p90_ms": 8.37,
+    "share_of_positive_excess": 0.4903,
+    "steps": 2424
+   },
+   "rtf_window": 0.9803,
+   "run": "20261205T132016Z-p9v2-V2-D2-5b45a023",
+   "scan_latency_ms": {
+    "median": 30.36,
+    "p90": 43.4
+   },
+   "sequence": "r2",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 56789148464160,
+    "started_unix_ns": 1796477106286418466
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "11f83632d3942c3fbeb79dae1f938cc52ae5c1da9d9fea87611818949a69e826",
+    "resources.jsonl": "acebe71c351ad4f595bcc220b290636a2963d07eb0eca5632f9aeea4d96c9ff6",
+    "summary.json": "bd49286fff4972328d40f00078a8b728b8f98f53a3242380333a20d90b536ea4",
+    "timing-trace.jsonl": "9a91a9d6e6bf5b33ed60c598b62175c260b1fd4d8279f7e829a4b4047ac360ca"
+   },
+   "gazebo_cores": 1.16,
+   "index_us": 22.65,
+   "item": "V2-D3",
+   "other_steps": {
+    "long_share": 0.0274,
+    "mean_ms": 3.9716,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 30.83,
+    "long_share": 0.196,
+    "mean_ms": 4.916,
+    "median_ms": 4.064,
+    "p90_ms": 8.62,
+    "share_of_positive_excess": 0.5117,
+    "steps": 2424
+   },
+   "rtf_window": 0.979,
+   "run": "20261205T132506Z-p9v2-V2-D3-8a21f1d0",
+   "scan_latency_ms": {
+    "median": 30.43,
+    "p90": 44.1
+   },
+   "sequence": "r2",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 57076252854331,
+    "started_unix_ns": 1796477393676910585
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "7db43d16b6c2a02abbb0a95c14a7606ac8abb8acc0a12942ef106b8b851ebea8",
+    "resources.jsonl": "c8c4a5ea7c0db1fa3fb9dc91e744f9e43275495c26a726b953f52fbf83c5e70e",
+    "summary.json": "667e5204be50da861bcad0d78b9f2ac1c391a3e4208cb0533bc3cb4968a91a49",
+    "timing-trace.jsonl": "11cd0b1fd41abebda42e1d7b5370c01e815f13633f7d2351125585bc0ccafe5d"
+   },
+   "gazebo_cores": 1.145,
+   "index_us": 22.54,
+   "item": "V2-D4",
+   "other_steps": {
+    "long_share": 0.0247,
+    "mean_ms": 3.9674,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 28.51,
+    "long_share": 0.196,
+    "mean_ms": 4.862,
+    "median_ms": 4.061,
+    "p90_ms": 8.077,
+    "share_of_positive_excess": 0.5118,
+    "steps": 2424
+   },
+   "rtf_window": 0.9814,
+   "run": "20261205T132953Z-p9v2-V2-D4-9595ba11",
+   "scan_latency_ms": {
+    "median": 29.95,
+    "p90": 43.1
+   },
+   "sequence": "r2",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 57375902518853,
+    "started_unix_ns": 1796477693592356271
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "b492377ea87bd066bc247c58dba8544dee14c755109dd2477bc2db3169f9705d",
+    "resources.jsonl": "ab5a6c49579be20fc4f6f1d78542ff53437776f5480edae5891155af5fe18f0d",
+    "summary.json": "f934ceaa144155bc606b35298fbbf99a97985a030e1acf54e85573c2b1fca50a",
+    "timing-trace.jsonl": "e62b57252b17870aa07267a62bfbddf21109cd8eaf0ad2dff91412d05f4dbf2d"
+   },
+   "gazebo_cores": 1.186,
+   "index_us": 22.19,
+   "item": "V2-D5",
+   "other_steps": {
+    "long_share": 0.0219,
+    "mean_ms": 3.9721,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 29.8,
+    "long_share": 0.1861,
+    "mean_ms": 4.894,
+    "median_ms": 4.066,
+    "p90_ms": 8.336,
+    "share_of_positive_excess": 0.515,
+    "steps": 2424
+   },
+   "rtf_window": 0.9795,
+   "run": "20261205T133453Z-p9v2-V2-D5-da27de20",
+   "scan_latency_ms": {
+    "median": 30.48,
+    "p90": 43.73
+   },
+   "sequence": "r2",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 70043308926924,
+    "started_unix_ns": 1796525486735119548
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "a04fac2c5e66a5fce2121644dedda5b4d77bcf57fac08a63bfee088a575d4246",
+    "resources.jsonl": "8d79406450ec45ba0609fa59ec079d6cf0b92edfe29463a1acb8e58a0bbf7455",
+    "summary.json": "99dbc9b0ed89619fea6c83446e0e0533e56e8ae03bdc87f25a58d75aa9236d95",
+    "timing-trace.jsonl": "4444a51165de4a5e2f8b90005a4f1194af2f6ff0d490c036d3ebedd51be98d9c"
+   },
+   "gazebo_cores": 1.196,
+   "index_us": 27.45,
+   "item": "V2-D1",
+   "other_steps": {
+    "long_share": 0.0344,
+    "mean_ms": 3.9448,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 115.02,
+    "long_share": 0.5367,
+    "mean_ms": 7.727,
+    "median_ms": 5.796,
+    "p90_ms": 13.138,
+    "share_of_positive_excess": 0.7568,
+    "steps": 2424
+   },
+   "rtf_window": 0.9084,
+   "run": "20261206T025126Z-p9v2-V2-D1-2d6fd4bd",
+   "scan_latency_ms": {
+    "median": 39.76,
+    "p90": 51.81
+   },
+   "sequence": "r4",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 70349721378302,
+    "started_unix_ns": 1796525794288036410
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "05b58ad844e84b5d82f031f69853b65de7b5340a7ac2b08213fae95c533ef34e",
+    "resources.jsonl": "39b9b4983d313897457948de015b948bf873c11f21791e602c5af17ec90ffd7c",
+    "summary.json": "54da6e235b46417ce4c1537ffdab0a4b055c4a1b65bc1fe6e13b1f63034d4258",
+    "timing-trace.jsonl": "ecb40683afcfe5f337a582511e2a7aa5895c515203cc3e559eb976d9865fabf3"
+   },
+   "gazebo_cores": 1.195,
+   "index_us": 28.14,
+   "item": "V2-D2",
+   "other_steps": {
+    "long_share": 0.0319,
+    "mean_ms": 3.9444,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 81.11,
+    "long_share": 0.4084,
+    "mean_ms": 6.591,
+    "median_ms": 4.317,
+    "p90_ms": 11.67,
+    "share_of_positive_excess": 0.6885,
+    "steps": 2424
+   },
+   "rtf_window": 0.9378,
+   "run": "20261206T025634Z-p9v2-V2-D2-5c9ecd69",
+   "scan_latency_ms": {
+    "median": 34.18,
+    "p90": 48.92
+   },
+   "sequence": "r4",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 70649805661695,
+    "started_unix_ns": 1796526095573239990
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "3a29207461e0df99fa6eb3611b815b3632a8a7d93d08a9478ef9c1df48fbe741",
+    "resources.jsonl": "d5a0be5572197894bf2fe10c9ed7520f361011041aeee7a34845ac9f217a495e",
+    "summary.json": "4ecf8a3dd23d041515b72410bfc6c937f2faf161a25e3e7812da7a60a8828960",
+    "timing-trace.jsonl": "605688ca2c177209dc8829d94567bfed0b54d4610183af71b3098adfd1acefda"
+   },
+   "gazebo_cores": 1.207,
+   "index_us": 27.49,
+   "item": "V2-D3",
+   "other_steps": {
+    "long_share": 0.0288,
+    "mean_ms": 3.9527,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 70.84,
+    "long_share": 0.3969,
+    "mean_ms": 6.256,
+    "median_ms": 4.261,
+    "p90_ms": 11.557,
+    "share_of_positive_excess": 0.679,
+    "steps": 2424
+   },
+   "rtf_window": 0.9452,
+   "run": "20261206T030135Z-p9v2-V2-D3-94a98405",
+   "scan_latency_ms": {
+    "median": 34.05,
+    "p90": 49.41
+   },
+   "sequence": "r4",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 70950651338715,
+    "started_unix_ns": 1796526397576671592
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "452792758c647d0bee4043241e4ce4738f5d15464e2aa8e94289a9f4f12176a0",
+    "resources.jsonl": "1083d91e5c6726b6cdf9a4c14489698a853e7911d0d7e58e7eec10e66ad0adc7",
+    "summary.json": "4124d9c19db82da8f97ca0417dbace0e0e287fd6b1afe7c3d89cb500f9862e90",
+    "timing-trace.jsonl": "4400aaf534f82e0f802c20dcbfc5c86068044c73c7165ef32720da78c957b280"
+   },
+   "gazebo_cores": 1.195,
+   "index_us": 27.34,
+   "item": "V2-D4",
+   "other_steps": {
+    "long_share": 0.031,
+    "mean_ms": 3.9554,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 69.22,
+    "long_share": 0.3659,
+    "mean_ms": 6.195,
+    "median_ms": 4.215,
+    "p90_ms": 11.842,
+    "share_of_positive_excess": 0.6649,
+    "steps": 2424
+   },
+   "rtf_window": 0.9463,
+   "run": "20261206T030637Z-p9v2-V2-D4-df8f8e54",
+   "scan_latency_ms": {
+    "median": 33.43,
+    "p90": 49.99
+   },
+   "sequence": "r4",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 71261697170584,
+    "started_unix_ns": 1796526709941825925
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "ded9e28b80dcf97618817689ee3cf4f2989705ee4fd220ece84ef7e0a070fd28",
+    "resources.jsonl": "3d8dc79f1bd36b4dc617279980aa9fde25437343b9a0a3b5cc2ead76f4eb06a0",
+    "summary.json": "9af70f0752d7c46e8e5531b77016d36879dc565c5d6ab7ef290b2d3fdb3fb29c",
+    "timing-trace.jsonl": "245594ffebc311e8ec21fecc52c57c9a3a20f6c13e536dfe10e51e60d813fac4"
+   },
+   "gazebo_cores": 1.241,
+   "index_us": 28.03,
+   "item": "V2-D5",
+   "other_steps": {
+    "long_share": 0.0277,
+    "mean_ms": 3.9486,
+    "steps": 17574
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 60.33,
+    "long_share": 0.3537,
+    "mean_ms": 5.906,
+    "median_ms": 4.227,
+    "p90_ms": 11.02,
+    "share_of_positive_excess": 0.6406,
+    "steps": 2423
+   },
+   "rtf_window": 0.9556,
+   "run": "20261206T031149Z-p9v2-V2-D5-360282f7",
+   "scan_latency_ms": {
+    "median": 33.68,
+    "p90": 48.24
+   },
+   "sequence": "r4",
+   "steps": 19997,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 76512136629845,
+    "started_unix_ns": 1796531984272701797
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "42d93e30b09cb3a444ddafd4b88786073a96f55def66f83b6099f81780b2274d",
+    "resources.jsonl": "b6af6c94c93403bc194c9f4b720ff5d9575dd42691c8914cab10ba9d81ec67d4",
+    "summary.json": "5abaab1e433107de51e9a48b58a20d8399caec9c2be65c05d57c91d579e9b442",
+    "timing-trace.jsonl": "de69422e3deb86fdb68a3607728af9e5e5e2bb67f4e577bf238717b78cc02efa"
+   },
+   "gazebo_cores": 1.14,
+   "index_us": 23.14,
+   "item": "V2-D1",
+   "other_steps": {
+    "long_share": 0.0299,
+    "mean_ms": 3.9681,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 34.3,
+    "long_share": 0.2153,
+    "mean_ms": 5.027,
+    "median_ms": 4.053,
+    "p90_ms": 8.949,
+    "share_of_positive_excess": 0.5395,
+    "steps": 2424
+   },
+   "rtf_window": 0.9764,
+   "run": "20261206T043944Z-p9v2-V2-D1-b82734b6",
+   "scan_latency_ms": {
+    "median": 30.45,
+    "p90": 44.44
+   },
+   "sequence": "r5",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 76756857229406,
+    "started_unix_ns": 1796532230230759630
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "aa2c07f1a23aad7cf748b511bc64c0e589e58438f09f3feab42775868aa2301c",
+    "resources.jsonl": "7a3c4c1ab2694e5e83ac07dc4b7c195f47be4bb0cfbdfbf14dd4e8ae6b1ce6fe",
+    "summary.json": "265d084a87f3677c9e0b1d96316ad4e631fe78b4cd2d2ebe45186aa6acda48b9",
+    "timing-trace.jsonl": "13180590ad9858e775451c3f943efb9d0c354755f2773f6f654ccb540b382b32"
+   },
+   "gazebo_cores": 1.133,
+   "index_us": 22.87,
+   "item": "V2-D2",
+   "other_steps": {
+    "long_share": 0.0234,
+    "mean_ms": 3.9689,
+    "steps": 17573
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 32.25,
+    "long_share": 0.2075,
+    "mean_ms": 4.974,
+    "median_ms": 4.049,
+    "p90_ms": 8.635,
+    "share_of_positive_excess": 0.5346,
+    "steps": 2424
+   },
+   "rtf_window": 0.9778,
+   "run": "20261206T044350Z-p9v2-V2-D2-8e7e0d8b",
+   "scan_latency_ms": {
+    "median": 30.44,
+    "p90": 44.06
+   },
+   "sequence": "r5",
+   "steps": 19997,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 76963929278934,
+    "started_unix_ns": 1796532438324921854
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "c63e9febe18b7964ebb0de414423f5da2d442b8623a832a46cde77bb3d4df2da",
+    "resources.jsonl": "1040d7e182f651aa5360a55de1f26dd5d15d8374a829c9c8495b1caba81d2085",
+    "summary.json": "ef0f2fe290164d16f747b4f0a2887791cc3a9c60649fa501e163fc507f5a337f",
+    "timing-trace.jsonl": "e8e8acb6c0c22a09cc976194632ae02847a51e6db1ee0ed4e01ebf0c69af8908"
+   },
+   "gazebo_cores": 1.121,
+   "index_us": 22.48,
+   "item": "V2-D3",
+   "other_steps": {
+    "long_share": 0.0276,
+    "mean_ms": 3.9734,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 29.69,
+    "long_share": 0.1955,
+    "mean_ms": 4.876,
+    "median_ms": 4.054,
+    "p90_ms": 8.261,
+    "share_of_positive_excess": 0.5038,
+    "steps": 2424
+   },
+   "rtf_window": 0.9797,
+   "run": "20261206T044718Z-p9v2-V2-D3-4fa7d29f",
+   "scan_latency_ms": {
+    "median": 30.15,
+    "p90": 43.89
+   },
+   "sequence": "r5",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 77249143161681,
+    "started_unix_ns": 1796532724982086699
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "8f581bf298ad0c22fd3977968e5e1f759f1061b580ac3d2064027a9fc33428ed",
+    "resources.jsonl": "df68d9e4afde546f0f54123800f515b1b1ba9254ce16076eaee724222e52032f",
+    "summary.json": "b4780b6f6f0cfb198b5fa1adce91918b566092b6a5cffd7c43fefd287bb50bbd",
+    "timing-trace.jsonl": "38a9f13a0a8be031fd33ba7a7ef4a3651b850427ce082391346caaec1ae41999"
+   },
+   "gazebo_cores": 1.122,
+   "index_us": 22.39,
+   "item": "V2-D4",
+   "other_steps": {
+    "long_share": 0.0233,
+    "mean_ms": 3.9717,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 26.03,
+    "long_share": 0.1799,
+    "mean_ms": 4.761,
+    "median_ms": 4.046,
+    "p90_ms": 7.606,
+    "share_of_positive_excess": 0.4803,
+    "steps": 2424
+   },
+   "rtf_window": 0.9834,
+   "run": "20261206T045204Z-p9v2-V2-D4-1fee3e87",
+   "scan_latency_ms": {
+    "median": 29.99,
+    "p90": 42.28
+   },
+   "sequence": "r5",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 77533596935818,
+    "started_unix_ns": 1796533010994461586
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "f326c65838ca6593bfc1ee5cd0da0ca8b57ebc70af40273246c3214765111ae5",
+    "resources.jsonl": "829c6323628bff9c640cf09d2d7ca53e1c809880257ba2971e1596b6d19162aa",
+    "summary.json": "9c93856498c35365f727481630ac5bd0e86ab8edb8c08cb2859781ad343e5c81",
+    "timing-trace.jsonl": "e60cf24694e8fda4e7a6fb81b43832b7b52c21380c544d9cb16dac0a0dc8ba18"
+   },
+   "gazebo_cores": 1.166,
+   "index_us": 22.88,
+   "item": "V2-D5",
+   "other_steps": {
+    "long_share": 0.0267,
+    "mean_ms": 3.9749,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 31.45,
+    "long_share": 0.2075,
+    "mean_ms": 4.925,
+    "median_ms": 4.064,
+    "p90_ms": 8.597,
+    "share_of_positive_excess": 0.5161,
+    "steps": 2424
+   },
+   "rtf_window": 0.978,
+   "run": "20261206T045650Z-p9v2-V2-D5-f2c141a7",
+   "scan_latency_ms": {
+    "median": 30.41,
+    "p90": 43.98
+   },
+   "sequence": "r5",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 83497877553225,
+    "started_unix_ns": 1796539080419956912
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "16550540143fc20c68de899a7ffd615e6602e2cac1b5ba98fcdb7ae8a5b88e0a",
+    "resources.jsonl": "70a0fc9f8f71f70db0b94f669f72c20a2baf3a40c23a2fa37978819426a27220",
+    "summary.json": "04b419027a40445b13fe0f0845f45d36c2e4bd3934de4003dd8947eb0a586503",
+    "timing-trace.jsonl": "512ae1a54524e053ddbe180bb4301a006596aa37c45b9bb10691d250b32bfbad"
+   },
+   "gazebo_cores": 1.26,
+   "index_us": 30.52,
+   "item": "V2-D1",
+   "other_steps": {
+    "long_share": 0.0331,
+    "mean_ms": 3.9234,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 129.48,
+    "long_share": 0.6745,
+    "mean_ms": 8.235,
+    "median_ms": 8.047,
+    "p90_ms": 13.383,
+    "share_of_positive_excess": 0.7923,
+    "steps": 2424
+   },
+   "rtf_window": 0.8997,
+   "run": "20261206T063800Z-p9v2-V2-D1-310156cc",
+   "scan_latency_ms": {
+    "median": 44.78,
+    "p90": 52.05
+   },
+   "sequence": "r6",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 83803441458911,
+    "started_unix_ns": 1796539394855361698
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "65f6d3f310eee1c5eee50d924f5a761b782ee0cc72b9ffbbe06b0245c6a9863a",
+    "resources.jsonl": "9da8d75e72c5d0ab2d4d326b4bc02463e9e6e906917101248eb59a0e3b34029b",
+    "summary.json": "92b89e6bbcc60c0117d641848565610d65ecc8176d11ea67a1402283ef7ca6c1",
+    "timing-trace.jsonl": "a62d3c86e7eb5b5398d7b47f97cea6dcef5e2ad19f89a56704a076609c50908c"
+   },
+   "gazebo_cores": 1.238,
+   "index_us": 28.38,
+   "item": "V2-D2",
+   "other_steps": {
+    "long_share": 0.0377,
+    "mean_ms": 3.9335,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 109.63,
+    "long_share": 0.5763,
+    "mean_ms": 7.555,
+    "median_ms": 6.491,
+    "p90_ms": 12.95,
+    "share_of_positive_excess": 0.7411,
+    "steps": 2424
+   },
+   "rtf_window": 0.9148,
+   "run": "20261206T064314Z-p9v2-V2-D2-166cd0ef",
+   "scan_latency_ms": {
+    "median": 41.36,
+    "p90": 51.42
+   },
+   "sequence": "r6",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 84108312431926,
+    "started_unix_ns": 1796539707885907284
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "e1d6d5801ff508bc4f4f26fb51223a504d160406db7955a130a4baa1caab8780",
+    "resources.jsonl": "756d284aae21e3ffeccbd3033cd53d7410c798f960934e969b7f7c3e5eba8376",
+    "summary.json": "7618ef0d1aa69c6661e0e1c35e62da6987ae0e2b7323e8bfa23734bf71e31359",
+    "timing-trace.jsonl": "8a41e62d74d333e2136bfc7055cda02c8cd82975efff010918921f53ad93d679"
+   },
+   "gazebo_cores": 1.225,
+   "index_us": 27.59,
+   "item": "V2-D3",
+   "other_steps": {
+    "long_share": 0.0422,
+    "mean_ms": 3.9509,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 62.41,
+    "long_share": 0.3733,
+    "mean_ms": 5.965,
+    "median_ms": 4.242,
+    "p90_ms": 10.753,
+    "share_of_positive_excess": 0.6145,
+    "steps": 2424
+   },
+   "rtf_window": 0.9535,
+   "run": "20261206T064827Z-p9v2-V2-D3-890c3202",
+   "scan_latency_ms": {
+    "median": 33.22,
+    "p90": 47.54
+   },
+   "sequence": "r6",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 133902471854,
+    "started_unix_ns": 1796997981444666507
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "615eaacd0297d4ddd8c24c7da855bcf36ab72b4d2f361dc1dfb5e59cf7ee0f7a",
+    "resources.jsonl": "084106eedb0edd5a46b2a37d3c742a8a235bc604e3a4a1d421679740a4da2c4b",
+    "summary.json": "86b153499d7aa70d97a45ad4d0ca5ba21781ceec68c6cfe5122266384106167e",
+    "timing-trace.jsonl": "a16bd2fd16eec50ab7c49da8690be5b6a1330e7719a88fa93db23ad5fcda2704"
+   },
+   "gazebo_cores": 1.05,
+   "index_us": 19.49,
+   "item": "V2-D1",
+   "other_steps": {
+    "long_share": 0.0217,
+    "mean_ms": 3.977,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 64.35,
+    "long_share": 0.3342,
+    "mean_ms": 6.001,
+    "median_ms": 4.08,
+    "p90_ms": 11.623,
+    "share_of_positive_excess": 0.683,
+    "steps": 2424
+   },
+   "rtf_window": 0.9473,
+   "run": "20261211T140621Z-p9v2-V2-D1-f6bc5309",
+   "scan_latency_ms": {
+    "median": 31.78,
+    "p90": 49.9
+   },
+   "sequence": "r7",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 428759659591,
+    "started_unix_ns": 1796998274886136357
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "4406f57bdda6662c83ce636b18f49e85cc206eb297ed0b83529c0c671860ef84",
+    "resources.jsonl": "e0d8303d19d911be2cf0422a35a9aa4a33876e48fd4af455537af783b38b8b6c",
+    "summary.json": "822163a1c299cd6d30b90047dbe0a08ede25edd723d1f3759001abfafe817a35",
+    "timing-trace.jsonl": "0a543dac83162fe1147827a4804f64b3947472efb0a2251120f1fabb755284fc"
+   },
+   "gazebo_cores": 1.06,
+   "index_us": 20.25,
+   "item": "V2-D2",
+   "other_steps": {
+    "long_share": 0.0199,
+    "mean_ms": 3.969,
+    "steps": 17573
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 79.69,
+    "long_share": 0.4092,
+    "mean_ms": 6.53,
+    "median_ms": 4.183,
+    "p90_ms": 12.372,
+    "share_of_positive_excess": 0.7324,
+    "steps": 2424
+   },
+   "rtf_window": 0.9347,
+   "run": "20261211T141114Z-p9v2-V2-D2-267e172f",
+   "scan_latency_ms": {
+    "median": 33.35,
+    "p90": 50.76
+   },
+   "sequence": "r7",
+   "steps": 19997,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 723031716537,
+    "started_unix_ns": 1796998569260716844
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "9aa815481e9fa4fb5079de868e7b33f054b066453a27d51407375d3f99278840",
+    "resources.jsonl": "6e9ffa1c3ae2a0e9904a26e88aabb1ba7b76195f6a03f8d38aad0345457446df",
+    "summary.json": "ecee7d7332a19a9b77e6a0650f2cebff647a4df75424efa5174963665b7422af",
+    "timing-trace.jsonl": "fafa501c0ca80178590d60eebcdf241447922ba8584f687d89b956758b2297db"
+   },
+   "gazebo_cores": 1.063,
+   "index_us": 19.96,
+   "item": "V2-D3",
+   "other_steps": {
+    "long_share": 0.0264,
+    "mean_ms": 3.9731,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 83.21,
+    "long_share": 0.4154,
+    "mean_ms": 6.648,
+    "median_ms": 4.182,
+    "p90_ms": 12.574,
+    "share_of_positive_excess": 0.7055,
+    "steps": 2424
+   },
+   "rtf_window": 0.9308,
+   "run": "20261211T141609Z-p9v2-V2-D3-8e217acb",
+   "scan_latency_ms": {
+    "median": 33.37,
+    "p90": 51.18
+   },
+   "sequence": "r7",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 1022669391488,
+    "started_unix_ns": 1796998867595622994
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "04099d29c6615415b43b9e7b9d8ab5497446bd82e122c0f8ceee2f1552a53a6b",
+    "resources.jsonl": "4a9841483d76429065e8d2ead634e3d0dfc0e1c6b8ed56c7ed79bd05229bdc20",
+    "summary.json": "29ee4196e9ca62242da73454836138e326b77cafcd17d07ecd86e9afaddc9a0e",
+    "timing-trace.jsonl": "42bd83844c9f986214f94ca760e78294a26f935f550abe7df5a3dd6d9c5d4863"
+   },
+   "gazebo_cores": 1.078,
+   "index_us": 20.34,
+   "item": "V2-D4",
+   "other_steps": {
+    "long_share": 0.0229,
+    "mean_ms": 3.9657,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 81.34,
+    "long_share": 0.4266,
+    "mean_ms": 6.589,
+    "median_ms": 4.214,
+    "p90_ms": 12.201,
+    "share_of_positive_excess": 0.7271,
+    "steps": 2424
+   },
+   "rtf_window": 0.9338,
+   "run": "20261211T142107Z-p9v2-V2-D4-2288c72d",
+   "scan_latency_ms": {
+    "median": 34.21,
+    "p90": 50.72
+   },
+   "sequence": "r7",
+   "steps": 19999,
+   "unchanged": true
+  },
+  {
+   "clock_pair": {
+    "origin_monotonic_ns": 1320207208080,
+    "started_unix_ns": 1796999165407525498
+   },
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "2455fed3930ba9086b1e31260a29617f4b075bd343b754ef91cb071d8736549a",
+    "resources.jsonl": "8213d4ecefa43c8c446bcd5eb78ead9618eeddac9cbb3b0d8793ff42bc545a65",
+    "summary.json": "0a67f70db054514aaa2a5841658bfca2e095bf85bee8d49508df9d891b9815a6",
+    "timing-trace.jsonl": "4526fb26dced67d1b24df437b3e86fe2feca4518cdd5c656235b81f1e2967e5d"
+   },
+   "gazebo_cores": 1.096,
+   "index_us": 20.5,
+   "item": "V2-D5",
+   "other_steps": {
+    "long_share": 0.0256,
+    "mean_ms": 3.9703,
+    "steps": 17575
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 86.59,
+    "long_share": 0.4336,
+    "mean_ms": 6.764,
+    "median_ms": 4.257,
+    "p90_ms": 12.694,
+    "share_of_positive_excess": 0.7344,
+    "steps": 2424
+   },
+   "rtf_window": 0.9283,
+   "run": "20261211T142605Z-p9v2-V2-D5-47f1d291",
+   "scan_latency_ms": {
+    "median": 34.33,
+    "p90": 51.6
+   },
+   "sequence": "r7",
+   "steps": 19999,
+   "unchanged": true
+  }
+ ],
+ "long_step_s": 0.005,
+ "step_s": 0.004,
+ "summary": {
+  "by_sequence": {
+   "r1": {
+    "flights": 5,
+    "gazebo_cores_median": 1.146,
+    "index_us_median": 22.53,
+    "other_steps_mean_ms_median": 3.9678,
+    "render_wait_excess_ms_per_sim_s_median": 32.44,
+    "render_wait_long_share_median": 0.2096,
+    "render_wait_mean_ms_median": 4.972,
+    "render_wait_share_of_positive_excess_median": 0.5405,
+    "rtf_window_median": 0.9771,
+    "scan_latency_p90_ms_median": 44.12
+   },
+   "r2": {
+    "flights": 5,
+    "gazebo_cores_median": 1.168,
+    "index_us_median": 22.54,
+    "other_steps_mean_ms_median": 3.9697,
+    "render_wait_excess_ms_per_sim_s_median": 29.8,
+    "render_wait_long_share_median": 0.196,
+    "render_wait_mean_ms_median": 4.894,
+    "render_wait_share_of_positive_excess_median": 0.5118,
+    "rtf_window_median": 0.9795,
+    "scan_latency_p90_ms_median": 43.73
+   },
+   "r4": {
+    "flights": 5,
+    "gazebo_cores_median": 1.196,
+    "index_us_median": 27.49,
+    "other_steps_mean_ms_median": 3.9486,
+    "render_wait_excess_ms_per_sim_s_median": 70.84,
+    "render_wait_long_share_median": 0.3969,
+    "render_wait_mean_ms_median": 6.256,
+    "render_wait_share_of_positive_excess_median": 0.679,
+    "rtf_window_median": 0.9452,
+    "scan_latency_p90_ms_median": 49.41
+   },
+   "r5": {
+    "flights": 5,
+    "gazebo_cores_median": 1.133,
+    "index_us_median": 22.87,
+    "other_steps_mean_ms_median": 3.9717,
+    "render_wait_excess_ms_per_sim_s_median": 31.45,
+    "render_wait_long_share_median": 0.2075,
+    "render_wait_mean_ms_median": 4.925,
+    "render_wait_share_of_positive_excess_median": 0.5161,
+    "rtf_window_median": 0.978,
+    "scan_latency_p90_ms_median": 43.98
+   },
+   "r6": {
+    "flights": 3,
+    "gazebo_cores_median": 1.238,
+    "index_us_median": 28.38,
+    "other_steps_mean_ms_median": 3.9335,
+    "render_wait_excess_ms_per_sim_s_median": 109.63,
+    "render_wait_long_share_median": 0.5763,
+    "render_wait_mean_ms_median": 7.555,
+    "render_wait_share_of_positive_excess_median": 0.7411,
+    "rtf_window_median": 0.9148,
+    "scan_latency_p90_ms_median": 51.42
+   },
+   "r7": {
+    "flights": 5,
+    "gazebo_cores_median": 1.063,
+    "index_us_median": 20.25,
+    "other_steps_mean_ms_median": 3.9703,
+    "render_wait_excess_ms_per_sim_s_median": 81.34,
+    "render_wait_long_share_median": 0.4154,
+    "render_wait_mean_ms_median": 6.589,
+    "render_wait_share_of_positive_excess_median": 0.7271,
+    "rtf_window_median": 0.9338,
+    "scan_latency_p90_ms_median": 50.76
+   }
+  },
+  "clock_ratio_by_sequence": {
+   "r1": [
+    0.9981,
+    0.9977,
+    0.9979,
+    0.9975
+   ],
+   "r2": [
+    1.0012,
+    1.0005,
+    1.001,
+    1.0009
+   ],
+   "r4": [
+    1.0037,
+    1.004,
+    1.0038,
+    1.0042
+   ],
+   "r5": [
+    1.0051,
+    1.0049,
+    1.0051,
+    1.0055
+   ],
+   "r6": [
+    1.029,
+    1.0268
+   ],
+   "r7": [
+    0.9952,
+    1.0003,
+    0.9957,
+    1.0009
+   ]
+  },
+  "files_unchanged": true,
+  "rtf_on_render_wait_excess": {
+   "flights": 28,
+   "intercept": 1.0042,
+   "r": -0.998,
+   "slope_per_ms": -0.000834
+  }
+ },
+ "tool_sha256": "d12d58fe32d64603628f64e104e621e02d1ab05dfe279e79aa3763df24adead4",
+ "v2_results": {
+  "r1": {
+   "candidate_manifest_sha256": "e2d28887785038492507b9337dde75aa9d281bd8e2b46ee44b0f29c3549ee56b",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-e2d28887785038492507b9337dde75aa9d281bd8e2b46ee44b0f29c3549ee56b.result.json",
+   "sha256": "615574abb799dc6683ec317412544a2b38b381c0e744964769ae01ff11400419"
+  },
+  "r2": {
+   "candidate_manifest_sha256": "2937b0da343d279e14a4e7c9148052e50992258aae3c5159eb01c8fee54ac6ee",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-2937b0da343d279e14a4e7c9148052e50992258aae3c5159eb01c8fee54ac6ee.result.json",
+   "sha256": "fc56a2d826c78c836f802638243c92e3451f4f218f409d115f5786908068246e"
+  },
+  "r4": {
+   "candidate_manifest_sha256": "7e51333ee61fdd3089e3da2ba83f181d9a32aedea8e87ce5573aa2c24b59ffa8",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-7e51333ee61fdd3089e3da2ba83f181d9a32aedea8e87ce5573aa2c24b59ffa8.result.json",
+   "sha256": "36b57132538897ce42350029e3495842e37aa8ee6a8b35fb7bea9df77eb38c41"
+  },
+  "r5": {
+   "candidate_manifest_sha256": "c6a8964c05929572a33bdf672ea05ab9272b4bd21003816643755f10a075d6eb",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-c6a8964c05929572a33bdf672ea05ab9272b4bd21003816643755f10a075d6eb.result.json",
+   "sha256": "316ccb0bfb244f173fef70e46a82af8713fc0458393084ebf11b58e0f10b62b3"
+  },
+  "r6": {
+   "candidate_manifest_sha256": "ab38d1e6b83d096a7ec5019a49f69c2c245dc13ffc6862401f040d279ec451ba",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-ab38d1e6b83d096a7ec5019a49f69c2c245dc13ffc6862401f040d279ec451ba.result.json",
+   "sha256": "83cbcfde682e9af5c0a66fa3f441f8bc9b7eb17f90eee3a556847dfc2cee3fbc"
+  },
+  "r7": {
+   "candidate_manifest_sha256": "7bcd47835ce1186dbe6f3ac945c313ae92c920070dde76ab75dfa836b764eecc",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-7bcd47835ce1186dbe6f3ac945c313ae92c920070dde76ab75dfa836b764eecc.result.json",
+   "sha256": "5eb30c38fed68c89a5f598a877cf4bd8d90896407ac22c14febee07c676f8d4b"
+  }
+ },
+ "window_sim_s": [
+  60.0,
+  140.0
+ ]
+}

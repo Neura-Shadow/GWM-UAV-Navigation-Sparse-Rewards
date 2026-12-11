@@ -56,8 +56,11 @@ host. Between the checks, Windows Update installed WSL 3.0.5.0 (kernel 6.18.54.1
 first P9 flights on it. **The r7 flights were authorized and flown (§31): 5/5 valid, with E-10 and E-11 met in every
 flight and no disk stall.** But RTF was 0.919–0.943 in all five, under V2-7's 0.95 (F-V2-10). This was not the host's
 speed: its index was the fastest yet, and CPU per simulated second fell. V2-D3 also had one perception frame over
-P4's 0.090 s limit (F-V2-11). **So record r7 is NOT PASSED**, but not a P9-C9 stop. The operator decides; Z1 is a
-read-only investigation of F-V2-10.
+P4's 0.090 s limit (F-V2-11). **So record r7 is NOT PASSED**, but not a P9-C9 stop. **The operator chose Z1, a
+read-only investigation (§32).** It found that RTF is lost waiting for the lidar's software render, in the step after
+each scan; that wait explains the RTF of all 28 V2 flights (r = −0.998). In r7 the render waited longer on the
+fastest host with the least Gazebo CPU; why it waited is not determined. F-V2-11 was a one-off cost in the perception
+process. The operator decides; Q1 is a short diagnostic measurement of the render wait.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -2061,6 +2064,103 @@ still need their own authorization.
 * **Z3: return WSL to its previous version, then re-fly.** A system change, and the operator's call. Not recommended
   until evidence links the update to the loss.
 * Amending V2-7 is not offered: it would relax a limit (§11 and §20, G4).
+
+**What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+### Z1 chosen (2026-12-11, "Choose Z1")
+
+The operator chose Z1: a read-only investigation of F-V2-10, with F-V2-11's frame included. No SITL, no change to P9,
+no threshold. Its results are §32.
+
+## 32. F-V2-10 investigated: the RTF is lost waiting for the lidar's render (2026-12-11)
+
+**Study:** `diagnostics/p9/p9_render_wait_study.py` (5 tests), record
+`docs/evidence/v3_sim_p9_render_wait_study.json` (`ec50f097…`), written once.
+* Offline and read-only, over the six V2 sequences with flights (r1, r2, r4, r5, r6, r7; 28 flights), 60–140 s
+  simulated. Every file read was unchanged afterwards.
+* It uses the first RTF study's functions unchanged (§11).
+
+**How a step is timed.**
+* Gazebo steps physics every 4 ms (250 Hz) and holds RTF at most 1.0.
+* The P2 controller serializes every `/clock` message (`cdr_serialize:/clock`), so the wall time between consecutive
+  records is one step's duration as delivered.
+* The only rendered sensor on the vehicle is the lidar (`gpu_lidar`, 30 Hz: every 8 or 9 steps). Gazebo renders it on
+  Mesa's software device. Each scan is stamped with the step it was rendered for.
+* The study calls the step right after a scan's step the *render-wait step*, and compares it with every other step.
+
+**Findings**
+1. **The long steps come from Gazebo, not from delivery.** In r4, r5 and r7, the truth observer's pose receipts
+   (another consumer, on another path) that came over 5 ms late fell on one of the controller's long steps (over
+   5 ms): 2,806 of 2,807, 1,013 of 1,013 and 3,220 of 3,220. This was a read-only check made alongside the study, over
+   the same window; its counts are not in the study's record.
+2. **All other steps took the same time in every flight:** 3.92–3.98 ms on average (sequence medians 3.93–3.97).
+3. **The lost time sits in the render-wait steps.**
+   * In r7 (flight medians), 42 % of them were over 5 ms, with a mean of 6.6 ms. They held 73 % of the window's
+     excess over 4 ms.
+   * In r5: 21 %, a mean of 4.9 ms, and 52 %.
+4. **The render wait explains the RTF across every flight.**
+   * Excess per simulated second, by sequence (median): r1 32, r2 30, r5 31, r4 71, r7 81, r6 110 ms.
+   * The window RTF against that excess, over all 28 flights: r = −0.998, intercept 1.004, slope −0.00083 per ms.
+   * The earlier single-flight misses lie on the same line: r1 V2-D5 (F-V2-4) at 120 ms, and r2 V2-D1 (F-V2-7) at
+     57 ms.
+   * A scan's latency, from its step's clock to its receipt (90th percentile), followed the same order: 43.7–44.1 ms
+     in r1, r2 and r5; 49.4 in r4; 50.8 in r7; 51.4 in r6.
+5. **What differs in r7 is how the render waits, not how much CPU it has.**
+
+   | Sequence | Render-wait excess (ms per sim s) | Host-speed index (µs) | Gazebo CPU (cores per wall s) |
+   |---|---|---|---|
+   | r5 | 31 | 22.9 | 1.13 |
+   | r4 | 71 | 27.5 | 1.20 |
+   | r6 | 110 | 28.4 | 1.24 |
+   | r7 | 81 | 20.3 | 1.06 |
+
+   * In r4 and r6, the render was slow on a slow host. The index was slow, and Gazebo used more CPU.
+   * In r7, the render was as slow on the fastest host, and Gazebo used the least CPU. So the render waited more
+     without computing more.
+6. **What the runs cannot show is why the render waited.**
+   * Mesa's software renderer splits each frame over a pool of worker threads, by default about one per CPU (24 in
+     the VM). A frame finishes only when its slowest share does.
+   * The host's CPU is an i7-13700HX: 8 performance cores with two threads each, and 8 efficiency cores, 24 logical
+     processors in all. WSL gets all 24, as virtual CPUs that Windows schedules onto either kind of core.
+   * So how quickly every worker gets a core, and which kind, is a plausible cause. It would fit a faster
+     single-thread index and a slower render. It would also fit a host that runs differently when quieter, or the WSL
+     update.
+   * None of these is measured in the runs, so the cause is not determined.
+7. **The WSL update is not needed for slow renders.** r4 and r6 had them on the previous WSL.
+8. **The guest clock is ruled out again.** Real time over monotonic time, between consecutive runs:
+   * r1 0.998, r2 1.001, r4 1.004, r5 1.005, r7 0.995–1.001;
+   * r6 1.027–1.029: its RTF readings overstate its real-time rate by about 2.8 % (§31).
+9. **F-V2-11 is a one-off cost in the perception process, unrelated to the render.**
+   * The frame acquired at 150.616 s took 0.116 s, with 0.126 s of thread CPU and no involuntary switch.
+   * Its neighbours took 0.013–0.020 s on the same input: a 145 × 100 grid, one track, and nearly the same cell
+     counts.
+   * The flight's next-slowest frame of 2,128 took 0.033 s.
+   * So the thread computed for that long, on no larger input. What it computed is not recorded, so the cause is not
+     determined.
+
+**What this means for V2-7.** RTF in these flights is about 1.0 minus the lidar's render wait. Whether V2-7 is met
+depends on how quickly the host completes the render's work, which varied from flight to flight on this host and is
+not controlled by P9.
+
+**Options (the operator decides; M3 stays stopped)**
+* **Q1 (recommended): a short diagnostic measurement of the render wait.**
+  * Gazebo alone (headless, the V2-D1 world and the flown vehicle model, no PX4 or ROS), about 2 minutes per setting.
+    It reads the render-wait step and RTF from Gazebo's own clock.
+  * Settings:
+    * as flown;
+    * the renderer's worker threads limited (Mesa's `LP_NUM_THREADS`, for example 8 and 4);
+    * each with a light CPU load on the host.
+  * This would show whether the render waits on its thread fan-out or on the host's scheduling.
+  * It launches Gazebo, so it needs its own authorization. It creates no candidate and no V2 record, and changes no
+    P9 file.
+  * Any remedy it suggests, such as setting the renderer's thread count, would change the stack's environment, and
+    would be a separate decision.
+* **Q2: re-fly unchanged, as V2 record r8.** Not recommended: the render wait is not controlled, and r7's host state
+  would likely repeat it.
+* **Q3: return WSL to its previous version.** Not recommended: r4 and r6 had slow renders on it.
+* Amending V2-7 is not offered (§11 and §20, G4).
 
 **What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence.
 
