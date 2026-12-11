@@ -494,6 +494,13 @@ No threshold changes in response to any risk.
        * Options Q1′ (Q1 revised for the GPU renderer: Gazebo alone, as flown, depth only, lidar only, a
          software-renderer reference, with the GPU's state sampled; recommended), Q2 (re-fly as r8) and Q3 (return
          WSL). The operator decides. M3 stays stopped.
+     * **Q1′ was chosen on 2026-12-11, and its measurement written (V2 design §34).**
+       * The harness (`p9_q1_render_probe.py`, 8 tests) runs five settings in a fresh Gazebo each, about 15 minutes.
+         The settings are as flown, depth only, lidar only, a software-renderer reference, and as flown again. It
+         samples the GPU read-only.
+       * The analysis (`p9_q1_render_analysis.py`, 3 tests) is offline. Its record is written once.
+       * Nothing has been launched. It creates no candidate and no V2 record, and changes no P9 file.
+       * Running it needs its own authorization. M3 stays stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

@@ -63,8 +63,8 @@ host with the least Gazebo CPU; why it waited is not determined. F-V2-11 was a o
 process. **The operator chose Q1 (§33).** Preparing it showed that the flights render on the host's GPU through
 D3D12, not in software as §32 first said (corrected there), so Q1's settings would not test the cause; nothing was
 launched. A read-only study then found that the depth camera alone (134 flights of P6–P8, the same GPU) never made
-Gazebo wait, so the wait is the lidar's render on the GPU path. The operator decides; Q1′ is Q1 revised for the GPU
-renderer.
+Gazebo wait, so the wait is the lidar's render on the GPU path. **The operator chose Q1′ (§34).** Its Gazebo-alone
+measurement is written and tested offline; nothing has been launched. Running it needs its own authorization.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -2266,5 +2266,88 @@ second, through WSL. P3–P8 never rendered a lidar; P9 is the first phase to pu
 
 **What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence, including the
 render-wait study's record `ec50f097…`.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 34. Q1′ chosen, and its measurement written (2026-12-11)
+
+### Q1′ chosen (2026-12-11, "Choose Q1′")
+
+The operator chose Q1′. Its harness and analysis are written and tested offline. **Nothing has been launched.** Running
+the measurement needs its own authorization.
+
+### The measurement
+
+**Code:**
+* `diagnostics/p9/p9_q1_render_probe.py` (8 tests): the harness, which launches Gazebo.
+* `diagnostics/p9/p9_q1_render_analysis.py` (3 tests): the offline analysis.
+
+The tests launch nothing.
+
+**Settings.** Five, one after another, each in a fresh Gazebo with its own `GZ_PARTITION` on loopback:
+
+| Setting | Vehicle model | Renderer |
+|---|---|---|
+| `as_flown` | as flown (depth camera and lidar) | D3D12, P3's pinned profile |
+| `depth_only` | a copy without the lidar's sensor (its link stays) | D3D12 |
+| `lidar_only` | a copy without the OakD-Lite camera and its joint | D3D12 |
+| `software_reference` | as flown | Mesa's software renderer (`GALLIUM_DRIVER=llvmpipe`) |
+| `as_flown_again` | as flown | D3D12 |
+
+**How each setting runs.**
+* **Start.** Gazebo starts as PX4's `px4-rc.gzsim` starts it: `gz sim --verbose=1 -r -s`, on copies of r7 V2-D1's
+  world (with its obstacle system), server configuration (F2b) and vehicle model.
+  * The environment is the flights' `gz_env.sh`, with P3's D3D12 profile: `libd3d12core.so` is preloaded only into
+    `gz sim`.
+  * The source run is only read.
+* **Spawn.** The vehicle is spawned as `x500_depth_71` through `/world/default/create`, as PX4 does.
+* **Listener.** A separate listener process subscribes to the world clock, the depth image, the camera info and the
+  lidar scan, as the flights' bridges did. It records each message's stamp and its monotonic receipt.
+* **Timing.**
+  * Once both sensors are publishing: 20 s of warm-up, then 120 s of measurement, in wall time.
+  * Then the listener stops, and Gazebo gets SIGINT, then SIGKILL after 20 s. A kill is recorded.
+* **Pause.** There are 10 s between settings.
+* **Duration.** About 15 minutes in all.
+
+**Recording.**
+* The GPU's power state, clocks, load and power come from `nvidia-smi` every 100 ms. This only reads the GPU.
+* The host's CPU counters, load and Gazebo's CPU are sampled every second.
+* Each setting keeps Gazebo's `ogre2.log`, which shows the renderer actually used.
+* Everything goes under a new directory, `~/uav_autonomy/diagnostics/p9-q1-<UTC>/`, which is never reused.
+
+**Refusals and stops.**
+* The harness refuses to start while any simulator process is running (the P9 plans' process pattern).
+* It needs the authorization text on its command line, and records it.
+* The sequence stops at the first setting that fails or leaves a process running. Nothing is retried automatically.
+
+**What the analysis reports,** per setting, inside its 120 s window:
+* the step right after each render, against all other steps;
+* RTF;
+* depth frames and lidar scans per simulated second;
+* the GPU's power states and clock;
+* Gazebo's CPU and the VM's stolen CPU;
+* the renderer.
+
+In each D3D12 setting, and pooled over those that render the lidar, 5 s windows pair the render-wait excess with the
+GPU's clock. The record is `docs/evidence/v3_sim_p9_q1_render_measurement.json`, written once.
+
+**How it differs from a flight.**
+* There is no PX4: the vehicle stands on the ground with its motors idle.
+* There are no ROS bridges or stack processes: the listener stands in for the bridges.
+* So it measures the render's wait in Gazebo alone. Whether that reproduces the flights' wait is its first result.
+
+**Read-only checks done.**
+* The five D3D12 libraries pinned in P3's profile still match their hashes; the WSL update did not change them.
+* The model variants are made from the flown model file.
+* The wire decoding agrees with Gazebo's own message classes.
+* No simulator process is running now.
+
+**Host.** No preparation is required. Like r7, it would best run with Docker Desktop not running and no other
+GPU-heavy application open. The GPU's state is recorded either way.
+
+**What it changes:** nothing in P9. No candidate, no V2 record, no change to any P9 file, threshold or evidence.
+
+**Next:** running the measurement, separately authorized ("Authorize Q1′ measurement"). Then the offline analysis and
+its findings are reported to the operator.
 
 **M3 stays stopped** until a V2 record passes (H11).
