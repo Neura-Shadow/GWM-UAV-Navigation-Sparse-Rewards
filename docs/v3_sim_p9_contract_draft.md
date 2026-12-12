@@ -696,8 +696,10 @@ No threshold changes in response to any risk.
        V2-0..V2-7, and V2 record r12 PASSED (`1ba728d6…`).**
        * RTF was 0.9980-0.9984, and E-11 was met at all 15 stops.
        * M3's step 5 is done, and the V2 record that H11 requires passes.
-     * **Step 6, the development candidate and its dry run (V3), is planned for approval**
-       ([v3_sim_p9_v3_plan.md](v3_sim_p9_v3_plan.md)). Nothing of it has started.
+     * **Step 6, the development candidate and its dry run (V3), is planned**
+       ([v3_sim_p9_v3_plan.md](v3_sim_p9_v3_plan.md)). **The plan was APPROVED on 2026-12-12 ("Approve as
+       recommended")**, with `live_runs_max` 2 and the clean / not-clean reading. Each step needs its own
+       authorization, and nothing of it has started.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
