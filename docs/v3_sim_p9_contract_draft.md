@@ -682,6 +682,22 @@ No threshold changes in response to any risk.
          disk copy, in every scope. The diagnostic scope `p9-u2-diag` (DG-0..DG-2) is added. The next V2 record is r11.
        * Next, each separately authorized: the clock change by the operator and its recheck, the V2 candidate, host
          preparation (ending with the host-preparation record), the diagnostic, then the V2 flights.
+     * **U2's steps and the r11 flights (2026-12-12; V2 design §55-§59).**
+       * The clock change was made and rechecked (§55).
+       * The V2 candidate `01d1a816…` was frozen (§56).
+       * The host was prepared with a keep-alive (§57).
+       * U2's diagnostic found no stall in DG-0 (§58).
+       * The r11 flights stopped after V2-D2 on FC-10 (§59). A slow start (F-V2-14) ran out P3's start-up deadline, and
+         P3's shutdown then crashed before the controller existed (F-V2-13). Record r11 `575548e1…` is not passed.
+     * **X1 was chosen and written (§60).** P9's runner guards P3's shutdown before the controller starts, and the
+       sequencer records Windows' counters around each flight.
+     * **The V2 candidate `e21fab04…` was frozen (§61), and the host was prepared (§62).**
+     * **The r12 flights were flown on 2026-12-12 ("Authorize V2 flights"; V2 design §63): 5/5 valid, every flight met
+       V2-0..V2-7, and V2 record r12 PASSED (`1ba728d6…`).**
+       * RTF was 0.9980-0.9984, and E-11 was met at all 15 stops.
+       * M3's step 5 is done, and the V2 record that H11 requires passes.
+     * **Step 6, the development candidate and its dry run (V3), is planned for approval**
+       ([v3_sim_p9_v3_plan.md](v3_sim_p9_v3_plan.md)). Nothing of it has started.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
