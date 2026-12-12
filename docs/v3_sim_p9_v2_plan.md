@@ -100,7 +100,9 @@ diagnostic scope, and V2 record r11.** The operator masked `systemd-timesyncd` a
 (§55). **The V2 candidate with U2 is frozen: `01d1a816…` (§56).** Host preparation is done, with the VM kept running
 (§57). **U2's diagnostic ran: DG-0 found no stall, so DG-1 and DG-2 were not flown (§58).** **The r11 V2 flights
 stopped after V2-D2: a startup abort, then a crash in the shutdown, then FC-10 `evidence_lost` (F-V2-13). Record r11
-is NOT PASSED and M3 is stopped (P9-C9) (§59).**
+is NOT PASSED and M3 is stopped (P9-C9) (§59).** **The operator chose X1; its code step is written offline (§60): P9's
+runner guards P3's shutdown before the controller starts (F-V2-13), the sequencer records Windows' counters around
+each flight (F-V2-14), and V2 record r12.**
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -4320,3 +4322,93 @@ V2-7, P2's limit and every threshold are unchanged. **M3 stays stopped.** Nothin
 * **X3:** re-fly unchanged as r12. A pre-controller abort would again end as `evidence_lost` and stop the sequence.
 
 V2-7, P2's limit, `startup_wall_s` and every threshold are unchanged. Nothing was pushed.
+
+## 60. X1 (2026-12-12): F-V2-13's guard and the Windows record; code step written offline
+
+The operator chose X1 after §59 ("X1: fix + Windows record"). This section records the code step only. Nothing was
+frozen, launched or flown, and no host or guest setting was changed. M3 stays stopped (P9-C9) until the r12 flights.
+
+### 60.1 F-V2-13: P3's shutdown before the controller starts
+
+**`scripts/p9_runner.py`.** `P9Flight.shutdown` wraps P3's shutdown, which is unchanged.
+
+* **What P3 does.** P3 asks `hasattr(self, "controller") and self.controller.poll() is None`. Before the controller
+  process exists, `controller` is still the class attribute that names its kind (`"p4"`). So `"p4".poll()` raised
+  outside P3's per-step guards, and nothing was stopped before `finalize`. This is what happened in r11 V2-D2.
+* **What P9 does now.** If the instance has no `controller` of its own, then for P3's call only a stand-in
+  (`ControllerNotStarted`) takes its place. Its `poll()` answers "ended", so P3 skips the controller's stop. P3 then
+  stops the bridges, the probe, PX4, the QGC monitor, the DDS agent and Gazebo as usual, and kills any residual
+  namespace processes. The class attribute is restored afterwards, even if P3's shutdown raises.
+* **The record.** `summary.p9.controller_at_shutdown` records `not_started` or `started`.
+* **Once a controller has started,** nothing changes: P3 sees the real process.
+* **Other runners.** P3, P7 and P7-E are unchanged. They are frozen, still contain the same `hasattr` line, and are not
+  flown again.
+* **What the guard does not change.** With the guard, an abort before the controller starts reaches U2's copy with
+  every process stopped. How such a flight is classified is still decided by the frozen FC-3 assessment, unchanged by
+  X1. The start-up deadline (`startup_wall_s`, 75 s) and its abort are unchanged.
+
+### 60.2 F-V2-14: the Windows record
+
+This is a new part of `scripts/p9_host_io.py`: `WindowsRecorder`, contract `p9-windows-record-v1`.
+
+* **What it does.** Around each runtime call, the sequencer starts `typeperf` on Windows through WSL's interop
+  (`Start-Process`, hidden). It records the counters in `configs/p9_windows_counters.txt` every second (39 counters):
+  * the quiet-host check's list;
+  * D:'s reads per second and read bytes per second;
+  * each process's I/O read and write bytes per second.
+* **Where the file goes.** The CSV is written under Windows' TEMP (`gwm-p9-windows`, on C:, not on D:). The stop
+  addresses only that `typeperf`: it must match the same PID, process name and start time. `typeperf` also ends by
+  itself after 1,800 samples. After the stop, the CSV is copied beside the result as `*.win-<item>-a<attempt>.csv`
+  (exclusive, fsynced).
+* **What the flight's record holds.** `windows_record` carries the CSV's SHA-256, the stop's answer, the counter file's
+  SHA-256 and a summary:
+  * D:'s and C:'s latency;
+  * D:'s seconds over 20 and 50 ms;
+  * D:'s queue and idle time;
+  * the busiest processes by CPU and by I/O;
+  * Defender's CPU.
+* **It is descriptive only.** A failure to start or stop is recorded, and the flight goes on. It is never a gate and
+  changes no criterion.
+* **Scope.** Every scope uses it.
+* **Binding.** The counter file sits in P9's `configs` folder, so the next candidate's manifest binds it.
+
+**`scripts/run_p9_block.py`.** `win_start`, `win_stop` and `win_path` are new. `fly_one` takes `win`, and the
+sequence passes it in every scope.
+
+### 60.3 Record r12
+
+* **`v1/p9_v2_record.py`:** revision r12, with previous record r11 (`575548e1…`). Each flight carries
+  `windows_record` as a diagnostic, including a flight without a verified copy. The host baseline and `governed_by`
+  name X1. Nothing else changes.
+* **`scripts/p9_manifest.py`:** the V2 offline record is now `docs/evidence/v3_sim_p9_v2_record_r12.json`.
+
+### 60.4 Tests and checks
+
+* **Tests.** The new file `validation/test_p9_x1.py` covers five things:
+  * P3's frozen shutdown, called on P9's runner before the controller exists, raises the r11 error and stops nothing;
+  * P9's shutdown stops the rest and records `not_started`, and the class attribute is back afterwards;
+  * once a controller runs, P3's stop of it is unchanged;
+  * the Windows recorder starts, stops only its own `typeperf`, copies and summarizes, and records failures without
+    raising;
+  * the sequencer runs the recorder around the runtime call, and the counter file is bound.
+
+  `validation/test_p9_v2.py` now pins r12, previous r11 and `windows_record`.
+* **Suite: 301 of 302 (the one failure is the known flaky state-D test `test_gazebos_threads_name_the_one_with_sigint_blocked`; it passed 3 of 3 alone, and its file with the new one passed 58 of 58).** The nodes check passes. Specs `83037c29` show no differences. Package `60761030` is unchanged.
+* **Live check of the recorder.** This was read-only towards the host: one `typeperf` for about 6 s through
+  `WindowsRecorder`.
+  * Start took 0.27 s and the stop 0.46 s. The stop answered `STOPPED`, no `typeperf` was left, and there were no
+    errors.
+  * The CSV had 6 samples × 1,472 columns, because `Process(*)` expands to every process.
+  * At about 23 KB a sample, a ten-minute flight gives about 14 MB beside the result, plus the same file left in
+    Windows' TEMP.
+
+### 60.5 Unchanged, and next
+
+* **Unchanged:** the P2 package, P3's runner, P7's and P7-E's runners, QGC's pinned owner, the evaluator, FC-10, A-U2,
+  `startup_wall_s`, V2-0..V2-7, P2's limit and every threshold. The GPU lock (1500,3105) is still on, as the operator
+  left it.
+* **Not addressed:** F-V2-14's cause is only recorded. F-V2-9 has U2 in place.
+* **Next,** each step separately authorized:
+  1. the V2 candidate with X1 (a new policy approval for the r12 flights, then the freeze);
+  2. host preparation (`wsl --shutdown`, the keep-alive, the quiet-host check, the host-preparation record);
+  3. the V2 flights as r12.

@@ -28,10 +28,12 @@ log through WSL's interop (`powershell.exe`, a query).
 """
 import argparse
 import base64
+import csv
 import ctypes
 import ctypes.util
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -46,6 +48,12 @@ CLOCK_CONTRACT = "p9-clock-check-v1"
 SLEEP_CONTRACT = "p9-host-sleep-check-v1"
 PREP_CONTRACT = "p9-host-prep-v1"
 IO_CONTRACT = "p9-io-record-v1"
+WIN_CONTRACT = "p9-windows-record-v1"
+WIN_COUNTERS = Path(__file__).resolve().parents[1] / "configs" / "p9_windows_counters.txt"
+WIN_FOLDER = "gwm-p9-windows"  # under Windows' TEMP (C:), not on D:
+WIN_PERIOD_S = 1
+WIN_CAP_SAMPLES = 1800  # typeperf's own end, 30 minutes, if the stop never comes
+WIN_OVER_MS = (20, 50)
 DIAG_CONTRACT = "p9-u2-diag-reading-v1"
 STAGING = Path("/dev/shm")
 CLOCK_CHECK_S = 10.0
@@ -332,6 +340,154 @@ def stage_and_copy(staged, final):
         dst.flush()
         os.fsync(dst.fileno())
     return digest(final)
+
+
+# ---- the Windows record (F-V2-14, the V2 design §60) ------------------------------------------------------------
+def ps_quote(text):
+    """A PowerShell single-quoted string."""
+    return "'" + str(text).replace("'", "''") + "'"
+
+
+def wslpath(flag, path, run=subprocess.run):
+    done = run(["wslpath", flag, str(path)], capture_output=True, text=True, timeout=INTEROP_TIMEOUT_S)
+    if done.returncode != 0 or not (done.stdout or "").strip():
+        raise RuntimeError("wslpath_failed:%s" % flag)
+    return done.stdout.strip()
+
+
+def win_start_script(counters_win, name, period=WIN_PERIOD_S, cap=WIN_CAP_SAMPLES):
+    """Starts typeperf hidden, writing a CSV under Windows' TEMP; prints its PID, start time and file."""
+    return ("$ErrorActionPreference = 'Stop'\n"
+            "$d = Join-Path ([IO.Path]::GetTempPath()) %s\n"
+            "New-Item -ItemType Directory -Force -Path $d | Out-Null\n"
+            "$o = Join-Path $d %s\n"
+            "$cf = %s\n"
+            "$a = '-cf \"' + $cf + '\" -si %d -sc %d -f CSV -o \"' + $o + '\" -y'\n"
+            "$p = Start-Process -FilePath typeperf.exe -ArgumentList $a -WindowStyle Hidden -PassThru\n"
+            "'STARTED|' + $p.Id + '|' + $p.StartTime.ToUniversalTime().ToString('o') + '|' + $o\n"
+            "'END'\n") % (ps_quote(WIN_FOLDER), ps_quote(name), ps_quote(counters_win), int(period), int(cap))
+
+
+def win_stop_script(pid, started_utc):
+    """Stops that typeperf only (same PID, name and start time); prints STOPPED, GONE or OTHER."""
+    return ("$ErrorActionPreference = 'Stop'\n"
+            "$p = Get-Process -Id %d -ErrorAction SilentlyContinue\n"
+            "if ($p -eq $null) { 'GONE' } "
+            "elseif ($p.ProcessName -ne 'typeperf' -or $p.StartTime.ToUniversalTime().ToString('o') -ne %s) { 'OTHER' } "
+            "else { Stop-Process -Id %d -Force; $p.WaitForExit(10000) | Out-Null; 'STOPPED' }\n"
+            "'END'\n") % (int(pid), ps_quote(started_utc), int(pid))
+
+
+def _number(text):
+    try:
+        value = float(text)
+    except (TypeError, ValueError):
+        return None
+    return value if math.isfinite(value) else None
+
+
+def _stats(values, scale=1.0):
+    values = [v * scale for v in values if v is not None]
+    if not values:
+        return None
+    return {"n": len(values), "mean": round(sum(values) / len(values), 3), "max": round(max(values), 3),
+            "min": round(min(values), 3)}
+
+
+def summarize_windows_csv(path, top=5):
+    """typeperf's CSV: D:'s and C:'s latency, D:'s queue and idle time, and the busiest processes by CPU and I/O."""
+    with open(path, newline="", encoding="utf-8", errors="replace") as stream:
+        rows = [row for row in csv.reader(stream) if row]
+    if not rows:
+        return {"samples": 0}
+    header, data = rows[0], rows[1:]
+
+    def column(index):
+        return [_number(row[index]) if index < len(row) else None for row in data]
+
+    def find(needle):
+        return [i for i, name in enumerate(header) if i and name.endswith(needle)]
+
+    out = {"samples": len(data), "columns": len(header) - 1, "first": data[0][0] if data else None,
+           "last": data[-1][0] if data else None}
+    for key, needle, scale in (("D_write_ms", "\\PhysicalDisk(1 D:)\\Avg. Disk sec/Write", 1000.0),
+                               ("D_read_ms", "\\PhysicalDisk(1 D:)\\Avg. Disk sec/Read", 1000.0),
+                               ("D_queue", "\\PhysicalDisk(1 D:)\\Current Disk Queue Length", 1.0),
+                               ("D_idle_pct", "\\PhysicalDisk(1 D:)\\% Idle Time", 1.0),
+                               ("D_read_bytes_s", "\\PhysicalDisk(1 D:)\\Disk Read Bytes/sec", 1.0),
+                               ("C_write_ms", "\\PhysicalDisk(0 C:)\\Avg. Disk sec/Write", 1000.0)):
+        found = find(needle)
+        values = column(found[0]) if found else []
+        out[key] = _stats(values, scale)
+        if key in ("D_write_ms", "D_read_ms") and values:
+            for limit in WIN_OVER_MS:
+                out["%s_seconds_over_%d" % (key, limit)] = sum(1 for v in values if v is not None and v * scale > limit)
+    for key, counter in (("cpu_pct", "% Processor Time"), ("io_read_bytes_s", "IO Read Bytes/sec"),
+                         ("io_write_bytes_s", "IO Write Bytes/sec")):
+        ranked = []
+        for i, name in enumerate(header):
+            if not i or "\\Process(" not in name or not name.endswith("\\" + counter):
+                continue
+            process = name.split("\\Process(", 1)[1].rsplit(")\\", 1)[0]
+            if process in ("_Total", "Idle"):
+                continue
+            stats = _stats(column(i))
+            if stats:
+                ranked.append([process, stats["mean"], stats["max"]])
+        out["top_" + key] = sorted(ranked, key=lambda r: (-r[1], r[0]))[:top]
+    defender = find("\\Process(MsMpEng)\\% Processor Time")
+    out["defender_cpu_pct"] = _stats(column(defender[0])) if defender else None
+    return out
+
+
+class WindowsRecorder:
+    """F-V2-14 (the V2 design §60): Windows' disk, process, memory and Hyper-V counters every second by `typeperf`,
+    started through WSL's interop before the runtime call and stopped after it returns. The CSV is written under
+    Windows' TEMP (C:), then copied beside the result. Descriptive only: never a gate, never raises in `stop`."""
+
+    def __init__(self, path, counters=WIN_COUNTERS, ps=None, to_path=None, covers=None):
+        self.path, self.counters, self.covers = Path(path), Path(counters), covers
+        self.ps = ps or powershell
+        self.to_path = to_path or wslpath
+        self.pid = self.started_utc = self.windows_file = self.staged = None
+        self.errors = []
+
+    def start(self):
+        lines = self.ps(win_start_script(self.to_path("-w", self.counters),
+                                         "p9-%d-%s" % (time.time_ns(), self.path.name.replace(".jsonl", ".csv"))))
+        found = [line.split("|", 3) for line in lines if line.startswith("STARTED|")]
+        if not found or len(found[0]) != 4 or not lines or lines[-1] != "END":
+            raise RuntimeError("typeperf_start_unconfirmed")
+        self.pid, self.started_utc, self.windows_file = int(found[0][1]), found[0][2], found[0][3]
+        self.staged = Path(self.to_path("-u", self.windows_file))
+
+    def stop(self):
+        out = {"contract": WIN_CONTRACT, "covers": self.covers, "counters": str(self.counters),
+               "counters_sha256": None, "period_s": WIN_PERIOD_S, "cap_samples": WIN_CAP_SAMPLES, "pid": self.pid,
+               "started_utc": self.started_utc, "windows_file": self.windows_file,
+               "staged": str(self.staged) if self.staged else None, "file": str(self.path), "sha256": None,
+               "stop": None, "summary": None, "errors": list(self.errors)}
+        try:
+            out["counters_sha256"] = digest(self.counters)
+        except Exception as exc:
+            out["errors"].append("counters:" + type(exc).__name__)
+        if self.pid is None:
+            out["errors"].append("never_started")
+            return out
+        try:
+            lines = self.ps(win_stop_script(self.pid, self.started_utc))
+            out["stop"] = lines[0] if lines and lines[-1] == "END" else "unconfirmed"
+        except Exception as exc:
+            out["errors"].append("stop:" + type(exc).__name__ + ":" + str(exc)[:200])
+        try:
+            if self.staged is not None and self.staged.exists():
+                out["sha256"] = stage_and_copy(self.staged, self.path)
+                out["summary"] = summarize_windows_csv(self.path)
+            else:
+                out["errors"].append("no_csv")
+        except Exception as exc:
+            out["errors"].append("copy:" + type(exc).__name__ + ":" + str(exc)[:200])
+        return out
 
 
 class IoRecorder:

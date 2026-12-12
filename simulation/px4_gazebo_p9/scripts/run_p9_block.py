@@ -42,6 +42,11 @@ and DG-2 only if DG-0 records a sentinel stall; no replacement, no credit, never
   beside the result (`*.gpu-<item>-a<attempt>.jsonl`, `*.io-<item>-a<attempt>.jsonl`); the flight's record carries each
   file's SHA-256 and summary (`gpu_record`, `io_record`). Diagnostics: neither changes a criterion. The runtime's
   namespace gains no process.
+* **The Windows record, in every scope** (F-V2-14, the V2 design §60; `p9_host_io.WindowsRecorder`): around each
+  runtime call the sequencer also starts `typeperf` on Windows through WSL's interop (Windows' disks, processes, memory
+  and Hyper-V counters, every second, `configs/p9_windows_counters.txt`), its CSV under Windows' TEMP, then stops it
+  and copies the CSV beside the result (`*.win-<item>-a<attempt>.csv`); the flight's record carries its SHA-256 and
+  summary (`windows_record`). Descriptive only: a failure is recorded and the flight goes on.
 * **U2's copy back and FC-10** (contract §8, amendment A-U2; the U2 design §6): a flight whose run was in memory must
   print `P9_U2_COPY verified <receipt>`, and the receipt beside the run must say `verified`, name the run, and hold the
   disk hashes of `summary.json` and the decision ledger as they are on disk. Otherwise the flight is **failed,
@@ -340,6 +345,28 @@ def io_start(path, staging=None):
         return recorder, "start:" + type(exc).__name__ + ":" + str(exc)[:200]
 
 
+def win_start(path):
+    """The Windows record (F-V2-14), started before the runtime; never raises."""
+    recorder = p9_host_io.WindowsRecorder(path, covers=GPU_COVERS)
+    try:
+        recorder.start()
+        return recorder, None
+    except Exception as exc:  # recorded; the flight goes on
+        return recorder, "start:" + type(exc).__name__ + ":" + str(exc)[:200]
+
+
+def win_stop(recorder, error=None):
+    """Stops the Windows record and copies its CSV beside the result; never raises."""
+    try:
+        out = recorder.stop()
+    except Exception as exc:
+        out = {"contract": p9_host_io.WIN_CONTRACT, "file": str(recorder.path), "sha256": None,
+               "errors": ["stop:" + type(exc).__name__ + ":" + str(exc)[:200]]}
+    if error:
+        out["errors"].insert(0, error)
+    return out
+
+
 def io_stop(recorder, error=None):
     """Stops the I/O record and copies it into the state folder; never raises."""
     try:
@@ -431,7 +458,7 @@ def diag_reading(name, load, run):
 
 
 def fly_one(flight, scope, manifest, authorization, judge=assess, run=subprocess.run, pre=None, gpu=None, popen=None,
-            clock=None, sleep=None, io=None, staging=None, load=None):
+            clock=None, sleep=None, io=None, staging=None, load=None, win=None):
     """One flight, its evaluation and the P9 assessment. After the runtime returns, nothing here raises: every
     failure is recorded, and an unclassified flight stops the block (BlockRules).
 
@@ -456,6 +483,7 @@ def fly_one(flight, scope, manifest, authorization, judge=assess, run=subprocess
                         finished_unix_ns=time.time_ns())
     recorder, error = gpu_start(gpu(flight), popen, staging) if gpu is not None else (None, None)
     io_recorder, io_error = io_start(io(flight), staging) if io is not None else (None, None)
+    win_recorder, win_error = win_start(win(flight)) if win is not None else (None, None)
     diag = load(flight) if load is not None else None
     try:
         if diag is not None:
@@ -465,12 +493,14 @@ def fly_one(flight, scope, manifest, authorization, judge=assess, run=subprocess
     finally:
         diag_record = diag.stop() if diag is not None else None
         io_record = io_stop(io_recorder, io_error) if io_recorder is not None else None
+        windows_record = win_stop(win_recorder, win_error) if win_recorder is not None else None
         gpu_record = gpu_stop(recorder, error) if recorder is not None else None
     found = EVIDENCE_LINE.search(completed.stdout or "")
     path = Path(found.group(1)) if found else None
     record = dict(flight, run=str(path) if path else None, runtime_exit_code=completed.returncode,
                   runtime_stdout_tail=(completed.stdout or "")[-4000:], runtime_stderr_tail=(completed.stderr or "")[-4000:],
-                  finished_unix_ns=time.time_ns(), gpu_record=gpu_record, io_record=io_record, **checks)
+                  finished_unix_ns=time.time_ns(), gpu_record=gpu_record, io_record=io_record,
+                  windows_record=windows_record, **checks)
     if diag_record is not None:
         diag_record["reading"] = diag_reading(diag.name, diag_record, path) if path else None
         try:
@@ -522,6 +552,11 @@ def gpu_path(output):
 def io_path(output):
     """U3 (the U2 design §10): each flight's I/O record."""
     return beside(output, "io")
+
+
+def win_path(output):
+    """F-V2-14 (the V2 design §60): each flight's Windows record (typeperf's CSV)."""
+    return lambda flight: Path(str(beside(output, "win")(flight))[:-len(".jsonl")] + ".csv")
 
 
 def sentinel_path(output, name):
@@ -663,12 +698,13 @@ def main(argv=None):
             pre = p9_host_gpu.check  # R3 before each flight (the V2 design §40; every scope, the U2 design §11)
             clock, sleep = p9_host_io.clock_check, lambda: p9_host_io.host_sleep_check(root)  # C1, host sleep (§9)
             gpu, io = gpu_path(output), io_path(output)  # T1 and U3: recorded here, outside the namespace
+            win = win_path(output)  # F-V2-14: Windows' counters, recorded on Windows (the V2 design §60)
             load = (lambda f: DiagLoad(f["diag_run"], root, sentinel_path(output, f["diag_run"]),
                                        p9_host_io.DG_CAP_S)) if diag else None
 
             def fly(f):
                 return fly_one(f, args.scope, args.manifest, args.authorization, pre=pre, gpu=gpu, clock=clock,
-                               sleep=sleep, io=io, load=load)
+                               sleep=sleep, io=io, load=load, win=win)
             if diag:
                 try:
                     result["dg0"] = run_dg0(output, root)

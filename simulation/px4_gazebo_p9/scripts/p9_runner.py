@@ -47,6 +47,12 @@ and the accepted P5, P4 and P3 runners. These stay exactly as accepted:
   `runs/<id>.u2-copy.json` and the status line `P9_U2_COPY <status> <receipt>` report it. The copy never changes
   `summary.json` or the exit code; the sequencer alone judges it (FC-10). Every scope uses it except the diagnostic's
   DG-2 (scope `p9-u2-diag`, slot 2), the control run on disk.
+* `shutdown` (F-V2-13, the V2 design §59-§60): P3's shutdown, unchanged, made safe before the controller starts. P3
+  asks `hasattr(self, "controller") and self.controller.poll() is None`; before the controller process exists,
+  `controller` is the class attribute naming its kind (`"p4"`, as in the frozen P7 and P7-E runners), and `"p4".poll()`
+  raised outside P3's per-step guards, so nothing was stopped before `finalize` (r11 V2-D2). For P3's call only, a
+  stand-in whose `poll()` says "ended" takes the attribute's place, so P3 skips the controller's stop and stops the
+  rest as usual; the class attribute is restored after. `p9.controller_at_shutdown` records which case it was.
 """
 import argparse
 import datetime
@@ -326,8 +332,33 @@ def record_gz_hang(pid, run, threads=gz_threads, backtrace=gdb_backtrace):
     return out
 
 
+class ControllerNotStarted:
+    """F-V2-13: stands in for the controller process during P3's shutdown when no controller process was started.
+    `poll()` answers "already ended": there is nothing to stop."""
+    pid = None
+
+    def poll(self):
+        return 0
+
+
 class P9Flight(p7er.P7EFlight):
     """Mixed in before the accepted P7-E/P7 classes; the frozen D15 controller phase is inherited."""
+
+    def shutdown(self):
+        """F-V2-13 (the V2 design §60): P3's shutdown, unchanged. Before the controller process exists, `controller`
+        is still the class attribute naming its kind, a string; for P3's call only, a stand-in replaces it."""
+        placeholder = "controller" not in vars(self)
+        if placeholder:
+            self.controller = ControllerNotStarted()
+        try:
+            self.summary["p9"]["controller_at_shutdown"] = "not_started" if placeholder else "started"
+        except Exception:  # the record never changes the shutdown
+            pass
+        try:
+            return super().shutdown()
+        finally:
+            if placeholder:
+                del self.controller
 
     def p7_init(self):
         a = self.args

@@ -56,7 +56,13 @@ the one before it.
   before the sequence and each flight; the I/O record around each flight; contract amendment A-U2 in force (FC-5 on the
   ledger's disk copy, FC-10 `evidence_lost`). The same evaluator. A flight without a verified copy is failed and never
   evaluated. Each flight also carries its copy-back result, pre-flight checks, GPU record and I/O record (with the
-  swap deltas), as diagnostics: none changes a criterion or `summary.passed`.
+  swap deltas), as diagnostics: none changes a criterion or `summary.passed`. NOT PASSED (stopped after V2-D2 on FC-10:
+  a slow start, F-V2-14, ran out P3's start-up deadline, and P3's shutdown then crashed before the controller existed,
+  F-V2-13, so the copy found files changed after finalize; §59; P9-C9; V2-D1 met V2-0..V2-7).
+* r12, `docs/evidence/v3_sim_p9_v2_record_r12.json`: the next V2 candidate with X1 (the V2 design §60): P9's runner
+  makes P3's shutdown safe before the controller process exists (F-V2-13), and the sequencer records Windows' disk,
+  process, memory and Hyper-V counters around each flight (`typeperf`, F-V2-14). The same evaluator. Each flight also
+  carries its Windows record, as a diagnostic: it changes no criterion and not `summary.passed`.
 
   p9_v2_record.py --manifest FROZEN_V2_MANIFEST --result V2_RESULT [--root SIM_ROOT]
 """
@@ -76,8 +82,8 @@ import p9_v2_evaluate as V2E  # noqa: E402
 CONTRACT = "p9-v2-record-v1"
 RESULT_CONTRACT = "p9-v2-result-v1"
 RECORD = M.OFFLINE_RECORDS["V2"]
-REVISION = "r11"  # U2: the flight's files in memory, copied back and verified (the V2 design §54)
-PREVIOUS = "docs/evidence/v3_sim_p9_v2_record_r10.json"  # r10 (d9358953…): not passed (E-11, F-V2-9; P9-C9)
+REVISION = "r12"  # X1: F-V2-13's shutdown guard and the Windows record (the V2 design §60)
+PREVIOUS = "docs/evidence/v3_sim_p9_v2_record_r11.json"  # r11 (575548e1…): not passed (FC-10 after F-V2-13; P9-C9)
 CRITERIA = ("V2-0", "V2-1", "V2-2", "V2-3", "V2-4", "V2-5", "V2-6", "V2-7")
 P9_C9 = ("V2-5", "V2-6")  # E-10 and E-11
 HOST_BASELINE = ("R3 (the V2 design §40, §44): the GPU's clocks locked by the operator (nvidia-smi --lock-gpu-clocks), "
@@ -87,7 +93,8 @@ HOST_BASELINE = ("R3 (the V2 design §40, §44): the GPU's clocks locked by the 
                  "amendment A-U2 (FC-5 on the ledger's disk copy, FC-10). C1 (§9): systemd-timesyncd masked by the "
                  "operator; the clock check and the host-sleep check before the sequence and each flight; host "
                  "preparation repeated after any host sleep, wake or restart. The I/O record (U3) around each flight. "
-                 "Host conditions that differ from P3-P8 and from V2 records r1-r10; no threshold depends on them.")
+                 "X1 (the V2 design §60): Windows' counters recorded around each flight by typeperf (F-V2-14). "
+                 "Host conditions that differ from P3-P8 and from V2 records r1-r11; no threshold depends on them.")
 
 
 def valid_flights(result, items):
@@ -118,6 +125,14 @@ def io_summary(record):
                                            "largest_clock_step_s", "clock_steps_over_limit")}}
 
 
+def windows_summary(record):
+    """X1 (the V2 design §60): the flight's Windows record (F-V2-14), diagnostic only."""
+    if not record:
+        return None
+    return {"sha256": record.get("sha256"), "errors": record.get("errors"), "stop": record.get("stop"),
+            "summary": record.get("summary")}
+
+
 def flight_evaluation(run_dir):
     """The flight's V2 evaluation, made now if it does not exist yet; (document, sha256)."""
     path = Path(run_dir) / V2E.OUTPUT
@@ -146,7 +161,8 @@ def compile_record(frozen, sha, result, result_sha, evaluate=flight_evaluation, 
         if copy.get("expected") is not False and copy.get("verified") is not True:  # FC-10: never evaluated
             flights[item] = {"run": Path(flight["run"]).name, "slot": flight.get("slot"), "attempt": flight.get("attempt"),
                              "passed": False, "met": None, "world": worlds.get(item), "evidence_lost": True,
-                             "u2_copy": u2_summary(copy), "stop_reasons": (flight.get("classification") or {}).get("stop_reasons")}
+                             "u2_copy": u2_summary(copy), "stop_reasons": (flight.get("classification") or {}).get("stop_reasons"),
+                             "windows_record": windows_summary(flight.get("windows_record"))}
             continue
         doc, digest = evaluate(flight["run"])
         flights[item] = {"run": Path(flight["run"]).name, "slot": flight.get("slot"), "attempt": flight.get("attempt"),
@@ -161,7 +177,8 @@ def compile_record(frozen, sha, result, result_sha, evaluate=flight_evaluation, 
                          # U2, C1 and U3, diagnostic (the V2 design §54)
                          "clock_check_passed": (flight.get("clock_check") or {}).get("passed"),
                          "host_sleep_check_passed": (flight.get("host_sleep_check") or {}).get("passed"),
-                         "u2_copy": u2_summary(copy), "io_record": io_summary(flight.get("io_record"))}
+                         "u2_copy": u2_summary(copy), "io_record": io_summary(flight.get("io_record")),
+                         "windows_record": windows_summary(flight.get("windows_record"))}  # X1 (§60), diagnostic
     met = {c: all((f["met"] or {}).get(c) is True for f in flights.values()) for c in CRITERIA}
     sequence = {"stopped": result.get("stopped"), "stop_reason": result.get("stop_reason"),
                 "replacements": result.get("replacements"), "candidate_unchanged_at_end": result.get("candidate_unchanged_at_end"),
@@ -173,7 +190,7 @@ def compile_record(frozen, sha, result, result_sha, evaluate=flight_evaluation, 
     passed = not problems and sequence_ok and all(f["passed"] for f in flights.values())
     return {
         "contract": CONTRACT,
-        "governed_by": "p9-dynamic-fusion-v1 §6 V2, H11, FC-5, FC-8, FC-10 (A-U2), P9-C9; V2 design (I-V2-1..I-V2-5, F-V2-1, F-V2-2, §17: F2b, §22: N2, §25: W1, §27: Y1, §40: R3, §44: T1, §48: U1, §54: U2); U2 design (revision 2, approved)",
+        "governed_by": "p9-dynamic-fusion-v1 §6 V2, H11, FC-5, FC-8, FC-10 (A-U2), P9-C9; V2 design (I-V2-1..I-V2-5, F-V2-1, F-V2-2, §17: F2b, §22: N2, §25: W1, §27: Y1, §40: R3, §44: T1, §48: U1, §54: U2, §60: X1); U2 design (revision 2, approved)",
         "revision": REVISION,
         "previous": {"path": PREVIOUS, "sha256": M.digest(REPO / PREVIOUS) if (REPO / PREVIOUS).exists() else None},
         "compiler_sha256": M.digest(Path(__file__)), "evaluator_sha256": M.digest(Path(V2E.__file__)),

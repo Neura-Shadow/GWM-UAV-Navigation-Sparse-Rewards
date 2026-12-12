@@ -65,7 +65,7 @@ SPEC_PATHS = {"files_sha256": {"scenarios": P9 / "configs/p9_scenarios.json", "s
                                "hold_error_record_a2": REPO / "docs/evidence/v3_sim_p9_a2_hold_error.json"}}
 PARAM_FILES = {"stack": "configs/p9_stack_params.json", "impl": "configs/p9_impl_params.json"}
 OFFLINE_RECORDS = {"V1": "docs/evidence/v3_sim_p9_v1_record_r3.json",
-                   "V2": "docs/evidence/v3_sim_p9_v2_record_r11.json"}  # V2 r11: U2 (the V2 design §54); r1-r10 not passed
+                   "V2": "docs/evidence/v3_sim_p9_v2_record_r12.json"}  # V2 r12: X1 (the V2 design §60); r1-r11 not passed
 V2_STAGE, V2_SCOPE = "V2", "p9-v2-5"
 # U2's diagnostic (the U2 design §10; the V2 design §54): development only, no credit, never counted toward V2, V3 or V4.
 DIAG_SCOPE, DIAG_ITEM = "p9-u2-diag", "V2-D3"

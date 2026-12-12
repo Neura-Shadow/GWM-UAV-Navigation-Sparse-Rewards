@@ -518,13 +518,14 @@ def test_the_v2_record_binds_the_flights_and_passes_only_on_all_five(tmp_path, m
     changed = compile_(fr=dict(frozen, build={"package_hash": "q" * 64}))["summary"]
     assert not changed["passed"] and changed["problems"] == ["package_changed_since_the_freeze"]
     assert compile_(dict(result, manifest_sha256="t" * 64))["summary"]["problems"] == ["result_not_of_this_candidate"]
-    assert rec["revision"] == "r11" and rec["previous"]["path"] == "docs/evidence/v3_sim_p9_v2_record_r10.json"
-    assert rec["previous"]["sha256"] == M.digest(V2R.REPO / V2R.PREVIOUS)  # r10 exists and is bound
-    assert rec["previous"]["sha256"] == "d93589538a778f1067e42154b7e7e542a264b2a16d0df146927c77c26e6b2ed0"
-    assert "§40: R3, §44: T1, §48: U1, §54: U2" in rec["governed_by"] and "§10: F1" not in rec["governed_by"]
+    assert rec["revision"] == "r12" and rec["previous"]["path"] == "docs/evidence/v3_sim_p9_v2_record_r11.json"
+    assert rec["previous"]["sha256"] == M.digest(V2R.REPO / V2R.PREVIOUS)  # r11 exists and is bound
+    assert rec["previous"]["sha256"] == "575548e13b90a46299cee87918c94507fa815ff5a87b2d3bae55190c766d2b11"
+    assert "§40: R3, §44: T1, §48: U1, §54: U2, §60: X1" in rec["governed_by"] and "§10: F1" not in rec["governed_by"]
     assert "FC-10 (A-U2)" in rec["governed_by"] and "U2 (the U2 design" in rec["host_baseline"]
+    assert "X1 (the V2 design §60)" in rec["host_baseline"]
     assert rec["evaluator_contract"] == V2E.CONTRACT == "p9-v2-evaluation-v2"
-    assert V2R.RECORD == M.OFFLINE_RECORDS["V2"] == "docs/evidence/v3_sim_p9_v2_record_r11.json" != V2R.PREVIOUS
+    assert V2R.RECORD == M.OFFLINE_RECORDS["V2"] == "docs/evidence/v3_sim_p9_v2_record_r12.json" != V2R.PREVIOUS
     # FC-10 (A-U2): a flight without a verified copy back is failed and never evaluated; one without any copy record too.
     for copy in ({"expected": True, "verified": False, "problems": ["no_receipt"]}, None):
         lost = [dict(f) for f in result["flights"]]
@@ -532,6 +533,7 @@ def test_the_v2_record_binds_the_flights_and_passes_only_on_all_five(tmp_path, m
         out = compile_(dict(result, flights=lost))
         assert not out["summary"]["passed"] and out["flights"][items[2]]["evidence_lost"] is True
         assert out["flights"][items[2]]["met"] is None and "evaluation" not in out["flights"][items[2]]
+        assert out["flights"][items[2]]["windows_record"] is None
     assert rec["flights"][items[1]]["u2_copy"]["verified"] is True and rec["flights"][items[1]]["io_record"] is None
     # R3 (§40): each flight carries its pre-flight check and GPU record, as diagnostics only.
     assert rec["flights"][items[1]]["host_gpu_check_passed"] is None and rec["flights"][items[1]]["gpu_record"] is None
@@ -543,6 +545,13 @@ def test_the_v2_record_binds_the_flights_and_passes_only_on_all_five(tmp_path, m
     assert with_gpu["flights"][items[2]]["gpu_record"] == {"sha256": "g" * 64, "summary": {"p8_samples": 0}}
     assert with_gpu["flights"][items[1]]["gpu_record"] is None and with_gpu["flights"][items[1]]["host_gpu_check_passed"]
     assert with_gpu["result"]["host_gpu_check_passed"] is True and with_gpu["summary"]["passed"]  # unchanged by R3
+    # X1 (§60): the Windows record is in the flight's record, a diagnostic only.
+    result["flights"][3]["windows_record"] = {"sha256": "w" * 64, "errors": [], "stop": "STOPPED",
+                                              "summary": {"samples": 300, "D_read_ms": {"max": 61.0}}, "file": "x"}
+    with_win = compile_(dict(result, host_check={"p9_host_gpu": {"passed": True}}))
+    assert with_win["flights"][items[3]]["windows_record"] == {"sha256": "w" * 64, "errors": [], "stop": "STOPPED",
+                                                               "summary": {"samples": 300, "D_read_ms": {"max": 61.0}}}
+    assert with_win["flights"][items[1]]["windows_record"] is None and with_win["summary"]["passed"]
     # The record is compiled once, after its revision's flights (its absence held only before them, §20, §22).
     monkeypatch.setattr(V2R, "REPO", tmp_path)
     write_json(tmp_path / V2R.RECORD, {})
