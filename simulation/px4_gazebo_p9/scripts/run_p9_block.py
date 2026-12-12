@@ -31,6 +31,9 @@ the V2 script, `p9_v2_evaluate.script_check`, in place of H10, since `Supervisor
   mains power, Docker Desktop stopped) joins FC-2's host check before the V2 authorization is consumed; a failure flies
   nothing and consumes nothing. It runs again before each V2 flight: a failure starts no runtime, and its record
   (`not_started`, `host_gpu_check`) stops the sequence. Nothing is retried.
+* **T1, V2 only** (the V2 design §44): the sequencer records the GPU around each V2 runtime call, outside the flight's
+  namespace, into the state folder beside the result (`*.gpu-<item>-a<attempt>.jsonl`); the flight's record carries
+  the file's SHA-256 and summary (`gpu_record`). The runtime's namespace gains no process.
 
 Valid flights are never re-flown, nothing is retried automatically, and the result is written once (exclusive).
 """
@@ -173,24 +176,57 @@ def runtime_command(flight, scope, manifest, authorization):
     return command + ["--manifest", str(manifest), "--authorization", str(authorization), "--allow-simulated-flight"]
 
 
-def fly_one(flight, scope, manifest, authorization, judge=assess, run=subprocess.run, pre=None):
+GPU_COVERS = ("the runtime call: from just before the runtime started to just after it returned, recorded by the "
+              "sequencer outside the flight's namespace")
+
+
+def gpu_start(path, popen=None):
+    """T1 (§44): the GPU recorder, started in the sequencer before the runtime; (recorder, start error or None)."""
+    recorder = p9_host_gpu.GpuRecorder(path, popen=popen, covers=GPU_COVERS)
+    try:
+        recorder.start()
+        return recorder, None
+    except Exception as exc:  # recorded; the flight goes on
+        return recorder, "start:" + type(exc).__name__ + ":" + str(exc)[:200]
+
+
+def gpu_stop(recorder, error=None):
+    """Stops the recorder after the runtime returned; never raises."""
+    try:
+        out = recorder.stop()
+    except Exception as exc:
+        out = {"contract": p9_host_gpu.RECORD_CONTRACT, "file": str(recorder.path), "sha256": None,
+               "errors": ["stop:" + type(exc).__name__ + ":" + str(exc)[:200]]}
+    if error:
+        out["errors"].insert(0, error)
+    return out
+
+
+def fly_one(flight, scope, manifest, authorization, judge=assess, run=subprocess.run, pre=None, gpu=None, popen=None):
     """One flight, its evaluation and the P9 assessment. After the runtime returns, nothing here raises: every
     failure is recorded, and an unclassified flight stops the block (BlockRules).
 
     `pre` (V2 only, the V2 design §40): R3's pre-flight check, run first. If it is not met, no runtime starts; the record
-    says `not_started` with the check, and its stop reason stops the sequence."""
+    says `not_started` with the check, and its stop reason stops the sequence.
+
+    `gpu` (V2 only, the V2 design §44): the flight's GPU record file. The recorder runs here, in the sequencer, from just
+    before the runtime starts to just after it returns, so the runtime's namespace gains no process."""
     check = pre() if pre is not None else None
     if check is not None and not check["passed"]:
         return dict(flight, run=None, not_started=True, host_gpu_check=check, runtime_exit_code=None,
                     classification={"validity": None, "stop_reasons": ["host_gpu_check_failed"]},
                     finished_unix_ns=time.time_ns())
-    completed = run(runtime_command(flight, scope, manifest, authorization), text=True, capture_output=True,
-                    env=p7eb.frozen_block.runtime_env())
+    recorder, error = gpu_start(gpu(flight), popen) if gpu is not None else (None, None)
+    try:
+        completed = run(runtime_command(flight, scope, manifest, authorization), text=True, capture_output=True,
+                        env=p7eb.frozen_block.runtime_env())
+    finally:
+        gpu_record = gpu_stop(recorder, error) if recorder is not None else None
     found = EVIDENCE_LINE.search(completed.stdout or "")
     path = Path(found.group(1)) if found else None
     record = dict(flight, run=str(path) if path else None, runtime_exit_code=completed.returncode,
                   runtime_stdout_tail=(completed.stdout or "")[-4000:], runtime_stderr_tail=(completed.stderr or "")[-4000:],
-                  finished_unix_ns=time.time_ns(), host_gpu_check=check)
+                  finished_unix_ns=time.time_ns(), host_gpu_check=check, gpu_record=gpu_record)
     if path is None:
         return record
     try:
@@ -211,6 +247,12 @@ def fly_one(flight, scope, manifest, authorization, judge=assess, run=subprocess
                       ("truth_ledger_sha256", "p9/truth_poses.jsonl")):
         record[key] = digest(path / name) if (path / name).exists() else None
     return record
+
+
+def gpu_path(output):
+    """T1 (§44): each V2 flight's GPU record, beside the sequence's result and ledger, by item and attempt."""
+    return lambda flight: Path(output).with_name(Path(output).name.replace(
+        ".result.json", ".gpu-%s-a%d.jsonl" % (flight["layout"], flight["attempt"])))
 
 
 def previous_block_ok(root, block, sha, sched=None):
@@ -313,7 +355,9 @@ def main(argv=None):
                   "fail_closed_rules": ["FC-1", "FC-2", "FC-3", "FC-4", "FC-5", "FC-6", "FC-7", "FC-8", "FC-9"]}
         try:
             pre = p9_host_gpu.check if v2 else None  # R3 before each V2 flight (the V2 design §40)
-            p7eb.sequence(result, flights, rules, lambda f: fly_one(f, args.scope, args.manifest, args.authorization, pre=pre),
+            gpu = gpu_path(output) if v2 else None  # T1: the GPU recorded here, outside the namespace (§44)
+            p7eb.sequence(result, flights, rules,
+                          lambda f: fly_one(f, args.scope, args.manifest, args.authorization, pre=pre, gpu=gpu),
                           lambda: p9_manifest.source_drift(frozen, root), p7e_host.residual, ledger)
         finally:
             try:

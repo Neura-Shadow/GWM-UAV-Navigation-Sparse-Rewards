@@ -572,6 +572,14 @@ No threshold changes in response to any risk.
          step's, not the host's.
        * The event is not excluded, and no rule changes. Options T1 (move the GPU record out of the namespace, as
          r9; recommended) and T2 (drop it). The operator decides. M3 stays stopped.
+     * **T1 was chosen and the r9 step written on 2026-12-12 ("Choose T1"; V2 design §44).**
+       * The runner is back to r7's file.
+       * The sequencer records the GPU around each V2 runtime call, outside the flight's namespace, beside the result.
+         The flight's record binds the file by its SHA-256.
+       * The V2 record revision is r9, with previous record r8.
+       * Unchanged: the checks of §40, the evaluator, P3's RGB-absence check, V2-0..V2-7 and every threshold.
+       * 261 tests pass, and the package `60761030…` is unchanged.
+       * Next: a new V2 candidate, which needs its own authorization. M3 stays stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

@@ -1,5 +1,5 @@
-"""R3's host baseline for the V2 flights (the V2 design §40): the GPU's clocks locked by the operator, checked before the
-V2 sequence and before each V2 flight, and recorded through each V2 flight.
+"""R3's host baseline for the V2 flights (the V2 design §40, §44): the GPU's clocks locked by the operator, checked before
+the V2 sequence and before each V2 flight, and recorded through each V2 flight.
 
 Why (the V2 design §32-§39): the depth camera and the lidar render on the same Gazebo step. Whenever the NVIDIA driver
 let the GPU drop to P8, the step after a render waited, and the flights lost RTF (V2-7). With the operator's lock
@@ -19,10 +19,13 @@ P8 sample and no wait (§39, record `61ee358f…`).
   (r7's preparation, §29-§30, and R1's procedure, §36).
 
 **The per-flight record** (`GpuRecorder`): the same `nvidia-smi` query every 100 ms for the whole flight, with the
-power source once a second, written to the run as `p9/gpu.jsonl`, and summarized (`summarize`). A record never changes
-the flight or its outcome.
+power source once a second, written to one JSONL file and summarized (`summarize`). A record never changes the flight or
+its outcome. Since r9 (T1, §44) the sequencer records it around each runtime call, outside the flight's namespace, into
+the state folder beside the sequence's result. In r8 the runner recorded it inside the namespace, and P3's RGB-absence
+check counted `nvidia-smi` as an unowned process in every flight (F-V2-12, §43).
 """
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import statistics
@@ -31,7 +34,7 @@ import threading
 import time
 
 CONTRACT = "p9-host-gpu-check-v1"
-RECORD_CONTRACT = "p9-gpu-record-v1"
+RECORD_CONTRACT = "p9-gpu-record-v2"  # v1 (r8): recorded by the runner, inside the namespace
 NVIDIA_SMI = "/usr/lib/wsl/lib/nvidia-smi"
 GPU_FIELDS = ("timestamp", "pstate", "clocks.gr", "clocks.mem", "utilization.gpu", "power.draw", "temperature.gpu",
               "pcie.link.gen.gpucurrent")  # as the Q1′ harness since R3's check (diagnostics/p9/p9_q1_render_probe.py)
@@ -46,6 +49,14 @@ WSL_EXE = "/mnt/c/Windows/System32/wsl.exe"
 DOCKER_PROCESSES = ("Docker Desktop.exe", "com.docker.backend.exe", "com.docker.build.exe")
 DOCKER_DISTRO = "docker-desktop"
 INTEROP_TIMEOUT_S = 30.0
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
 
 
 def gpu_command():
@@ -205,14 +216,15 @@ def summarize(rows):
 class GpuRecorder:
     """`nvidia-smi` every 100 ms and the power source once a second, into one JSONL file, until `stop`."""
 
-    def __init__(self, path, popen=None, power=None):
+    def __init__(self, path, popen=None, power=None, covers=None):
         self.path, self.popen, self.power = Path(path), popen or subprocess.Popen, power or power_source
+        self.covers = covers
         self.process = self.thread = self.stream = None
         self.rows, self.errors = [], []
         self.lock = threading.Lock()
 
     def start(self):
-        self.stream = self.path.open("x", buffering=1)
+        self.stream = self.path.open("x", buffering=1)  # never another file: a record is written once
         self.process = self.popen(gpu_command(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
         self.thread = threading.Thread(target=self.read, name="p9-gpu-record", daemon=True)
         self.thread.start()
@@ -238,7 +250,7 @@ class GpuRecorder:
             self.errors.append("read:" + type(exc).__name__ + ":" + str(exc)[:200])
 
     def stop(self):
-        """Stops `nvidia-smi` and the reader, closes the file; returns the record for the run's summary."""
+        """Stops `nvidia-smi` and the reader, closes the file; returns the record (its file, SHA-256 and summary)."""
         if self.process is not None and self.process.poll() is None:
             self.process.terminate()
             try:
@@ -250,9 +262,10 @@ class GpuRecorder:
         if self.thread is not None:
             self.thread.join(timeout=5)
         with self.lock:
-            if self.stream is not None:
+            opened = self.stream is not None
+            if opened:
                 self.stream.close()
             rows = list(self.rows)
-        return {"contract": RECORD_CONTRACT, "file": "p9/gpu.jsonl", "period_ms": PERIOD_MS, "fields": list(GPU_FIELDS),
-                "covers": "from the run's preparation to the start of its shutdown", "errors": list(self.errors),
+        return {"contract": RECORD_CONTRACT, "file": str(self.path), "sha256": digest(self.path) if opened else None,
+                "period_ms": PERIOD_MS, "fields": list(GPU_FIELDS), "covers": self.covers, "errors": list(self.errors),
                 "summary": summarize(rows)}

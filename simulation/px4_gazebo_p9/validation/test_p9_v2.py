@@ -518,25 +518,21 @@ def test_the_v2_record_binds_the_flights_and_passes_only_on_all_five(tmp_path, m
     changed = compile_(fr=dict(frozen, build={"package_hash": "q" * 64}))["summary"]
     assert not changed["passed"] and changed["problems"] == ["package_changed_since_the_freeze"]
     assert compile_(dict(result, manifest_sha256="t" * 64))["summary"]["problems"] == ["result_not_of_this_candidate"]
-    assert rec["revision"] == "r8" and rec["previous"]["path"] == "docs/evidence/v3_sim_p9_v2_record_r7.json"
-    assert rec["previous"]["sha256"] == M.digest(V2R.REPO / V2R.PREVIOUS)  # r7 exists and is bound
-    assert rec["previous"]["sha256"] == "0a909974c78748bc01fbe077bb174176512d128604b861bc446417122f2cd656"
-    assert "§17: F2b, §22: N2, §25: W1, §27: Y1, §40: R3" in rec["governed_by"] and "§10: F1" not in rec["governed_by"]
+    assert rec["revision"] == "r9" and rec["previous"]["path"] == "docs/evidence/v3_sim_p9_v2_record_r8.json"
+    assert rec["previous"]["sha256"] == M.digest(V2R.REPO / V2R.PREVIOUS)  # r8 exists and is bound
+    assert rec["previous"]["sha256"] == "657d9291def1a9d39c1af2669ff641abcb0cf759c59b27190ce491f544ed1a0f"
+    assert "§27: Y1, §40: R3, §44: T1" in rec["governed_by"] and "§10: F1" not in rec["governed_by"]
     assert rec["evaluator_contract"] == V2E.CONTRACT == "p9-v2-evaluation-v2"
-    assert V2R.RECORD == M.OFFLINE_RECORDS["V2"] == "docs/evidence/v3_sim_p9_v2_record_r8.json" != V2R.PREVIOUS
+    assert V2R.RECORD == M.OFFLINE_RECORDS["V2"] == "docs/evidence/v3_sim_p9_v2_record_r9.json" != V2R.PREVIOUS
     # R3 (§40): each flight carries its pre-flight check and GPU record, as diagnostics only.
     assert rec["flights"][items[1]]["host_gpu_check_passed"] is None and rec["flights"][items[1]]["gpu_record"] is None
-    assert rec["result"]["host_gpu_check_passed"] is None and rec["host_baseline"].startswith("R3 (the V2 design §40)")
-    runs = tmp_path / "runs"
-    for f in result["flights"]:
+    assert rec["result"]["host_gpu_check_passed"] is None and rec["host_baseline"].startswith("R3 (the V2 design §40, §44)")
+    for f in result["flights"]:  # T1 (§44): the sequencer's GPU record is in the flight's record
         f["host_gpu_check"] = {"passed": True}
-        (runs / Path(f["run"]).name).mkdir(parents=True, exist_ok=True)
-        f["run"] = str(runs / Path(f["run"]).name)
-    write_json(runs / ("%s-1" % items[1]) / "summary.json", {"p9": {"gpu_record": {"summary": {"p8_samples": 0}}}})
-    (runs / ("%s-1" % items[2]) / "summary.json").write_text("{not json")
+    result["flights"][2]["gpu_record"] = {"sha256": "g" * 64, "summary": {"p8_samples": 0}}
     with_gpu = compile_(dict(result, host_check={"p9_host_gpu": {"passed": True}}))
-    assert with_gpu["flights"][items[1]]["gpu_record"] == {"summary": {"p8_samples": 0}}
-    assert with_gpu["flights"][items[2]]["gpu_record"] is None and with_gpu["flights"][items[1]]["host_gpu_check_passed"]
+    assert with_gpu["flights"][items[2]]["gpu_record"] == {"sha256": "g" * 64, "summary": {"p8_samples": 0}}
+    assert with_gpu["flights"][items[1]]["gpu_record"] is None and with_gpu["flights"][items[1]]["host_gpu_check_passed"]
     assert with_gpu["result"]["host_gpu_check_passed"] is True and with_gpu["summary"]["passed"]  # unchanged by R3
     # The record is compiled once, after its revision's flights (its absence held only before them, §20, §22).
     monkeypatch.setattr(V2R, "REPO", tmp_path)

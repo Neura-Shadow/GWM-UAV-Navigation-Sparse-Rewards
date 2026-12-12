@@ -80,7 +80,8 @@ the sequence and before each flight; each V2 flight records the GPU; and the V2 
 candidate for r8 was then frozen (§41), and the quiet-host check found the host quiet (§42).** **The r8 flights
 (§43): V2-1..V2-7 met in all five, RTF 0.998, but record r8 is NOT PASSED** on V2-0: the r8 step's own GPU recorder
 ran inside the flight's process set, and P3's RGB-absence check counted it as an unowned process (F-V2-12). Not a
-P9-C9 stop; the operator decides.
+P9-C9 stop. **The operator chose T1, and the r9 step was written (§44):** the runner is back to r7's file, and the
+sequencer records the GPU outside the flight's namespace. Nothing is frozen or flown.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -3095,3 +3096,89 @@ Gazebo stopped without a hang in all five flights.
 * the lock, as the operator set it.
 
 Nothing was pushed.
+
+## 44. T1 chosen: the r9 step written (2026-12-12)
+
+**"Choose T1"** (§43's options). As for R1 (§36) and Q1′ (§34), the choice covers the offline step: code, tests and
+docs. Nothing is frozen or flown.
+
+**What r9 is.** The next V2 re-fly, as V2 record r9, on R3's host baseline as in r8. The per-flight GPU record moves
+out of the flight's namespace, so the flight's process set is again exactly r7's.
+
+### The code
+
+* **`scripts/p9_runner.py` is back to its r7 content.** It is byte-identical to the file bound in `7bcd4783`
+  (`8db1dd01…`). The runner starts no GPU recorder and writes no `p9.gpu_record`.
+* **`scripts/run_p9_block.py`, V2 only.**
+  * `fly_one` starts the recorder in the sequencer just before the runtime call. It stops it just after the call
+    returns, and also when the call raises.
+  * If the recorder cannot start or stop, that is recorded, and the flight goes on.
+  * The file sits beside the sequence's result and ledger, as
+    `state/p9-p9-v2-5-<candidate>.gpu-<item>-a<attempt>.jsonl`. It is opened exclusively.
+  * The flight's record carries `gpu_record`: the file, its SHA-256, what it covers, any errors, and the summary. The
+    result and the ledger bind it.
+  * The pre-sequence and pre-flight checks are unchanged (§40).
+* **`scripts/p9_host_gpu.py`.**
+  * The recorder takes its file, and what the file covers, from the caller. Its record gives the file's SHA-256.
+  * The record contract is now `p9-gpu-record-v2`.
+  * The check is unchanged.
+* **`v1/p9_v2_record.py`.**
+  * `REVISION = "r9"`. `PREVIOUS` is record r8 (`657d9291…`). `governed_by` ends "§40: R3, §44: T1".
+  * The revisions list records r8 as not passed and names r9.
+  * Each flight's `gpu_record` now comes from the flight's record in the result, not from the run.
+  * `host_baseline` notes that r8 had the lock too.
+  * These are diagnostics only, as before.
+* **`p9_manifest.OFFLINE_RECORDS["V2"]`** → `docs/evidence/v3_sim_p9_v2_record_r9.json`.
+* **Unchanged:**
+  * the evaluator, the controller and the nodes;
+  * the worlds, the specs and the package (`60761030…`);
+  * V2-0..V2-7, every threshold, and P3's RGB-absence check.
+
+### Why outside the namespace is enough
+
+* **The snapshots cannot see it.** The flight runs under `unshare --pid --mount-proc` (`run_p9.sh`). Its `/proc`
+  shows only the namespace's processes, and P3's snapshots list processes from that `/proc`. A process of the
+  sequencer is not among them.
+* **The residual check does not match it.** After each flight, the accepted residual check looks for simulator
+  processes by name (`p7_host_check.yaml`). `nvidia-smi` does not match, and the recorder has stopped by then anyway.
+
+### Checks
+
+* **`validation/test_p9_host_gpu.py`** now has 13 tests. The two runner tests are replaced by three:
+  * **The sequencer records around the runtime call.** The recorder is running when the runtime starts and stopped
+    after it returns. The file's name, SHA-256 and summary are in the flight's record. Outside V2 there is no record.
+  * **The recorder never fails the flight and always stops,** also when the runtime raises.
+  * **The runtime's namespace gains no process.**
+    * Nothing that runs inside it names the recorder or `nvidia-smi`: the runner, `run_p9.sh` and the owner copy.
+    * Of the P9 scripts, only the sequencer imports the recorder.
+    * This test checks the code, not a live namespace.
+* **The V2 record test** asserts:
+  * r9, r8's path and hash, and the new `governed_by`;
+  * the GPU record taken from the flight's record.
+* **The suite.**
+  * 261 tests pass with no failure (P9 validation and `diagnostics/p9`). The flaky test of §40 passed in this run.
+  * The nodes check passes.
+  * The specs are `83037c29…`, with no differences.
+  * The package is unchanged (`60761030…`).
+
+### The host baseline
+
+The same as for r8 (§40, §42):
+* Docker Desktop quit, then `wsl --shutdown`;
+* the GPU lock confirmed;
+* the R1 setting at its previous value;
+* AC power;
+* the quiet-host check.
+
+The lock stays as the operator set it.
+
+### Not done
+
+* No candidate is frozen. Nothing is launched or pushed.
+* **The order from here:**
+  1. A new V2 candidate under a new development-only approval.
+  2. The host preparation and the quiet-host check.
+  3. The 5 V2 flights and record r9.
+* Each needs its own authorization.
+
+**M3 stays stopped** until a V2 record passes (H11).

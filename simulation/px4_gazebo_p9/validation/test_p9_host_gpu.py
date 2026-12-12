@@ -1,5 +1,6 @@
-"""R3's host baseline (the V2 design §40): the pre-flight check, the per-flight GPU record, and how the sequencer and the
-runner use them. Offline: no GPU, Windows or simulator is touched (every query is faked)."""
+"""R3's host baseline (the V2 design §40, §44): the pre-flight check, the per-flight GPU record, and how the sequencer
+uses them; the runtime's namespace gains no process (T1, F-V2-12). Offline: no GPU, Windows or simulator is touched (every
+query is faked)."""
 import json
 from pathlib import Path
 import sys
@@ -148,7 +149,8 @@ def test_the_recorder_writes_every_sample_and_the_power_once_a_second(tmp_path):
     s = out["summary"]
     assert s["samples"] == 30 and s["p8_samples"] == 5 and s["pstate_share"] == {"P5": 0.8333, "P8": 0.1667}
     assert s["below_lock_minimum"] == 5 and s["clocks_gr_mhz"]["max"] == 1500.0 and s["mains_share"] == 1.0
-    assert out["contract"] == G.RECORD_CONTRACT and out["file"] == "p9/gpu.jsonl" and out["errors"] == []
+    assert out["contract"] == G.RECORD_CONTRACT == "p9-gpu-record-v2" and out["errors"] == []
+    assert out["file"] == str(path) and out["sha256"] == G.digest(path) and out["covers"] is None
     assert smi.calls == [G.gpu_command()]
     with pytest.raises(FileExistsError):
         G.GpuRecorder(path, popen=smi).start()  # a record is never overwritten
@@ -156,7 +158,7 @@ def test_the_recorder_writes_every_sample_and_the_power_once_a_second(tmp_path):
 
 def test_a_recorder_that_never_started_still_stops():
     out = G.GpuRecorder(Path("/nonexistent/dir/gpu.jsonl")).stop()
-    assert out["summary"]["samples"] == 0 and out["errors"] == []
+    assert out["summary"]["samples"] == 0 and out["errors"] == [] and out["sha256"] is None
 
 
 # ---- the sequencer --------------------------------------------------------------------------------------------------
@@ -183,42 +185,56 @@ def test_the_sequencer_checks_before_consuming_and_before_each_v2_flight():
     source = Path(B.__file__).read_text()
     head = source.index("host = p7e_host.check(root, len(flights))")
     assert source.index('host["p9_host_gpu"] = p9_host_gpu.check()', head) < source.index("consume_v2", head)
-    assert "pre = p9_host_gpu.check if v2 else None" in source and "pre=pre)" in source
+    assert "pre = p9_host_gpu.check if v2 else None" in source and "pre=pre, gpu=gpu)" in source
+    assert "gpu = gpu_path(output) if v2 else None" in source  # T1: V2 flights only
 
 
-# ---- the runner -----------------------------------------------------------------------------------------------------
-def gpu_runner(tmp_path, v2=True):
-    r = object.__new__(R.P9Runner)
-    r.run, r.v2 = tmp_path / "run", v2
-    (r.run / "p9").mkdir(parents=True)
-    r.summary = {"p9": {"gpu_record": None}}
-    return r
+def test_the_sequencer_records_the_gpu_around_the_runtime_call(tmp_path):
+    smi, seen = FakeSmi([LOCKED + "\n"] * 20), []
+
+    def runtime(command, **kwargs):  # the recorder is already running, here in the sequencer
+        seen.append((list(smi.calls), smi.code))
+        return types.SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    flight = B.v2_flights(M.schedule())[0]
+    gpu = B.gpu_path(tmp_path / "p9-p9-v2-5-s.result.json")
+    assert gpu(flight) == tmp_path / "p9-p9-v2-5-s.gpu-V2-D1-a1.jsonl"
+    out = B.fly_one(flight, M.V2_SCOPE, "m", "a", run=runtime, pre=lambda: {"passed": True}, gpu=gpu, popen=smi)
+    assert seen == [([G.gpu_command()], None)] and smi.code == 0  # started before, stopped after the runtime
+    rec = out["gpu_record"]
+    assert rec["file"] == str(gpu(flight)) and rec["sha256"] == G.digest(gpu(flight)) and rec["covers"] == B.GPU_COVERS
+    assert rec["summary"]["samples"] == 20 and rec["errors"] == [] and out["host_gpu_check"] == {"passed": True}
+    assert B.fly_one(flight, M.V2_SCOPE, "m", "a", run=runtime)["gpu_record"] is None  # not a V2 sequence: none
 
 
-def test_the_runner_records_the_gpu_through_a_v2_flight_and_stops_it_before_shutdown(tmp_path, monkeypatch):
-    smi = FakeSmi([LOCKED + "\n"] * 20)
-    monkeypatch.setattr(R.p9_host_gpu, "GpuRecorder", lambda path, real=G.GpuRecorder: real(path, popen=smi))
-    order = []
-    monkeypatch.setattr(R.p7er.P7EFlight, "shutdown", lambda self: order.append("p3_shutdown") or [], raising=False)
-    r = gpu_runner(tmp_path)
-    r.start_gpu_record()
-    r.gpu_recorder.thread.join(timeout=5)
-    original = r.stop_gpu_record
-    r.stop_gpu_record = lambda: order.append("gpu_stop") or original()
-    assert r.shutdown() == [] and order == ["gpu_stop", "p3_shutdown"]
-    rec = r.summary["p9"]["gpu_record"]
-    assert rec["summary"]["samples"] == 20 and rec["summary"]["p8_samples"] == 0 and (r.run / "p9/gpu.jsonl").exists()
-    r = gpu_runner(tmp_path / "dry", v2=False)
-    r.start_gpu_record()
-    assert r.gpu_recorder is None and not (r.run / "p9/gpu.jsonl").exists()  # V2 flights only
-
-
-def test_a_recorder_that_cannot_start_never_fails_the_flight(tmp_path, monkeypatch):
+def test_the_gpu_recorder_never_fails_the_flight_and_always_stops(tmp_path):
     def refuses(command, **kwargs):
         raise FileNotFoundError(command[0])
-    monkeypatch.setattr(R.p9_host_gpu, "GpuRecorder", lambda path, real=G.GpuRecorder: real(path, popen=refuses))
-    r = gpu_runner(tmp_path)
-    r.start_gpu_record()
-    rec = r.summary["p9"]["gpu_record"]
-    assert r.gpu_recorder is None and rec["errors"][0].startswith("start:FileNotFoundError")
-    r.stop_gpu_record()  # nothing to stop
+
+    calls = []
+
+    def runtime(command, **kwargs):
+        calls.append(command)
+        return types.SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    flight = B.v2_flights(M.schedule())[1]
+    out = B.fly_one(flight, M.V2_SCOPE, "m", "a", run=runtime, gpu=lambda f: tmp_path / "a.jsonl", popen=refuses)
+    assert len(calls) == 1 and out["gpu_record"]["errors"][0].startswith("start:FileNotFoundError")
+    smi = FakeSmi([LOCKED + "\n"] * 5)
+
+    def crashes(command, **kwargs):
+        raise RuntimeError("runtime")
+    with pytest.raises(RuntimeError):  # FC-1 handles it; the recorder is stopped first
+        B.fly_one(flight, M.V2_SCOPE, "m", "a", run=crashes, gpu=lambda f: tmp_path / "b.jsonl", popen=smi)
+    assert smi.code == 0
+
+
+def test_the_runtimes_namespace_gains_no_process():
+    """F-V2-12: nothing that runs inside the flight's namespace starts the GPU recorder or `nvidia-smi`."""
+    inside = [Path(R.__file__), P9 / "scripts/run_p9.sh"] + sorted((P9 / "owner").glob("*"))
+    for path in inside:
+        text = path.read_text()
+        assert "p9_host_gpu" not in text and "nvidia" not in text, path.name
+    assert not hasattr(R.P9Runner, "start_gpu_record") and "gpu_record" not in Path(R.__file__).read_text()
+    users = sorted(p.name for p in (P9 / "scripts").glob("*.py") if "import p9_host_gpu" in p.read_text())
+    assert users == ["run_p9_block.py"]  # the sequencer, outside the namespace

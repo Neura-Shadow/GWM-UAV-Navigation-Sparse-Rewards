@@ -39,10 +39,6 @@ and the accepted P5, P4 and P3 runners. These stay exactly as accepted:
   first ROS process (the clock bridge), the parameters and EKF2's defaults are read back with `param show`, and
   `sensor_mag_sim` must run as the one magnetometer publishing; otherwise the flight stops.
 * `execute`: the P8 sequence, with a `p9` block in the summary.
-* **R3, V2 flights only** (the V2 design §40; `p9_host_gpu`): the GPU is recorded through the whole flight
-  (`nvidia-smi` every 100 ms and the power source once a second, `p9/gpu.jsonl`), from the run's preparation until
-  `shutdown` begins, so the recorder is gone before P3 lists residual processes. Its summary is the summary's
-  `p9.gpu_record`. The record never changes the flight or its outcome.
 """
 import argparse
 import datetime
@@ -69,7 +65,6 @@ if str(P9 / "scripts") not in sys.path:
     sys.path.insert(0, str(P9 / "scripts"))
 
 import p9_flight_assets as FA  # noqa: E402
-import p9_host_gpu  # noqa: E402
 import p9_manifest  # noqa: E402
 import p9_worlds  # noqa: E402
 from p3_provenance import digest, strict_json  # noqa: E402
@@ -587,34 +582,6 @@ class P9Flight(p7er.P7EFlight):
             except Exception as exc:
                 record["errors"].append("console_log_copy:" + type(exc).__name__ + ":" + str(exc)[:200])
 
-    # ---- R3: the GPU through the V2 flight (the V2 design §40) ------------------------------------------------
-    def start_gpu_record(self):
-        self.gpu_recorder = None
-        if not getattr(self, "v2", False):
-            return
-        recorder = p9_host_gpu.GpuRecorder(self.run / "p9/gpu.jsonl")
-        try:
-            recorder.start()
-            self.gpu_recorder = recorder
-        except Exception as exc:  # recorded; the flight goes on
-            record = recorder.stop()
-            record["errors"].append("start:" + type(exc).__name__ + ":" + str(exc)[:200])
-            self.summary["p9"]["gpu_record"] = record
-
-    def stop_gpu_record(self):
-        recorder, self.gpu_recorder = getattr(self, "gpu_recorder", None), None
-        if recorder is None:
-            return
-        try:
-            self.summary["p9"]["gpu_record"] = recorder.stop()
-        except Exception as exc:  # recorded; the shutdown goes on
-            self.summary["p9"]["gpu_record"] = {"contract": p9_host_gpu.RECORD_CONTRACT,
-                                                "errors": ["stop:" + type(exc).__name__ + ":" + str(exc)[:200]]}
-
-    def shutdown(self):
-        self.stop_gpu_record()  # before P3's shutdown lists the namespace's residual processes
-        return super().shutdown()
-
     # ---- entry ----------------------------------------------------------------------------------------------
     def execute(self):
         self.world_dir = self.declaration = None
@@ -644,11 +611,9 @@ class P9Flight(p7er.P7EFlight):
                                "development": self.p9_frozen["development"], "dry_run": self.dry,
                                "dry_run_approval_sha256": approval,
                                "engineering_credit_possible": not (self.dry or self.v2),
-                               "flight_record_sha256": digest(self.run / "p9/flight.json"), "world": None,
-                               "gpu_record": None}}
+                               "flight_record_sha256": digest(self.run / "p9/flight.json"), "world": None}}
         self.sampler = base.ResourceSampler(self.run, self.owned, self.root)
         self.sampler.start()
-        self.start_gpu_record()
         try:
             self.save()
             self.prepare_world()

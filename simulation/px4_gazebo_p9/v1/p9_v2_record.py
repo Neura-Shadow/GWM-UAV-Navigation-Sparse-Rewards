@@ -40,7 +40,12 @@ the one before it.
 * r8, `docs/evidence/v3_sim_p9_v2_record_r8.json`: the next V2 candidate on R3's host baseline (the GPU's clocks locked
   by the operator, checked before the sequence and each flight, and recorded through each flight); the sequencer and
   runner with R3's check and record, the same evaluator; the V2 design §40. Each flight also carries its pre-flight
-  check and GPU record, as diagnostics: neither changes a criterion or `summary.passed`.
+  check and GPU record, as diagnostics: neither changes a criterion or `summary.passed`. NOT PASSED (V2-0 in all five:
+  the r8 runner's GPU recorder ran inside the flight's namespace and P3's RGB-absence check counted it, F-V2-12, §43;
+  V2-1..V2-7 met in all five, RTF 0.998; not P9-C9).
+* r9, `docs/evidence/v3_sim_p9_v2_record_r9.json`: the next V2 candidate with T1: the runner back to r7's, and the GPU
+  recorded by the sequencer outside the flight's namespace, its file beside the result and bound in the flight's
+  record; the same evaluator; the V2 design §44.
 
   p9_v2_record.py --manifest FROZEN_V2_MANIFEST --result V2_RESULT [--root SIM_ROOT]
 """
@@ -60,13 +65,14 @@ import p9_v2_evaluate as V2E  # noqa: E402
 CONTRACT = "p9-v2-record-v1"
 RESULT_CONTRACT = "p9-v2-result-v1"
 RECORD = M.OFFLINE_RECORDS["V2"]
-REVISION = "r8"  # R3: the GPU's clocks locked, checked and recorded (the V2 design §40)
-PREVIOUS = "docs/evidence/v3_sim_p9_v2_record_r7.json"  # r7 (0a909974…): not passed (V2-7 F-V2-10, V2-0 F-V2-11)
+REVISION = "r9"  # T1: the GPU recorded by the sequencer, outside the flight's namespace (the V2 design §44)
+PREVIOUS = "docs/evidence/v3_sim_p9_v2_record_r8.json"  # r8 (657d9291…): not passed (V2-0, F-V2-12)
 CRITERIA = ("V2-0", "V2-1", "V2-2", "V2-3", "V2-4", "V2-5", "V2-6", "V2-7")
 P9_C9 = ("V2-5", "V2-6")  # E-10 and E-11
-HOST_BASELINE = ("R3 (the V2 design §40): the GPU's clocks locked by the operator (nvidia-smi --lock-gpu-clocks), "
-                 "checked before the sequence and each flight and recorded through each flight; a host condition that "
-                 "differs from the flights of P3-P8 and from V2 records r1-r7. No code path or threshold depends on it.")
+HOST_BASELINE = ("R3 (the V2 design §40, §44): the GPU's clocks locked by the operator (nvidia-smi --lock-gpu-clocks), "
+                 "checked before the sequence and each flight and recorded through each flight by the sequencer; a host "
+                 "condition that differs from the flights of P3-P8 and from V2 records r1-r7 (r8 had it too). No code "
+                 "path or threshold depends on it.")
 
 
 def valid_flights(result, items):
@@ -85,14 +91,6 @@ def flight_evaluation(run_dir):
     if not path.exists():
         V2E.main([str(run_dir)])
     return json.loads(path.read_text()), M.digest(path)
-
-
-def gpu_record(run_dir):
-    """R3's per-flight GPU record from the run's summary (diagnostic), or None."""
-    try:
-        return ((json.loads((Path(run_dir) / "summary.json").read_text()).get("p9") or {}).get("gpu_record"))
-    except (OSError, ValueError, AttributeError):
-        return None
 
 
 def compile_record(frozen, sha, result, result_sha, evaluate=flight_evaluation, items=None, package=None):
@@ -120,7 +118,7 @@ def compile_record(frozen, sha, result, result_sha, evaluate=flight_evaluation, 
                          "passed": doc.get("passed") is True, "error": doc.get("error"), "world": worlds.get(item),
                          "e11_events": (doc.get("V2-6") or {}).get("events"),
                          "host_gpu_check_passed": (flight.get("host_gpu_check") or {}).get("passed"),
-                         "gpu_record": gpu_record(flight["run"])}  # R3, diagnostic (the V2 design §40)
+                         "gpu_record": flight.get("gpu_record")}  # R3 and T1, diagnostic (the V2 design §40, §44)
     met = {c: all((f["met"] or {}).get(c) is True for f in flights.values()) for c in CRITERIA}
     sequence = {"stopped": result.get("stopped"), "stop_reason": result.get("stop_reason"),
                 "replacements": result.get("replacements"), "candidate_unchanged_at_end": result.get("candidate_unchanged_at_end"),
@@ -130,7 +128,7 @@ def compile_record(frozen, sha, result, result_sha, evaluate=flight_evaluation, 
     passed = not problems and sequence_ok and all(f["passed"] for f in flights.values())
     return {
         "contract": CONTRACT,
-        "governed_by": "p9-dynamic-fusion-v1 §6 V2, H11, FC-8, P9-C9; V2 design (I-V2-1..I-V2-5, F-V2-1, F-V2-2, §17: F2b, §22: N2, §25: W1, §27: Y1, §40: R3)",
+        "governed_by": "p9-dynamic-fusion-v1 §6 V2, H11, FC-8, P9-C9; V2 design (I-V2-1..I-V2-5, F-V2-1, F-V2-2, §17: F2b, §22: N2, §25: W1, §27: Y1, §40: R3, §44: T1)",
         "revision": REVISION,
         "previous": {"path": PREVIOUS, "sha256": M.digest(REPO / PREVIOUS) if (REPO / PREVIOUS).exists() else None},
         "compiler_sha256": M.digest(Path(__file__)), "evaluator_sha256": M.digest(Path(V2E.__file__)),
