@@ -96,8 +96,9 @@ the vehicle and no safety event occurred, but E-11 is unmet there. **So record r
 ([draft](v3_sim_p9_u2_design.md)). After the operator's replies, revision 2 (§53) uses tmpfs, because ramfs would stop
 PX4's logger. It proposes contract amendment A-U2 for FC-5. **The operator approved revision 2 as recommended, A-U2
 included, and the code step is written offline (§54): U2, C1's checks and the I/O record in every scope, the
-diagnostic scope, and V2 record r11.** The clock change, the candidate, host preparation, the diagnostic and the V2
-flights each wait for their own authorization.
+diagnostic scope, and V2 record r11.** The operator masked `systemd-timesyncd` and the 3-minute clock recheck met
+(§55). **The V2 candidate with U2 is frozen: `01d1a816…` (§56).** Host preparation, the diagnostic and the V2 flights
+each wait for their own authorization.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -3921,5 +3922,112 @@ changed.
 3. Host preparation and the quiet-host check, ending with `p9_host_io.py host-prep`.
 4. The diagnostic: DG-0, then DG-1 and DG-2 if DG-0 shows a stall.
 5. The V2 flights as record r11, if the operator decides after step 4.
+
+**M3 stays stopped.** Nothing was pushed.
+
+## 55. The clock change and its recheck (2026-12-12, "Clock change next")
+
+The operator authorized the clock change (C1, U2 design §9 and §13 step 2), with the operator masking the time service
+and this session running the recheck.
+
+**The change (by the operator):** `systemd-timesyncd` masked in the guest (the design's command is
+`sudo systemctl mask --now systemd-timesyncd`); the journal shows the service stopped at 12:05:42Z.
+* The guest's journal for that boot (`boot_id d377d926…`, started 12:05:18Z):
+  * `systemd-timesyncd` started at 2.5 s of uptime.
+  * The mask stopped it at 23.2 s.
+* The unit is `masked`, linked to `/dev/null`. No other time service is active (chrony, ntp, ntpsec and openntpd
+  checked).
+* In its 21 s of running, timesyncd had set the kernel's `tick` to 10008 (frequency +3.456 ppm), as read at 66 s.
+* By 97 s, `tick` was 10000 again, and it stayed there. What reset it is not identified. The kernel's Hyper-V time
+  sync (`hv_utils`, `timesync_implicit=1`) and WSL's init are the candidates; nothing in the guest was changed to find
+  out.
+
+**The recheck (read-only, 12:06:56–12:10:16Z, nothing else running):**
+* `p9_host_io.clock_check()` (the committed check: 10 s) at the start: **met**.
+  * timesyncd inactive and masked;
+  * `tick` 10000 at both ends;
+  * largest step 0.026 ms.
+* 180 s of samples every 50 ms (3,578 samples, largest gap between samples 0.054 s):
+  * wall minus monotonic drifted +1 µs;
+  * the largest step was 0.093 ms;
+  * **no step over 5 ms** (in §50 there were steps of +0.45 to +0.76 s every 32 s);
+  * `tick` read once a second, 179 times: always 10000;
+  * `CLOCK_MONOTONIC` against `CLOCK_MONOTONIC_RAW`: −0.3 ppm (in §50 the kernel ran about 1.5 % slow).
+* `clock_check()` at the end: **met** (largest step 0.014 ms, `tick` 10000).
+* **Result: met** (U2 design §9: timesyncd not active, `tick` 10000 ± 10, no step over 5 ms).
+
+**Not covered:**
+* No host sleep was tested, so resync after a sleep is not shown. The host-sleep rule covers it: host preparation is
+  repeated after any sleep, wake or restart.
+* This boot ran timesyncd for its first 23 s. The next host preparation (`wsl --shutdown`) starts a VM with timesyncd
+  masked from boot. Its clock check runs before the sequence, before each flight, and in the host-preparation record.
+
+**A slip of mine after the recheck (12:11:13Z), recorded here:**
+* While editing this section, I passed document text through `wsl.exe` inline. The guest's bash executed the
+  text's backtick-quoted parts as commands.
+* That ran `sudo systemctl mask --now systemd-timesyncd` once. sudo asked no password. The guest's journal records it
+  and a systemd reload (135 ms).
+* A second command, `systemctl maskn--now`, failed as an unknown verb. `systemd-timesyncd` as a command was not found.
+* **Effect:** none on the state. The unit was already masked: its link is unchanged (dated 12:05:42), it stayed
+  inactive, and `tick` stayed 10000. The recheck had ended 57 s earlier, so it is unaffected.
+* **Lesson:** document text and anything with backticks or `$` never go inline through `wsl.exe`; only script files.
+
+The raw samples are a working file, not evidence. Nothing else was changed, frozen, launched or flown.
+
+**Next, each with its own authorization:** the V2 candidate (development only, binding `62d6b8f`'s code); then host
+preparation, ending with `p9_host_io.py host-prep`; then the diagnostic; then the V2 flights as r11.
+
+**M3 stays stopped.** Nothing was pushed.
+
+## 56. The V2 candidate with U2 frozen (2026-12-12)
+
+**"Freeze the candidate"** (answering "Freeze the V2 candidate with U2 next?").
+
+**The candidate: `01d1a816e89a122daa547de2d97d743f480cdf60ab91de04c85e67f5b87b2471`**
+* File: `state/p9-candidate-v2-dev-62d6b8f.json` (`8dd716b5…`), frozen at 12:52:50Z.
+* Development only, stage V2, scope `p9-v2-5`, replacement cap 2, no credit.
+* U2's diagnostic (`p9-u2-diag`) uses this same candidate under its own authorization, which requires a V2
+  development candidate (U2 design §10: the diagnostic and the V2 flights bind the same code).
+* It was frozen with the absolute approval path and verified from `/tmp`: same hash, drift [].
+* No result, authorization, marker or lock of this candidate exists yet.
+
+**The approval:** `state/p9-policy-A-approval-v2r11-dev.json` (`3f35bd8a…`).
+* Development only, Policy A `bf1ef9b1…` (unchanged).
+* It covers the 86 P9 files with digest `1f973cf8…` at commit `62d6b8f`. The same computation reproduces r10's
+  digest `b567b7bb…` from `0d0117e7`'s 83 files.
+* It allows U2's diagnostic (DG-1 and DG-2, at most 2 live runs, no replacement; DG-0 starts no simulator) and the
+  5 V2 flights (at most 7 live runs). That is at most 9 live runs in all, simulated flight only, each needing its own
+  authorization.
+* Its keys are those of the r10 approval (`5468346a…`). Only the channel, the time, the file count, the digest, the
+  commit, the phase and the scope text differ.
+
+**What it binds:**
+* P8 `fe2a0c6e…`, specs `83037c29…`, V1 record r3 `ee8d6f40…`;
+* package `60761030…`, build receipt `6b62c0dc…`;
+* base world `457a363a22c4`, the 5 V2 worlds and the vehicle as in `0d0117e7`, and the derived server configuration
+  `dbb151d3…`.
+
+**Against `0d0117e7` (r10's candidate), only these differ:**
+* the 10 P9 files of the code step (§54): `p9_host_io.py` and `p9_memory_run.py` (new), `p9_manifest.py`,
+  `p9_runner.py` (now `2f088f3e…`), `run_p9_block.py`, `v1/p9_v2_record.py`, `test_p9_u2.py` (new),
+  `test_p9_host_gpu.py`, `test_p9_runtime.py` and `test_p9_v2.py`;
+* the approval inside `runtime` (its content and path);
+* the frozen head and time.
+
+**Next, each with its own authorization:**
+1. **The operator prepares the host:**
+   * Docker Desktop quit, then `wsl --shutdown`, so the VM starts with `systemd-timesyncd` masked from boot (§55);
+   * the GPU lock confirmed, or set again after a reboot or driver update (`nvidia-smi --lock-gpu-clocks=1500,3105`);
+   * the R1 setting at its previous value;
+   * AC power, and no switch of the vendor's performance mode.
+2. **The quiet-host check** (read-only, as §50), now with the clock check. It ends with the host-preparation record:
+   `p9_host_io.py host-prep` writes `state/p9-host-prep-<UTC>.json`. From then on, any host sleep, wake or restart
+   means the preparation is repeated.
+3. **The diagnostic:** `p9_manifest.py authorize-diag` with the phrase
+   `authorize P9 U2 diagnostic 01d1a816e89a122daa547de2d97d743f480cdf60ab91de04c85e67f5b87b2471 running DG-0 DG-1 DG-2`,
+   then `run_p9_block.py --scope p9-u2-diag`.
+   * DG-0 runs first. DG-1 and DG-2 fly only if DG-0 finds a sentinel stall.
+   * The pressure writes about 4.8 GiB per run into `~/uav_autonomy/diag/p9-u2/`, which is kept.
+4. **The V2 flights as record r11,** if the operator decides after step 3.
 
 **M3 stays stopped.** Nothing was pushed.

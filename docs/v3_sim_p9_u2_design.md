@@ -562,8 +562,9 @@ The V2 record's `host_baseline` text and the contract's §13 record it. A later 
 
 1. **The code step** (offline), as §12, with the full suite. **Done (V2 design §54).**
 2. **The clock change:** the operator masks `timesyncd` in the guest. Then a 3-minute read-only recheck: no step, and
-   `tick` near 10000. It also shows resync after a host sleep, if the operator tests one.
-3. **The V2 candidate** with U2 (development only).
+   `tick` near 10000. It also shows resync after a host sleep, if the operator tests one. **Done: masked by the
+   operator, recheck met (V2 design §55); no host sleep was tested.**
+3. **The V2 candidate** with U2 (development only). **Done: `01d1a816…` (V2 design §56).**
 4. **Host preparation and the quiet-host check,** now with the clock check, ending with the host-preparation record.
 5. **The diagnostic:** DG-0, then DG-1 and DG-2 if DG-0 shows a stall. Reported against §10's rules.
 6. **The V2 flights** as record r11, only if the operator decides after step 5.
