@@ -102,7 +102,8 @@ diagnostic scope, and V2 record r11.** The operator masked `systemd-timesyncd` a
 stopped after V2-D2: a startup abort, then a crash in the shutdown, then FC-10 `evidence_lost` (F-V2-13). Record r11
 is NOT PASSED and M3 is stopped (P9-C9) (§59).** **The operator chose X1; its code step is written offline (§60): P9's
 runner guards P3's shutdown before the controller starts (F-V2-13), the sequencer records Windows' counters around
-each flight (F-V2-14), and V2 record r12.**
+each flight (F-V2-14), and V2 record r12.** **The V2 candidate with X1 is frozen: `e21fab04…` (§61).** Host preparation is done
+on boot `37bb7a0c`, held by the keep-alive (§62).
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -4412,3 +4413,89 @@ sequence passes it in every scope.
   1. the V2 candidate with X1 (a new policy approval for the r12 flights, then the freeze);
   2. host preparation (`wsl --shutdown`, the keep-alive, the quiet-host check, the host-preparation record);
   3. the V2 flights as r12.
+
+## 61. The V2 candidate with X1 frozen (2026-12-12): `e21fab04…`, development only
+
+The operator answered "Freeze the candidate" to "Freeze the V2 candidate with X1 next?". Nothing was launched or flown,
+and no host or guest setting was changed. M3 stays stopped (P9-C9).
+
+* **The approval.** `state/p9-policy-A-approval-v2r12-dev.json` (`14324130…`) is a development-only approval of Policy A
+  (`bf1ef9b1…`, the same native-command content as P3-P8).
+  * It covers the 88 P9 files with canonical digest `f98bd9cc…` at commit `51fae2b`.
+  * It allows only the 5 V2 flights of scope `p9-v2-5`: at most 7 live runs (the 5 flights and at most 2 B6
+    replacements), in simulated flight only, with no credit, and each run needs its own authorization.
+  * Unlike r11's approval, it does not cover U2's diagnostic.
+  * Against r11's approval, only the approval channel, the time, the file count and digest, the commit, the phase
+    and the scope differ.
+  * I checked the working tree with Windows git (clean, `51fae2b`). WSL's git lists line-ending differences only,
+    because it does not apply Windows' `autocrlf`. A first run of the approval script stopped on that check before
+    writing anything.
+* **The candidate.** `state/p9-candidate-v2-dev-51fae2b.json` (`ae271ac6…`) has manifest
+  **`e21fab04ab1fd488e30af80e4faefd90daaaee2f241e62010aa50207d51f7640`**, frozen at 14:05:47Z. Verified from `/tmp`, its
+  drift is `[]`.
+  * Stage V2, scope `p9-v2-5`, development only, no credit, replacement cap 2.
+  * It binds P8 `fe2a0c6e`, specs `83037c29`, V1 r3 `ee8d6f40`, package `60761030` and build receipt `6b62c0dc`.
+  * It also binds base world `457a363a22c4`, the 5 V2 worlds, the vehicle and server config `dbb151d3`, as in
+    `01d1a816`.
+* **Against `01d1a816` (r11),** only the following differ:
+  * the 8 files of the X1 code step: `p9_runner.py` (now `f59903a8`), `run_p9_block.py` (`56dcb46f`), `p9_host_io.py`
+    (`68ed13a8`), `p9_manifest.py`, `p9_v2_record.py`, the new counter list `configs/p9_windows_counters.txt`
+    (`a55599df`), `test_p9_v2.py` and the new `test_p9_x1.py`;
+  * the approval;
+  * the frozen commit and the freeze time.
+* **No authorization, result, marker or lock of it exists.**
+* **The guest.** WSL ran for the suite, the recorder's live check and the freeze, so host preparation must start with
+  `wsl --shutdown` as before (§57).
+* **Next,** each step separately authorized:
+  1. host preparation: `wsl --shutdown`, the keep-alive, the pre-check (candidate unchanged, P7 host check, R3, clock),
+     the 3-minute quiet-host check and the host-preparation record;
+  2. the V2 flights as r12.
+
+  V2-7, P2's limit and every threshold are unchanged.
+
+## 62. Host preparation for r12 (2026-12-12): quiet, record `d398fefb…` on boot `37bb7a0c`
+
+The operator answered "Host ready" to "Start host preparation for r12?". This follows §57's second attempt. Nothing was
+launched or flown, and no host or guest setting was changed.
+
+* **Shutdown and keep-alive.**
+  * At 14:09:13Z every WSL distribution was already Stopped (WSL had idle-stopped the VM), and Docker Desktop was not
+    running.
+  * I ran `wsl --shutdown` anyway at 14:09:16Z. A `vmmem` process (PID 8244) stayed; it is not WSL's VM, which is
+    `vmmemWSL`, and I left it alone.
+  * I then started one idle `wsl.exe -d Ubuntu-24.04 -- sleep infinity` from this session (guest PID 451). It holds
+    boot **`37bb7a0c-f350-4166-8153-70e6725089b7`** (kernel 6.18.58.1) and must stay up until the sequence starts.
+* **Pre-check (14:09:43-14:10:40Z): passed.**
+  * `systemd-timesyncd` is masked and inactive and did not run this boot.
+  * The candidate verified from `/tmp` as `e21fab04…` with drift `[]`, and the MC-trace build is the frozen one.
+  * No V2 result, marker, diagnostic result or live lock exists for it.
+  * The P7 host check passed.
+  * R3's check passed: 95 samples, all at P5, at 1,500 MHz; mains power; Docker Desktop stopped.
+  * The clock check passed: tick 10000, largest step 3 µs.
+  * Windows' last power event was Power-Troubleshooter 1 at 02:50:18Z, before R3 and every V2 flight since r8.
+* **The 3-minute quiet-host check: quiet.** Windows was recorded by `typeperf` (175 samples used) and the guest by the
+  50 ms sampler, 14:10:50-14:13:50Z.
+
+  | Reading | now | r11 prep (§57) | r10 (§50) |
+  |---|---|---|---|
+  | guest io_full, ms in 180 s | 240 | 172 | 286 |
+  | largest io_full in a 50 ms sample, ms | 44.2 | 35.4 | 35.6 |
+  | D: write latency mean / worst second, ms | 1.5 / 29.4 | 1.6 / 29.3 | 2.6 / 32.0 |
+  | D: seconds over 20 / 50 ms | 6 / 0 | 6 / 0 | 9 / 0 |
+  | CPU busy mean / max, % | 1.1 / 4.1 | 1.3 / 5.1 | 0.9 / 2.8 |
+  | Windows available memory, GB | 12.4-15.1 | 13.1-15.7 | 13.0-15.5 |
+  | Defender CPU mean / max, % | 0.87 / 12.2 | 0.88 / 13.7 | 0.86 / 12.2 |
+  | CPU temperature mean / max, °C | 48.9 / 69.9 | 41.7 / 66.9 | 43.4 / 72.9 |
+  | guest samples / largest gap, s | 3,582 / 0.053 | 3,581 / 0.068 | 3,586 / 0.055 |
+
+  * There was no swapping and no direct reclaim (1 major fault).
+  * The clock drifted −1 µs, with a largest step of 0.17 ms and no step over 5 ms.
+  * The temperature is higher than at r11's preparation because the suite, the recorder's check and the freeze had run
+    shortly before.
+* **The host-preparation record.** `state/p9-host-prep-20261212T141426Z.json` (`d398fefb…`) binds boot `37bb7a0c`, the
+  clock check (met: largest step 62 µs, tick 10000) and the last power event (02:50:18Z). The host-sleep check against
+  it passed, with no newer power event.
+* **What must hold until the flights.** The keep-alive stays up. Any host sleep, wake or restart, or a stop of the VM,
+  makes the record stale and needs host preparation again.
+* **Next:** the V2 flights as r12 with candidate `e21fab04…`, under their own authorization. V2-7, P2's limit and every
+  threshold are unchanged. M3 stays stopped (P9-C9).
