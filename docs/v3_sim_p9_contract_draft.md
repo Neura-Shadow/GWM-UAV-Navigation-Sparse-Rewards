@@ -704,8 +704,14 @@ No threshold changes in response to any risk.
          valid `goal_success`, with no stop reason, no failed H1–H4/H8/H9/H10, H10 980/980 and 828/828, and RTF
          0.997. V3-1 yielded once to the crossing obstacle, with a minimum truth clearance of 1.44 m.
        * M3 step 6 is done.
-     * **Step 7, the production Policy A and the real freeze, is planned for approval**
-       ([v3_sim_p9_freeze_plan.md](v3_sim_p9_freeze_plan.md)). Nothing of it has started.
+     * **Step 7, the production Policy A and the real freeze, is planned**
+       ([v3_sim_p9_freeze_plan.md](v3_sim_p9_freeze_plan.md)). **The plan was APPROVED on 2026-12-12 ("Approve as
+       recommended")**, with D7-1 = freeze unchanged and carry O-V3-1 into the V4 report.
+       * The production Policy A `state/p9-policy-A-approval-03f0179.json` (`0f8d5fc1…`) was written (plan §7).
+       * **The real candidate was frozen on 2026-12-12** (plan §8): `state/p9-candidate-03f0179.json`, manifest
+         **`2c11ca36d904d7310a3685b7c8470e7b03f4861a1421139fa5e797746e676253`**. Verified from `/tmp` with drift `[]`;
+         the suite passed 301 of 302 offline (the known flaky state-D test, 3 of 3 alone).
+       * **P9-M3 is COMPLETE.** No P9 bound file may change from now on (FC-8).
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
