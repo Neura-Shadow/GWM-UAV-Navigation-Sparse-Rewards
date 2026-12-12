@@ -607,6 +607,31 @@ No threshold changes in response to any risk.
        * 261 tests pass, and the package `60761030…` is unchanged.
        * Next: a new V2 candidate, the host preparation and the flights, each with its own authorization. M3 stays
          stopped.
+     * **The V2 candidate for r10 was frozen on 2026-12-12 ("Authorize V2 candidate"; V2 design §49):**
+       `0d0117e7…`, development only, with approval `5468346a…` (Policy A `bf1ef9b1…`, 83 files, digest `b567b7bb…`
+       at `7dd517f`). It was verified from `/tmp` with no drift. Against `435a867f`, only the 3 r10-step files, the
+       approval, and the frozen head and time differ. Next: the host preparation and the quiet-host check, then the
+       flights, which need their own authorization.
+     * **The host was prepared and checked on 2026-12-12 ("Host ready"; V2 design §50): quiet.** The read-only
+       pre-check passed: the candidate unchanged, the P7 host check, and R3's check (94 samples all in P5 at
+       1,500 MHz, AC, no Docker Desktop). In 3 minutes with no SITL, the guest's I/O was fully stalled 286 ms of
+       180 s, and the D: drive's worst second was 32.0 ms.
+       * The check also found the guest's wall clock stepped by about +0.45 s every 32 s. The Windows clock is about
+         0.44 s behind NTP, and the guest's clocks run about 1.5 % slow between the steps.
+       * The same steps were in r8's D4–D5 and r9's D2–D5. They did not cause V2-D3's stall. No setting was changed.
+       * Next: the flights, which need their own authorization.
+     * **The r10 flights were flown on 2026-12-12 ("Authorize V2 flights"; V2 design §51), and record r10 is NOT
+       PASSED (P9-C9).**
+       * Flown 08:25:39Z to 08:48:56Z, with result `507185e5…` and ledger `dedf16be…`. Every check passed. 5/5
+         valid, with no stop or replacement.
+       * D1, D2, D4 and D5 met V2-0..V2-7 (RTF 0.997–0.999, E-11 at all 12 stops).
+       * V2-D3 aborted on P2's `observation_gap` at sim 100.17 s, after a 0.215 s guest-wide write stall (F-V2-9).
+         P2 landed the vehicle, with no safety event. E-11 is unmet in D3 because no stop came before the abort.
+       * Record r10 `d9358953…` is not passed, and `p9_c9_stop` is true. M3 is stopped.
+       * The guest's wall-clock steps continued in all five flights and grew (0.56–0.76 s; `tick` 9775). No stall
+         coincided with a step.
+       * Options: U1 again (re-fly as r11), U2 (tmpfs run directory; a read-only feasibility study first;
+         recommended), U4 (sync the Windows clock, then re-fly), U3 (I/O record). The operator decides.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

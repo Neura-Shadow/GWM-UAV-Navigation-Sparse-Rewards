@@ -86,8 +86,13 @@ and the host was prepared and checked quiet (§46).** **The r9 flights (§47):**
 V2-0..V2-7, so T1 removed F-V2-12. In V2-D3 the stall of F-V2-9 came back: a 0.36 s guest-wide write stall ended in
 P2's `observation_gap` abort before the first stop. P2 landed the vehicle and no safety event occurred, but E-11 is
 unmet there. **So record r9 is NOT PASSED, and M3 is stopped (P9-C9).** **The operator chose U1, and the r10 step
-was written (§48):** the next re-fly is unchanged, as V2 record r10. A new candidate, the host preparation and the
-flights each need their own authorization.
+was written (§48):** the next re-fly is unchanged, as V2 record r10. **The V2 candidate for r10 is frozen (§49,
+`0d0117e7…`), and the host was prepared and checked quiet (§50).** The check also found the guest's wall clock
+stepped about every 32 s, because the Windows clock is about 0.44 s behind NTP; r8's D4–D5 and r9's D2–D5 already
+flew with it. **The r10 flights (§51):** 5/5 valid. D1, D2, D4 and D5 met V2-0..V2-7. In V2-D3 the stall of F-V2-9
+came back: a 0.215 s guest-wide write stall ended in P2's `observation_gap` abort before the first stop. P2 landed
+the vehicle and no safety event occurred, but E-11 is unmet there. **So record r10 is NOT PASSED, and M3 is stopped
+(P9-C9).** The operator decides.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -3472,3 +3477,266 @@ The operator chose U1: the next re-fly is unchanged, and it becomes V2 record **
   * U3 (an I/O record) is not part of U1.
 
 **M3 stays stopped** until a V2 record passes (H11). Nothing was pushed.
+
+## 49. The V2 candidate for r10 frozen (2026-12-12)
+
+**"Authorize V2 candidate"** (answering "Freeze the V2 candidate for r10?").
+
+**The candidate: `0d0117e7e2f2eb08c811dbbf97dcf562e17dc089a2084aa460ea99c5ad191c5a`**
+* File: `state/p9-candidate-v2-dev-7dd517f.json` (`895b2e17…`), frozen at 07:58:54Z.
+* Development only, stage V2, scope `p9-v2-5`, replacement cap 2, no credit.
+* It was frozen with the absolute approval path and verified from `/tmp`: same hash, drift [].
+* No result, authorization or lock of this candidate exists yet.
+
+**The approval:** `state/p9-policy-A-approval-v2r10-dev.json` (`5468346a…`).
+* Development only, Policy A `bf1ef9b1…` (unchanged).
+* It covers the 83 P9 files with digest `b567b7bb…` at commit `7dd517f`. The same computation reproduces r9's
+  digest `fee324e5…` from `435a867f`'s files.
+* It allows the 5 V2 flights only, at most 7 live runs, simulated flight only.
+* Its keys are those of the r9 approval (`06fb0532…`). Only the channel, the time, the digest, the commit, the phase
+  and the scope text differ.
+
+**What it binds:**
+* P8 `fe2a0c6e…`, specs `83037c29…`, V1 record r3 `ee8d6f40…`;
+* package `60761030…`, build receipt `6b62c0dc…`;
+* base world `457a363a22c4`, the 5 V2 worlds and the vehicle as in `435a867f`, and the derived server configuration
+  `dbb151d3…`.
+
+**Against `435a867f` (r9's candidate), only these differ:**
+* the 3 P9 files of the r10 step (§48): `p9_manifest.py`, `v1/p9_v2_record.py` and `validation/test_p9_v2.py`;
+* the approval inside `runtime` (its content and path);
+* the frozen head and time.
+
+The bound `p9_runner.py` is still `8db1dd01…`, r7's file.
+
+**Next (§48):**
+1. **The operator prepares the host,** as for r9 (§45):
+   * Docker Desktop quit (it has run since 06:03:00Z, §47), then `wsl --shutdown`;
+   * the GPU lock confirmed, or set again after a reboot or driver update (`nvidia-smi --lock-gpu-clocks=1500,3105`
+     in an administrator PowerShell);
+   * the R1 setting at its previous value;
+   * AC power, and no switch of the vendor's performance mode.
+2. **The quiet-host check.** Once the operator reports the host ready, the read-only check runs as in r9 (§46). The
+   readings are reported, and the operator decides whether to fly.
+3. **The 5 V2 flights and record r10.** They need their own authorization, which should state the lock's values, who
+   set them and when (§40).
+
+**M3 stays stopped** until a V2 record passes (H11). Nothing was pushed.
+
+## 50. The host prepared and checked before the r10 flights (2026-12-12): QUIET, with a clock observation
+
+**"Host ready"** (answering whether the operator had prepared the host as §49 lists: Docker Desktop quit,
+`wsl --shutdown`, the GPU lock confirmed).
+
+**State found (08:05:59Z):**
+* Docker Desktop's processes were not running. Every WSL distribution was stopped, including `docker-desktop`.
+* Ubuntu started at about 08:06:10Z on a fresh VM, on kernel 6.18.58.1. Its uptime was 54 s at the snapshot.
+* No simulator process ran.
+
+**The read-only pre-check (08:06Z):**
+* the candidate verifies as `0d0117e7…`, unchanged (23 s);
+* the selected MC-trace build is the frozen one;
+* the V2 items are `V2-D1`..`V2-D5`;
+* there is no result, marker or authorization for it, no live lock and no source drift;
+* the P7 host check passed: AC power online, the power overlay, host CPU, no simulator process, the workspace lock
+  free, the disk floor;
+* **R3's pre-flight check passed** (the sequencer's own code, §40):
+  * GPU: 94 samples in 10 s, all in P5, graphics 1,500 MHz, memory 810 MHz, PCIe generation 4;
+  * power: AC online, battery charging;
+  * Docker Desktop: no process, and `docker-desktop` stopped.
+* HEAD is `7dd517f`.
+
+**Measured 08:07:12–08:10:15Z, with no SITL,** as in §46:
+* Windows' counters every second, 178 samples;
+* the guest every 50 ms, 3,586 samples.
+
+**Findings**
+
+| Reading | r10 (now) | r9 (§46) | r8 (§42) |
+|---|---|---|---|
+| Guest I/O fully stalled in 180 s | 286 ms | 274 ms | 292 ms |
+| Largest stall in a 50 ms interval | 36 ms | 35 ms | 33 ms |
+| D: write latency, mean / worst second | 2.6 / 32.0 ms | 1.8 / 29.3 ms | 2.7 / 29.4 ms |
+| Seconds with D: writes over 20 ms / over 50 ms | 9 / 0 | 4 / 0 | 8 / 0 |
+| D: writes per second, mean | 1.6 | 1.3 | 2.9 |
+| Host CPU busy, mean / max | 0.9 / 2.8 % | 0.9 / 2.9 % | 1.1 / 4.5 % |
+| Available memory | 13.0–15.5 GB | 12.7–15.2 GB | 12.3–14.4 GB |
+| Committed memory | 33–36 GB | 33–35 GB | 32–35 GB |
+| Defender, mean / max | 0.9 / 12.2 % of one core | 0.7 / 4.6 % of one core | 0.8 / 6.1 % of one core |
+| WSL VM working set | 1.2–3.6 GB | 1.2–3.6 GB | 1.2–2.5 GB |
+
+1. **The guest was quiet.**
+   * Ubuntu's disk took 220 writes, 13.6 ms on average. The slowest 50 ms interval averaged 32 ms a write, and at
+     most 14 writes were in flight.
+   * No memory pressure, no reclaim, no swap and no CPU steal. The VM used 0.014 cores.
+   * CPU pressure was 272 ms in 180 s (r9: 77 ms), with snap's services the busiest processes in the guest a minute
+     after boot.
+   * The sampler's longest gap was 55 ms.
+2. **The host:**
+   * No thermal limit (passive limit 100 % throughout). The temperature averaged 43 °C, at most 73 °C.
+   * Processor performance averaged 97 % of nominal, at an idle host.
+3. **The busiest processes**, as % of one core (mean / max):
+   * the vendor's PredatorSense, 3.5 / 10.7;
+   * the desktop window manager, 2.6 / 10.6;
+   * System, 1.9 / 7.7;
+   * NVIDIA's display container, 1.4 / 6.1;
+   * the audio engine, 1.2 / 4.6;
+   * Defender, 0.9 / 12.2, and Memory Compression, 0.7 / 24.4.
+4. **Docker Desktop did not run.** No process was found before the measurement, by the pre-flight check, or after it.
+
+**Result: the host was quiet,** as in r7–r9. The check has no threshold and is reported only.
+
+### A clock observation (new in the report, not new on the host)
+
+The guest's sampler found its wall clock 2.76 s ahead of its monotonic clock at the end of the 3 minutes (r7–r9's
+checks: 0.00 s). It was looked into, read-only:
+
+* **What happens:**
+  * Ubuntu's `systemd-timesyncd` polls `ntp.ubuntu.com` every 32 s. At each poll it finds the guest about 0.45 s
+    behind and steps the wall clock forward. That is six steps of +0.42 to +0.48 s in the 3 minutes.
+  * Between the steps the guest's clocks run slow. The kernel's `tick` is 9854 (the default is 10000). Over 15 s
+    the monotonic clock advanced 15.000 s while the raw TSC clock advanced 15.326 s. Against NTP the monotonic clock
+    ran about 1.5 % slow in the 3 minutes.
+  * The Windows clock is about 0.44 s behind NTP (`w32tm /stripchart` against `ntp.ubuntu.com`: +0.442 to
+    +0.448 s), and the Windows Time service is not running. Windows logged no time change since 05:00Z.
+* **Probable cause (not proven):** two time sources pull the guest apart. The WSL kernel's Hyper-V time sync
+  (`hv_utils.timesync_implicit=1`) pulls it towards the host's clock, and `systemd-timesyncd` steps it to NTP. Each
+  step equals the host's offset from NTP. Who set `tick` to 9854 was not established.
+* **It was already present in earlier flights.** The GPU records hold both the monotonic and the wall time of each
+  sample:
+
+  | Flights | Wall-clock steps |
+  |---|---|
+  | r8 V2-D1, D2, D3 | none |
+  | r8 V2-D4, D5 | 7 and 6 |
+  | r9 V2-D1 | none |
+  | r9 V2-D2, D3, D4, D5 | 5, 4, 8 and 8 |
+
+  * r8's D4 and D5 met V2-1..V2-7. Their V2-0 failure is F-V2-12, which was in all five.
+  * r9's D2, D4 and D5 met V2-0..V2-7.
+* **It did not cause V2-D3's stall (§47).** P2's operation spans and the stall study use the monotonic clock, which
+  the steps do not move. The stall (monotonic 771.40–771.75 s) lies 22 s after one step (749.47 s) and 10 s before
+  the next (782.00 s).
+* **What it changes:** the steps move only the wall clock. The slower rate moves every clock in the guest together,
+  so in-guest durations, the RTF and P2's limits are measured on one consistent clock. The simulation runs about
+  1.5 % slower than real time when this happens, which no record sees.
+* No setting was changed. Syncing the Windows clock (Settings → Time & language → Date & time → Sync now) would
+  probably end it. That is the operator's choice; the flights with it met the criteria above.
+
+**Before the flights (the operator's), as for r9:**
+* Keep Docker Desktop closed until the five flights end.
+* Leave the GPU lock as it is, and do not reboot or update the driver.
+* Whether to sync the Windows clock first is the operator's choice. If it is synced, a read-only recheck of the
+  guest's clock (3 minutes) can confirm the steps stopped.
+* Avoid application updates during the flights.
+
+**What stays as written:** the candidate `0d0117e7…`, every P9 file, the thresholds and the evidence. The flights and
+record r10 need their own authorization, which should state the lock's values, who set them and when (§40).
+
+**M3 stays stopped** until a V2 record passes (H11). Nothing was pushed.
+
+## 51. The V2 flights for r10, and the V2 record r10 (2026-12-12): E-11 UNMET in V2-D3 again (P9-C9 stop)
+
+**"Authorize V2 flights"** (answering "Fly the five r10 V2 flights now?"). The GPU lock is as recorded in §39. The
+Windows clock was not synced (§50).
+
+### The sequence
+
+* Authorization `state/p9-authorization-p9-v2-5-0d0117e7e2f2.json` (`fc8b2d3d…`), consumed by the sequencer.
+* Launched at 08:25:39Z on a fresh VM; the sequencer ended at 08:48:56Z (22.5 minutes).
+* Result `state/p9-p9-v2-5-0d0117e7….result.json` (`507185e5…`), ledger `dedf16be…`.
+* The pre-sequence check passed: the P7 host check, and R3's check with 93 samples all in P5 at 1,500 MHz.
+* Each pre-flight check passed: 93–94 samples all in P5 at 1,500 MHz, mains power, no Docker Desktop.
+* 5/5 valid, with no stop and no replacement. The candidate was unchanged at the end, with no drift.
+* The five GPU records sit beside the result (`9d6a1329…`, `8bab9cc7…`, `c917d00f…`, `a747274d…`, `3d95f9ff…`). They
+  have no error, no P8 sample, no clock below the lock's minimum, and mains power throughout.
+
+### The four flights that reached the goal (D1, D2, D4, D5)
+
+* Each met V2-0..V2-7, with no integrity event.
+* RTF 0.9971–0.9986.
+* Position p95 at most 0.078 m.
+* E-11 was met at all 12 stops: at most 1.80 s and 0.256 m.
+* The mean heading error was at most 0.0035 rad.
+* V2-D1 had one stall under P2's limit: 0.178 s in `clock_callback > bag_write:/clock` at sim 82.3 s. P2 went on.
+
+### V2-D3: the stall of F-V2-9 again
+
+* **The stall:**
+  * At sim 99.9 s, in TRANSIT (since sim 74.2 s), the controller stalled 0.215 s in
+    `clock_callback > bag_write:/clock` (monotonic 785.220–785.434 s).
+  * 8 of the 9 writers were blocked with it. MAVLink's gap was 0.163 s.
+  * The sequencer's GPU recorder, outside the flight's namespace, had its largest gap (0.180 s) ending at 785.435 s,
+    within 1 ms of the stall's end. So the stall reached the guest's whole disk again, as in r9 (§47).
+* **The abort:**
+  * The PX4 sample selected by P2 jumped 0.256 s (99.912 s to 100.168 s), over P2's 0.2 s limit.
+  * P2 aborted on `observation_gap` at sim 100.172 s, 0.051 s after the stall ended, before the first stop.
+* **The landing:** P2's RECOVERY sent LAND (command 21), which PX4 accepted. PX4 landed and disarmed. There was no
+  failsafe, no contact and no safety event.
+* **The criteria:**
+  * V2-5 met (position p95 0.066 m, one confirmation within its limit);
+  * V2-7 met (RTF 0.9969);
+  * V2-6 unmet: no stop event came before the abort;
+  * V2-0 unmet, on six events that follow from the abort: the runtime's abort status, the controller's exit code 1,
+    the RGB-absence snapshot missing at the window's end, P2's timing, the MC yaw check missing P2's integrity record,
+    and P2's estimator-reference check (`final_alignment_lost`).
+* The guest's kernel log shows no disk error.
+
+### The record
+
+`docs/evidence/v3_sim_p9_v2_record_r10.json` (`d93589538a778f1067e42154b7e7e542a264b2a16d0df146927c77c26e6b2ed0`;
+previous r9 `cdfae388…`) was compiled once (exit 3, not passed):
+* `passed` false, `sequence_ok` true, no problems;
+* `criteria_met`: V2-0 and V2-6 false, the rest true;
+* **`p9_c9_stop` true: M3 is stopped (P9-C9).**
+
+### The guest's clock during the flights
+
+The clock observation of §50 continued and grew:
+
+* Every flight had wall-clock steps: 8, 8, 4, 8 and 7, averaging 0.56–0.76 s each (§50's check: about 0.45 s).
+* After the flights the kernel's `tick` was 9775 (§50: 9854), so the guest's clocks ran about 2.3 % slow. The NTP
+  offset before a step was +0.75 s.
+* Neither stall coincided with a step. D1's stall was 4.0 s from the nearest step, and D3's 2.9 s.
+* **Across r8–r10 (15 flights with both clocks recorded):**
+
+  | Flights | Flights | With a stall of 0.05 s or more |
+  |---|---|---|
+  | With wall-clock steps | 10 | 3 (r9 D3, r10 D1, r10 D3) |
+  | Without | 5 | 0 |
+
+  * Three stalls all falling among the ten flights with steps has a 26 % chance even if the two are unrelated. So
+    the data neither show nor exclude a link.
+* No setting was changed. Docker Desktop did not run after the flights, and no simulator process was left.
+
+### The stall in context
+
+| V2 record | Flights | Aborted on a stall |
+|---|---|---|
+| r5 (§24) | 5 | D1, D2 |
+| r6 (§27) | 3 (stopped) | D1, D3 |
+| r7 (§31) | 5 | none |
+| r8 (§43) | 5 | none |
+| r9 (§47) | 5 | D3 |
+| r10 (now) | 5 | D3 |
+
+* That is 6 of 28 V2 flights.
+* Since the host preparation of Y1 (r7 to r10), it is 2 of 20. At that rate, a five-flight sequence has about a 41 %
+  chance of at least one abort.
+* V2-D3 has 3 of the 6 aborts.
+
+### Options (the operator decides)
+
+| Option | What | Assessment |
+|---|---|---|
+| U1 again | **Re-fly unchanged, as record r11.** | About a 41 % chance of another abort at the post-Y1 rate, and about 70 % at the rate over all V2 flights. It changes nothing about the stall. |
+| **U2** | **A run directory in memory** (W3, §25; §47): the flight's files on tmpfs, copied to disk after the flight. The first step is a read-only feasibility study, then a design for approval. | **Recommended.** It is the only option that takes the disk away from the flight's writers, including the controller's own rosbag write where every abort stalled, without touching the frozen P2 node or its limit. The study must establish whether it can be done without changing a frozen P3 file; how the evidence is copied and bound; that `fsync` means nothing on tmpfs, so evidence is lost if the host fails mid-flight; and the memory budget (1.3–2.0 GB a flight against 13.0–15.5 GB available in §50). |
+| U4 | **Sync the Windows clock, then re-fly unchanged as r11.** The operator syncs it (Settings → Time & language → Date & time → Sync now). A 3-minute read-only recheck confirms the steps stopped. | Cheap, with no code change. It removes a host anomaly that grew during these flights, but nothing shows that the anomaly causes the stall. Otherwise it carries U1's risk. It can also precede any later flights. |
+| U3 | **Record the guest's I/O state during the flights** (W2, §25), with a re-fly. | Record-only. It would show where the next stall comes from, but would not prevent it. |
+
+**What stays as written:**
+* the candidate `0d0117e7…`, every P9 file, the evaluator, V2-0..V2-7 and every threshold;
+* P2's 0.2 s limit;
+* the evidence.
+
+**M3 stays stopped.** Nothing was pushed. The GPU lock stays as the operator set it.
