@@ -1,0 +1,315 @@
+{
+ "candidate": {
+  "development": true,
+  "manifest_sha256": "01d1a816e89a122daa547de2d97d743f480cdf60ab91de04c85e67f5b87b2471",
+  "offline_records": {
+   "V1": {
+    "path": "docs/evidence/v3_sim_p9_v1_record_r3.json",
+    "sha256": "ee8d6f4063128a0e9bb25e401f5b78116b93efe20c8d49ad41f83e3f2ebe4130"
+   }
+  },
+  "scope": "p9-v2-5",
+  "specs_canonical_sha256": "83037c29a4c2e142c7da983536d531598cbf29efc48802cc110ebd2839e8e6e1",
+  "stage": "V2"
+ },
+ "compiler_sha256": "9197eea821c3fab84b8abf7fb8acc9107c39b4169726e1aeb603ffb10197cad3",
+ "contract": "p9-v2-record-v1",
+ "evaluator_contract": "p9-v2-evaluation-v2",
+ "evaluator_sha256": "809f5b81c09d2a8a6797d46048df4cc6dfedab5159440c436df9f6f8edc06213",
+ "flights": {
+  "V2-D1": {
+   "assessment_sha256": "3ce44e80bbb8ff0592c42b1e91709a0ff7b1aa768e98a0eb8057aeacb301dcf7",
+   "attempt": 1,
+   "clock_check_passed": true,
+   "decision_ledger_sha256": "ca549118e33ebf1884ade322dba6c3531a965fffdf74d4705d1a23c6d565e842",
+   "e11_events": [
+    {
+     "d_max_m": 0.254110435588824,
+     "d_stop_m": 0.24024105030222276,
+     "decision_sim_s": 150.044,
+     "entry_speed_m_s": 0.20755841403133687,
+     "kind": "v2_stop",
+     "met": true,
+     "probe": true,
+     "reason": "v2_stop",
+     "t_stop_s": 1.5999999999999943
+    },
+    {
+     "d_max_m": 0.27736613576477315,
+     "d_stop_m": 0.25497060495770696,
+     "decision_sim_s": 166.044,
+     "entry_speed_m_s": 0.19014588797720008,
+     "kind": "v2_stop",
+     "met": true,
+     "probe": true,
+     "reason": "v2_stop",
+     "t_stop_s": 2.2159999999999798
+    },
+    {
+     "d_max_m": 0.22142917001653595,
+     "d_stop_m": 0.2025737569962805,
+     "decision_sim_s": 182.044,
+     "entry_speed_m_s": 0.20674733069297635,
+     "kind": "v2_stop",
+     "met": true,
+     "probe": true,
+     "reason": "v2_stop",
+     "t_stop_s": 1.367999999999995
+    }
+   ],
+   "error": null,
+   "evaluation": {
+    "file": "p9/v2-evaluation.json",
+    "sha256": "77f157b9a681fc1a96bebeb9195f0d5b9c49457abc783bfc75413d342c9566e3"
+   },
+   "gpu_record": {
+    "contract": "p9-gpu-record-v2",
+    "covers": "the runtime call: from just before the runtime started to just after it returned, recorded by the sequencer outside the flight's namespace",
+    "errors": [],
+    "fields": [
+     "timestamp",
+     "pstate",
+     "clocks.gr",
+     "clocks.mem",
+     "utilization.gpu",
+     "power.draw",
+     "temperature.gpu",
+     "pcie.link.gen.gpucurrent"
+    ],
+    "file": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-01d1a816e89a122daa547de2d97d743f480cdf60ab91de04c85e67f5b87b2471.gpu-V2-D1-a1.jsonl",
+    "period_ms": 100,
+    "sha256": "1b4c8a584ebe05cd5122d071234f233685383a092cf757937a53b96dd3668c32",
+    "staged": "/dev/shm/p9-1797082575165142351-p9-p9-v2-5-01d1a816e89a122daa547de2d97d743f480cdf60ab91de04c85e67f5b87b2471.gpu-V2-D1-a1.jsonl",
+    "staged_sha256": "1b4c8a584ebe05cd5122d071234f233685383a092cf757937a53b96dd3668c32",
+    "summary": {
+     "below_lock_minimum": 0,
+     "clocks_gr_mhz": {
+      "max": 2250.0,
+      "median": 1500.0,
+      "min": 1500.0
+     },
+     "clocks_mem_mhz": [
+      810.0,
+      6000.0,
+      7000.0,
+      8000.0
+     ],
+     "first_unix_ns": 1797082575270978049,
+     "last_unix_ns": 1797082841380202908,
+     "mains_share": 1.0,
+     "p8_samples": 0,
+     "pcie_gen": [
+      4.0
+     ],
+     "power_samples": 253,
+     "pstate_share": {
+      "P0": 0.1471,
+      "P3": 0.2331,
+      "P4": 0.0293,
+      "P5": 0.5904
+     },
+     "samples": 2522
+    }
+   },
+   "host_gpu_check_passed": true,
+   "host_sleep_check_passed": true,
+   "io_record": {
+    "clock_steps_over_limit": 0,
+    "errors": [],
+    "io_full_total_us": 2618271,
+    "largest_clock_step_s": 1.5497207641601562e-05,
+    "mem_available_min_kb": 11738288,
+    "paging": false,
+    "pgmajfault_delta": 2068,
+    "pswpin_delta": 0,
+    "pswpout_delta": 0,
+    "samples": 5260,
+    "sha256": "3711d4da7d2802a6acd5e8d9bc5cf8f993bde81df7a1e48bfac64b146fcf71ab",
+    "tick_max": 10000,
+    "tick_min": 10000
+   },
+   "met": {
+    "V2-0": true,
+    "V2-1": true,
+    "V2-2": true,
+    "V2-3": true,
+    "V2-4": true,
+    "V2-5": true,
+    "V2-6": true,
+    "V2-7": true
+   },
+   "passed": true,
+   "run": "20261212T133639Z-p9v2-V2-D1-fe6cc2c6",
+   "slot": 1,
+   "summary_sha256": "07feac0eb0bfbf40f975b346b8f88bf3c7f991ca7467f95d897453455b17cfa5",
+   "truth_ledger_sha256": "263892d2ac6479da234b2b1879164e14e5f7838674ba97abc65ab00e3e4691b5",
+   "u2_copy": {
+    "bytes": 1936994465,
+    "copy_s": 5.403,
+    "expected": true,
+    "files": 314,
+    "peaks": {
+     "/home/joker0625/.gz/rendering": 36864,
+     "/home/joker0625/.gz/sim/log": 24576,
+     "/home/joker0625/.ros/log": 16384,
+     "/home/joker0625/.sdformat": 8192,
+     "/home/joker0625/Documents/QGroundControl Daily/Telemetry": 4239360,
+     "/home/joker0625/uav_autonomy/runs/20261212T133639Z-p9v2-V2-D1-fe6cc2c6": 1936482304
+    },
+    "problems": [],
+    "receipt_sha256": "1d307c24e2b0d7578a2b174dcae5fc18b7db9a48dba45f5dce2d3c8bf185d055",
+    "residual_processes": 0,
+    "status_line": "verified",
+    "verified": true
+   },
+   "world": {
+    "scenario_sha256": "a358babe54b5327523b6c5833906d7649a844ea0563c3cf20e9e7bbab8f37982",
+    "trajectories_sha256": "660325b9df66764cc6f2567c6ce87501246be562efed9bcf306d889a08fe5c42",
+    "world_sha256": "08968461b6b64b2a779878c0df645634f72095acd45619b6c7611c26e1dae9af"
+   }
+  },
+  "V2-D2": {
+   "attempt": 1,
+   "evidence_lost": true,
+   "met": null,
+   "passed": false,
+   "run": "20261212T134254Z-p9v2-V2-D2-41bd1593",
+   "slot": 2,
+   "stop_reasons": [
+    "evidence_lost:status_line:mismatch"
+   ],
+   "u2_copy": {
+    "bytes": 7937455,
+    "copy_s": 1.491,
+    "expected": true,
+    "files": 268,
+    "peaks": {
+     "/home/joker0625/.gz/rendering": 32768,
+     "/home/joker0625/.gz/sim/log": 24576,
+     "/home/joker0625/.ros/log": 0,
+     "/home/joker0625/.sdformat": 8192,
+     "/home/joker0625/Documents/QGroundControl Daily/Telemetry": 0,
+     "/home/joker0625/uav_autonomy/runs/20261212T134254Z-p9v2-V2-D2-41bd1593": 7327744
+    },
+    "problems": [
+     "status_line:mismatch",
+     "receipt_status:mismatch"
+    ],
+    "receipt_sha256": "d7fbffb8023a9c1da4303af270e1c15cfbcb6359935d3d5a1b3a60375145a2f7",
+    "residual_processes": 8,
+    "status_line": "mismatch",
+    "verified": false
+   },
+   "world": {
+    "scenario_sha256": "65df0c5796ac57f53395fcf4e8346840f0fe3c6a5afc1aab5e4b0ab26e2c3068",
+    "trajectories_sha256": "f94add2b3ac364bc60ef85bc63b1c53a73dea5d54643dd48cd7fe5e219e592ee",
+    "world_sha256": "047aedfe93e1d6c3d625a6535f890f5f9f10001efccec99d8698f77b702666b9"
+   }
+  },
+  "V2-D3": {
+   "met": null,
+   "passed": false,
+   "run": null,
+   "world": {
+    "scenario_sha256": "28fec9d4193cc2e70e4476872174e347276001a413237d2ee4a0b27c268afe97",
+    "trajectories_sha256": "4195dc080985bcd9fa6e5f7bcc0265566f03c52411d6ad8deb11c43791b5bb83",
+    "world_sha256": "3f8f86f37479b5d48bb585fcfd227bfc101e0992420d05fd21b6196046b42c4f"
+   }
+  },
+  "V2-D4": {
+   "met": null,
+   "passed": false,
+   "run": null,
+   "world": {
+    "scenario_sha256": "1675ef1da33ed8551600005ae93053432bd878611e211c22264513ca53026ea1",
+    "trajectories_sha256": "f0c835409b91a781d2723d56f51342de927df74b25f92aa13ab5f714e03a574a",
+    "world_sha256": "3686bcc3d9cd42cabf0433a6fa68071b2c2be1223000ca069ac206726c1a57ef"
+   }
+  },
+  "V2-D5": {
+   "met": null,
+   "passed": false,
+   "run": null,
+   "world": {
+    "scenario_sha256": "aed6bab2d75baf8eb6e13c382fbf5d202ea26bca65526de1c129a977de5b0b6c",
+    "trajectories_sha256": "fb29e77eb765a96e322a30d84e3e31dbec9b220e4bb94593eef9854bb9f5a6b6",
+    "world_sha256": "e7dba550abdb3be913b3d933e717ca00ffba68425837a68e929da7aeffd00fe0"
+   }
+  }
+ },
+ "governed_by": "p9-dynamic-fusion-v1 \u00a76 V2, H11, FC-5, FC-8, FC-10 (A-U2), P9-C9; V2 design (I-V2-1..I-V2-5, F-V2-1, F-V2-2, \u00a717: F2b, \u00a722: N2, \u00a725: W1, \u00a727: Y1, \u00a740: R3, \u00a744: T1, \u00a748: U1, \u00a754: U2); U2 design (revision 2, approved)",
+ "host_baseline": "R3 (the V2 design \u00a740, \u00a744): the GPU's clocks locked by the operator (nvidia-smi --lock-gpu-clocks), checked before the sequence and each flight and recorded through each flight by the sequencer (r8-r10 had it too). U2 (the U2 design \u00a73, \u00a76; the V2 design \u00a754): the flight's run (4 GiB) and home-folder logs (256 MiB each) in tmpfs inside its namespace, copied back, fsynced and verified after finalize; contract amendment A-U2 (FC-5 on the ledger's disk copy, FC-10). C1 (\u00a79): systemd-timesyncd masked by the operator; the clock check and the host-sleep check before the sequence and each flight; host preparation repeated after any host sleep, wake or restart. The I/O record (U3) around each flight. Host conditions that differ from P3-P8 and from V2 records r1-r10; no threshold depends on them.",
+ "package": {
+  "hash": "607610301ef32860b801233b52ad7b0b837804526092666c0ef08aec24e7d329"
+ },
+ "previous": {
+  "path": "docs/evidence/v3_sim_p9_v2_record_r10.json",
+  "sha256": "d93589538a778f1067e42154b7e7e542a264b2a16d0df146927c77c26e6b2ed0"
+ },
+ "result": {
+  "candidate_unchanged_at_end": true,
+  "clock_check_passed": true,
+  "flown": 2,
+  "host_gpu_check_passed": true,
+  "host_sleep_check_passed": true,
+  "not_flown": 3,
+  "replacements": [],
+  "sha256": "14ef20563379b13ddbd14a37edc4040ff683c733eceb4cfd2522f54ad4c32fc7",
+  "stop_reason": "stop_rule:evidence_lost:status_line:mismatch",
+  "stopped": true
+ },
+ "revision": "r11",
+ "summary": {
+  "criteria_met": {
+   "V2-0": false,
+   "V2-1": false,
+   "V2-2": false,
+   "V2-3": false,
+   "V2-4": false,
+   "V2-5": false,
+   "V2-6": false,
+   "V2-7": false
+  },
+  "descriptive": [
+   "hold_s2 at the hover point",
+   "RTF margin over V0b C3",
+   "the goal approach's braking",
+   "R3's pre-flight checks and GPU records",
+   "U2's copy back, C1's checks and the I/O records (swap deltas)"
+  ],
+  "p9_c9_stop": true,
+  "passed": false,
+  "problems": [],
+  "sequence_ok": false
+ },
+ "worlds": {
+  "base_world_sha256": "457a363a22c437b788a4aaf1e2335aa149efce4e5b988cdc108065663cd879b2",
+  "scenarios": {
+   "V2-D1": {
+    "scenario_sha256": "a358babe54b5327523b6c5833906d7649a844ea0563c3cf20e9e7bbab8f37982",
+    "trajectories_sha256": "660325b9df66764cc6f2567c6ce87501246be562efed9bcf306d889a08fe5c42",
+    "world_sha256": "08968461b6b64b2a779878c0df645634f72095acd45619b6c7611c26e1dae9af"
+   },
+   "V2-D2": {
+    "scenario_sha256": "65df0c5796ac57f53395fcf4e8346840f0fe3c6a5afc1aab5e4b0ab26e2c3068",
+    "trajectories_sha256": "f94add2b3ac364bc60ef85bc63b1c53a73dea5d54643dd48cd7fe5e219e592ee",
+    "world_sha256": "047aedfe93e1d6c3d625a6535f890f5f9f10001efccec99d8698f77b702666b9"
+   },
+   "V2-D3": {
+    "scenario_sha256": "28fec9d4193cc2e70e4476872174e347276001a413237d2ee4a0b27c268afe97",
+    "trajectories_sha256": "4195dc080985bcd9fa6e5f7bcc0265566f03c52411d6ad8deb11c43791b5bb83",
+    "world_sha256": "3f8f86f37479b5d48bb585fcfd227bfc101e0992420d05fd21b6196046b42c4f"
+   },
+   "V2-D4": {
+    "scenario_sha256": "1675ef1da33ed8551600005ae93053432bd878611e211c22264513ca53026ea1",
+    "trajectories_sha256": "f0c835409b91a781d2723d56f51342de927df74b25f92aa13ab5f714e03a574a",
+    "world_sha256": "3686bcc3d9cd42cabf0433a6fa68071b2c2be1223000ca069ac206726c1a57ef"
+   },
+   "V2-D5": {
+    "scenario_sha256": "aed6bab2d75baf8eb6e13c382fbf5d202ea26bca65526de1c129a977de5b0b6c",
+    "trajectories_sha256": "fb29e77eb765a96e322a30d84e3e31dbec9b220e4bb94593eef9854bb9f5a6b6",
+    "world_sha256": "e7dba550abdb3be913b3d933e717ca00ffba68425837a68e929da7aeffd00fe0"
+   }
+  }
+ }
+}

@@ -98,8 +98,9 @@ PX4's logger. It proposes contract amendment A-U2 for FC-5. **The operator appro
 included, and the code step is written offline (§54): U2, C1's checks and the I/O record in every scope, the
 diagnostic scope, and V2 record r11.** The operator masked `systemd-timesyncd` and the 3-minute clock recheck met
 (§55). **The V2 candidate with U2 is frozen: `01d1a816…` (§56).** Host preparation is done, with the VM kept running
-(§57). **U2's diagnostic ran: DG-0 found no stall, so DG-1 and DG-2 were not flown (§58).** The V2 flights wait for
-their own authorization.
+(§57). **U2's diagnostic ran: DG-0 found no stall, so DG-1 and DG-2 were not flown (§58).** **The r11 V2 flights
+stopped after V2-D2: a startup abort, then a crash in the shutdown, then FC-10 `evidence_lost` (F-V2-13). Record r11
+is NOT PASSED and M3 is stopped (P9-C9) (§59).**
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -4229,3 +4230,93 @@ Nothing was changed on the host or in the guest other than the keep-alive. Nothi
   because DG-0's 300 s and the pressure are frozen.
 
 V2-7, P2's limit and every threshold are unchanged. **M3 stays stopped.** Nothing was pushed.
+
+## 59. The r11 V2 flights (2026-12-12): stopped after V2-D2 on FC-10; record r11 NOT PASSED; M3 stopped (P9-C9)
+
+**"Authorize V2 flights"** (answering "Fly the 5 V2 flights as r11 with U2 on this prepared host?").
+
+**The run:**
+* Authorization `state/p9-authorization-p9-v2-5-01d1a816e89a.json` (`85546628…`), with the exact phrase
+  `authorize P9 V2 01d1a816… running 5 flights`, by Neura-Shadow.
+* The GPU lock: as recorded in §39. The operator set it (`nvidia-smi --lock-gpu-clocks=1500,3105`) before R3's check
+  on 2026-12-12 and left it on. Every R3 check below read P5 at 1,500 MHz.
+* Launched detached at 13:34:57Z on boot `eac16353…`, with the keep-alive holding the VM.
+* Before consuming, every check passed: the P7 host check, R3 (92 samples, all P5), the clock check, the host-sleep
+  check.
+* **Stopped at 13:43:25Z, after 7.4 minutes:** `stop_rule:evidence_lost:status_line:mismatch`.
+  * Result `14ef2056…`, ledger `8c52e676…`.
+  * V2-D1 valid; V2-D2 failed (FC-10); V2-D3, V2-D4 and V2-D5 not flown.
+  * No replacement (FC-10 allows none). The candidate was unchanged at the end.
+* I stopped the keep-alive after the sequence ended (about 13:49Z). WSL was stopped at 13:50:09Z.
+
+**V2-D1: met V2-0..V2-7.**
+* Goal reached. RTF 0.9984. Position p95 0.060 m, radius p95 0.008 m (limits 0.15 and 0.10 m).
+* E-11 met at all 3 stops: stop times 1.60, 2.22 and 1.37 s; largest distances 0.254, 0.277 and 0.221 m (limits
+  2.5 s and 0.30 m).
+* **U2's copy back verified:**
+  * 313 artifacts and summary.json, 1.94 GB, in 5.4 s;
+  * no residual process;
+  * tmpfs peak 1.94 GB of 4 GiB.
+* **I/O record:**
+  * no paging;
+  * the guest's I/O fully stalled 2.6 s in 266 s, at most 50 ms within one 50 ms interval;
+  * `tick` 10000 throughout, no clock step;
+  * the sampler's largest gap 70 ms.
+* GPU record: no P8 sample. Pre-flight R3, clock and host-sleep checks passed.
+* No stall of the F-V2-9 kind occurred. So D1 says nothing for or against U2 on the stall.
+
+**V2-D2: a startup abort, then a crash in the shutdown, then FC-10.**
+
+1. **A slow start.** The runner took about 79 s from the runtime call to creating the run. In D1 and every r9/r10 flight
+   it took 20–24 s.
+   * The phases that read the repository on `/mnt/d` (Windows' D: through WSL's file server) were the slow ones:
+     * the wrapper and imports took 11 s, against 4 s in D1;
+     * the preconditions, which hash the frozen sources, took about 68 s, against about 21 s.
+   * PX4's boot from the guest's disk took 11.2 s from its origin, against 10.6 s in D1: normal.
+   * The I/O record shows the guest idle meanwhile: no disk read, no major fault, no reclaim, almost no CPU pressure.
+   * **The cause is undetermined (F-V2-14).** Windows' side was not recorded during the flights. Candidates:
+     * D: busy after D1's copy back, which had just written 1.94 GB, fsynced, to the VHDX on the same drive;
+     * WSL's file server;
+     * Defender.
+2. **The startup deadline.** P3's frozen `startup_wall_s` (75 s) counts from the runner's start and includes the
+   preconditions, so about 7 s were left.
+   * P3 aborted with `Abort:deadline:depth_fresh`. The vehicle never took off: the final console state was landed, at
+     rest, on the ground.
+3. **The shutdown crashed (F-V2-13)** with `shutdown_exception:AttributeError:'str' object has no attribute 'poll'`.
+   * P3's frozen `shutdown()` runs `if hasattr(self, "controller") and self.controller.poll() is None`.
+   * P9's runner, like the frozen P7 and P7-E runners, has the class attribute `controller = "p4"`. It names the
+     controller kind. Only when the controller process starts does an instance attribute of the same name replace it.
+   * When an abort comes before the controller starts, `self.controller` is the string `"p4"`. The shutdown then raises
+     at that line, outside its per-step guards, so none of the 8 processes is stopped: QGC, the DDS agent, PX4,
+     Gazebo, the clock and sensor bridges, the source probe and the depth adapter.
+   * Of the 578 kept runs, only this one has the crash. Every earlier abort came after the controller had started.
+   * Before U2, the namespace's end killed such processes and nothing compared the run with P3's artifact list, so
+     the crash had no visible effect.
+4. **FC-10.** P3's `finalize` listed the run's files while those processes still ran. U2's residual step then
+   killed them (8 found, none remaining), and the copy found 8 problems:
+   * `mavlink/packets.bin` and `.jsonl` changed after the finalize;
+   * six `source/*` files not in the artifact list. The source probe writes and lists them when it is stopped, as in
+     D1, and here it never was.
+   * Status `mismatch`, receipt `d7fbffb8…`. The sequencer classified the flight `evidence_lost` (valid, failed, not
+     evaluated) and stopped the sequence, as A-U2 defines it.
+   * **The files were not lost:** 268 files, 7.9 MB, were copied back. The mismatch comes from the crash, not from the
+     copy.
+   * **My design error:** U2 assumed that P3's shutdown always stops the run's processes before `finalize`.
+
+**Record r11:** `docs/evidence/v3_sim_p9_v2_record_r11.json` (`575548e1…`, previous r10 `d9358953…`), compiled once.
+* Not passed, `sequence_ok` false.
+* V2-D1 passed. V2-D2 failed (`evidence_lost`). V2-D3..D5 not flown.
+* `p9_c9_stop`: E-10 and E-11 are unmet for the sequence. **M3 is stopped (P9-C9).**
+
+**Options (the operator decides):**
+* **X1 (recommended): fix F-V2-13 in P9's runner only, and record Windows' side during flights.**
+  * In P9's runner, a pre-controller abort makes P3's unchanged shutdown see "no controller running", so P3 stops its
+    processes before `finalize`. P3, P7 and P7-E stay unchanged.
+  * A test reproduces an abort before the controller starts.
+  * The sequencer records Windows' D: and process counters (`typeperf`, as in the quiet-host check) beside each
+    flight. If F-V2-14 recurs, its cause can be read.
+  * Then a new candidate, host preparation, and the re-fly as r12. FC-10, A-U2 and every threshold stay unchanged.
+* **X2:** X1 without the Windows record.
+* **X3:** re-fly unchanged as r12. A pre-controller abort would again end as `evidence_lost` and stop the sequence.
+
+V2-7, P2's limit, `startup_wall_s` and every threshold are unchanged. Nothing was pushed.
