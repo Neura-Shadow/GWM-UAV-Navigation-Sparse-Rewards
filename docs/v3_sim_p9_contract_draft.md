@@ -580,6 +580,26 @@ No threshold changes in response to any risk.
        * Unchanged: the checks of §40, the evaluator, P3's RGB-absence check, V2-0..V2-7 and every threshold.
        * 261 tests pass, and the package `60761030…` is unchanged.
        * Next: a new V2 candidate, which needs its own authorization. M3 stays stopped.
+     * **The V2 candidate for r9 was frozen on 2026-12-12 ("Authorize V2 candidate"; V2 design §45):**
+       `435a867f…`, development only, with approval `06fb0532…` (Policy A `bf1ef9b1…`, 83 files, digest `fee324e5…`
+       at `bc21dab`). It was verified from `/tmp` with no drift. Against `d5667c9a`, only the 7 r9-step files, the
+       approval, and the frozen head and time differ. Next: the host preparation and the quiet-host check, then the
+       flights, which need their own authorization.
+     * **The host was prepared and checked on 2026-12-12 ("Host ready"; V2 design §46): quiet.** The read-only
+       pre-check passed: the candidate unchanged, the P7 host check, and R3's check (94 samples all in P5 at
+       1,500 MHz, AC, no Docker Desktop). In 3 minutes with no SITL, the guest's I/O was fully stalled 274 ms of
+       180 s, and the D: drive's worst second was 29.3 ms. Next: the flights, which need their own authorization.
+     * **The r9 flights were flown on 2026-12-12 ("Authorize V2 flights"; V2 design §47), and record r9 is NOT
+       PASSED (P9-C9).**
+       * Flown 05:39:14Z to 06:01:56Z, with result `7cc53329…` and ledger `b3e31a48…`. Every check passed. 5/5
+         valid, with no stop or replacement.
+       * D1, D2, D4 and D5 met V2-0..V2-7 (RTF 0.998, E-11 at all 12 stops), so T1 removed F-V2-12.
+       * V2-D3 aborted on P2's `observation_gap` at sim 83.19 s, after a 0.36 s guest-wide write stall (F-V2-9).
+         The stall also blocked the sequencer outside the namespace. P2 landed the vehicle, with no safety event.
+       * E-11 is unmet in D3 because no stop came before the abort.
+       * Record r9 `cdfae388…` is not passed, and `p9_c9_stop` is true. M3 is stopped.
+       * Options: U1 (re-fly unchanged as r10; recommended), U2 (tmpfs run directory), U3 (I/O record with U1).
+         The operator decides.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

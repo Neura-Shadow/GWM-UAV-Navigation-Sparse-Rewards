@@ -81,7 +81,11 @@ candidate for r8 was then frozen (§41), and the quiet-host check found the host
 (§43): V2-1..V2-7 met in all five, RTF 0.998, but record r8 is NOT PASSED** on V2-0: the r8 step's own GPU recorder
 ran inside the flight's process set, and P3's RGB-absence check counted it as an unowned process (F-V2-12). Not a
 P9-C9 stop. **The operator chose T1, and the r9 step was written (§44):** the runner is back to r7's file, and the
-sequencer records the GPU outside the flight's namespace. Nothing is frozen or flown.
+sequencer records the GPU outside the flight's namespace. **The V2 candidate for r9 is frozen (§45, `435a867f…`),
+and the host was prepared and checked quiet (§46).** **The r9 flights (§47):** 5/5 valid. D1, D2, D4 and D5 met
+V2-0..V2-7, so T1 removed F-V2-12. In V2-D3 the stall of F-V2-9 came back: a 0.36 s guest-wide write stall ended in
+P2's `observation_gap` abort before the first stop. P2 landed the vehicle and no safety event occurred, but E-11 is
+unmet there. **So record r9 is NOT PASSED, and M3 is stopped (P9-C9).** The operator decides.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -3182,3 +3186,239 @@ The lock stays as the operator set it.
 * Each needs its own authorization.
 
 **M3 stays stopped** until a V2 record passes (H11).
+
+## 45. The V2 candidate for r9 frozen (2026-12-12)
+
+**"Authorize V2 candidate"** (answering "Freeze the V2 candidate for r9?").
+
+**The candidate: `435a867f4d7d3df874b07f1f1100e6affb74c957f0e48d8d30dbe38c2f4c2379`**
+* File: `state/p9-candidate-v2-dev-bc21dab.json` (`2457e586…`), frozen at 05:13:50Z.
+* Development only, stage V2, scope `p9-v2-5`, replacement cap 2, no credit.
+* It was frozen with the absolute approval path and verified from `/tmp`: same hash, drift [].
+* No result, authorization or lock of this candidate exists yet.
+
+**The approval:** `state/p9-policy-A-approval-v2r9-dev.json` (`06fb0532…`).
+* Development only, Policy A `bf1ef9b1…` (unchanged).
+* It covers the 83 P9 files with digest `fee324e5…` at commit `bc21dab`.
+* It allows the 5 V2 flights only, at most 7 live runs, simulated flight only.
+* Its keys are those of the r8 approval (`58d59e7e…`). Only the channel, the time, the digest, the commit, the phase
+  and the scope text differ.
+
+**What it binds:**
+* P8 `fe2a0c6e…`, specs `83037c29…`, V1 record r3 `ee8d6f40…`;
+* package `60761030…`, build receipt `6b62c0dc…`;
+* base world `457a363a22c4`, the 5 V2 worlds and the vehicle as in `d5667c9a`, and the derived server configuration
+  `dbb151d3…`.
+
+**Against `d5667c9a` (r8's candidate), only these differ:**
+* the 7 P9 files of the r9 step (§44): `p9_host_gpu.py`, `p9_manifest.py`, `p9_runner.py`, `run_p9_block.py`,
+  `v1/p9_v2_record.py`, `validation/test_p9_host_gpu.py` and `validation/test_p9_v2.py`;
+* the approval inside `runtime`;
+* the frozen head and time.
+
+The bound `p9_runner.py` is `8db1dd01…`, the file bound in r7's candidate `7bcd4783`.
+
+**Next (§44):**
+1. **The operator prepares the host,** as for r8 (§41):
+   * Docker Desktop quit, then `wsl --shutdown`;
+   * the GPU lock confirmed, or set again after a reboot or driver update (`nvidia-smi --lock-gpu-clocks=1500,3105`
+     in an administrator PowerShell);
+   * the R1 setting at its previous value;
+   * AC power, and no switch of the vendor's performance mode.
+2. **The quiet-host check.** Once the operator reports the host ready, the read-only check runs as in r8 (§42). The
+   readings are reported, and the operator decides whether to fly.
+3. **The 5 V2 flights and record r9.** They need their own authorization, which should state the lock's values, who
+   set them and when (§40).
+
+Nothing was launched or pushed. M3 stays stopped.
+
+## 46. The host prepared and checked before the r9 flights (2026-12-12): QUIET
+
+**"Host ready"** (answering whether the operator had prepared the host as §45 lists: Docker Desktop quit,
+`wsl --shutdown`, the GPU lock confirmed).
+
+**State found:**
+* Docker Desktop's processes were not running. Every WSL distribution was stopped, including `docker-desktop`.
+* Ubuntu started at about 05:16:57Z on a fresh VM, on kernel 6.18.58.1. Its uptime was 3.78 s at the first command.
+* No simulator process ran.
+
+**The read-only pre-check (05:17Z):**
+* the candidate verifies as `435a867f…`, unchanged (23 s);
+* the selected MC-trace build is the frozen one;
+* the V2 items are `V2-D1`..`V2-D5`;
+* there is no result, marker or authorization for it, no live lock and no source drift;
+* the P7 host check passed: AC power online, the power overlay, host CPU, no simulator process, the workspace lock
+  free, the disk floor;
+* **R3's pre-flight check passed** (the sequencer's own code, §40):
+  * GPU: 94 samples in 10 s, all in P5, graphics 1,500 MHz, memory 810 MHz, PCIe generation 4;
+  * power: AC online, battery charging;
+  * Docker Desktop: no process, and `docker-desktop` stopped.
+* HEAD is `bc21dab`.
+
+**Measured 05:17:58–05:20:58Z, with no SITL,** as in §42:
+* Windows' counters every second, 175 samples;
+* the guest every 50 ms, 3,574 samples.
+
+**Findings**
+
+| Reading | r9 (now) | r8 (§42) | r7's quiet recheck (§30) |
+|---|---|---|---|
+| Guest I/O fully stalled in 180 s | 274 ms | 292 ms | 268 ms |
+| Largest stall in a 50 ms interval | 35 ms | 33 ms | 36 ms |
+| D: write latency, mean / worst second | 1.8 / 29.3 ms | 2.7 / 29.4 ms | 1.9 / 29.4 ms |
+| Seconds with D: writes over 20 ms / over 50 ms | 4 / 0 | 8 / 0 | 5 / 0 |
+| D: writes per second, mean | 1.3 | 2.9 | 5.4 |
+| Host CPU busy, mean / max | 0.9 / 2.9 % | 1.1 / 4.5 % | 1.6 / 16.3 % |
+| Available memory | 12.7–15.2 GB | 12.3–14.4 GB | 12.5–14.8 GB |
+| Committed memory | 33–35 GB | 32–35 GB | 30–33 GB |
+| Defender, mean / max | 0.7 / 4.6 % of one core | 0.8 / 6.1 % of one core | 6.1 / 308 % of one core |
+| WSL VM working set | 1.2–3.6 GB | 1.2–2.5 GB | 1.2–3.6 GB |
+
+1. **The guest was quiet.**
+   * Ubuntu's disk took 177 writes, 11.5 ms on average. The slowest 50 ms interval averaged 30 ms a write, and at
+     most 12 writes were in flight.
+   * No memory pressure, no reclaim, no swap and no CPU steal. The VM used 0.014 cores.
+   * The sampler's longest gap was 72 ms, and the monotonic clock did not drift.
+2. **The host:**
+   * No thermal limit (passive limit 100 % throughout). The temperature averaged 38 °C, at most 50 °C.
+   * Processor performance averaged 94 % of nominal (r8: 115 %), at an idle host.
+3. **The busiest processes**, as % of one core (mean / max):
+   * System, 5.0 / 15.1;
+   * Chrome, several processes, up to 9.1;
+   * the audio engine (`audiodg`), 2.0 / 6.1;
+   * Memory Compression, 1.2 / 30.4;
+   * NVIDIA's display container, 1.2 / 6.1;
+   * the vendor's PredatorSense, 1.1 / 6.1.
+   * Defender and Windows Search were nearly idle.
+4. **Docker Desktop did not run.** No process was found before the measurement, by the pre-flight check, or after it.
+
+**Result: the host was quiet.** The check has no threshold and is reported only.
+
+**Before the flights (the operator's), as for r8:**
+* Keep Docker Desktop closed until the five flights end.
+* Leave the GPU lock as it is, and do not reboot or update the driver.
+* Whether to close Chrome and the audio source is the operator's choice.
+* Avoid application updates during the flights.
+
+**What stays as written:** the candidate `435a867f…`, every P9 file, the thresholds and the evidence. The flights and
+record r9 need their own authorization, which should state the lock's values, who set them and when (§40).
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 47. The V2 flights for r9, and the V2 record r9 (2026-12-12): E-11 UNMET in V2-D3 (P9-C9 stop)
+
+**"Authorize V2 flights"** (answering "Authorize the 5 V2 flights for r9?").
+* The authorization gave no new statement of the lock. Its values are as recorded in §39: set by the operator at
+  about 03:25Z with `nvidia-smi --lock-gpu-clocks=1500,3105`, and left on since. The checks below confirmed it as far
+  as `nvidia-smi` in WSL can: every graphics clock was at least 1,500 MHz.
+
+### The sequence
+
+* **Authorization:** `state/p9-authorization-p9-v2-5-435a867f4d7d.json` (`46d738ef…`), written by
+  `p9_manifest.py authorize-v2` with the exact phrase.
+* **Launched at 05:39:14Z, ended at 06:01:56Z** (21.9 minutes).
+  * WSL had shut itself down while idle after §46's check. The launch started a fresh VM at about 05:39:02Z.
+* **Every check passed:**
+  * the pre-sequence check: P7's host check, and R3's (93 samples, all in P5 at 1,500 MHz);
+  * all five pre-flight checks: 91–94 samples each, all in P5 at 1,500 MHz, mains power, no Docker Desktop.
+* **Result and ledger:**
+  * result `7cc53329…`, ledger `b3e31a48…`;
+  * no stop and no replacement;
+  * the candidate was unchanged at the end, with drift [].
+* **5/5 valid.** D1, D2, D4 and D5 reached the goal. V2-D3 ended as a failure.
+* **The GPU records (T1, §44):**
+  * five files beside the result: `…gpu-V2-D1-a1.jsonl` to `…gpu-V2-D5-a1.jsonl` (`b063a1e8…`, `a1a01b1d…`,
+    `e5b6c050…`, `10d87721…`, `e06786b9…`);
+  * no recorder error;
+  * no sample in P8; graphics 1,500–2,250 MHz; mains throughout.
+
+### The four flights that reached the goal (D1, D2, D4, D5)
+
+All of V2-0..V2-7 were met in each.
+* **V2-0:** no integrity event. In particular there was no `rgb_absence` event, so the recorder outside the namespace
+  removed F-V2-12 (§43).
+* **RTF:** 0.9983–0.9986.
+* **Position p95:** at most 0.097 m.
+* **E-11:** met at all 12 stops, at most 2.16 s and 0.277 m.
+* **Heading:** the mean offset from truth was within 0.0023 rad.
+
+### V2-D3: the stall of F-V2-9
+
+* **What happened.**
+  * The vehicle entered TRANSIT at sim 74.13 s.
+  * At sim 82.8 s the controller stalled for 0.358 s, inside `clock_callback > bag_write:/clock`.
+  * The next control tick selected a PX4 sample 0.40 s after the previous one. That is more than P2's 0.2 s limit,
+    so P2 aborted on `observation_gap` at sim 83.192 s.
+* **Every writer was blocked at once,** as in §25.
+  * Eight of the nine per-message writers were blocked through the stall, using the same test as §25's study. The
+    ninth, MAVLink, had a 0.28 s gap.
+  * **The sequencer was blocked too, outside the flight's namespace.** Its GPU recorder had the largest gap of the
+    flight there (0.249 s), and that gap ended within 1 ms of the stall's end.
+  * So the stall reached the guest's whole disk, not only the flight's processes.
+* **No log entry explains it.**
+  * The guest's kernel log has no disk error and no hung-task message for the flights.
+  * No disk was attached between the VM's start and 06:03Z.
+  * The resource sampler shows only a load average of 5.0–5.4.
+* **How it ended.**
+  * P2's RECOVERY sent LAND (MAV_CMD 21), and PX4 accepted it.
+  * PX4 landed at the current position and disarmed by landing.
+  * No failsafe, no contact (`contacts.jsonl` is empty), and no safety event.
+  * Unlike r6's V2-D3 (§27), the freshness rule did not stop P2's LAND.
+  * The flight is valid with the outcome failure. Under the accepted rules the sequence went on.
+* **The criteria in V2-D3:**
+  * **V2-5 (E-10) met:** one confirmation, with no latency.
+  * **V2-6 (E-11) unmet:** the abort came before the first stop, so there was no stop event.
+  * **V2-7 met:** RTF 0.995.
+  * **V2-0 unmet:** eight integrity events, all following from the abort:
+    * the runtime's status, and the controller's exit code;
+    * two depth-delivery events;
+    * the RGB-absence snapshot missing at the window's end;
+    * P2 timing, and P2 integrity: `stale_state` on `vehicle_local_position`;
+    * the MC causal-yaw check, which had no P2 integrity to use.
+
+### The record
+
+**V2 record r9** is `docs/evidence/v3_sim_p9_v2_record_r9.json` (`cdfae388…`; the previous record is r8,
+`657d9291…`). It was compiled once, at 06:02:19–06:04:03Z.
+* **Not passed.** V2-0 and V2-6 are unmet, in V2-D3 only.
+* `sequence_ok` true, with no problems.
+* **`p9_c9_stop` true. E-11 is unmet, so M3 is stopped (P9-C9).**
+
+### The stall in context
+
+| V2 record | Flights | Aborted on a stall |
+|---|---|---|
+| r5 (§24) | 5 | D1, D2 |
+| r6 (§27) | 3 (stopped) | D1, D3 |
+| r7 (§31) | 5 | none |
+| r8 (§43) | 5 | none |
+| r9 (now) | 5 | D3 |
+
+* That is 5 of 23 V2 flights.
+* Since the host preparation of Y1 (r7 to r9), it is 1 of 15 flights.
+* P7's two aborts were the same stall (§25).
+
+### After the flights
+
+* **Docker Desktop started at 06:03:00Z** (by Windows' process start times), and its `docker-desktop` distribution
+  runs.
+  * In the guest, two virtual disks were attached at about 06:03:17Z.
+  * This was after the sequence ended (06:01:56Z), during the record's compilation, which reads only files. It did
+    not affect the flights.
+  * This session did not start it and left it running.
+* The GPU lock stays as the operator set it.
+
+### Options (the operator decides)
+
+| Option | What | Assessment |
+|---|---|---|
+| **U1** | **Re-fly unchanged, as record r10** (W1 again, §25). The step is only the revision. Then a candidate, the host preparation, the quiet-host check, and the flights, each with its own authorization. | **Recommended.** Since the host preparation, 14 of 15 flights had no stall. At that rate a re-fly of five has about a 29 % chance of another abort. Over all 23 V2 flights the chance is about 71 %. |
+| U2 | **A run directory in memory** (W3, §25): the flight's files on tmpfs, copied to disk after the flight. | The only option that takes the disk away from the flight's writers without touching the frozen P2 node or its limit. It needs its own design, tests and verification. It changes where the evidence is written and how durable it is: `fsync` means nothing on tmpfs, and the evidence is lost if the host fails mid-flight. Whether it can be done without changing a frozen P3 file has to be checked first. Each flight needs 1.3–2.0 GB of memory, against 12.7–15.2 GB available in §46. |
+| U3 | **Record the guest's I/O state during the flights** (W2, §25), with U1. | Record-only. It would show where the next stall comes from, but would not prevent it. |
+
+**What stays as written:**
+* the candidate `435a867f…`, every P9 file, the evaluator, V2-0..V2-7 and every threshold;
+* P2's 0.2 s limit;
+* the evidence.
+
+**M3 stays stopped.** Nothing was pushed.
