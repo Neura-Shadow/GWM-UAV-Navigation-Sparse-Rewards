@@ -490,7 +490,7 @@ def test_the_v2_record_binds_the_flights_and_passes_only_on_all_five(tmp_path, m
 
     def flight(item, validity="valid", attempt=1):
         return {"layout": item, "run": "/runs/%s-%d" % (item, attempt), "attempt": attempt,
-                "classification": {"validity": validity}}
+                "classification": {"validity": validity}, "u2_copy": {"expected": True, "verified": True}}
     result = {"contract": V2R.RESULT_CONTRACT, "manifest_sha256": "s" * 64, "stopped": False,
               "candidate_unchanged_at_end": True, "replacements": 1,
               "flights": [flight(items[0], "infrastructure_invalid")] + [flight(i) for i in items[1:]] + [flight(items[0], attempt=2)]}
@@ -518,12 +518,21 @@ def test_the_v2_record_binds_the_flights_and_passes_only_on_all_five(tmp_path, m
     changed = compile_(fr=dict(frozen, build={"package_hash": "q" * 64}))["summary"]
     assert not changed["passed"] and changed["problems"] == ["package_changed_since_the_freeze"]
     assert compile_(dict(result, manifest_sha256="t" * 64))["summary"]["problems"] == ["result_not_of_this_candidate"]
-    assert rec["revision"] == "r10" and rec["previous"]["path"] == "docs/evidence/v3_sim_p9_v2_record_r9.json"
-    assert rec["previous"]["sha256"] == M.digest(V2R.REPO / V2R.PREVIOUS)  # r9 exists and is bound
-    assert rec["previous"]["sha256"] == "cdfae3889053f7ea17bb9e8bc746bf1dedb5bfdf21c58e18dad79d435f41fd0f"
-    assert "§27: Y1, §40: R3, §44: T1, §48: U1" in rec["governed_by"] and "§10: F1" not in rec["governed_by"]
+    assert rec["revision"] == "r11" and rec["previous"]["path"] == "docs/evidence/v3_sim_p9_v2_record_r10.json"
+    assert rec["previous"]["sha256"] == M.digest(V2R.REPO / V2R.PREVIOUS)  # r10 exists and is bound
+    assert rec["previous"]["sha256"] == "d93589538a778f1067e42154b7e7e542a264b2a16d0df146927c77c26e6b2ed0"
+    assert "§40: R3, §44: T1, §48: U1, §54: U2" in rec["governed_by"] and "§10: F1" not in rec["governed_by"]
+    assert "FC-10 (A-U2)" in rec["governed_by"] and "U2 (the U2 design" in rec["host_baseline"]
     assert rec["evaluator_contract"] == V2E.CONTRACT == "p9-v2-evaluation-v2"
-    assert V2R.RECORD == M.OFFLINE_RECORDS["V2"] == "docs/evidence/v3_sim_p9_v2_record_r10.json" != V2R.PREVIOUS
+    assert V2R.RECORD == M.OFFLINE_RECORDS["V2"] == "docs/evidence/v3_sim_p9_v2_record_r11.json" != V2R.PREVIOUS
+    # FC-10 (A-U2): a flight without a verified copy back is failed and never evaluated; one without any copy record too.
+    for copy in ({"expected": True, "verified": False, "problems": ["no_receipt"]}, None):
+        lost = [dict(f) for f in result["flights"]]
+        lost[2]["u2_copy"] = copy
+        out = compile_(dict(result, flights=lost))
+        assert not out["summary"]["passed"] and out["flights"][items[2]]["evidence_lost"] is True
+        assert out["flights"][items[2]]["met"] is None and "evaluation" not in out["flights"][items[2]]
+    assert rec["flights"][items[1]]["u2_copy"]["verified"] is True and rec["flights"][items[1]]["io_record"] is None
     # R3 (§40): each flight carries its pre-flight check and GPU record, as diagnostics only.
     assert rec["flights"][items[1]]["host_gpu_check_passed"] is None and rec["flights"][items[1]]["gpu_record"] is None
     assert rec["result"]["host_gpu_check_passed"] is None and rec["host_baseline"].startswith("R3 (the V2 design §40, §44)")

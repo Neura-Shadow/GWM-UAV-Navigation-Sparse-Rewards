@@ -39,6 +39,14 @@ and the accepted P5, P4 and P3 runners. These stay exactly as accepted:
   first ROS process (the clock bridge), the parameters and EKF2's defaults are read back with `param show`, and
   `sensor_mag_sim` must run as the one magnetometer publishing; otherwise the flight stops.
 * `execute`: the P8 sequence, with a `p9` block in the summary.
+* U2 (the U2 design `docs/v3_sim_p9_u2_design.md`, approved 2026-12-12; the V2 design §54; `p9_memory_run`): in
+  `prepare_run`, right after the run folder is created on disk, tmpfs is mounted over it (4 GiB) and over each
+  home-folder log target (256 MiB each), inside the flight's own mount namespace, so the flight's files are in memory.
+  After P3's `finalize`, the residual processes end and the files are copied back through handles opened before the
+  mounts, fsynced, read back and checked against P3's artifact list, under a 300 s limit; the receipt
+  `runs/<id>.u2-copy.json` and the status line `P9_U2_COPY <status> <receipt>` report it. The copy never changes
+  `summary.json` or the exit code; the sequencer alone judges it (FC-10). Every scope uses it except the diagnostic's
+  DG-2 (scope `p9-u2-diag`, slot 2), the control run on disk.
 """
 import argparse
 import datetime
@@ -66,12 +74,13 @@ if str(P9 / "scripts") not in sys.path:
 
 import p9_flight_assets as FA  # noqa: E402
 import p9_manifest  # noqa: E402
+import p9_memory_run  # noqa: E402
 import p9_worlds  # noqa: E402
 from p3_provenance import digest, strict_json  # noqa: E402
 
 OWNER = p9_manifest.OWNER
 p7er.OWNER = p7r.OWNER = p4.OWNER = p5r.OWNER = OWNER  # the receipt names the owner copy running as PID 1
-SCOPES = (p9_manifest.SCOPE, p9_manifest.DRY_RUN, p9_manifest.V2_SCOPE)
+SCOPES = (p9_manifest.SCOPE, p9_manifest.DRY_RUN, p9_manifest.V2_SCOPE, p9_manifest.DIAG_SCOPE)
 SUMMARY_CONTRACT = "p9-runtime-summary-v1"
 EVIDENCE_LINE = "P9 evidence: "
 PY = ["/usr/bin/python3", "-s", "-P"]  # as the accepted probes: no user site or cwd, the sourced ROS path kept
@@ -324,7 +333,10 @@ class P9Flight(p7er.P7EFlight):
         a = self.args
         self.p7_scope, self.block, self.slot, self.item = a.p7_scope, a.block, a.slot, a.item
         self.dry = a.p7_scope == p9_manifest.DRY_RUN
-        self.v2 = a.p7_scope == p9_manifest.V2_SCOPE
+        self.diag = a.p7_scope == p9_manifest.DIAG_SCOPE  # U2's diagnostic: a V2 flight of world V2-D3
+        self.v2 = a.p7_scope == p9_manifest.V2_SCOPE or self.diag
+        self.memory_run = p9_manifest.diag_slot(self.slot)["memory_run"] if self.diag else True  # DG-2: on disk
+        self.memory = None
         self.spec_doc = FA.scenarios()
         self.scn = FA.scenario(self.item, self.spec_doc)
         expected = "v2" if self.v2 else "v3" if self.dry else "v4"
@@ -366,6 +378,15 @@ class P9Flight(p7er.P7EFlight):
                     and (strict_json(p / "summary.json").get("p9") or {}).get("dry_run_approval_sha256") == approval]
             if len(done) >= authorization["live_runs_max"]:
                 raise PermissionError("Dry-run cap reached (%d/%d)" % (len(done), authorization["live_runs_max"]))
+        elif self.diag:
+            authorization = p9_manifest.require_diag_authorization(self.args.authorization, sha, frozen)
+            marker = p9_manifest.diag_marker_path(self.root, sha)
+            if not marker.exists() or strict_json(marker)["authorization_sha256"] != digest(self.args.authorization):
+                raise PermissionError("U2 diagnostic authorization was not consumed by the P9 sequencer")
+            self.slot_record = p9_manifest.diag_slot(self.slot)
+            if self.slot_record["scenario"] != self.item:
+                raise PermissionError("U2's diagnostic flies %s only" % self.slot_record["scenario"])
+            self.marker = marker
         elif self.v2:
             authorization = p9_manifest.require_v2_authorization(self.args.authorization, sha, frozen)
             marker = p9_manifest.v2_marker_path(self.root, sha)
@@ -393,9 +414,12 @@ class P9Flight(p7er.P7EFlight):
 
     # ---- run directory and run-local inputs -----------------------------------------------------------------
     def prepare_run(self, frozen):
-        label = ("-p9dry-" if self.dry else "-p9v2-" if self.v2 else "-p9-") + self.item
+        label = ("-p9dry-" if self.dry else "-p9u2diag-" if self.diag else "-p9v2-" if self.v2 else "-p9-") + self.item
         self.run = self.root / "runs" / (time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + label + "-" + uuid.uuid4().hex[:8])
         self.run.mkdir(parents=True)
+        if self.memory_run:  # U2: before anything of the flight is written; a failed mount stops here, nothing started
+            self.memory = p9_memory_run.MemoryRun(self.run, Path.home())
+            self.memory.mount_all()
         for name in ("tmp", "p4", "p9"):
             (self.run / name).mkdir()
         for name in ("p3_sensors.yaml", "p3_validation.yaml", "p3_sensor_bridge.yaml", "p3_fastdds.xml",
@@ -611,7 +635,9 @@ class P9Flight(p7er.P7EFlight):
                                "development": self.p9_frozen["development"], "dry_run": self.dry,
                                "dry_run_approval_sha256": approval,
                                "engineering_credit_possible": not (self.dry or self.v2),
-                               "flight_record_sha256": digest(self.run / "p9/flight.json"), "world": None}}
+                               "flight_record_sha256": digest(self.run / "p9/flight.json"), "world": None,
+                               "memory_run": self.memory.describe() if self.memory else {"enabled": False},
+                               "diag": self.slot_record.get("run") if self.diag else None}}
         self.sampler = base.ResourceSampler(self.run, self.owned, self.root)
         self.sampler.start()
         try:
@@ -631,10 +657,26 @@ class P9Flight(p7er.P7EFlight):
             self.summary["shutdown_errors"] = errors
             if errors and self.summary["status"] == "passed":
                 self.summary["status"], self.summary["failure"] = "failed", "shutdown:" + errors[0]
-            self.finalize()
-        print(json.dumps({"run_id": self.run.name, "status": self.summary["status"],
-                          "failure": self.summary["failure"]}), flush=True)
-        return 0 if self.summary["status"] == "passed" else 1
+            try:
+                self.finalize()
+            finally:
+                code = 0 if self.summary["status"] == "passed" else 1  # before U2's copy, which never changes it
+                print(json.dumps({"run_id": self.run.name, "status": self.summary["status"],
+                                  "failure": self.summary["failure"]}), flush=True)
+                self.u2_copy_back()
+        return code
+
+    def u2_copy_back(self):
+        """U2 (the U2 design §6): after `finalize`, the copy back, the receipt and the status line; never raises, never
+        touches the summary or the exit code."""
+        if self.memory is None:
+            return None
+        try:
+            return self.memory.finish()
+        except Exception as exc:  # finish() never raises; this is the last guard
+            print(p9_memory_run.STATUS_PREFIX + "copy_error " + str(p9_memory_run.receipt_path(self.run)), flush=True)
+            print("P9 U2 copy failed: " + type(exc).__name__ + ":" + str(exc)[:200], flush=True)
+            return "copy_error"
 
 
 class P9Runner(P9Flight, p7r.P7P4Runner):
@@ -644,7 +686,8 @@ class P9Runner(P9Flight, p7r.P7P4Runner):
 def parse(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", action="store_true", required=True)
-    parser.add_argument("--item", required=True, help="a P9 scenario id (V3 in a dry run, V4 in a block, V2 in p9-v2-5)")
+    parser.add_argument("--item", required=True, help="a P9 scenario id (V3 in a dry run, V4 in a block, V2 in p9-v2-5, "
+                                                      "V2-D3 in p9-u2-diag)")
     parser.add_argument("--scope", choices=SCOPES, required=True)
     parser.add_argument("--block", type=int, default=0)
     parser.add_argument("--slot", type=int, default=0)
@@ -656,6 +699,8 @@ def parse(argv=None):
         parser.error("a dry run has no block or slot")
     if a.scope == p9_manifest.V2_SCOPE and (a.block or a.slot < 1):
         parser.error("a V2 flight has no block and needs its slot")
+    if a.scope == p9_manifest.DIAG_SCOPE and (a.block or a.slot not in p9_manifest.DIAG_SLOTS):
+        parser.error("U2's diagnostic has no block; its slot is 1 (DG-1) or 2 (DG-2)")
     if a.scope == p9_manifest.SCOPE and (a.block not in p9_manifest.BLOCKS or a.slot < 1):
         parser.error("a P9 block flight needs its block (1 or 2) and slot")
     role = "p9-%s-b%02d-s%03d-%s" % (a.scope, a.block, a.slot, a.item)

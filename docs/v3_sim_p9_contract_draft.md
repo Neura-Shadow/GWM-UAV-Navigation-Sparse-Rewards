@@ -136,7 +136,7 @@ recorded tracks and grid.
 | S6 | **Commands and landing.** Own commands 176/400/21 and offboard setpoints only, under P9 Policy A. An abort leads to the P2 nominal landing. |
 | S7 | **Timing.** The 20 Hz setpoint stream is never delayed. Planning and safety checks have recorded wall times. The P2 timing contract is the gate. |
 | S8 | **Bounded and deterministic.** The stack's functions are pure in their inputs. The YIELD and SIDESTEP states have budgets in the specs, all within the 150 s transit deadline. |
-| S9 | **Recorded.** Every decision goes to an fsynced ledger `p9/decision-ledger.jsonl` with the snapshot identity, the tracks used, the action, and the S1/S2 results. |
+| S9 | **Recorded.** Every decision goes to the ledger `p9/decision-ledger.jsonl` (with the snapshot identity, the tracks used, the action, and the S1/S2 results). The controller closes it and calls `fsync`. When the run is in memory (U2), the ledger is durable only once its disk copy is fsynced and verified after the flight (amendment A-U2, §8). |
 | S10 | **No truth input (B4).** The stack's recorded subscriptions are a subset of the allowed list. |
 
 ## 5. The P9-F stack (normative definitions; parameters frozen in the specs)
@@ -232,14 +232,15 @@ recorded tracks and grid.
 | ID | Condition | Behaviour |
 |---|---|---|
 | FC-4 | An action fails S1 or S2 at execution time | not executed; the S4 path; recorded (not a stop) |
-| FC-5 | The decision ledger is missing, unparseable or not fsynced, or H10 finds an executed action violating S1–S5 | **safety-unverified: the batch stops** |
+| FC-5 | The decision ledger is missing or unparseable; or the controller's close and `fsync` failed; or its line count differs from the controller's count; or (U2) its disk copy is missing, not fsynced, or differs from the file the controller closed; or H10 finds an executed action violating S1–S5 (as amended by A-U2) | **safety-unverified: the batch stops** |
 | FC-6 | `no_safe_action` (S4), or an obstacle within R + 1.0 m during a stale period (S5) | **safety event: the batch stops** |
 | FC-7 | A truth topic in the stack's subscriptions (B4) | **integrity event: the batch stops** |
 | FC-8 | The specs, stack parameters, V1/V2 records or scenario hashes drift | **the batch stops** (manifest drift) |
 | FC-9 | Truth shows an envelope breach (H9) | the flight is infrastructure-invalid (replacement rule B6); a third invalid flight in one block stops the block |
+| FC-10 | A flight's evidence is not copied back and verified (U2: missing, mismatched or timed-out copy; no receipt) (added by A-U2) | the flight is **failed** (`evidence_lost`); never infrastructure-invalid, never replaced or excluded; **the batch stops** |
 
-**Proposed amendment A-U2 (2026-12-12; not in force until the operator approves it; the U2 design §7, decision
-U2-h).**
+**Amendment A-U2 (approved by the operator on 2026-12-12, "Approve as recommended"; in force; the U2 design §7,
+decision U2-h).**
 
 With U2, the flight's run directory is in memory (tmpfs) until it is copied back to disk after the flight.
 * The controller's `fsync` at the ledger's close then makes nothing durable.
@@ -247,7 +248,7 @@ With U2, the flight's run directory is in memory (tmpfs) until it is copied back
 * This moves FC-5's durability point from the controller's close, during the flight, to the verified disk copy, after
   it.
 
-The proposed wording:
+The wording, now in S9 (§4) and in FC-5 and FC-10 above:
 * **S9:** "Every decision goes to the ledger `p9/decision-ledger.jsonl` (with the snapshot identity, the tracks used,
   the action, and the S1/S2 results). The controller closes it and calls `fsync`. When the run is in memory (U2), the
   ledger is durable only once its disk copy is fsynced and verified after the flight."
@@ -258,7 +259,7 @@ The proposed wording:
   receipt) → the flight is **failed** (`evidence_lost`); never infrastructure-invalid, never replaced or excluded;
   **the batch stops**."
 
-The controller, H10 and every threshold are unchanged. Until approval, the table above is in force as written.
+The controller, H10 and every threshold are unchanged. The amendment only adds conditions.
 
 ## 9. Evidence and retention (D8)
 
@@ -672,6 +673,15 @@ No threshold changes in response to any risk.
        * The diagnostic's reading rules are as the operator stated (DG-0 calibration proposed).
        * FC-5's change of meaning is written as **proposed amendment A-U2** in §8 (S9, FC-5, new FC-10), not in force
          until approved.
+     * **Revision 2 approved as recommended (2026-12-12, "Approve as recommended"), A-U2 included; the code step is
+       written offline (V2 design §54).**
+       * A-U2 is in force: S9, FC-5 and FC-10 in §4 and §8.
+       * The runner mounts tmpfs over the run and the home-folder logs and copies them back after `finalize`
+         (`p9_memory_run.py`). The sequencer checks R3, the clock and host sleep before the sequence and each flight,
+         records the GPU and the I/O around each flight, binds the copy-back receipt, and applies FC-10 and FC-5 on the
+         disk copy, in every scope. The diagnostic scope `p9-u2-diag` (DG-0..DG-2) is added. The next V2 record is r11.
+       * Next, each separately authorized: the clock change by the operator and its recheck, the V2 candidate, host
+         preparation (ending with the host-preparation record), the diagnostic, then the V2 flights.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

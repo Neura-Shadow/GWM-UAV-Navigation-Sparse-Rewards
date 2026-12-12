@@ -744,17 +744,25 @@ def test_fly_one_records_the_flight_without_raising(tmp_path):
     run.mkdir()
     (run / "summary.json").write_text("{}\n")
     calls = []
+    receipt = Path(str(run) + ".u2-copy.json")  # U2 (every scope): the copy back, verified
+    files = {"summary.json": {"memory_sha256": M.digest(run / "summary.json"), "disk_sha256": M.digest(run / "summary.json")}}
+    write_json(receipt, {"status": "verified", "run": str(run), "mounts": [{"kind": "run", "files": files}]})
+    stdout = "P9 evidence: %s\nP9_U2_COPY verified %s\n" % (run, receipt)
 
     def fake(command, **kwargs):
         calls.append(command)
-        return types.SimpleNamespace(returncode=0, stdout="P9 evidence: %s\n" % run, stderr="")
+        return types.SimpleNamespace(returncode=0, stdout=stdout, stderr="")
 
     flight = B.plan_flights(M.schedule(), 2)[0]
     out = B.fly_one(flight, M.SCOPE, "m", "a", judge=lambda p: {"validity": "valid", "stop_reasons": []}, run=fake)
     assert out["run"] == str(run) and out["classification"]["validity"] == "valid" and out["summary_sha256"]
+    assert out["u2_copy"]["verified"] and out["u2_copy"]["receipt_sha256"] == M.digest(receipt)
     assert calls[0][:8] == ["bash", str(B.RUN_P9), "--run", "--item", flight["layout"], "--scope", M.SCOPE, "--block"]
     assert calls[1] == ["bash", str(B.EVIDENCE), "evaluate", str(run)]
     assert "--block" not in B.runtime_command(B.dry_flights({"items": ["V3-1"]})[0], "DRY", "m", "a")
+    stdout = "P9 evidence: %s\n" % run  # FC-10: without the copy-back line the flight is failed, not evaluated
+    out = B.fly_one(flight, M.SCOPE, "m", "a", judge=lambda p: {"validity": "valid", "stop_reasons": []}, run=fake)
+    assert out["classification"]["stop_reasons"] == ["evidence_lost:no_status_line"] and len(calls) == 3
 
 
 def truth_run(tmp_path, gap_at=None, contact=False):

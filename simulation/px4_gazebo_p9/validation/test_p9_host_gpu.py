@@ -181,12 +181,14 @@ def test_a_failed_pre_flight_check_flies_nothing_and_stops(tmp_path):
     assert len(calls) == 2 and out["host_gpu_check"] is None  # without `pre`, as before R3
 
 
-def test_the_sequencer_checks_before_consuming_and_before_each_v2_flight():
+def test_the_sequencer_checks_before_consuming_and_before_each_flight():
+    """R3 with C1's checks, in every scope since U2 (the U2 design §11): before anything is consumed, and before each
+    flight; the GPU and I/O records around each runtime call."""
     source = Path(B.__file__).read_text()
     head = source.index("host = p7e_host.check(root, len(flights))")
-    assert source.index('host["p9_host_gpu"] = p9_host_gpu.check()', head) < source.index("consume_v2", head)
-    assert "pre = p9_host_gpu.check if v2 else None" in source and "pre=pre, gpu=gpu)" in source
-    assert "gpu = gpu_path(output) if v2 else None" in source  # T1: V2 flights only
+    assert source.index("baseline, baseline_ok = host_baseline_check(root)", head) < source.index("consume_", head)
+    assert "pre = p9_host_gpu.check  #" in source and "pre=pre, gpu=gpu, clock=clock," in source
+    assert "gpu, io = gpu_path(output), io_path(output)" in source and "if v2 else None" not in source
 
 
 def test_the_sequencer_records_the_gpu_around_the_runtime_call(tmp_path):
@@ -199,10 +201,14 @@ def test_the_sequencer_records_the_gpu_around_the_runtime_call(tmp_path):
     flight = B.v2_flights(M.schedule())[0]
     gpu = B.gpu_path(tmp_path / "p9-p9-v2-5-s.result.json")
     assert gpu(flight) == tmp_path / "p9-p9-v2-5-s.gpu-V2-D1-a1.jsonl"
-    out = B.fly_one(flight, M.V2_SCOPE, "m", "a", run=runtime, pre=lambda: {"passed": True}, gpu=gpu, popen=smi)
+    (tmp_path / "shm").mkdir()
+    out = B.fly_one(flight, M.V2_SCOPE, "m", "a", run=runtime, pre=lambda: {"passed": True}, gpu=gpu, popen=smi,
+                    staging=tmp_path / "shm")
     assert seen == [([G.gpu_command()], None)] and smi.code == 0  # started before, stopped after the runtime
     rec = out["gpu_record"]
     assert rec["file"] == str(gpu(flight)) and rec["sha256"] == G.digest(gpu(flight)) and rec["covers"] == B.GPU_COVERS
+    # U2 design §10: written in staging (/dev/shm) during the runtime call, copied beside the result after it
+    assert Path(rec["staged"]).parent == tmp_path / "shm" and rec["staged_sha256"] == rec["sha256"]
     assert rec["summary"]["samples"] == 20 and rec["errors"] == [] and out["host_gpu_check"] == {"passed": True}
     assert B.fly_one(flight, M.V2_SCOPE, "m", "a", run=runtime)["gpu_record"] is None  # not a V2 sequence: none
 
@@ -218,23 +224,27 @@ def test_the_gpu_recorder_never_fails_the_flight_and_always_stops(tmp_path):
         return types.SimpleNamespace(returncode=0, stdout="", stderr="")
 
     flight = B.v2_flights(M.schedule())[1]
-    out = B.fly_one(flight, M.V2_SCOPE, "m", "a", run=runtime, gpu=lambda f: tmp_path / "a.jsonl", popen=refuses)
+    out = B.fly_one(flight, M.V2_SCOPE, "m", "a", run=runtime, gpu=lambda f: tmp_path / "a.jsonl", popen=refuses,
+                    staging=tmp_path)
     assert len(calls) == 1 and out["gpu_record"]["errors"][0].startswith("start:FileNotFoundError")
     smi = FakeSmi([LOCKED + "\n"] * 5)
 
     def crashes(command, **kwargs):
         raise RuntimeError("runtime")
     with pytest.raises(RuntimeError):  # FC-1 handles it; the recorder is stopped first
-        B.fly_one(flight, M.V2_SCOPE, "m", "a", run=crashes, gpu=lambda f: tmp_path / "b.jsonl", popen=smi)
+        B.fly_one(flight, M.V2_SCOPE, "m", "a", run=crashes, gpu=lambda f: tmp_path / "b.jsonl", popen=smi,
+                  staging=tmp_path)
     assert smi.code == 0
 
 
 def test_the_runtimes_namespace_gains_no_process():
-    """F-V2-12: nothing that runs inside the flight's namespace starts the GPU recorder or `nvidia-smi`."""
-    inside = [Path(R.__file__), P9 / "scripts/run_p9.sh"] + sorted((P9 / "owner").glob("*"))
+    """F-V2-12: nothing that runs inside the flight's namespace starts the GPU recorder, `nvidia-smi`, the I/O record or
+    the diagnostic's load (U2: `p9_memory_run` runs inside, and starts no process but `mount`)."""
+    inside = [Path(R.__file__), P9 / "scripts/run_p9.sh", P9 / "scripts/p9_memory_run.py"] + sorted((P9 / "owner").glob("*"))
     for path in inside:
         text = path.read_text()
-        assert "p9_host_gpu" not in text and "nvidia" not in text, path.name
+        assert "p9_host_gpu" not in text and "nvidia" not in text and "p9_host_io" not in text, path.name
+    assert sorted(p.name for p in (P9 / "scripts").glob("*.py") if "import p9_host_io" in p.read_text()) == ["run_p9_block.py"]
     assert not hasattr(R.P9Runner, "start_gpu_record") and "gpu_record" not in Path(R.__file__).read_text()
     users = sorted(p.name for p in (P9 / "scripts").glob("*.py") if "import p9_host_gpu" in p.read_text())
     assert users == ["run_p9_block.py"]  # the sequencer, outside the namespace

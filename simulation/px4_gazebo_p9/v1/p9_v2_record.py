@@ -48,7 +48,15 @@ the one before it.
   record; the same evaluator; the V2 design §44. NOT PASSED (V2-D3 ended on P2's `observation_gap` abort before its
   first stop, E-11 unmet; the guest-wide WSL disk stall of F-V2-9, §47; P9-C9; V2-D1, D2, D4, D5 met V2-0..V2-7).
 * r10, `docs/evidence/v3_sim_p9_v2_record_r10.json`: the next V2 candidate, flown again unchanged (U1); the same
-  sequencer, runner and evaluator; the V2 design §48.
+  sequencer, runner and evaluator; the V2 design §48. NOT PASSED (V2-D3 ended on P2's `observation_gap` abort before its
+  first stop, E-11 unmet; the F-V2-9 stall again, §51; P9-C9; V2-D1, D2, D4, D5 met V2-0..V2-7).
+* r11, `docs/evidence/v3_sim_p9_v2_record_r11.json`: the next V2 candidate with U2 (the U2 design
+  `docs/v3_sim_p9_u2_design.md`, approved; the V2 design §54): each flight's run and home-folder logs in tmpfs, copied
+  back, fsynced and verified after `finalize` (the receipt beside the run); C1's clock check and the host-sleep check
+  before the sequence and each flight; the I/O record around each flight; contract amendment A-U2 in force (FC-5 on the
+  ledger's disk copy, FC-10 `evidence_lost`). The same evaluator. A flight without a verified copy is failed and never
+  evaluated. Each flight also carries its copy-back result, pre-flight checks, GPU record and I/O record (with the
+  swap deltas), as diagnostics: none changes a criterion or `summary.passed`.
 
   p9_v2_record.py --manifest FROZEN_V2_MANIFEST --result V2_RESULT [--root SIM_ROOT]
 """
@@ -68,14 +76,18 @@ import p9_v2_evaluate as V2E  # noqa: E402
 CONTRACT = "p9-v2-record-v1"
 RESULT_CONTRACT = "p9-v2-result-v1"
 RECORD = M.OFFLINE_RECORDS["V2"]
-REVISION = "r10"  # U1: flown again unchanged (the V2 design §48)
-PREVIOUS = "docs/evidence/v3_sim_p9_v2_record_r9.json"  # r9 (cdfae388…): not passed (E-11, F-V2-9; P9-C9)
+REVISION = "r11"  # U2: the flight's files in memory, copied back and verified (the V2 design §54)
+PREVIOUS = "docs/evidence/v3_sim_p9_v2_record_r10.json"  # r10 (d9358953…): not passed (E-11, F-V2-9; P9-C9)
 CRITERIA = ("V2-0", "V2-1", "V2-2", "V2-3", "V2-4", "V2-5", "V2-6", "V2-7")
 P9_C9 = ("V2-5", "V2-6")  # E-10 and E-11
 HOST_BASELINE = ("R3 (the V2 design §40, §44): the GPU's clocks locked by the operator (nvidia-smi --lock-gpu-clocks), "
-                 "checked before the sequence and each flight and recorded through each flight by the sequencer; a host "
-                 "condition that differs from the flights of P3-P8 and from V2 records r1-r7 (r8 and r9 had it too). No code "
-                 "path or threshold depends on it.")
+                 "checked before the sequence and each flight and recorded through each flight by the sequencer (r8-r10 "
+                 "had it too). U2 (the U2 design §3, §6; the V2 design §54): the flight's run (4 GiB) and home-folder logs "
+                 "(256 MiB each) in tmpfs inside its namespace, copied back, fsynced and verified after finalize; contract "
+                 "amendment A-U2 (FC-5 on the ledger's disk copy, FC-10). C1 (§9): systemd-timesyncd masked by the "
+                 "operator; the clock check and the host-sleep check before the sequence and each flight; host "
+                 "preparation repeated after any host sleep, wake or restart. The I/O record (U3) around each flight. "
+                 "Host conditions that differ from P3-P8 and from V2 records r1-r10; no threshold depends on them.")
 
 
 def valid_flights(result, items):
@@ -86,6 +98,24 @@ def valid_flights(result, items):
         if layout in items and layout not in out and (flight.get("classification") or {}).get("validity") == "valid":
             out[layout] = flight
     return {item: out.get(item) for item in items}
+
+
+def u2_summary(copy):
+    """The copy back, as the sequencer checked it (diagnostic here; FC-10 decides through the flight's stop)."""
+    if not copy:
+        return None
+    return {k: copy.get(k) for k in ("expected", "verified", "status_line", "receipt_sha256", "problems", "files", "bytes",
+                                     "copy_s", "peaks", "residual_processes")}
+
+
+def io_summary(record):
+    if not record:
+        return None
+    summary = record.get("summary") or {}
+    return {"sha256": record.get("sha256"), "errors": record.get("errors"),
+            **{k: summary.get(k) for k in ("samples", "pswpin_delta", "pswpout_delta", "paging", "pgmajfault_delta",
+                                           "io_full_total_us", "mem_available_min_kb", "tick_min", "tick_max",
+                                           "largest_clock_step_s", "clock_steps_over_limit")}}
 
 
 def flight_evaluation(run_dir):
@@ -112,6 +142,12 @@ def compile_record(frozen, sha, result, result_sha, evaluate=flight_evaluation, 
         if flight is None or not flight.get("run"):
             flights[item] = {"run": None, "passed": False, "met": None, "world": worlds.get(item)}
             continue
+        copy = flight.get("u2_copy") or {}
+        if copy.get("expected") is not False and copy.get("verified") is not True:  # FC-10: never evaluated
+            flights[item] = {"run": Path(flight["run"]).name, "slot": flight.get("slot"), "attempt": flight.get("attempt"),
+                             "passed": False, "met": None, "world": worlds.get(item), "evidence_lost": True,
+                             "u2_copy": u2_summary(copy), "stop_reasons": (flight.get("classification") or {}).get("stop_reasons")}
+            continue
         doc, digest = evaluate(flight["run"])
         flights[item] = {"run": Path(flight["run"]).name, "slot": flight.get("slot"), "attempt": flight.get("attempt"),
                          "summary_sha256": flight.get("summary_sha256"), "assessment_sha256": flight.get("assessment_sha256"),
@@ -121,17 +157,23 @@ def compile_record(frozen, sha, result, result_sha, evaluate=flight_evaluation, 
                          "passed": doc.get("passed") is True, "error": doc.get("error"), "world": worlds.get(item),
                          "e11_events": (doc.get("V2-6") or {}).get("events"),
                          "host_gpu_check_passed": (flight.get("host_gpu_check") or {}).get("passed"),
-                         "gpu_record": flight.get("gpu_record")}  # R3 and T1, diagnostic (the V2 design §40, §44)
+                         "gpu_record": flight.get("gpu_record"),  # R3 and T1, diagnostic (the V2 design §40, §44)
+                         # U2, C1 and U3, diagnostic (the V2 design §54)
+                         "clock_check_passed": (flight.get("clock_check") or {}).get("passed"),
+                         "host_sleep_check_passed": (flight.get("host_sleep_check") or {}).get("passed"),
+                         "u2_copy": u2_summary(copy), "io_record": io_summary(flight.get("io_record"))}
     met = {c: all((f["met"] or {}).get(c) is True for f in flights.values()) for c in CRITERIA}
     sequence = {"stopped": result.get("stopped"), "stop_reason": result.get("stop_reason"),
                 "replacements": result.get("replacements"), "candidate_unchanged_at_end": result.get("candidate_unchanged_at_end"),
                 "flown": len(result.get("flights") or []), "not_flown": len(result.get("not_flown") or []),
-                "host_gpu_check_passed": (((result.get("host_check") or {}).get("p9_host_gpu")) or {}).get("passed")}
+                "host_gpu_check_passed": (((result.get("host_check") or {}).get("p9_host_gpu")) or {}).get("passed"),
+                "clock_check_passed": (((result.get("host_check") or {}).get("clock_check")) or {}).get("passed"),
+                "host_sleep_check_passed": (((result.get("host_check") or {}).get("host_sleep_check")) or {}).get("passed")}
     sequence_ok = sequence["stopped"] is False and sequence["candidate_unchanged_at_end"] is True
     passed = not problems and sequence_ok and all(f["passed"] for f in flights.values())
     return {
         "contract": CONTRACT,
-        "governed_by": "p9-dynamic-fusion-v1 §6 V2, H11, FC-8, P9-C9; V2 design (I-V2-1..I-V2-5, F-V2-1, F-V2-2, §17: F2b, §22: N2, §25: W1, §27: Y1, §40: R3, §44: T1, §48: U1)",
+        "governed_by": "p9-dynamic-fusion-v1 §6 V2, H11, FC-5, FC-8, FC-10 (A-U2), P9-C9; V2 design (I-V2-1..I-V2-5, F-V2-1, F-V2-2, §17: F2b, §22: N2, §25: W1, §27: Y1, §40: R3, §44: T1, §48: U1, §54: U2); U2 design (revision 2, approved)",
         "revision": REVISION,
         "previous": {"path": PREVIOUS, "sha256": M.digest(REPO / PREVIOUS) if (REPO / PREVIOUS).exists() else None},
         "compiler_sha256": M.digest(Path(__file__)), "evaluator_sha256": M.digest(Path(V2E.__file__)),
@@ -147,7 +189,8 @@ def compile_record(frozen, sha, result, result_sha, evaluate=flight_evaluation, 
         "summary": {"passed": passed, "criteria_met": met, "sequence_ok": sequence_ok, "problems": problems,
                     "p9_c9_stop": not all(met[c] for c in P9_C9),
                     "descriptive": ["hold_s2 at the hover point", "RTF margin over V0b C3", "the goal approach's braking",
-                                    "R3's pre-flight checks and GPU records"]}}
+                                    "R3's pre-flight checks and GPU records",
+                                    "U2's copy back, C1's checks and the I/O records (swap deltas)"]}}
 
 
 def finite(value):

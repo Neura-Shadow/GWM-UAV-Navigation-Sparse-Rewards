@@ -1,6 +1,10 @@
 # v3-SIM P9-M3: U2, the flight's files in memory, and one time source (study and design)
 
-**Status: DRAFT, revision 2, for the operator's approval (2026-12-12).**
+**Status: APPROVED, revision 2 (2026-12-12, "Approve as recommended": U2-a..U2-k as recommended, amendment A-U2
+included; V2 design §54).** The code step (§13 step 1) is written offline (§12, as built). Each later step needs its
+own authorization.
+
+**Before the approval:**
 * Revision 1 (b3ca3e4) was the read-only study and the first design, prepared after "選 U2" (V2 design §51, §52).
 * Revision 2 follows the operator's replies to its decisions (V2 design §53).
   * **U2-a was left open:** ramfs reports 0 free space. The free-space readers were checked (§4), and **ramfs fails**:
@@ -23,7 +27,7 @@
 * three throwaway mount tests in private namespaces under `/dev/shm`, all removed;
 * one read of the Windows event log from the guest.
 
-The design needs the operator's approval. Each step after it needs its own authorization (§13).
+The design needed the operator's approval, now given. Each step after it needs its own authorization (§13).
 
 **What stays as written:**
 * V2-7, P2's `max_sample_gap_sim_s` (0.2 s) and every other threshold;
@@ -540,9 +544,23 @@ The V2 record's `host_baseline` text and the contract's §13 record it. A later 
 
 **Unchanged:** the evaluator, V2-0..V2-7 and every threshold.
 
+**As built (the code step, 2026-12-12; V2 design §54):**
+* The memory run and the copy back are in a new module, `scripts/p9_memory_run.py`, which `p9_runner.py` imports and
+  calls (`prepare_run` mounts; `execute` calls the copy after `finalize`). It runs inside the namespace and starts no
+  process but `mount`. Tests drive it with injected mounts.
+* The host-preparation record is one file per preparation, `state/p9-host-prep-<UTC>.json` (written once, never
+  overwritten); the host-sleep check reads the latest. `p9_host_io.py host-prep` writes it.
+* §11's baseline is applied in every scope: R3's check and T1's GPU record, which were V2 only, now also run for the
+  V3 dry run and the V4 blocks, with the clock check, the host-sleep check and the I/O record. The GPU and I/O records
+  are written in `/dev/shm` and copied beside the result after the runtime returns.
+* The diagnostic's runs are named by slot: DG-1 is slot 1 (U2), DG-2 slot 2 (the run on disk). DG-0 runs in the
+  sequencer before them; if its reading is not `stall_found`, DG-1 and DG-2 are not flown.
+* The authorization phrase of the diagnostic: `authorize P9 U2 diagnostic <manifest-sha> running DG-0 DG-1 DG-2`
+  (`p9_manifest.py authorize-diag`).
+
 ## 13. Steps after approval (each separately authorized)
 
-1. **The code step** (offline), as §12, with the full suite.
+1. **The code step** (offline), as §12, with the full suite. **Done (V2 design §54).**
 2. **The clock change:** the operator masks `timesyncd` in the guest. Then a 3-minute read-only recheck: no step, and
    `tick` near 10000. It also shows resync after a host sleep, if the operator tests one.
 3. **The V2 candidate** with U2 (development only).
@@ -554,14 +572,14 @@ The V2 record's `host_baseline` text and the contract's §13 record it. A later 
 
 | # | Decision | State |
 |---|---|---|
-| U2-a | The memory file system | **tmpfs**: ramfs fails PX4's logger (§4). Caps: run 4 GiB, home-folder mounts 256 MiB each. **For approval.** |
+| U2-a | The memory file system | **tmpfs**: ramfs fails PX4's logger (§4). Caps: run 4 GiB, home-folder mounts 256 MiB each. **Approved.** |
 | U2-b | Logs in memory | agreed; no cache to carry over (§2) |
-| U2-c | `evidence_lost`; the copy after `finalize` and the processes, 300 s limit, cleanup judgment untouched | agreed; the limit's value is **for approval** |
-| U2-d | C1, with the host-sleep rule and check | agreed; the check's design (§9) is **for approval** |
+| U2-c | `evidence_lost`; the copy after `finalize` and the processes, 300 s limit, cleanup judgment untouched | agreed; the limit's value **approved** |
+| U2-d | C1, with the host-sleep rule and check | agreed; the check's design (§9) **approved** |
 | U2-e | The clock check's values | agreed |
 | U2-f | DG-2 | agreed |
-| U2-g | The reading rules | as stated (§10); the definitions (0.05 s, the window) are **for approval** |
-| **U2-h** | **Contract amendment A-U2** (S9, FC-5, FC-10; §7) | **for approval** |
-| **U2-i** | `swap=0` | recommended: not now; decide if any flight records paging (§5) |
-| **U2-j** | DG-0, the pressure calibration | recommended: yes (§10) |
-| **U2-k** | The pressure, its volume and its location (§10) | **for approval** |
+| U2-g | The reading rules | as stated (§10); the definitions (0.05 s, the window) **approved** |
+| **U2-h** | **Contract amendment A-U2** (S9, FC-5, FC-10; §7) | **approved; in force** (contract §8) |
+| **U2-i** | `swap=0` | **approved as recommended:** not now; decide if any flight records paging (§5) |
+| **U2-j** | DG-0, the pressure calibration | **approved as recommended:** yes (§10) |
+| **U2-k** | The pressure, its volume and its location (§10) | **approved** |

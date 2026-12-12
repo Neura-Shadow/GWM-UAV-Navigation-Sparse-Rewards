@@ -65,8 +65,12 @@ SPEC_PATHS = {"files_sha256": {"scenarios": P9 / "configs/p9_scenarios.json", "s
                                "hold_error_record_a2": REPO / "docs/evidence/v3_sim_p9_a2_hold_error.json"}}
 PARAM_FILES = {"stack": "configs/p9_stack_params.json", "impl": "configs/p9_impl_params.json"}
 OFFLINE_RECORDS = {"V1": "docs/evidence/v3_sim_p9_v1_record_r3.json",
-                   "V2": "docs/evidence/v3_sim_p9_v2_record_r10.json"}  # V2 r10: U1 (the V2 design §48); r1-r9 not passed
+                   "V2": "docs/evidence/v3_sim_p9_v2_record_r11.json"}  # V2 r11: U2 (the V2 design §54); r1-r10 not passed
 V2_STAGE, V2_SCOPE = "V2", "p9-v2-5"
+# U2's diagnostic (the U2 design §10; the V2 design §54): development only, no credit, never counted toward V2, V3 or V4.
+DIAG_SCOPE, DIAG_ITEM = "p9-u2-diag", "V2-D3"
+DIAG_RUNS = ("DG-0", "DG-1", "DG-2")  # DG-0: no simulator; DG-1 (slot 1): U2; DG-2 (slot 2): the run on disk
+DIAG_SLOTS = {1: "DG-1", 2: "DG-2"}
 SCOPE = "p9-validation-32"
 BLOCKS = {1: "A", 2: "B"}
 DRY_RUN = "DRY"
@@ -466,6 +470,61 @@ def v2_result_path(root, sha):
     return Path(root) / "state" / ("p9-%s-%s.result.json" % (V2_SCOPE, sha))
 
 
+# ---- U2's diagnostic (a V2 candidate; the U2 design §10) ------------------------------------------------------------
+def diag_slot(slot):
+    """DG-1 (slot 1, with U2) or DG-2 (slot 2, the run on disk), each on world V2-D3; or a refusal."""
+    if int(slot) not in DIAG_SLOTS:
+        raise PermissionError("No slot %s in U2's diagnostic (1: DG-1, 2: DG-2)" % slot)
+    return {"block": 0, "block_name": "U2-diag", "slot": int(slot), "scenario": DIAG_ITEM, "run": DIAG_SLOTS[int(slot)],
+            "memory_run": int(slot) == 1}
+
+
+def diag_authorization_template(sha, operator):
+    return {"contract": AUTHORIZATION_CONTRACT, "scope": DIAG_SCOPE, "stage": V2_STAGE, "runs": list(DIAG_RUNS),
+            "items": [DIAG_ITEM], "manifest_sha256": sha, "max_attempts": 1, "replacement_cap": 0, "authorized": True,
+            "authorized_by": operator, "simulated_flight_only": True, "acceptance_credit": False, "diagnostic": True,
+            "statement": "I explicitly authorize exactly one execution of U2's diagnostic on V2 candidate %s: DG-0 "
+                         "(disk pressure and the sentinel, no simulator), then, only if DG-0 records a sentinel stall, "
+                         "DG-1 and DG-2 (world %s, with and without U2, under the same pressure), in simulated flight "
+                         "only (SITL, never real hardware); it earns no credit and never counts toward V2, V3 or V4."
+                         % (sha, DIAG_ITEM)}
+
+
+def require_diag_authorization(path, sha, frozen):
+    value = strict_json(path)
+    expected = {"contract": AUTHORIZATION_CONTRACT, "scope": DIAG_SCOPE, "stage": V2_STAGE, "runs": list(DIAG_RUNS),
+                "items": [DIAG_ITEM], "manifest_sha256": sha, "max_attempts": 1, "replacement_cap": 0,
+                "simulated_flight_only": True, "acceptance_credit": False, "diagnostic": True}
+    for key, item in expected.items():
+        if value.get(key) != item:
+            raise PermissionError("U2 diagnostic authorization does not bind " + key)
+    if value.get("authorized") is not True or not value.get("authorized_by"):
+        raise PermissionError("U2 diagnostic authorization is not an explicit operator approval")
+    if frozen.get("stage") != V2_STAGE or frozen.get("development") is not True:
+        raise PermissionError("U2's diagnostic uses a V2 (development) candidate only")
+    return value
+
+
+def diag_marker_path(root, sha):
+    return Path(root) / "state" / ("p9-%s-%s.consumed.json" % (DIAG_SCOPE, sha))
+
+
+def consume_diag(root, sha, authorization_path):
+    marker = diag_marker_path(root, sha)
+    atomic_json(marker, {"scope": DIAG_SCOPE, "manifest_sha256": sha, "authorization_sha256": digest(authorization_path),
+                         "consumed_unix_ns": time.time_ns()}, exclusive=True)
+    return marker
+
+
+def diag_result_path(root, sha):
+    return Path(root) / "state" / ("p9-%s-%s.result.json" % (DIAG_SCOPE, sha))
+
+
+def diag_dir(root, run):
+    """Where the diagnostic's pressure and sentinel write (U2-k): on the guest's ext4, beside `runs/`."""
+    return Path(root) / "diag" / "p9-u2" / run
+
+
 # ---- dry runs (development candidates; the V3 scenarios only) ------------------------------------------------------
 def dry_run_template(sha, operator, statement, items, live_runs_max):
     return {"contract": DRY_RUN_CONTRACT, "manifest_sha256": sha, "authorized": True, "authorized_by": operator,
@@ -515,6 +574,11 @@ def main(argv=None):
     w.add_argument("--operator", required=True)
     w.add_argument("--confirm", required=True, help='Exactly: "authorize P9 V2 <manifest-sha> running 5 flights"')
     w.add_argument("--output", type=Path, required=True)
+    g = sub.add_parser("authorize-diag")
+    g.add_argument("manifest", type=Path)
+    g.add_argument("--operator", required=True)
+    g.add_argument("--confirm", required=True, help='Exactly: "authorize P9 U2 diagnostic <manifest-sha> running DG-0 DG-1 DG-2"')
+    g.add_argument("--output", type=Path, required=True)
     d = sub.add_parser("approve-dry-run")
     d.add_argument("manifest", type=Path)
     d.add_argument("--operator", required=True)
@@ -548,6 +612,15 @@ def main(argv=None):
         if args.confirm != phrase:
             raise SystemExit("Confirmation phrase must be exactly: " + phrase)
         atomic_json(args.output, v2_authorization_template(sha, args.operator), exclusive=True)
+        print(args.output)
+    elif args.command == "authorize-diag":
+        frozen, sha = verify_current(root, args.manifest)
+        if frozen.get("stage") != V2_STAGE or not frozen["development"]:
+            raise SystemExit("U2's diagnostic uses a V2 (development) candidate only")
+        phrase = "authorize P9 U2 diagnostic %s running %s" % (sha, " ".join(DIAG_RUNS))
+        if args.confirm != phrase:
+            raise SystemExit("Confirmation phrase must be exactly: " + phrase)
+        atomic_json(args.output, diag_authorization_template(sha, args.operator), exclusive=True)
         print(args.output)
     else:
         frozen, sha = verify_current(root, args.manifest)

@@ -94,7 +94,10 @@ came back: a 0.215 s guest-wide write stall ended in P2's `observation_gap` abor
 the vehicle and no safety event occurred, but E-11 is unmet there. **So record r10 is NOT PASSED, and M3 is stopped
 (P9-C9).** **The operator chose U2 (§52):** the read-only feasibility study and the design are written
 ([draft](v3_sim_p9_u2_design.md)). After the operator's replies, revision 2 (§53) uses tmpfs, because ramfs would stop
-PX4's logger. It proposes contract amendment A-U2 for FC-5 and waits for approval.
+PX4's logger. It proposes contract amendment A-U2 for FC-5. **The operator approved revision 2 as recommended, A-U2
+included, and the code step is written offline (§54): U2, C1's checks and the I/O record in every scope, the
+diagnostic scope, and V2 record r11.** The clock change, the candidate, host preparation, the diagnostic and the V2
+flights each wait for their own authorization.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -3840,5 +3843,83 @@ values. The code is not written before that.
 **What stays as written:**
 * V2-7, P2's limit and every threshold;
 * the frozen P2 and P3 code.
+
+**M3 stays stopped.** Nothing was pushed.
+
+## 54. U2 approved; the code step (2026-12-12, "Approve as recommended")
+
+The operator approved the design's revision 2 as recommended (§53): U2-a..U2-k, contract amendment A-U2 included. The
+code step (design §13 step 1) is written offline. Nothing was frozen, launched or flown; no host or guest setting was
+changed.
+
+* **The contract:** A-U2 is in force. S9 and FC-5 now name the ledger's disk copy, and FC-10 (`evidence_lost`) is
+  added (contract §4, §8).
+* **`scripts/p9_memory_run.py` (new; inside the namespace):**
+  * `prepare_run` creates the run folder on disk, then mounts tmpfs over it (4 GiB) and over each home-folder log
+    target (256 MiB each): `.ros/log`, `.gz/sim/log`, `.gz/rendering`, `.sdformat` and QGC's telemetry folder.
+  * Each mount is checked: it is a mount point and reports its cap. A failed mount stops the flight before anything
+    starts.
+  * After P3's `finalize`:
+    * the namespace's other processes get SIGKILL and are reaped (in the receipt only);
+    * the run is copied back through handles opened before the mounts; each file is fsynced, then each folder;
+    * each copy is dropped from the page cache and read back;
+    * the copy is compared with P3's artifact list and `summary.json`'s memory hash;
+    * the log folders' new and changed files are copied back too.
+  * The copy runs under its own 300 s limit.
+  * The receipt `runs/<id>.u2-copy.json` and the line `P9_U2_COPY <status> <receipt>` report it.
+  * The copy never changes `summary.json`, the cleanup records or the exit code; it never raises.
+* **`p9_runner.py`:**
+  * Every scope uses the memory run, except the diagnostic's DG-2.
+  * The new scope `p9-u2-diag` (world V2-D3, slot 1 = DG-1, slot 2 = DG-2) has its own authorization and marker.
+  * The summary records the mounts (`p9.memory_run`).
+* **`scripts/p9_host_io.py` (new; outside the namespace, read-only towards the host):**
+  * C1's clock check: `timesyncd` not active, `tick` 10000 ± 10, no step over 5 ms in 10 s.
+  * The host-preparation record `state/p9-host-prep-<UTC>.json`, with `boot_id`, the Windows time, the last power
+    event and the clock check.
+  * The host-sleep check: the same `boot_id`, and no Kernel-Power 41/42/107, Power-Troubleshooter 1 or Kernel-General
+    12/13 event since. It reads them through WSL interop and fails closed.
+  * The 50 ms I/O record.
+  * The diagnostic's pressure (W1, W2) and sentinel, and the reading rules exactly as design §10.
+* **`run_p9_block.py`, in every scope (design §11):**
+  * Before the authorization is consumed, and before each flight: R3's check, the clock check and the host-sleep
+    check. A failure consumes nothing, or starts no runtime and stops the sequence.
+  * Around each runtime call: the GPU and I/O records, staged in `/dev/shm`, then copied beside the result.
+  * After it: the status line and the receipt are checked against `summary.json` and the ledger on disk.
+    * Without a verified copy, the flight is failed (`evidence_lost:<reason>`) and not evaluated. It is never
+      infrastructure-invalid, never replaced, and the sequence stops (FC-10).
+    * FC-5 also needs the ledger's fsynced, verified disk copy.
+  * In `p9-u2-diag`: DG-0 for 300 s first. Only if DG-0 finds a sentinel stall are DG-1 and DG-2 flown, with no
+    replacement, under the pressure. The result is `p9-u2-diag-result-v1`, with the readings and the overall reading.
+* **`p9_manifest.py`:**
+  * The diagnostic's scope, slots, authorization (phrase `authorize P9 U2 diagnostic <sha> running DG-0 DG-1 DG-2`),
+    marker, result path and file folder `~/uav_autonomy/diag/p9-u2/<DG-n>/`.
+  * `OFFLINE_RECORDS` V2 → `docs/evidence/v3_sim_p9_v2_record_r11.json`.
+* **`v1/p9_v2_record.py`:**
+  * Revision r11; previous r10 `d9358953…`.
+  * `host_baseline` names R3, U2, A-U2, C1, the host-sleep rule and the I/O record.
+  * A flight without a verified copy is failed and not evaluated.
+  * Each flight carries its copy-back result, its checks and its I/O summary (swap deltas) as diagnostics.
+* **Tests:**
+  * New: `validation/test_p9_u2.py`.
+  * Updated: `test_p9_host_gpu.py` (every scope, staging), `test_p9_v2.py` (r11, r10 bound, `evidence_lost`) and
+    `test_p9_runtime.py` (a verified copy, or `evidence_lost`).
+* **Results:**
+  * The full suite: 292 of 293 passed. The one failure is the known flaky test (a fresh `sleep` read in state D),
+    which passed 3/3 alone and in its file.
+  * The nodes check passes. Specs `83037c29…` show no differences. Package `60761030…` is unchanged.
+
+**What did not change:**
+* the P2 package (the rosbag writer, `clock_callback`, the 0.2 s limit);
+* P3's runner and the QGC-pinned owner;
+* the P4–P8 runners;
+* the evaluator, V2-0..V2-7 and every threshold;
+* the evidence.
+
+**Next, each with its own authorization:**
+1. The operator masks `systemd-timesyncd`, then the 3-minute clock recheck.
+2. The V2 candidate (development only), binding this code.
+3. Host preparation and the quiet-host check, ending with `p9_host_io.py host-prep`.
+4. The diagnostic: DG-0, then DG-1 and DG-2 if DG-0 shows a stall.
+5. The V2 flights as record r11, if the operator decides after step 4.
 
 **M3 stays stopped.** Nothing was pushed.
