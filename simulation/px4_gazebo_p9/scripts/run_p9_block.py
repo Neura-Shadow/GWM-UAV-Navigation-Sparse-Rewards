@@ -27,6 +27,10 @@ the V2 script, `p9_v2_evaluate.script_check`, in place of H10, since `Supervisor
 
   The assessment is written to `p9/flight-assessment.json`, the H10 record to `p9/h10-record.json`.
 * **FC-8:** drift of any P9 input, or of the P8, P7-E and P7 inputs P9 imports, stops the block.
+* **R3's host baseline, V2 only** (the V2 design §40; `p9_host_gpu`): the pre-flight check (the GPU's lock, no P8,
+  mains power, Docker Desktop stopped) joins FC-2's host check before the V2 authorization is consumed; a failure flies
+  nothing and consumes nothing. It runs again before each V2 flight: a failure starts no runtime, and its record
+  (`not_started`, `host_gpu_check`) stops the sequence. Nothing is retried.
 
 Valid flights are never re-flown, nothing is retried automatically, and the result is written once (exclusive).
 """
@@ -48,6 +52,7 @@ import run_p7e_block as p7eb  # noqa: E402  (accepted P7-E code, used unchanged)
 import p7e_assess  # noqa: E402
 import p7e_host  # noqa: E402
 import p9_h10_check  # noqa: E402
+import p9_host_gpu  # noqa: E402
 import p9_manifest  # noqa: E402
 import p9_v2_evaluate  # noqa: E402
 from p3_provenance import atomic_json, digest, strict_json  # noqa: E402
@@ -168,16 +173,24 @@ def runtime_command(flight, scope, manifest, authorization):
     return command + ["--manifest", str(manifest), "--authorization", str(authorization), "--allow-simulated-flight"]
 
 
-def fly_one(flight, scope, manifest, authorization, judge=assess, run=subprocess.run):
+def fly_one(flight, scope, manifest, authorization, judge=assess, run=subprocess.run, pre=None):
     """One flight, its evaluation and the P9 assessment. After the runtime returns, nothing here raises: every
-    failure is recorded, and an unclassified flight stops the block (BlockRules)."""
+    failure is recorded, and an unclassified flight stops the block (BlockRules).
+
+    `pre` (V2 only, the V2 design §40): R3's pre-flight check, run first. If it is not met, no runtime starts; the record
+    says `not_started` with the check, and its stop reason stops the sequence."""
+    check = pre() if pre is not None else None
+    if check is not None and not check["passed"]:
+        return dict(flight, run=None, not_started=True, host_gpu_check=check, runtime_exit_code=None,
+                    classification={"validity": None, "stop_reasons": ["host_gpu_check_failed"]},
+                    finished_unix_ns=time.time_ns())
     completed = run(runtime_command(flight, scope, manifest, authorization), text=True, capture_output=True,
                     env=p7eb.frozen_block.runtime_env())
     found = EVIDENCE_LINE.search(completed.stdout or "")
     path = Path(found.group(1)) if found else None
     record = dict(flight, run=str(path) if path else None, runtime_exit_code=completed.returncode,
                   runtime_stdout_tail=(completed.stdout or "")[-4000:], runtime_stderr_tail=(completed.stderr or "")[-4000:],
-                  finished_unix_ns=time.time_ns())
+                  finished_unix_ns=time.time_ns(), host_gpu_check=check)
     if path is None:
         return record
     try:
@@ -273,6 +286,9 @@ def main(argv=None):
     if p9_manifest.live_locks(root):
         raise SystemExit("A live P9, P8, P7-E or P7 sequence holds %s" % p9_manifest.live_locks(root))
     host = p7e_host.check(root, len(flights))
+    if v2:  # R3's host baseline (the V2 design §40), before anything is consumed
+        host["p9_host_gpu"] = p9_host_gpu.check()
+        host["passed"] = bool(host["passed"]) and host["p9_host_gpu"]["passed"]
     if not host["passed"]:
         record = output.with_name(output.name.replace(".result.json", ".not-flown-%d.json" % time.time_ns()))
         atomic_json(record, {"contract": "p9-not-flown-v1", "scope": args.scope, "block": args.block, "manifest_sha256": sha,
@@ -296,7 +312,8 @@ def main(argv=None):
                   "engineering_credit": not (dry or v2), "stage": frozen.get("stage"),
                   "fail_closed_rules": ["FC-1", "FC-2", "FC-3", "FC-4", "FC-5", "FC-6", "FC-7", "FC-8", "FC-9"]}
         try:
-            p7eb.sequence(result, flights, rules, lambda f: fly_one(f, args.scope, args.manifest, args.authorization),
+            pre = p9_host_gpu.check if v2 else None  # R3 before each V2 flight (the V2 design §40)
+            p7eb.sequence(result, flights, rules, lambda f: fly_one(f, args.scope, args.manifest, args.authorization, pre=pre),
                           lambda: p9_manifest.source_drift(frozen, root), p7e_host.residual, ledger)
         finally:
             try:

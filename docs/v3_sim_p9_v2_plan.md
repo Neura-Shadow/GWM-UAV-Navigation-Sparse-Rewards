@@ -74,7 +74,10 @@ did not meet its rule.** The GPU was still in P8 27 % of the time, and the exces
 assessed before any change and withdrawn (§38):** no lidar rate keeps the two sensors' renders apart, and the one
 de-phased lidar ever measured (V0's 10 Hz) lost the most RTF. **The operator then locked the GPU's clocks (R3) and
 authorized one check (§39): it met the rule.** No P8 sample was taken, the excess was 0.38–0.53 ms per simulated
-second, and RTF was 0.9999 in both settings. No re-fly is started; the operator decides.
+second, and RTF was 0.9999 in both settings. No re-fly is started; the operator decides. **The r8 step was then
+written with R3 as the host baseline (§40):** the V2 sequencer checks the lock, mains power and Docker Desktop before
+the sequence and before each flight; each V2 flight records the GPU; and the V2 record revision is r8. Nothing is
+frozen or flown.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -2744,5 +2747,133 @@ The lock is the operator's to undo.
 * The lock stays as the operator set it. The session does not undo it.
 * No re-fly is started, and no candidate, V2 record, P9 file, threshold or other evidence changed.
 * The runner and the contract are unchanged.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 40. R3 adopted: the r8 step written (2026-12-12)
+
+**"Write r8 step"** (after the R3 check, §39, whose report gave three drafts: a pre-flight check, a per-flight GPU
+record and a host baseline revision).
+
+**What r8 is.** The next V2 re-fly, as V2 record r8, on R3's host baseline: the GPU's clocks locked by the operator,
+checked before the sequence and before each flight, and recorded through each flight. The flight content, the
+controller, the evaluator, the package and every threshold are as in r7.
+
+### The code
+
+* **`scripts/p9_host_gpu.py` (new; read-only).** Nothing in it changes a GPU, driver, Windows or WSL setting.
+  * **`check()`** (contract `p9-host-gpu-check-v1`) is met only if all three parts hold. Any error fails it.
+    * **GPU.** About 10 s of `nvidia-smi` samples every 100 ms, with the fields of Q1′'s harness since R3: power state,
+      graphics and memory clocks, utilization, power, temperature, PCIe generation. At least half the expected
+      samples must arrive. No sample may be in P8, and every graphics clock must be at least 1,500 MHz
+      (`LOCK_MIN_MHZ`, the lock's minimum). This value is the operator's host preparation, not an acceptance
+      threshold.
+    * **Power.** A mains supply is online (`/sys/class/power_supply`).
+    * **Docker Desktop.** `tasklist.exe` shows none of `Docker Desktop.exe`, `com.docker.backend.exe` and
+      `com.docker.build.exe`. The `docker-desktop` WSL distribution is not running (`wsl.exe -l -v`). The `docker.exe`
+      command-line client is not counted.
+  * **`GpuRecorder`** (contract `p9-gpu-record-v1`).
+    * It runs the same query every 100 ms and reads the power source once a second. Each row carries monotonic and
+      wall times.
+    * It writes `p9/gpu.jsonl`, which it opens exclusively.
+    * Its summary: the power-state shares, P8 samples, the graphics clock's minimum, median and maximum, the samples
+      under the lock's minimum, the memory clocks, the PCIe generations and the share of samples on mains power.
+* **`scripts/run_p9_block.py`, V2 scope only.**
+  * **Before the authorization is consumed,** the check joins the P7-E host check (FC-2). A failure writes the
+    not-flown record (`authorization_consumed: false`), as for any failed host check.
+  * **Before each V2 flight, the first included,** the check runs again.
+    * If it is not met, no runtime starts. The flight's record has `run: null`, `not_started: true`, the check, and
+      the stop reason `host_gpu_check_failed`.
+    * The accepted rules then stop the sequence (`runtime_did_not_create_evidence`). Nothing is retried.
+  * Each V2 flight's record carries its check (`host_gpu_check`).
+* **`scripts/p9_runner.py`, V2 flights only.**
+  * In `execute`, the recorder starts right after the resource sampler.
+  * It stops at the start of `shutdown`, before P3's shutdown lists the namespace's residual processes, so
+    `nvidia-smi` is never counted as a residual process.
+  * Its record is the summary's `p9.gpu_record`. P3's `finalize` then lists `p9/gpu.jsonl` among the run's artifacts,
+    with its SHA-256.
+  * If the recorder cannot start or stop, that is recorded and the flight goes on.
+  * `nvidia-smi` works inside the flight's namespace. This was checked read-only: it printed P5, 1,500 MHz, PCIe 4.
+* **`v1/p9_v2_record.py`.**
+  * `REVISION = "r8"`. `PREVIOUS` is record r7 (`0a909974…`). `governed_by` ends "§27: Y1, §40: R3".
+  * The revisions list records r7 as not passed and names r8.
+  * The record adds three diagnostics:
+    * `host_baseline`: the host condition, in words;
+    * the pre-sequence check's result;
+    * per flight, its pre-flight check's result and its GPU record.
+  * None of them enters a criterion, `summary.passed` or `p9_c9_stop`.
+* **`p9_manifest.OFFLINE_RECORDS["V2"]`** → `docs/evidence/v3_sim_p9_v2_record_r8.json`.
+* **Unchanged:**
+  * the evaluator (`validation/p9_v2_evaluate.py`), the controller and the nodes;
+  * the worlds, the specs and the package (`60761030…`);
+  * V2-0..V2-7 and every threshold.
+
+### Where the code differs from the drafts
+
+1. **A failed check during the sequence.** The draft said a failed check consumes no authorization.
+   * That holds before the sequence.
+   * During the sequence, the V2 authorization has already been consumed: one authorization covers one sequence, as
+     for every V2 sequence. So a failure stops the sequence instead. The flight is not started, its record says why,
+     and nothing is retried.
+   * That sequence's record would not pass. A new sequence needs a new authorization; the operator decides.
+2. **No simulator process, and the D3D12 libraries,** are not checked again by the new check.
+   * The P7-E host check already looks for simulator processes before the sequence, and the accepted residual check
+     runs after each flight.
+   * The D3D12 libraries are part of P3's frozen identity, and each flight records its renderer (`ogre2.log`).
+3. **The per-flight report.**
+   * The GPU record's summary covers the whole recording, from the run's preparation to the start of its shutdown,
+     not only the V2 window.
+   * The render-wait excess is not computed in the flight.
+   * Both would need the evaluator, which stays unchanged so that V2-0..V2-7 are computed as in r7. The window's
+     power-state shares and the render-wait excess can be computed afterwards from the runs, read-only, as §32 did.
+4. **The lock's values, and who set them.**
+   * `nvidia-smi` in WSL does not show the lock: its application clocks and clock policy read N/A (checked
+     read-only).
+   * So the record shows what the lock does: no P8, and the graphics clock never under 1,500 MHz.
+   * The values, who set them and when are the operator's statement, recorded with the flight authorization.
+
+### The host baseline for r8 (the operator's)
+
+r7's preparation (§29–§30), plus the following:
+* **The lock.** In an administrator PowerShell: `nvidia-smi --lock-gpu-clocks=1500,3105`.
+  * A reboot or a driver update undoes it, so it is set again after either.
+  * Whether `wsl --shutdown` affects it is not known. The pre-flight check finds a lost lock either way.
+* **The R1 setting** stays at its previous value.
+* **Power:** AC, and no switch of the vendor's performance mode during the flights.
+* **The quiet-host check** (§29) runs as in r7: read-only, reported, not judged against a threshold.
+* **After the sequence,** the operator decides whether to undo the lock (`nvidia-smi --reset-gpu-clocks`).
+* **The record states** that this host condition differs from the flights of P3–P8 and from V2 records r1–r7
+  (`host_baseline`).
+
+### Checks
+
+* **New tests.** `validation/test_p9_host_gpu.py` has 12 tests, all offline: every query is faked.
+* **The V2 record test** asserts:
+  * r8, r7's path and hash, and the new `governed_by`;
+  * the diagnostics, both absent and present;
+  * that `summary.passed` does not change with them.
+* **The suite** (P9 validation and `diagnostics/p9`, 260 tests).
+  * In the last full run, 259 passed. The one failure was the flaky existing test described below.
+  * The 12 new tests and the V2 record test passed.
+  * The nodes check passes.
+  * The specs are `83037c29…`, with no differences.
+  * The package is unchanged (`60761030…`).
+* **An existing test is flaky.** `test_gazebos_threads_name_the_one_with_sigint_blocked` (r5's step) starts a
+  `sleep`, then reads that process's state and expects S or R. It can catch the process in D while the process
+  starts.
+  * On D: it failed in 4 of the 7 runs that included it, the last full run among them. It passed in the r5–r7 steps'
+    runs; WSL has since been updated (§30).
+  * In two copies on WSL's own disk, it failed once in 18 runs at HEAD, and once in 18 runs with r8's code. So it
+    fails without r8's code too.
+  * It is not changed here, and it was not re-run until it passed.
+* **Contract.** §13 now records §39 and this step.
+
+### Not done
+
+* No candidate is frozen. Nothing is launched or pushed.
+* **The order from here:**
+  1. A new V2 candidate under a new development-only approval. It needs its own authorization.
+  2. The operator prepares the host, and the quiet-host check runs.
+  3. The 5 V2 flights and record r8. They need their own authorization.
 
 **M3 stays stopped** until a V2 record passes (H11).

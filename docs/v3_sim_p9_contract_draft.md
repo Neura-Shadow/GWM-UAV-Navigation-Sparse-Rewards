@@ -538,6 +538,23 @@ No threshold changes in response to any risk.
          RTF of any configuration (0.912 against 0.974 at 30 Hz).
        * No specs amendment, model or file changed. Options R3 (recommended) and Q2. The operator decides. M3 stays
          stopped.
+     * **The R3 check was authorized and run on 2026-12-12 (V2 design §39; record `61ee358f…`).** It met its rule.
+       * The operator locked the GPU's clocks (`nvidia-smi --lock-gpu-clocks=1500,3105`).
+       * No GPU sample was in P8. The render-wait excess was 0.53 and 0.38 ms per simulated second, and RTF was
+         0.9999 in both settings.
+       * This is Gazebo alone, not V2-7 evidence. The lock stays as the operator set it. M3 stays stopped.
+     * **R3 was adopted and the r8 step written on 2026-12-12 ("Write r8 step"; V2 design §40).**
+       * The V2 sequencer runs a read-only check before the authorization is consumed and before each V2 flight:
+         * the lock: no P8, and the graphics clock at least 1,500 MHz;
+         * mains power;
+         * Docker Desktop not running.
+       * If the check fails, nothing more is flown, and nothing is retried.
+       * Each V2 flight records the GPU every 100 ms (`p9/gpu.jsonl`), as a diagnostic.
+       * The V2 record revision is r8, with previous record r7. It states that the host condition differs from P3–P8.
+       * Unchanged: the evaluator, V2-0..V2-7 and every threshold.
+       * 259 of 260 tests passed in the last run. The one failure is an existing test that is flaky on this host and
+         fails without r8's code too; it is not changed. The package `60761030…` is unchanged.
+       * Next: a new V2 candidate, which needs its own authorization. M3 stays stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
