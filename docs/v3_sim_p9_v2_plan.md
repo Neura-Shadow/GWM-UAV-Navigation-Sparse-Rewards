@@ -93,7 +93,8 @@ flew with it. **The r10 flights (§51):** 5/5 valid. D1, D2, D4 and D5 met V2-0.
 came back: a 0.215 s guest-wide write stall ended in P2's `observation_gap` abort before the first stop. P2 landed
 the vehicle and no safety event occurred, but E-11 is unmet there. **So record r10 is NOT PASSED, and M3 is stopped
 (P9-C9).** **The operator chose U2 (§52):** the read-only feasibility study and the design are written
-([draft](v3_sim_p9_u2_design.md)) and wait for the operator's approval.
+([draft](v3_sim_p9_u2_design.md)). After the operator's replies, revision 2 (§53) uses tmpfs, because ramfs would stop
+PX4's logger. It proposes contract amendment A-U2 for FC-5 and waits for approval.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -3795,5 +3796,49 @@ the candidate, the host check, the diagnostic and the V2 flights, each with its 
 * V2-7, P2's limit and every threshold;
 * the frozen P2 and P3 code;
 * the evidence.
+
+**M3 stays stopped.** Nothing was pushed.
+
+## 53. U2: the operator's replies, and the design's revision 2 (2026-12-12)
+
+The operator answered the design's decisions (§52). The design is revised and committed for approval
+([revision 2](v3_sim_p9_u2_design.md)). Nothing was changed, launched or flown.
+
+* **U2-a was left open** until the free-space readers were checked. They were checked read-only (design §4).
+  * PX4's logger refuses to start below 50 MiB free. On ramfs, which reports 0, no flight would have a ULog.
+  * PX4's SD-card check would also report the card missing.
+  * QGC's free-space reads are not on the flight path. No Gazebo, ROS 2, rosbag2 or SQLite library reads free space.
+  * The 20 GiB reserve check, the resource sampler and the disk floor all read `~/uav_autonomy`, which is not under
+    any mount.
+  * **So ramfs is ruled out, and the design uses tmpfs with caps:** 4 GiB for the run, 256 MiB for each log folder.
+  * The swap record is kept. `swap=0` is assessed and not recommended now.
+* **U2-b agreed.** `~/.gz/rendering` and `~/.sdformat` hold only logs. The flight's caches stay on disk, unmounted:
+  `~/.cache/mesa_shader_cache`, which was only read during r10, and QGC's caches inside the run. Nothing needs to be
+  carried into memory.
+* **U2-c agreed.**
+  * The copy back runs after `finalize` and after every other process of the flight has ended, with its own 300 s
+    limit.
+  * A timeout is `evidence_lost`.
+  * The copy never changes `summary.json`, the cleanup judgment or the exit code.
+* **U2-d agreed (C1),** with a rule: host preparation is repeated after any host sleep, hibernation, wake or restart.
+  A check reads the guest's `boot_id` and Windows' power events, through WSL interop.
+* **U2-e and U2-f agreed.**
+* **U2-g:** the reading rules are rewritten as the operator stated.
+  * DG-1 is judged on whether the controller stalled while the sentinel recorded a stall of 0.2 s or more.
+  * Without such a stall, DG-1 is undetermined, not passed.
+  * DG-2 is a valid control only with such a stall.
+  * The pressure, its volume (about 14.4 GiB expected) and its location (`~/uav_autonomy/diag/p9-u2/`) are
+    stated.
+  * A pressure-only calibration, DG-0, is proposed first.
+* **FC-5:** moving its durability point from the controller's close to the verified disk copy changes the contract's
+  meaning. It is written into the contract as **proposed amendment A-U2** (S9, FC-5, and a new FC-10 for
+  `evidence_lost`), not in force until approved.
+
+**Next:** the operator's approval of revision 2: U2-a's tmpfs caps, U2-h (A-U2), U2-i, U2-j, U2-k and the open
+values. The code is not written before that.
+
+**What stays as written:**
+* V2-7, P2's limit and every threshold;
+* the frozen P2 and P3 code.
 
 **M3 stays stopped.** Nothing was pushed.

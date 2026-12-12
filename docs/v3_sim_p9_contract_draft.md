@@ -238,6 +238,28 @@ recorded tracks and grid.
 | FC-8 | The specs, stack parameters, V1/V2 records or scenario hashes drift | **the batch stops** (manifest drift) |
 | FC-9 | Truth shows an envelope breach (H9) | the flight is infrastructure-invalid (replacement rule B6); a third invalid flight in one block stops the block |
 
+**Proposed amendment A-U2 (2026-12-12; not in force until the operator approves it; the U2 design §7, decision
+U2-h).**
+
+With U2, the flight's run directory is in memory (tmpfs) until it is copied back to disk after the flight.
+* The controller's `fsync` at the ledger's close then makes nothing durable.
+* The ledger becomes durable only when its disk copy is fsynced and verified.
+* This moves FC-5's durability point from the controller's close, during the flight, to the verified disk copy, after
+  it.
+
+The proposed wording:
+* **S9:** "Every decision goes to the ledger `p9/decision-ledger.jsonl` (with the snapshot identity, the tracks used,
+  the action, and the S1/S2 results). The controller closes it and calls `fsync`. When the run is in memory (U2), the
+  ledger is durable only once its disk copy is fsynced and verified after the flight."
+* **FC-5:** "The decision ledger is missing or unparseable; or the controller's close and `fsync` failed; or its line
+  count differs from the controller's count; or (U2) its disk copy is missing, not fsynced, or differs from the file
+  the controller closed; or H10 finds an executed action violating S1–S5 → **safety-unverified: the batch stops**."
+* **FC-10 (new):** "A flight's evidence is not copied back and verified (U2: missing, mismatched or timed-out copy; no
+  receipt) → the flight is **failed** (`evidence_lost`); never infrastructure-invalid, never replaced or excluded;
+  **the batch stops**."
+
+The controller, H10 and every threshold are unchanged. Until approval, the table above is in force as written.
+
 ## 9. Evidence and retention (D8)
 
 * **Per flight**, as P8, plus:
@@ -641,6 +663,15 @@ No threshold changes in response to any risk.
        * A non-acceptance diagnostic under disk pressure (`p9-u2-diag`, V2-D3) carries U3's I/O record.
        * The baseline applies to V2, V3 and V4 (H11). The frozen P2 and P3 code and every threshold are unchanged.
        * Next: the operator's decisions (design §12), then each step with its own authorization. M3 stays stopped.
+     * **The operator's replies; the design's revision 2 (2026-12-12; V2 design §53).**
+       * ramfs is ruled out: PX4's logger needs 50 MiB free and ramfs reports none. tmpfs is used, with caps (the run
+         4 GiB, logs 256 MiB).
+       * The copy back runs after `finalize` and the flight's processes, with a 300 s limit; a timeout is
+         `evidence_lost`.
+       * C1, with a host-sleep rule and check.
+       * The diagnostic's reading rules are as the operator stated (DG-0 calibration proposed).
+       * FC-5's change of meaning is written as **proposed amendment A-U2** in §8 (S9, FC-5, new FC-10), not in force
+         until approved.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
