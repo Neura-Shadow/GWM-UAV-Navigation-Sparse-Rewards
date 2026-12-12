@@ -110,15 +110,24 @@ def test_the_process_check(tmp_path):
 
 
 def test_gpu_lines_and_host_samples(tmp_path):
-    row = P.parse_gpu_line("2026/12/11 15:00:00.100, P2, 2100, 8000, 37, 25.10, 51\n")
+    row = P.parse_gpu_line("2026/12/11 15:00:00.100, P2, 2100, 8000, 37, 25.10, 51, 4\n")
     assert row["pstate"] == "P2" and row["clocks.gr"] == 2100.0 and row["power.draw"] == 25.1
+    assert row["pcie.link.gen.gpucurrent"] == 4.0
     assert P.parse_gpu_line("garbage") is None
-    assert P.parse_gpu_line("t, P8, [N/A], 405, 0, 5.6, 39")["clocks.gr"] is None
+    assert P.parse_gpu_line("t, P8, 210, 405, 0, 5.6, 39") is None  # Q1′'s seven fields no longer parse
+    assert P.parse_gpu_line("t, P8, [N/A], 405, 0, 5.6, 39, 1")["clocks.gr"] is None
     (tmp_path / "stat").write_text("cpu  10 0 20 300 4 0 1 7 0 0\ncpu0 1 0 2 3 0 0 0 0 0 0\n")
     (tmp_path / "loadavg").write_text("1.50 1.20 1.00 2/300 42\n")
     (tmp_path / "77").mkdir()
     (tmp_path / "77/stat").write_text("77 (gz sim) S 1 77 77 0 -1 4194560 1 0 0 0 250 50 0 0 20 0 31 0 1 1 1")
-    s = P.host_sample(77, proc=tmp_path)
+    power = tmp_path / "power_supply"
+    (power / "AC1").mkdir(parents=True)
+    (power / "AC1/online").write_text("1\n")
+    (power / "BAT1").mkdir()
+    (power / "BAT1/status").write_text("Charging\n")
+    s = P.host_sample(77, proc=tmp_path, power=power)
+    assert s["power"] == {"AC1.online": "1", "BAT1.status": "Charging"}
+    assert P.power_source(tmp_path / "absent") is None
     assert s["cpu"][7] == 7 and s["loadavg"] == [1.5, 1.2, 1.0]
     assert s["gazebo"] == {"pid": 77, "utime": 250, "stime": 50, "threads": 31}
     assert P.host_sample(78, proc=tmp_path)["gazebo"] is None

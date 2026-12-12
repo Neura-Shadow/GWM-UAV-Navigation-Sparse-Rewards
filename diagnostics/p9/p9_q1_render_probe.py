@@ -20,8 +20,9 @@ listener and Gazebo are stopped (SIGINT, then SIGKILL after 20 s, recorded).
 **What it records,** under a new directory (never reused):
 * per setting: the listener's clock, depth and lidar records with monotonic receipt times; the setting's timeline;
   Gazebo's log and `ogre2.log` (the renderer actually used);
-* across the sequence: the GPU's state from `nvidia-smi` every 100 ms (power state, clocks, load, power), read-only;
-  the host's CPU counters, load and Gazebo's CPU every second.
+* across the sequence: the GPU's state from `nvidia-smi` every 100 ms (power state, clocks, load, power and, since
+  R3's check, the PCIe generation), read-only;
+  the host's CPU counters, load, Gazebo's CPU and (since R3's check) the power source every second.
 
 **What it does not do.** No PX4, no ROS, no candidate, no V2 record. It changes no P9 file and no run: the source run is
 only read, and its world, model and server configuration are copied. It refuses to start while any simulator process is
@@ -69,8 +70,10 @@ STOP_GRACE_S = 20.0
 PAUSE_BETWEEN_S = 10.0
 GPU_PERIOD_MS = 100
 HOST_PERIOD_S = 1.0
-GPU_FIELDS = ("timestamp", "pstate", "clocks.gr", "clocks.mem", "utilization.gpu", "power.draw", "temperature.gpu")
+GPU_FIELDS = ("timestamp", "pstate", "clocks.gr", "clocks.mem", "utilization.gpu", "power.draw", "temperature.gpu",
+              "pcie.link.gen.gpucurrent")  # the PCIe generation was added for R3's check (V2 design §39)
 NVIDIA_SMI = "/usr/lib/wsl/lib/nvidia-smi"
+POWER_SUPPLY = Path("/sys/class/power_supply")
 BASE_ENV_KEYS = ("HOME", "PATH", "LD_LIBRARY_PATH", "AMENT_PREFIX_PATH", "CMAKE_PREFIX_PATH", "PYTHONPATH",
                  "GZ_CONFIG_PATH", "GZ_SIM_RESOURCE_PATH", "GZ_SIM_SYSTEM_PLUGIN_PATH", "ROS_DISTRO", "ROS_VERSION",
                  "XDG_RUNTIME_DIR")
@@ -198,7 +201,7 @@ def parse_gpu_line(line):
     if len(parts) != len(GPU_FIELDS):
         return None
     row = dict(zip(GPU_FIELDS, parts))
-    for key in ("clocks.gr", "clocks.mem", "utilization.gpu", "power.draw", "temperature.gpu"):
+    for key in ("clocks.gr", "clocks.mem", "utilization.gpu", "power.draw", "temperature.gpu", "pcie.link.gen.gpucurrent"):
         try:
             row[key] = float(row[key])
         except ValueError:
@@ -224,10 +227,24 @@ class Jsonl:
             self.file.close()
 
 
-def host_sample(pid=None, proc=Path("/proc")):
+def power_source(root=None):
+    """The host's power source as WSL exposes it, read-only: {supply: online or status}, or None if not exposed."""
+    root = Path(root or POWER_SUPPLY)
+    found = {}
+    for supply in sorted(root.glob("*")) if root.is_dir() else ():
+        for name in ("online", "status"):
+            try:
+                found[supply.name + "." + name] = (supply / name).read_text().strip()
+            except OSError:
+                pass
+    return found or None
+
+
+def host_sample(pid=None, proc=Path("/proc"), power=None):
     cpu = (Path(proc) / "stat").read_text().splitlines()[0].split()[1:]
     row = {"mono_ns": time.monotonic_ns(), "cpu": [int(x) for x in cpu],
-           "loadavg": [float(x) for x in (Path(proc) / "loadavg").read_text().split()[:3]]}
+           "loadavg": [float(x) for x in (Path(proc) / "loadavg").read_text().split()[:3]],
+           "power": power_source(power)}
     if pid is not None:
         try:
             fields = (Path(proc) / str(pid) / "stat").read_text().rsplit(")", 1)[1].split()

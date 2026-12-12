@@ -72,7 +72,9 @@ performance", and a short re-measurement, separately authorized, checks it befor
 did not meet its rule.** The GPU was still in P8 27 % of the time, and the excess was 25–28 ms per simulated second
 (rule: at most 17.2). No re-fly follows; the operator decides the next means. **The operator chose R2; it was
 assessed before any change and withdrawn (§38):** no lidar rate keeps the two sensors' renders apart, and the one
-de-phased lidar ever measured (V0's 10 Hz) lost the most RTF.
+de-phased lidar ever measured (V0's 10 Hz) lost the most RTF. **The operator then locked the GPU's clocks (R3) and
+authorized one check (§39): it met the rule.** No P8 sample was taken, the excess was 0.38–0.53 ms per simulated
+second, and RTF was 0.9999 in both settings. No re-fly is started; the operator decides.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -2654,5 +2656,93 @@ changed.
 * Amending V2-7 is not offered (§11, §20, G4).
 
 **What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 39. The R3 check: with the GPU's clocks locked, the render wait is gone (2026-12-12)
+
+### The operator's steps (as the operator reported them)
+
+* **The lock.** About 11:25 Taipei (03:25Z), in an administrator PowerShell on Windows, the operator ran
+  `nvidia-smi --lock-gpu-clocks=1500,3105`. The reply was: GPU clocks set to (gpuClkMin 1500, gpuClkMax 3105) for GPU
+  00000000:01:00.0; All done.
+* **The GPU.** RTX 4060 Laptop GPU, driver 571.96, maximum graphics clock 3,105 MHz.
+* **Idle, before the lock:** P8, graphics 210 MHz, memory 405 MHz, PCIe Gen1.
+* **Idle, after the lock:** about 39 one-second samples, all P5, graphics 1,500 MHz, memory 810 MHz, PCIe Gen2.
+* **Other settings.** The R1 setting ("Prefer maximum performance") was set back to its previous value. The laptop
+  stayed on AC power, and the vendor's performance mode was not switched during the check.
+
+**The authorization** was for one check: the procedure of R1 (§36), the same tool and §36's rule, run once, with no
+retry and no data excluded. It also asked for:
+* a read-only pre-check before it was used;
+* the GPU's power state, clocks and PCIe generation, and if possible the power source, recorded during the run.
+The lock is the operator's to undo.
+
+### Before the run
+
+* **The sampler gained two fields.** Q1′ and R1 had recorded the GPU's power state and graphics and memory clocks,
+  but not the PCIe generation.
+  * GPU samples: `pcie.link.gen.gpucurrent`, in the same `nvidia-smi` query every 100 ms.
+  * Host samples: the power source WSL exposes (`/sys/class/power_supply`: `AC1.online`, `BAT1.status`), every
+    second, read-only.
+  * Nothing else in the harness changed, and the analysis is unchanged since R1. 71 tests pass.
+* **First pre-check, 03:33Z.**
+  * The GPU met the condition: 94 samples over 10 s, all P5, graphics 1,500 MHz, memory 810 MHz, PCIe generation 4.
+    AC power was online, and no simulator process ran.
+  * But Docker Desktop was running (since 00:13Z), with its `docker-desktop` WSL distribution. R1's procedure has
+    Docker Desktop not running (§36).
+  * So the run was held and the authorization not used.
+* **The operator quit Docker Desktop.** Its processes were still exiting at the first look. Twenty seconds later none
+  ran, and `docker-desktop` was stopped.
+* **Second pre-check, 03:35:43Z: met.** 92 samples, all P5, 1,500 MHz, memory 810 MHz, PCIe generation 4. AC power
+  was online, and no simulator process ran.
+* **PCIe generation.** The operator's Windows reading showed Gen2, while WSL's `pcie.link.gen.gpucurrent` read 4 at
+  idle and throughout. The two readings were not reconciled; the rule does not use the PCIe generation.
+
+### The run (03:35:58–03:41:07Z)
+
+* **Settings:** `--settings as_flown as_flown_again`, both completed.
+* **Clean stop:** Gazebo stopped on SIGINT each time (no kill), and no process was left running.
+* **Listener:** no errors; 4,245 and 4,256 depth frames, each with its lidar scan.
+* **D3D12:** the libraries matched P3's profile, and both settings rendered on the RTX 4060 through D3D12.
+* **During measurement:**
+  * Every GPU sample (1,132 and 1,131) showed graphics at 1,500 MHz and PCIe generation 4.
+  * Every host sample (120 and 120) showed AC power online, battery charging.
+* **Data:** `~/uav_autonomy/diagnostics/p9-r3-20261212T033557Z/`.
+* **Record:** `docs/evidence/v3_sim_p9_r3_check.json` (`61ee358f…`), written once by the unchanged analysis.
+
+### Findings
+
+| Setting | RTF | Excess (ms per sim s) | GPU power states | Step after a render | Long (> 5 ms) |
+|---|---|---|---|---|---|
+| Q1′ as flown (unlocked) | 0.930 | 88.0 | P8 63 %, P5 37 % | 6.85 ms mean | 51 % |
+| R1 as flown (unlocked, R1 setting) | 0.980 | 27.8 | P8 27.5 %, P5 72.5 % | 4.81 ms mean | 18 % |
+| **R3 as flown (locked)** | **0.9999** | **0.53** | P5 57 %, P0 18 %, P3 13 %, P4 13 %; **no P8** | 3.91 ms mean | 0.17 % |
+| **R3 as flown again (locked)** | **0.9999** | **0.38** | P5 58 %, P3 35 %, P0 7 %, P4 1 %; **no P8** | 3.91 ms mean | 0.08 % |
+
+* **Against §36's rule:**
+  * The setting reaches the GPU: **met.** No P8 sample fell in either measurement.
+  * It removes the wait: **met.** The excess was 0.53 and 0.38 ms per simulated second, against at most 17.2.
+* **The graphics clock stayed at the lock's minimum, 1,500 MHz, in every sample.** The power state still moved among
+  P0, P3, P4 and P5, with the memory clock at 810–8,000 MHz.
+  * In every state the step after a render averaged 3.90–3.94 ms, no longer than the other steps (4.01 ms).
+  * The excess is lower than in Q1′'s single-sensor settings (1.2).
+* **Cost:**
+  * The GPU drew about 10.9 W (median) while measuring, against 6.6–8.1 W in Q1′ and R1.
+  * Gazebo used 0.80–0.81 cores, against 0.89–0.92 in Q1′ and R1.
+
+**What this shows and does not.**
+* **It shows** that with the GPU kept out of P8, Gazebo alone renders both sensors on the flights' model without
+  waiting, which locates §35's mechanism. This is consistent with the flights, where the render-wait excess explained
+  the window RTF (r −0.998, §32).
+* **It does not show** that a flight meets V2-7. A flight adds PX4, ROS and the P9 stack, and no flight has run with
+  the lock.
+* **It is not an acceptance result.** V2-7 and every other threshold are unchanged.
+
+### What stays as written
+
+* The lock stays as the operator set it. The session does not undo it.
+* No re-fly is started, and no candidate, V2 record, P9 file, threshold or other evidence changed.
+* The runner and the contract are unchanged.
 
 **M3 stays stopped** until a V2 record passes (H11).
