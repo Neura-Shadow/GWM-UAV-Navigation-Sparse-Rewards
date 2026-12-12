@@ -698,8 +698,13 @@ No threshold changes in response to any risk.
        * M3's step 5 is done, and the V2 record that H11 requires passes.
      * **Step 6, the development candidate and its dry run (V3), is planned**
        ([v3_sim_p9_v3_plan.md](v3_sim_p9_v3_plan.md)). **The plan was APPROVED on 2026-12-12 ("Approve as
-       recommended")**, with `live_runs_max` 2 and the clean / not-clean reading. Each step needs its own
-       authorization, and nothing of it has started.
+       recommended")**, with `live_runs_max` 2 and the clean / not-clean reading.
+       * The development candidate `26d96cd4…` was frozen, and the host prepared (plan §8-§9).
+       * **The dry run flew on 2026-12-12 and is CLEAN** (plan §10; result `06cdae45…`). V3-1 and V3-2 were both
+         valid `goal_success`, with no stop reason, no failed H1–H4/H8/H9/H10, H10 980/980 and 828/828, and RTF
+         0.997. V3-1 yielded once to the crossing obstacle, with a minimum truth clearance of 1.44 m.
+       * M3 step 6 is done. Step 7, the production Policy A and the real freeze, is next and needs its own plan and
+         authorization.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

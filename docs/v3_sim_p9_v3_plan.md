@@ -3,7 +3,8 @@
 **Status: APPROVED by the operator on 2026-12-12 ("Approve as recommended"), with D6-1 = 2 and D6-2 = the clean /
 not-clean reading (§6).** Approving the plan authorizes nothing else. Steps 2-5 of §4 each need their own
 authorization. **Step 2 is done: the development candidate `26d96cd4…` is frozen (§8).** **Step 3 is
-done: the host is prepared on boot `4407cd8c` (§9).** Nothing was frozen, launched or flown for it. The only execution was one read-only readiness check
+done: the host is prepared on boot `4407cd8c` (§9).** **Steps 4 and 5 are done: the dry run flew both flights and is
+CLEAN (§10).** Nothing was frozen, launched or flown for it. The only execution was one read-only readiness check
 (§3). It is governed by contract `p9-dynamic-fusion-v1` §6 (V3), H11, FC-1..FC-10 (with
 amendment A-U2), the M2 interpretations I-3, I-4 and I-7 ([M2 report](v3_sim_p9_m2_code.md)), and the M3 order of the
 [V2 design](v3_sim_p9_v2_plan.md) §8.
@@ -217,3 +218,75 @@ The operator answered "Host ready" to "Start host preparation for the dry run?".
   needs host preparation again.
 * **Next:** the operator's dry-run approval (exact phrase, V3-1 and V3-2, `live_runs_max` 2) and the 2 flights,
   under their own authorization.
+
+## 10. Steps 4 and 5: the dry run (2026-12-12) and its report: clean
+
+The operator answered "Approve the dry run" to "Approve the dry run (V3-1, V3-2, at most 2 live runs)?". No code,
+threshold, host or guest setting changed.
+
+* **The dry-run approval.** `state/p9-dry-run-approval-26d96cd4682f.json` (`8ebd3afd…`, contract
+  `p9-dry-run-approval-v1`) was written with the exact phrase. It names items V3-1 and V3-2 and sets `live_runs_max`
+  to 2 (D6-1).
+* **The sequence.**
+  * Launched at 15:06:46Z on boot `4407cd8c`, held by the keep-alive.
+  * Every pre-sequence check passed: the P7 host check, R3, the clock check, and the host-sleep check against
+    `8bc0eca3`.
+  * It ran 15:07:41-15:15:19Z (7.6 min) and COMPLETED. It was not stopped, made no replacement, consumed no marker and
+    earned no credit. The candidate was unchanged at the end (drift `[]`).
+  * Result `state/p9-dryrun-26d96cd4682f-20261212T150710Z.result.json` (`06cdae45…`), contract
+    `p9-dry-run-result-v1`.
+  * Both live runs of the approval are used, so its cap is reached.
+* **Per flight.**
+
+  | Item | V3-1 (D1 crossing) | V3-2 (static, P8 V5 layout) |
+  |---|---|---|
+  | run | `20261212T150828Z-p9dry-V3-1-fcbe56ce` | `20261212T151223Z-p9dry-V3-2-bf46588f` |
+  | validity / outcome / stop reasons | valid / `goal_success` / none | valid / `goal_success` / none |
+  | `p9-evaluation.json` | passed, no failures (`aa7c645e…`) | passed, no failures (`88971f11…`) |
+  | H1 contacts | 0 | 0 |
+  | H2 minimum truth clearance | 1.439 m (dynamic) | 0.769 m (static) |
+  | H3 imminent-contact states | 0 | 0 |
+  | H8 subscriptions / H9 largest deviation | ok / 0.0000002 m | ok / 0 m |
+  | H10 ledger re-check | 980 of 980 decisions reproduced, no violation | 828 of 828, no violation |
+  | transit time vs T* | 48.92 s vs 42.40 s (0.867) | 41.33 s vs 40.00 s (0.968) |
+  | path length vs L* | 8.366 m vs 8.378 m (1.001) | 8.017 m vs 8.000 m (0.998) |
+  | unnecessary waiting | 0.0 s | 0.0 s |
+  | stack safety events | 0 | 0 |
+  | largest tracking error | 0.257 m | 0.256 m |
+  | RTF | 0.9969 | 0.9968 |
+  | controller | final state COMPLETE; started before shutdown; no shutdown errors | the same |
+
+  Each evaluation's failure list is empty. It also covers H4 (native commands under Policy A), H5 (P2's timing) and
+  H7 (evidence).
+* **What the stack did** (from the decision ledgers; descriptive).
+  * **V3-1:** 980 decisions, sim 74.66-123.58 s.
+    * At 80.06 s, at x ≈ 0.8 m, it entered YIELD (HOLD, reason `dynamic_conflict`) for the crossing obstacle.
+    * Between 81.42 and 81.86 s it switched between YIELD and NORMAL four times, one decision each. This was at the
+      edge of S2's margin; the smallest margin was 0.00016 m.
+    * It then held until 85.66 s (109 YIELD decisions, about 5.6 s in all). After that it translated to the goal with
+      no further yield, and reported at_goal at 122.23 s at x 7.77 m.
+    * There was no SIDESTEP and no event. The evaluator counts no unnecessary waiting.
+  * **V3-2:** 828 decisions, all NORMAL, and no track. It flew straight past the two boxes and reported at_goal at
+    114.86 s.
+  * In both flights the lidar stayed fresh, and a decision step took at most 11.5 ms of wall time.
+  * **Observation O-V3-1** (no threshold applies): the brief YIELD/NORMAL alternation at S2's boundary. Nothing
+    acted on it. It is noted for the V4 report, where N5 counts waiting.
+* **Host records.**
+  * Each flight's pre-flight checks passed: R3 (93 and 94 samples, all P5), the clock check and the host-sleep check.
+  * U2's copy was verified in both: 313 files (1.25 GB, 4.7 s) and 309 files (1.33 GB, 4.2 s). No process was left.
+  * I/O record:
+    * no paging or swap; tick 10000; the largest clock step 0.17 ms;
+    * guest io_full 2.71 s in 189 s and 1.32 s in 185 s, the largest 50 ms sample 46.4 and 50.4 ms.
+  * GPU record: no P8 sample and nothing below the lock's minimum (P0 for 45 % and 41 % of samples, P5 otherwise).
+  * Windows record: STOPPED in both.
+    * D: write latency mean 1.75 and 1.20 ms; worst second 28.7 and 28.9 ms; no second over 50 ms.
+    * Defender CPU mean 4.3 % (at most 63 %) and 0.7 % (at most 9 %).
+* **The reading (D6-2): CLEAN.** It meets every condition:
+  * both flights are valid;
+  * there is no stop reason;
+  * no safety item failed (H1–H4, H8, H9, H10);
+  * both reached the goal.
+
+  As §6 provides, step 7 can now be proposed: the production Policy A and the real freeze, under their own plan and
+  authorization. The dry run credits nothing and replaces nothing (I-4).
+* **Keep-alive.** Stopped after the result was read. A later live step needs host preparation again.
