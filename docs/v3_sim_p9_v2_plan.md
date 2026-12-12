@@ -103,7 +103,8 @@ stopped after V2-D2: a startup abort, then a crash in the shutdown, then FC-10 `
 is NOT PASSED and M3 is stopped (P9-C9) (§59).** **The operator chose X1; its code step is written offline (§60): P9's
 runner guards P3's shutdown before the controller starts (F-V2-13), the sequencer records Windows' counters around
 each flight (F-V2-14), and V2 record r12.** **The V2 candidate with X1 is frozen: `e21fab04…` (§61).** Host preparation is done
-on boot `37bb7a0c`, held by the keep-alive (§62).
+on boot `37bb7a0c`, held by the keep-alive (§62). **The r12 V2 flights: 5 of 5 valid, every flight met V2-0..V2-7, and
+V2 record r12 PASSED (`1ba728d6…`, §63). M3's step 5 is done; the V2 record that H11 requires now passes.**
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -4499,3 +4500,75 @@ launched or flown, and no host or guest setting was changed.
   makes the record stale and needs host preparation again.
 * **Next:** the V2 flights as r12 with candidate `e21fab04…`, under their own authorization. V2-7, P2's limit and every
   threshold are unchanged. M3 stays stopped (P9-C9).
+
+## 63. The r12 V2 flights (2026-12-12): 5 of 5 valid, record r12 PASSED
+
+The operator answered "Authorize V2 flights" to "Authorize the r12 V2 flights?".
+
+### 63.1 The sequence
+
+* **Authorization and launch.** `state/p9-authorization-p9-v2-5-e21fab04ab1f.json` (`66143d0b…`) was written with the
+  exact phrase. The GPU lock (1500,3105) was still on, as recorded in §39.
+* **Run.** The sequence was launched at 14:16:09Z on boot `37bb7a0c`, with the keep-alive holding the VM. Every check
+  before the sequence passed:
+  * the P7 host check;
+  * R3: 92 samples, all at P5, at 1,500 MHz;
+  * the clock check;
+  * the host-sleep check against `d398fefb`.
+* **Result.** The sequence COMPLETED at 14:42:57Z (25.8 min). It was not stopped and needed no replacement. All 5
+  flights were flown and valid, with outcome `goal_success`. The candidate was unchanged at the end, with drift `[]`.
+  The result is `a77d9ce6…` and the ledger `3e20dc1d…`.
+* **Per-flight checks.** Every pre-flight check passed (R3, clock, host sleep). Every flight passed the V2 script check
+  (2,491-2,510 decisions), the ledger close and FC-9 (not applied), with retention `FULL_VALIDATION`.
+* **Keep-alive.** I stopped it after the sequence (14:45Z).
+
+### 63.2 The flights (V2-0..V2-7 met in all five)
+
+| Flight | Run | RTF (V2-7) | position p95, m | radius p95, m | E-11 stops: t_stop s / d_max m |
+|---|---|---|---|---|---|
+| V2-D1 | `…141748Z-p9v2-V2-D1-b5bf7462` | 0.9983 | 0.087 | 0.007 | 1.82/0.252, 1.62/0.249, 1.49/0.217 |
+| V2-D2 | `…142257Z-p9v2-V2-D2-90112811` | 0.9981 | 0.133 | 0.010 | 1.56/0.250, 1.78/0.286, 1.80/0.271 |
+| V2-D3 | `…142807Z-p9v2-V2-D3-8523ada8` | 0.9980 | 0.046 | 0.011 | 1.41/0.204, 1.43/0.221, 1.47/0.227 |
+| V2-D4 | `…143314Z-p9v2-V2-D4-2317e51d` | 0.9982 | 0.079 | 0.011 | 1.51/0.223, 1.61/0.267, 1.69/0.260 |
+| V2-D5 | `…143824Z-p9v2-V2-D5-724f9e50` | 0.9984 | 0.076 | 0.008 | 1.61/0.230, 1.34/0.230, 1.49/0.231 |
+
+The limits are unchanged: E-10 position p95 0.15 m and radius p95 0.10 m; E-11 2.5 s and 0.30 m; RTF at least 0.95.
+
+* **Heading.** The heading against truth (descriptive) had a mean of −0.0025 to +0.0021 rad and a largest error of
+  0.011 rad. F2b's fix holds.
+* **Start-up.** PX4 booted 31.4-33.7 s after each runner started, as in r11's V2-D1, well inside `startup_wall_s`
+  (75 s). F-V2-14's slow start did not recur.
+* **Shutdown.** Each flight's controller had started before the shutdown (`controller_at_shutdown` `started`), with
+  no shutdown errors. X1's guard was not needed in r12.
+* **U2's copy back.** Verified in all five: 313-314 artifacts, 1.95-1.99 GB, 5.1-5.6 s each, no residual process, no
+  problem.
+* **I/O record.** No paging. io_full was 1.30-2.59 s in about 265 s per flight, and the largest 50 ms interval was
+  50 ms. Tick stayed at 10000, and the largest clock step was 76 µs or less. No F-V2-9 stall occurred.
+* **GPU record.** No P8 sample and no sample below the lock's minimum. The clocks ran at 1,500-2,250 MHz, on mains
+  power throughout.
+* **Windows record (X1).** All five stopped with `STOPPED` and no errors, 254-257 samples each.
+  * D: write latency averaged 0.8-1.6 ms with a worst second of 29.4 ms. D: read latency had a worst second of
+    31.6 ms. No second was over 50 ms.
+  * Defender's CPU averaged 0.6-1.1 %, with a highest second of 24 %. `vmmemWSL` averaged 16-34 %.
+  * One counter artifact: V2-D5's `svchost#92` shows a 3,542 % second, which is above the 24-core maximum, so it is
+    not a real load.
+
+### 63.3 Record r12
+
+`docs/evidence/v3_sim_p9_v2_record_r12.json` (`1ba728d6add21114280f53b05aeb6303fb9e531d2bc2f9d78b272db278b3c053`;
+previous r11 `575548e1`) was compiled once (14:43:17-14:45:04Z).
+
+* **`summary.passed` is true.** V2-0..V2-7 are met in all five flights. `sequence_ok` is true, there are no problems,
+  and `p9_c9_stop` is false.
+* **E-10 and E-11 are met,** so P9-C9 does not apply.
+* **It binds** candidate `e21fab04…`, package `60761030`, the five world hashes and each flight's evaluation hash
+  (§3).
+
+### 63.4 What this means and what comes next
+
+* **M3's step 5 (§8) is done.** The V2 record that H11 requires, and that the P9 manifest binds
+  (`OFFLINE_RECORDS["V2"]`, r12), now passes.
+* **A later change of the package invalidates V1 and V2** (FC-8).
+* **Next in M3's order** is step 6: the development candidate and its dry run (V3). It needs its own authorization;
+  nothing of it has started. Step 7 is the production Policy A and the real freeze.
+* **Unchanged:** V2-7, P2's limit, `startup_wall_s` and every threshold. Nothing was pushed.
