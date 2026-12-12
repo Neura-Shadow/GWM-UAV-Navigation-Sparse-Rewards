@@ -92,7 +92,8 @@ stepped about every 32 s, because the Windows clock is about 0.44 s behind NTP; 
 flew with it. **The r10 flights (§51):** 5/5 valid. D1, D2, D4 and D5 met V2-0..V2-7. In V2-D3 the stall of F-V2-9
 came back: a 0.215 s guest-wide write stall ended in P2's `observation_gap` abort before the first stop. P2 landed
 the vehicle and no safety event occurred, but E-11 is unmet there. **So record r10 is NOT PASSED, and M3 is stopped
-(P9-C9).** The operator decides.
+(P9-C9).** **The operator chose U2 (§52):** the read-only feasibility study and the design are written
+([draft](v3_sim_p9_u2_design.md)) and wait for the operator's approval.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -3740,3 +3741,59 @@ The clock observation of §50 continued and grew:
 * the evidence.
 
 **M3 stays stopped.** Nothing was pushed. The GPU lock stays as the operator set it.
+
+## 52. U2 chosen: the feasibility study and the design (2026-12-12, "選 U2")
+
+The operator chose U2: first a read-only feasibility study, then a design for approval. No program, host setting or
+flight during the study. The operator added five items:
+1. every write target on the control path;
+2. swap;
+3. evidence loss, which counts as a failed flight under B6, never excluded or re-flown;
+4. a non-acceptance diagnostic run under deliberate disk pressure, with U3's I/O record;
+5. the clock: a recheck after the operator's Windows "Sync now", and one long-term time source with a pre-flight
+   check.
+
+U2 and the clock must be settled and written into the host baseline before the next V2 attempt, because H11 carries
+V2's configuration into V4.
+
+**The study and the design: [v3_sim_p9_u2_design.md](v3_sim_p9_u2_design.md) (DRAFT for approval).**
+
+**In short:**
+* **Feasible without frozen code:**
+  * Inside the flight's own user and mount namespace, P9's runner can mount a memory file system over the run
+    directory at the same path, then copy the files back through a handle to the covered disk folder before the
+    namespace ends. This was tested in a throwaway namespace.
+  * The P2 package, P3's runner, the QGC-pinned owner and the P4–P8 runners stay unchanged.
+* **Write targets:** besides the run (1.94–2.00 GB, mostly the depth recorder), the flight writes `~/.ros/log`,
+  `~/.gz/sim/log`, `~/.gz/rendering`, `~/.sdformat` and QGC's telemetry (about 4.2 MB a flight). These go to memory
+  too.
+* **Swap:** a 4 GB swap partition, `swappiness` 60. tmpfs's `noswap` is refused in the namespace. ramfs mounts and is
+  never swapped, so ramfs is recommended, with a 4 GB watchdog. Every flight records the guest's swap counters at
+  50 ms; a delta of 0 proves no paging.
+* **Evidence:** the copy, the `fsync`s and the hash check against P3's artifact list run before the namespace ends,
+  and a receipt beside the run is bound.
+  * A missing or mismatched copy is `evidence_lost`: the flight fails, is never replaced or excluded, and the
+    sequence stops.
+  * FC-5's fsynced ledger is checked on the disk copy.
+* **The clock:**
+  * The operator's "Sync now" changed Windows by 0 ms. The Windows Time service is stopped, and Windows is 0.49 s
+    behind four NTP servers.
+  * In 3 minutes on a fresh VM, `tick` fell from 10000 to 9861 with 4 steps of +0.50 to +0.59 s. So the steps did
+    not stop.
+  * Recommended: C1, the host as the guest's only source (`systemd-timesyncd` masked by the operator), with a clock
+    check before each sequence and flight.
+* **The diagnostic:**
+  * Scope `p9-u2-diag`, world V2-D3, on the same candidate as the next V2 flights.
+  * DG-1 runs with U2; DG-2 (optional positive control) runs without it.
+  * A disk writer and a sentinel run outside the namespace.
+  * The reading rules are stated before the run.
+
+**Next:** the operator's decisions U2-a..U2-g (design §12). Then the code step, the clock change and its recheck,
+the candidate, the host check, the diagnostic and the V2 flights, each with its own authorization.
+
+**What stays as written:**
+* V2-7, P2's limit and every threshold;
+* the frozen P2 and P3 code;
+* the evidence.
+
+**M3 stays stopped.** Nothing was pushed.

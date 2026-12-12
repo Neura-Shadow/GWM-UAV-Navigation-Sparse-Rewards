@@ -632,6 +632,15 @@ No threshold changes in response to any risk.
          coincided with a step.
        * Options: U1 again (re-fly as r11), U2 (tmpfs run directory; a read-only feasibility study first;
          recommended), U4 (sync the Windows clock, then re-fly), U3 (I/O record). The operator decides.
+     * **U2 was chosen on 2026-12-12 ("選 U2"; V2 design §52), and the study and design are written as a draft for
+       approval ([v3_sim_p9_u2_design.md](v3_sim_p9_u2_design.md)).**
+       * The flight's run directory and its home-folder logs would live in ramfs inside the flight's own namespace,
+         at the same paths. They are copied back, fsynced and checked against P3's artifact list before the namespace
+         ends. A failed copy is `evidence_lost`: the flight fails, with no replacement.
+       * The clock is recommended to have the host as its single source (C1), with a pre-flight clock check.
+       * A non-acceptance diagnostic under disk pressure (`p9-u2-diag`, V2-D3) carries U3's I/O record.
+       * The baseline applies to V2, V3 and V4 (H11). The frozen P2 and P3 code and every threshold are unchanged.
+       * Next: the operator's decisions (design §12), then each step with its own authorization. M3 stays stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
