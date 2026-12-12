@@ -70,7 +70,9 @@ power state, P8. The NVIDIA driver chose P8 for 63 % of one run and 35 % of the 
 power management, not on P9. **The operator chose R1 (§36):** the operator sets the NVIDIA driver's "Prefer maximum
 performance", and a short re-measurement, separately authorized, checks it before any re-fly. **The check (§37)
 did not meet its rule.** The GPU was still in P8 27 % of the time, and the excess was 25–28 ms per simulated second
-(rule: at most 17.2). No re-fly follows; the operator decides the next means.
+(rule: at most 17.2). No re-fly follows; the operator decides the next means. **The operator chose R2; it was
+assessed before any change and withdrawn (§38):** no lidar rate keeps the two sensors' renders apart, and the one
+de-phased lidar ever measured (V0's 10 Hz) lost the most RTF.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -2437,6 +2439,9 @@ never had a 90th percentile above 435 MHz in any setting, out of a 3,105 MHz max
 * **R2: change P9's sensor schedule so that the two sensors do not render on the same step.** For example, a lidar
   rate whose steps do not coincide with the camera's. Each sensor alone does not wait. But this changes the approved
   specs' vehicle model (`…lidar_30hz…`, specs `83037c29…`). Not recommended before R1 is tried.
+  * *Correction (2026-12-12, §38): this option left out V0's 10 Hz lidar, whose renders fell off the camera's
+    steps and which lost the most RTF of any configuration measured; and no lidar rate keeps the two apart. R2 is
+    withdrawn.*
 * **Q2: re-fly unchanged, as V2 record r8.** Not recommended: the GPU's P8 share is not controlled.
 * Amending V2-7 is not offered (§11 and §20, G4).
 
@@ -2581,8 +2586,71 @@ change after the run).
   * But it changes the vehicle model of the approved specs (both sensors at 30 Hz, `83037c29…`). Gazebo has no phase
     setting for a sensor, so it would need a design (for example, the lidar's rate). It would also need a specs
     amendment and its own measurement.
+  * *Correction (2026-12-12, §38): this option left out V0's 10 Hz lidar, whose renders fell off the camera's
+    steps and which lost the most RTF of any configuration measured; and no lidar rate keeps the two apart. R2 is
+    withdrawn.*
 * **Q2: re-fly unchanged.** Not recommended. Gazebo alone now reached RTF 0.98, but the P8 share is still not
   controlled, and §36 rules out a re-fly on this outcome.
+* Amending V2-7 is not offered (§11, §20, G4).
+
+**What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 38. R2 chosen, then withdrawn before any change: no lidar rate keeps the renders apart (2026-12-12)
+
+The operator chose R2 (§37): de-phase the depth camera and the lidar so that they never render on the same step.
+Before designing it, a read-only check of how Gazebo schedules sensors, and of V0's data, showed that R2 cannot work
+as a change to P9's model. Its premise was also contradicted by a measurement that §35 and §37 left out. Nothing was
+changed.
+
+### What was checked (read-only; scratch scripts, outside any record)
+
+**1. Gazebo schedules each sensor from simulation time 0, not from when the vehicle appears.**
+* In V0 run C2 (`20261129T053511Z-p9v0-C2-02-558eaaa7`), both sensors first rendered at 8 ms.
+  * The depth camera rendered next at 36 ms: the first step after 33 ms, not after 8 + 33 = 41 ms.
+  * The 10 Hz lidar rendered next at 100 ms, then at every multiple of 100 ms (1,907 of 1,908 scans).
+* In Q1′'s as-flown setting, the vehicle was spawned about 6 s after Gazebo started. Every later depth and lidar render
+  (3,974 of 3,975 each) still fell on the first 4 ms step after a multiple of 33 ms from time 0.
+* The 33 ms is 1/30 s cut to whole milliseconds, which gives the 30.3 Hz that every run delivered.
+
+**2. Consequences for any change of rate.**
+* **Two sensors with the same period render on the same steps,** whatever their order or spawn time. This is the
+  67,900 of 67,900 of §33.
+* **A lidar period that is a multiple of 33 ms** (66 ms, which 15 Hz gives once cut to whole milliseconds; 99 ms;
+  …) falls on the camera's steps every time, as V0b's 15 Hz did (2,728 of 2,728).
+* **Any other period shifts against the camera's** from one scan to the next. Both schedules start at time 0, so
+  the two meet on the same step again at least at every common multiple of the periods. In between, the lidar
+  renders at other offsets from the camera; V0's 100 ms took every offset of 0–7 steps.
+* **There is no setting in the model for a sensor's phase.** Keeping the two renders apart at a fixed offset would need
+  a change to Gazebo's sensor scheduling. That is the pinned simulator, outside P9.
+
+**3. V0 measured exactly this case, and it was the worst.**
+* In V0's C2, the 10 Hz lidar rendered 0 to 7 steps after the latest depth render, about evenly: 290 scans on the
+  camera's step and 228–232 at each later step, over 1,908 scans.
+* Its mean RTF was 0.912, against 0.974 for the in-phase 30 Hz lidar (C1) and 1.000 for the depth camera alone (C0)
+  (V0 §12, three interleaved runs each).
+* That is about 70 ms more excess per simulated second than C1, with 8.5 more render cycles per second (38.8 against
+  30.3) and less Gazebo CPU.
+
+**4. What §35 and §37 got wrong.**
+* They offered R2 on Q1′'s finding that each sensor alone never waited. But in Q1′ the other sensor was removed from
+  the vehicle, so there were only 30 render cycles per second.
+* They did not weigh V0's C2.
+* V0 recorded no GPU power state, ran on an earlier WSL kernel and used a different world. So why its off-step lidar
+  renders cost so much is not known. Overlapping work on the GPU is plausible, but not measured.
+* Still, it is the only measurement of de-phased renders, and it rules out R2's expected benefit.
+
+### Result
+
+* R2 is withdrawn.
+* Nothing was proposed or changed: no specs amendment, no model variant, no harness setting, no file.
+* The options of §37 that remain:
+  * **R3 (recommended): the operator locks the GPU's graphics clocks with `nvidia-smi --lock-gpu-clocks`.** It is run
+    in an administrator PowerShell and undone with `--reset-gpu-clocks` or a reboot. Then the same 6-minute check runs
+    under the same rule (§36), separately authorized. Restoring the R1 setting first is the operator's choice; the
+    rule's outcome does not depend on it.
+  * **Q2: re-fly unchanged.** Still not recommended, for the reasons in §37.
 * Amending V2-7 is not offered (§11, §20, G4).
 
 **What stays as written:** the candidate `7bcd4783…`, every P9 file, the thresholds and the evidence.

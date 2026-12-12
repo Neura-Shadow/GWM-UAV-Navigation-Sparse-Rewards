@@ -530,6 +530,14 @@ No threshold changes in response to any risk.
        * The render-wait excess was 27.8 and 25.1 ms per simulated second, above 17.2. RTF was 0.980 and 0.982.
        * No re-fly follows. Options R3 (lock the GPU's clocks with `nvidia-smi`, set by the operator; recommended),
          R2 (de-phase the sensors, a spec change) and Q2. The operator decides. M3 stays stopped.
+     * **R2 was chosen on 2026-12-12 and withdrawn after a read-only assessment, before any change (V2 design §38).**
+       * Gazebo schedules each sensor at multiples of its period from simulation time 0, whenever the vehicle is
+         spawned. So the camera and a 30 Hz lidar always render on the same step. A lidar at another rate shifts
+         against the camera and still meets it on the same step at every common multiple of the two periods.
+       * V0's 10 Hz lidar did exactly that (0 to 7 steps after the camera's render, about evenly) and lost the most
+         RTF of any configuration (0.912 against 0.974 at 30 Hz).
+       * No specs amendment, model or file changed. Options R3 (recommended) and Q2. The operator decides. M3 stays
+         stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
