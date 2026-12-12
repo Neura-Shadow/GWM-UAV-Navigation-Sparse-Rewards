@@ -76,8 +76,11 @@ de-phased lidar ever measured (V0's 10 Hz) lost the most RTF. **The operator the
 authorized one check (§39): it met the rule.** No P8 sample was taken, the excess was 0.38–0.53 ms per simulated
 second, and RTF was 0.9999 in both settings. No re-fly is started; the operator decides. **The r8 step was then
 written with R3 as the host baseline (§40):** the V2 sequencer checks the lock, mains power and Docker Desktop before
-the sequence and before each flight; each V2 flight records the GPU; and the V2 record revision is r8. Nothing is
-frozen or flown.
+the sequence and before each flight; each V2 flight records the GPU; and the V2 record revision is r8. **The V2
+candidate for r8 was then frozen (§41), and the quiet-host check found the host quiet (§42).** **The r8 flights
+(§43): V2-1..V2-7 met in all five, RTF 0.998, but record r8 is NOT PASSED** on V2-0: the r8 step's own GPU recorder
+ran inside the flight's process set, and P3's RGB-absence check counted it as an unowned process (F-V2-12). Not a
+P9-C9 stop; the operator decides.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -2877,3 +2880,218 @@ r7's preparation (§29–§30), plus the following:
   3. The 5 V2 flights and record r8. They need their own authorization.
 
 **M3 stays stopped** until a V2 record passes (H11).
+
+## 41. The V2 candidate for r8 frozen (2026-12-12)
+
+**"Authorize V2 candidate"** (answering "Freeze the V2 candidate for r8?").
+
+**The candidate: `d5667c9a5f1c031ace49c069b32e3e94d4b7a1047241d420a773361bf5052f13`**
+* File: `state/p9-candidate-v2-dev-14657f9.json` (`c12c98f7…`), frozen at 04:15:43Z.
+* Development only, stage V2, scope `p9-v2-5`, replacement cap 2, no credit.
+* It was frozen with the absolute approval path and verified from `/tmp`: same hash, drift [].
+
+**The approval:** `state/p9-policy-A-approval-v2r8-dev.json` (`58d59e7e…`).
+* Development only, Policy A `bf1ef9b1…` (unchanged).
+* It covers the 83 P9 files with digest `1b0a31fb…` at commit `14657f9`.
+* It allows the 5 V2 flights only, at most 7 live runs, simulated flight only.
+* Its keys are those of the r7 approval (`6d55d85a…`). Only the channel, the time, the file count, the digest, the
+  commit, the phase and the scope text differ.
+
+**What it binds:**
+* P8 `fe2a0c6e…`, specs `83037c29…`, V1 record r3 `ee8d6f40…`;
+* package `60761030…`, build receipt `6b62c0dc…`;
+* base world `457a363a22c4`, the 5 V2 worlds and the vehicle as in `7bcd4783`, and the derived server configuration
+  `dbb151d3…`.
+
+**Against `7bcd4783`, only these differ:**
+* the 7 P9 files of the r8 step (§40):
+  * new: `scripts/p9_host_gpu.py` and `validation/test_p9_host_gpu.py`;
+  * changed: `p9_manifest.py`, `p9_runner.py`, `run_p9_block.py`, `v1/p9_v2_record.py` and
+    `validation/test_p9_v2.py`;
+* the approval inside `runtime`;
+* the frozen head and time.
+
+**Next (§40):**
+1. **The operator prepares the host:**
+   * r7's preparation: Docker Desktop quit, then `wsl --shutdown`;
+   * the GPU lock confirmed, or set again after a reboot or driver update (`nvidia-smi --lock-gpu-clocks=1500,3105`
+     in an administrator PowerShell);
+   * the R1 setting at its previous value;
+   * AC power, and no switch of the vendor's performance mode.
+2. **The quiet-host check.** Once the operator reports the host ready, the read-only check runs as in r7. The readings
+   are reported, and the operator decides whether to fly.
+3. **The 5 V2 flights and record r8.** They need their own authorization, which should state the lock's values, who
+   set them and when (§40).
+   * The sequencer runs its own pre-flight check before consuming the authorization and before each flight: six
+     checks of about 10 s each.
+   * During the flights this session runs only the PID watcher.
+   * r7's sequence took about 25 min.
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 42. The host prepared and checked before the r8 flights (2026-12-12): QUIET
+
+**"Host ready"** (answering whether the operator had prepared the host as §41 lists: Docker Desktop quit,
+`wsl --shutdown`, the GPU lock confirmed).
+
+**State found:** WSL had been shut down. Ubuntu started at about 04:18:41Z on a fresh VM, on kernel 6.18.58.1 (its
+uptime was 3.85 s at the session's first command). No simulator process ran.
+
+**The read-only pre-check (04:19Z):**
+* the candidate verifies as `d5667c9a…`, unchanged;
+* the selected MC-trace build is the frozen one;
+* the V2 items are `V2-D1`..`V2-D5`;
+* there is no result, marker or authorization for it, no live lock and no source drift;
+* the P7 host check passed: AC power online, the power overlay, host CPU, no simulator process, the workspace lock
+  free, the disk floor;
+* **R3's pre-flight check passed.** This is the sequencer's own code (§40):
+  * GPU: 93 samples in 10 s, all in P5, graphics 1,500 MHz, memory 810 MHz, PCIe generation 4;
+  * power: AC online, battery charging;
+  * Docker Desktop: no process, and `docker-desktop` stopped.
+* HEAD is `14657f9`.
+
+**Measured 04:20:00–04:23:00Z, with no SITL,** as in §30:
+* Windows' counters every second (§29's set), 176 samples;
+* the guest every 50 ms, 3,576 samples.
+
+**Findings**
+
+| Reading | r8 (now) | r7's quiet recheck (§30) |
+|---|---|---|
+| Guest I/O fully stalled in 180 s | 292 ms | 268 ms |
+| Largest stall in a 50 ms interval | 33 ms | 36 ms |
+| D: write latency, mean / worst second | 2.7 / 29.4 ms | 1.9 / 29.4 ms |
+| Seconds with D: writes over 20 ms / over 50 ms | 8 / 0 | 5 / 0 |
+| D: writes per second, mean | 2.9 | 5.4 |
+| Host CPU busy, mean / max | 1.1 / 4.5 % | 1.6 / 16.3 % |
+| Available memory | 12.3–14.4 GB | 12.5–14.8 GB |
+| Committed memory | 32–35 GB | 30–33 GB |
+| Defender, mean / max | 0.8 / 6.1 % of one core | 6.1 / 308 % of one core |
+| WSL VM working set | 1.2–2.5 GB | 1.2–3.6 GB |
+
+1. **The guest was quiet.**
+   * Ubuntu's disk took 418 writes, 11.5 ms on average. The slowest 50 ms interval averaged 31 ms a write, and at
+     most 46 writes were in flight.
+   * No memory pressure, no reclaim, no swap and no CPU steal. The VM used 0.013 cores.
+   * The sampler's longest gap was 65 ms, and the monotonic clock did not drift.
+2. **The host:**
+   * No thermal limit (passive limit 100 % throughout). The temperature averaged 50 °C, at most 91 °C, the same
+     maximum as in r7's recheck.
+   * Processor performance averaged 115 % of nominal.
+3. **The busiest processes**, as % of one core (mean / max):
+   * System, 5.5 / 19.7;
+   * Chrome, several processes, up to 26;
+   * the audio engine (`audiodg`), 1.6 / 18.2;
+   * NVIDIA's display container, 1.4 / 7.6;
+   * the vendor's PredatorSense, up to 6.1.
+   * Chrome and the audio engine were not among the busiest processes in r7's recheck. Defender and Windows Search
+     were nearly idle.
+4. **Docker Desktop did not run.** The pre-flight check found none before the measurement, and the process list found
+   none after it. This check ran no process watcher, unlike r7's recheck.
+
+**Result: the host was quiet.** The check has no threshold and is reported only.
+
+**Before the flights (the operator's):**
+* Keep Docker Desktop closed until the five flights end.
+* Leave the GPU lock as it is, and do not reboot or update the driver.
+* Whether to close Chrome and the audio source is the operator's choice.
+* Avoid application updates during the flights.
+
+**What stays as written:** the candidate `d5667c9a…`, every P9 file, the thresholds and the evidence. The flights and
+record r8 need their own authorization, which should state the lock's values, who set them and when (§40).
+
+**M3 stays stopped** until a V2 record passes (H11).
+
+## 43. The V2 flights for r8, and the V2 record r8 (2026-12-12): V2-1..V2-7 met, NOT PASSED on V2-0
+
+**"Authorize V2 flights."** The authorization did not restate the lock's values. The values recorded are those of
+§39: the operator ran `nvidia-smi --lock-gpu-clocks=1500,3105` at about 03:25Z, and no reset was reported. Every
+pre-flight check below confirms that the lock was in effect.
+
+**The sequence**
+* Authorization `state/p9-authorization-p9-v2-5-d5667c9a5f1c.json` (`645bf258…`).
+* Launched 04:30:09Z. The sequencer ended at 04:55:26Z (24.5 min). Result `933ddc9a…`, ledger `bdcc623a…`.
+* **Before the authorization was consumed:**
+  * the P7 host check passed;
+  * R3's check passed: 93 samples, all in P5, at 1,500 MHz.
+* **Before each flight,** R3's check passed: 93–94 samples, all in P5, at 1,500 MHz. AC power was online, and Docker
+  Desktop was not running.
+* **Outcome:**
+  * 5 flights flown, all valid, all reaching the goal;
+  * no stop and no replacement;
+  * the candidate was unchanged at the end, with drift [].
+* During the flights this session ran only the PID watcher.
+
+| Flight | Outcome | Wall (s) | RTF | Position p95 (m) | E-11 stops: n, t_stop max (s), d_stop max (m) | Heading vs truth, mean |
+|---|---|---|---|---|---|---|
+| V2-D1 | goal_success | 254.8 | 0.9983 | 0.054 | 3, 1.64, 0.245 | +0.00° |
+| V2-D2 | goal_success | 254.8 | 0.9981 | 0.071 | 3, 2.09, 0.291 | −0.12° |
+| V2-D3 | goal_success | 254.1 | 0.9982 | 0.060 | 3, 1.68, 0.277 | +0.08° |
+| V2-D4 | goal_success | 253.9 | 0.9978 | 0.056 | 3, 1.93, 0.254 | +0.24° |
+| V2-D5 | goal_success | 254.1 | 0.9983 | 0.127 | 3, 2.02, 0.288 | +0.21° |
+
+**The GPU through each flight** (`p9/gpu.jsonl`; 2,082–2,092 samples, no recorder error):
+* no sample was in P8;
+* the graphics clock was 1,500–2,250 MHz, with a median of 1,500;
+* the memory clock was 810–8,000 MHz, and the PCIe generation was 4;
+* on mains power throughout;
+* P5 51–55 % of the time, P0 10–35 %, P3 9–34 %, P4 2–14 %.
+
+Gazebo stopped without a hang in all five flights.
+
+**Record r8:** `docs/evidence/v3_sim_p9_v2_record_r8.json` (`657d9291…`) is **NOT PASSED**.
+* It was compiled once (log `logs/p9-v2-record-d5667c9a5f1c.log`). Its previous record is r7 (`0a909974…`).
+* The sequence is complete (`sequence_ok` true), and `p9_c9_stop` is false.
+* **V2-1..V2-7 are met in all five flights,** including V2-7 (RTF at least 0.95). V2-0 is unmet in all five.
+* The pre-sequence check and every pre-flight check passed.
+
+**Findings**
+1. **With the lock, the flights kept real time.**
+   * RTF was 0.9978–0.9983 in all five, against 0.919–0.943 in r7 on the same host.
+   * This is the first V2 sequence to meet V2-7 in every flight.
+   * It agrees with §39 (Gazebo alone, RTF 0.9999 with the lock). The render-wait excess and the window's power-state
+     shares were not computed; a read-only analysis of the runs can do it (§40).
+2. **E-10 and E-11 held in every flight.**
+   * Position p95 was at most 0.127 m, and the heading was within 0.24° of truth on average.
+   * All 15 stops met E-11: at most 2.09 s and 0.291 m, against 2.5 s and 0.30 m.
+   * No safety event, and no perception frame over P4's limit (F-V2-11 did not recur).
+3. **F-V2-12: V2-0 failed in every flight on one integrity event, `rgb_absence:unowned_process:window_start`.** Its
+   cause is the r8 step's own GPU recorder (§40).
+   * **The check.** P3's RGB-absence check (contract v1.3) snapshots the flight's namespace at the window's start and
+     at its end. Every process must belong to a process group the runner owns. The only exception is the runner's own
+     `gz topic` queries.
+   * **The process.** In each flight, the window-start snapshot found exactly one unowned process: the recorder's
+     `/usr/lib/wsl/lib/nvidia-smi`. The runner starts it inside the namespace, in the runner's own process group.
+   * **Why only at the start.** The window-end snapshot lists processes when its topic queries end, about 8.4 s after
+     it begins. By then `shutdown` had begun and the recorder was stopped: its last sample came 1.6–1.8 s after that
+     snapshot began.
+   * **The rest of the check passed.** The camera's topics had no subscriber in either snapshot, and no RGB metadata
+     was written. So the event marks the recorder, not an RGB workload. The rule is accepted P3 code and is applied
+     as written; the event is not excluded.
+   * **Whose error.** It is the r8 step's (§40), not the host's. §40 stopped the recorder before P3's residual-process
+     listing at shutdown and tested that, but did not check the RGB-absence snapshots, which list the same process
+     set during the flight. None of the 12 tests covered it.
+
+**Not P9-C9:** E-10 and E-11 are met. **M3 stays stopped** until a V2 record passes (H11). The operator decides.
+
+**Options** (none is started):
+* **T1 (recommended): move the per-flight GPU record out of the flight's namespace.**
+  * The sequencer, which runs outside the namespace, would record `nvidia-smi` around each runtime call.
+  * The file would be written to the state folder and bound by its SHA-256 in the flight's record. The V2 record
+    would read it from there.
+  * The flight's process set would be as in P3–P8, and the pre-flight checks would stay.
+  * This is a new step, r9: code and tests, including a test that the runtime's namespace gains no process. Then a
+    new candidate, the host preparation, the quiet-host check, and the flights. Each needs its own authorization.
+* **T2: drop the per-flight GPU record, and keep the pre-flight checks.**
+  * Simpler, but the flight itself leaves no GPU evidence: only the 10 s check before each flight.
+  * The same sequence of steps as T1 follows.
+* **Not options:**
+  * excluding the event;
+  * changing P3's check;
+  * changing V2-0 or any threshold.
+
+**What stays as written:**
+* the candidate `d5667c9a…`, every P9 file, the thresholds and the earlier evidence;
+* the lock, as the operator set it.
+
+Nothing was pushed.

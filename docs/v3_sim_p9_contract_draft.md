@@ -555,6 +555,23 @@ No threshold changes in response to any risk.
        * 259 of 260 tests passed in the last run. The one failure is an existing test that is flaky on this host and
          fails without r8's code too; it is not changed. The package `60761030…` is unchanged.
        * Next: a new V2 candidate, which needs its own authorization. M3 stays stopped.
+     * **The V2 candidate for r8 was FROZEN on 2026-12-12 (`d5667c9a…`, development only; V2 design §41).** The
+       operator prepares the host, the GPU lock included, and a read-only quiet-host check runs. The 5 V2 flights and
+       record r8 need their own authorization. M3 stays stopped.
+     * **The operator prepared the host, and the quiet-host check on 2026-12-12 found it QUIET (V2 design §42).**
+       * WSL had been shut down. The candidate verified unchanged, and the P7 host check passed.
+       * R3's pre-flight check passed: all P5 at 1,500 MHz, AC online, Docker Desktop not running.
+       * Guest I/O was fully stalled for 292 ms in 180 s, and the host had 12.3–14.4 GB available.
+       * The 5 V2 flights and record r8 need their own authorization. M3 stays stopped.
+     * **The r8 flights were flown on 2026-12-12 ("Authorize V2 flights"; V2 design §43). Record r8 (`657d9291…`) is
+       NOT PASSED, but not a P9-C9 stop.**
+       * All 5 flights were valid and reached the goal. Every pre-flight check passed, and no GPU sample was in P8.
+       * V2-1..V2-7 were met in all five. RTF was 0.998 (r7: 0.919–0.943), and E-10 and E-11 held with all 15 stops.
+       * V2-0 was unmet in all five on one integrity event (F-V2-12): P3's RGB-absence snapshot at the window's start
+         found the r8 step's own GPU recorder (`nvidia-smi`) inside the flight's process set. The error is the r8
+         step's, not the host's.
+       * The event is not excluded, and no rule changes. Options T1 (move the GPU record out of the namespace, as
+         r9; recommended) and T2 (drop it). The operator decides. M3 stays stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
