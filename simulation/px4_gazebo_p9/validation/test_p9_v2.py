@@ -518,12 +518,12 @@ def test_the_v2_record_binds_the_flights_and_passes_only_on_all_five(tmp_path, m
     changed = compile_(fr=dict(frozen, build={"package_hash": "q" * 64}))["summary"]
     assert not changed["passed"] and changed["problems"] == ["package_changed_since_the_freeze"]
     assert compile_(dict(result, manifest_sha256="t" * 64))["summary"]["problems"] == ["result_not_of_this_candidate"]
-    assert rec["revision"] == "r9" and rec["previous"]["path"] == "docs/evidence/v3_sim_p9_v2_record_r8.json"
-    assert rec["previous"]["sha256"] == M.digest(V2R.REPO / V2R.PREVIOUS)  # r8 exists and is bound
-    assert rec["previous"]["sha256"] == "657d9291def1a9d39c1af2669ff641abcb0cf759c59b27190ce491f544ed1a0f"
-    assert "§27: Y1, §40: R3, §44: T1" in rec["governed_by"] and "§10: F1" not in rec["governed_by"]
+    assert rec["revision"] == "r10" and rec["previous"]["path"] == "docs/evidence/v3_sim_p9_v2_record_r9.json"
+    assert rec["previous"]["sha256"] == M.digest(V2R.REPO / V2R.PREVIOUS)  # r9 exists and is bound
+    assert rec["previous"]["sha256"] == "cdfae3889053f7ea17bb9e8bc746bf1dedb5bfdf21c58e18dad79d435f41fd0f"
+    assert "§27: Y1, §40: R3, §44: T1, §48: U1" in rec["governed_by"] and "§10: F1" not in rec["governed_by"]
     assert rec["evaluator_contract"] == V2E.CONTRACT == "p9-v2-evaluation-v2"
-    assert V2R.RECORD == M.OFFLINE_RECORDS["V2"] == "docs/evidence/v3_sim_p9_v2_record_r9.json" != V2R.PREVIOUS
+    assert V2R.RECORD == M.OFFLINE_RECORDS["V2"] == "docs/evidence/v3_sim_p9_v2_record_r10.json" != V2R.PREVIOUS
     # R3 (§40): each flight carries its pre-flight check and GPU record, as diagnostics only.
     assert rec["flights"][items[1]]["host_gpu_check_passed"] is None and rec["flights"][items[1]]["gpu_record"] is None
     assert rec["result"]["host_gpu_check_passed"] is None and rec["host_baseline"].startswith("R3 (the V2 design §40, §44)")

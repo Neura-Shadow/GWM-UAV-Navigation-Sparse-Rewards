@@ -600,6 +600,13 @@ No threshold changes in response to any risk.
        * Record r9 `cdfae388…` is not passed, and `p9_c9_stop` is true. M3 is stopped.
        * Options: U1 (re-fly unchanged as r10; recommended), U2 (tmpfs run directory), U3 (I/O record with U1).
          The operator decides.
+     * **U1 was chosen and the r10 step written on 2026-12-12 ("Choose U1"; V2 design §48).**
+       * The next re-fly is unchanged. The V2 record revision is r10, with previous record r9.
+       * Only the record's revision and its test change. The sequencer, the runner, the evaluator, V2-0..V2-7 and
+         every threshold are unchanged.
+       * 261 tests pass, and the package `60761030…` is unchanged.
+       * Next: a new V2 candidate, the host preparation and the flights, each with its own authorization. M3 stays
+         stopped.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.

@@ -85,7 +85,9 @@ sequencer records the GPU outside the flight's namespace. **The V2 candidate for
 and the host was prepared and checked quiet (§46).** **The r9 flights (§47):** 5/5 valid. D1, D2, D4 and D5 met
 V2-0..V2-7, so T1 removed F-V2-12. In V2-D3 the stall of F-V2-9 came back: a 0.36 s guest-wide write stall ended in
 P2's `observation_gap` abort before the first stop. P2 landed the vehicle and no safety event occurred, but E-11 is
-unmet there. **So record r9 is NOT PASSED, and M3 is stopped (P9-C9).** The operator decides.
+unmet there. **So record r9 is NOT PASSED, and M3 is stopped (P9-C9).** **The operator chose U1, and the r10 step
+was written (§48):** the next re-fly is unchanged, as V2 record r10. A new candidate, the host preparation and the
+flights each need their own authorization.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -3422,3 +3424,51 @@ All of V2-0..V2-7 were met in each.
 * the evidence.
 
 **M3 stays stopped.** Nothing was pushed.
+
+## 48. U1 chosen and the r10 step written (2026-12-12, "Choose U1")
+
+The operator chose U1: the next re-fly is unchanged, and it becomes V2 record **r10** (the previous record is r9,
+`cdfae388…`, §47). As with T1 (§44), the choice writes the step, offline. Nothing is frozen, launched or pushed.
+
+### The step
+
+* `v1/p9_v2_record.py`:
+  * `REVISION = "r10"`;
+  * `PREVIOUS` is record r9 (`cdfae388…`);
+  * `governed_by` ends "§44: T1, §48: U1";
+  * the revisions list records r9 as not passed and names r10;
+  * the host baseline's text names r8 and r9 as flown with the lock too. The text is a diagnostic, and no criterion
+    reads it.
+* `p9_manifest.OFFLINE_RECORDS["V2"]` → `docs/evidence/v3_sim_p9_v2_record_r10.json`.
+* The V2 record test asserts r10, r9's path and hash, and the new `governed_by`. The compile-once refusal is still
+  tested.
+* **Nothing else changes:**
+  * the sequencer, with R3's checks (§40) and T1's GPU record (§44);
+  * the runner (r7's file, `8db1dd01…`);
+  * the evaluator, P3's checks, V2-0..V2-7, P2's 0.2 s limit and every threshold;
+  * the package (`60761030…`).
+
+### Checks
+
+* 261 tests pass, with no failure.
+* The nodes check passes.
+* The specs are `83037c29…`, with no differences.
+* The package is unchanged (`60761030…`).
+
+### After the step
+
+* **Three more steps, each with its own authorization:**
+  1. a new V2 candidate, under a new development-only approval;
+  2. the host preparation and the quiet-host check;
+  3. the five V2 flights.
+* **The host is prepared as for §46:**
+  * The operator quits Docker Desktop, which has run since 06:03:00Z (§47).
+  * The operator shuts WSL down.
+  * The GPU lock stays as the operator set it (§39), and the host runs on AC.
+  * This session stays idle during the flights, except for the PID watcher.
+* **The risk that remains is the stall of F-V2-9.**
+  * Since Y1's host preparation it hit 1 of 15 flights. At that rate, a five-flight sequence has about a 29 % chance
+    of another abort.
+  * U3 (an I/O record) is not part of U1.
+
+**M3 stays stopped** until a V2 record passes (H11). Nothing was pushed.
