@@ -566,7 +566,9 @@ The V2 record's `host_baseline` text and the contract's §13 record it. A later 
    operator, recheck met (V2 design §55); no host sleep was tested.**
 3. **The V2 candidate** with U2 (development only). **Done: `01d1a816…` (V2 design §56).**
 4. **Host preparation and the quiet-host check,** now with the clock check, ending with the host-preparation record.
-5. **The diagnostic:** DG-0, then DG-1 and DG-2 if DG-0 shows a stall. Reported against §10's rules.
+   **Done on the second attempt, with the VM kept running (V2 design §57).**
+5. **The diagnostic:** DG-0, then DG-1 and DG-2 if DG-0 shows a stall. Reported against §10's rules. **Run: DG-0 found
+   no stall, so DG-1 and DG-2 were not flown (V2 design §58).**
 6. **The V2 flights** as record r11, only if the operator decides after step 5.
 
 ## 14. Decisions

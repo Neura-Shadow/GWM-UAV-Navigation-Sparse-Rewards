@@ -97,8 +97,9 @@ the vehicle and no safety event occurred, but E-11 is unmet there. **So record r
 PX4's logger. It proposes contract amendment A-U2 for FC-5. **The operator approved revision 2 as recommended, A-U2
 included, and the code step is written offline (§54): U2, C1's checks and the I/O record in every scope, the
 diagnostic scope, and V2 record r11.** The operator masked `systemd-timesyncd` and the 3-minute clock recheck met
-(§55). **The V2 candidate with U2 is frozen: `01d1a816…` (§56).** Host preparation, the diagnostic and the V2 flights
-each wait for their own authorization.
+(§55). **The V2 candidate with U2 is frozen: `01d1a816…` (§56).** Host preparation is done, with the VM kept running
+(§57). **U2's diagnostic ran: DG-0 found no stall, so DG-1 and DG-2 were not flown (§58).** The V2 flights wait for
+their own authorization.
 It is governed by contract `p9-dynamic-fusion-v1` §6 (V2), H11, FC-8, P9-C9 and §13 item 4, with the approved specs
 `83037c29…` (the 5 V2 worlds, `V2-D1`..`V2-D5`) and the accepted M2 ([report](v3_sim_p9_m2_code.md)).
 * Approving the design authorizes only the offline code and tests of §5. The build, the V2 candidate, the V2 flights
@@ -4031,3 +4032,200 @@ preparation, ending with `p9_host_io.py host-prep`; then the diagnostic; then th
 4. **The V2 flights as record r11,** if the operator decides after step 3.
 
 **M3 stays stopped.** Nothing was pushed.
+
+## 57. Host preparation for U2 (2026-12-12): done on the second attempt, with the VM kept running
+
+**"Host ready"**, then **"Yes, shut it down"**: I found Ubuntu still on the 12:05:18Z boot (`d377d926…`, 51 minutes
+up), so `wsl --shutdown` had not been done. The operator asked me to run it, and I did at 13:01:25Z. Every
+distribution stopped, `docker-desktop` included. Docker Desktop's processes were not running. A second `vmmem`
+process (not WSL's `vmmemWSL`) stayed. It was present before the shutdown too, and was not examined.
+
+**The read-only pre-check (13:01:50Z, boot `486f37a2…`, 3.6 s up; timesyncd masked and never started in this boot):**
+* the candidate verifies as `01d1a816…`, unchanged (23 s);
+* the selected MC-trace build is the frozen one;
+* the V2 items are `V2-D1`..`V2-D5`;
+* there is no V2 or diagnostic result, marker or authorization for it, no live lock, no source drift, and no
+  host-preparation record yet;
+* the P7 host check passed: AC power, the power overlay, host CPU, no simulator process, the workspace lock free,
+  the disk floor;
+* **R3's check passed:** 93 samples, all in P5, graphics 1,500 MHz, memory 810 MHz, PCIe generation 4; AC online,
+  battery charging; Docker Desktop: no process, `docker-desktop` stopped;
+* **the clock check passed:** timesyncd inactive and masked, `tick` 10000 at both ends, largest step 0.004 ms;
+* the last Windows power event is still the wake at 02:50:18Z;
+* HEAD is `9961983`.
+
+**Measured 13:03:01–13:06:01Z, with no SITL,** as in §50 (Windows' counters every second, 175 samples in the
+window; the guest every 50 ms, 3,581 samples):
+
+| Reading | Now | r10 (§50) | r9 (§46) |
+|---|---|---|---|
+| Guest I/O fully stalled in 180 s | 161 ms | 286 ms | 274 ms |
+| Largest stall in a 50 ms interval | 34 ms | 36 ms | 35 ms |
+| D: write latency, mean / worst second | 1.4 / 30.0 ms | 2.6 / 32.0 ms | 1.8 / 29.3 ms |
+| Seconds with D: writes over 20 ms / over 50 ms | 5 / 0 | 9 / 0 | 4 / 0 |
+| D: writes per second, mean | 0.6 | 1.6 | 1.3 |
+| Host CPU busy, mean / max | 1.1 / 3.5 % | 0.9 / 2.8 % | 0.9 / 2.9 % |
+| Available memory | 13.2–15.9 GB | 13.0–15.5 GB | 12.7–15.2 GB |
+| Committed memory | 34–36 GB | 33–36 GB | 33–35 GB |
+| Defender, mean / max | 0.9 / 7.7 % of one core | 0.9 / 12.2 % of one core | 0.7 / 4.6 % of one core |
+| WSL VM working set | 1.2–3.6 GB | 1.2–3.6 GB | 1.2–3.6 GB |
+| Guest wall-clock steps over 5 ms | 0 (largest 0.49 ms) | 6 (+0.42 to +0.48 s) | not measured |
+
+* **The guest was quiet.** Ubuntu's disk took 55 writes, 16.6 ms on average; the slowest 50 ms interval averaged
+  30 ms a write, with at most 12 in flight. No memory pressure, no swap, no major fault, no CPU steal; the VM used
+  0.014 cores; CPU pressure was 79 ms in 180 s. The sampler's longest gap was 51 ms.
+* **The host:** no thermal limit (passive limit 100 %), 40 °C on average, at most 68 °C; processor performance 97 %
+  of nominal on average.
+* **The busiest processes,** as % of one core (mean / max): System 5.3 / 10.7, PredatorSense 3.6 / 10.7, the desktop
+  window manager 2.2 / 7.6, Memory Compression 1.3 / 35.1, this session's client 1.3 / 6.1, the audio engine
+  1.2 / 6.1.
+* **Result: the host was quiet,** as in r7–r10. The check has no threshold and is reported only.
+
+**The host-preparation record, and why it does not hold:**
+* `p9_host_io.py host-prep` wrote `state/p9-host-prep-20261212T130920Z.json` (`343aafbc…`) at 13:09:20Z. Its clock
+  check passed (largest step 0.006 ms, `tick` 10000), and the host-sleep check passed against it.
+* **But its boot is `57c62118…`, not `486f37a2…`.** The guest's journal shows boot `486f37a2…` powering off cleanly
+  at 13:06:44Z, about half a minute after the measurement's last guest command, and a new boot at 13:08:45Z, when my
+  next command started the VM.
+* **Cause:** WSL stops an idle VM. After `wsl --shutdown` no WSL window was open, so nothing kept it running between
+  my commands. There is no `.wslconfig`, so WSL's defaults apply. Before the shutdown, the operator's open WSL window
+  had kept `d377d926…` running for 51 minutes. In r7–r10 the VM most likely restarted the same way between the
+  quiet-host check and the flights. That did not matter then: no check was bound to the boot.
+* **What it means under U2-d (U2 design §9):**
+  * A guest restart sends the operator back to host preparation. Here the restart fell between the quiet-host
+    check and the record, so the record does not cover the measured boot.
+  * The VM has most likely stopped again since. The next sequence's host-sleep check would then fail closed before
+    anything is consumed (`guest_restarted_since_host_preparation`).
+  * The record is left in place and is not used. A newer record supersedes it.
+
+### The second attempt, with the VM kept running ("Redo with keep-alive")
+
+**The keep-alive:**
+* At 13:16:47Z WSL was already stopped (idle), and I ran `wsl --shutdown` again. Docker Desktop had no process.
+* I then started one idle process, `wsl.exe -d Ubuntu-24.04 -- sleep infinity` (guest PID 449), from this session.
+  It booted the VM (`eac16353…`, 13:16:50Z) and keeps it running.
+* I stop it only after the sequence starts, or when the operator says.
+* It was present throughout the measurement below. It uses no CPU and does no I/O.
+
+**The read-only pre-check (13:16:56Z, boot `eac16353…`, 6 s up):**
+* timesyncd was masked and never started in this boot.
+* Every item as in the first attempt: the candidate `01d1a816…` verified in 22 s; the MC-trace build, the V2 items,
+  no result, marker, authorization, lock or drift; the P7 host check; R3's check (93 samples, all P5, 1,500 MHz);
+  the clock check (largest step 0.126 ms, `tick` 10000); the last power event still 02:50:18Z.
+* The first attempt's record was present. Nothing else was.
+
+**Measured 13:17:58–13:20:58Z, with no SITL,** the same way:
+
+| Reading | Now | First attempt (13:03) | r10 (§50) |
+|---|---|---|---|
+| Guest I/O fully stalled in 180 s | 172 ms | 161 ms | 286 ms |
+| Largest stall in a 50 ms interval | 35 ms | 34 ms | 36 ms |
+| D: write latency, mean / worst second | 1.6 / 29.3 ms | 1.4 / 30.0 ms | 2.6 / 32.0 ms |
+| Seconds with D: writes over 20 ms / over 50 ms | 6 / 0 | 5 / 0 | 9 / 0 |
+| D: writes per second, mean | 0.5 | 0.6 | 1.6 |
+| Host CPU busy, mean / max | 1.3 / 5.1 % | 1.1 / 3.5 % | 0.9 / 2.8 % |
+| Available memory | 13.1–15.7 GB | 13.2–15.9 GB | 13.0–15.5 GB |
+| Committed memory | 34–37 GB | 34–36 GB | 33–36 GB |
+| Defender, mean / max | 0.9 / 13.7 % of one core | 0.9 / 7.7 % of one core | 0.9 / 12.2 % of one core |
+| WSL VM working set | 1.2–3.6 GB | 1.2–3.6 GB | 1.2–3.6 GB |
+| Guest wall-clock steps over 5 ms | 0 (largest 0.28 ms) | 0 (largest 0.49 ms) | 6 (+0.42 to +0.48 s) |
+
+* **The guest:** quiet.
+  * Ubuntu's disk took 48 writes, 25.9 ms on average. The slowest 50 ms interval averaged 30 ms a write, with at most
+    12 in flight.
+  * No swap, no major fault, no reclaim, no CPU steal. The VM used 0.014 cores; CPU pressure was 72 ms.
+  * The sampler's longest gap was 68 ms.
+* **The host:**
+  * No thermal limit: 42 °C on average, at most 67 °C.
+  * Processor performance 101 % of nominal on average.
+  * The busiest processes, as % of one core (mean / max): System 5.3 / 16.7, PredatorSense 3.4 / 13.7, the desktop
+    window manager 2.4 / 10.6, NVIDIA's display container 1.7 / 7.6, the audio engine 1.5 / 9.2, this session's
+    client 1.3 / 6.1.
+* **Result: the host was quiet.** The check has no threshold and is reported only.
+* The boot was still `eac16353…` after the measurement (uptime 279 s), with the keep-alive running.
+
+**The host-preparation record:** `state/p9-host-prep-20261212T132145Z.json` (`8fc3bd4a…`), written at 13:21:45Z.
+* It binds boot `eac16353…`, the measured boot.
+* Windows time 13:21:34Z. Last power event: the wake at 02:50:18Z.
+* The clock check met: timesyncd inactive and masked, `tick` 10000, largest step 0.006 ms.
+* The host-sleep check passed against it, with no power event since.
+* It is now the latest record, so the sequence's checks read it. The first attempt's record stays in place, unused.
+
+**Host preparation is done.** The operator should keep the host from sleeping and leave Docker Desktop closed, the
+GPU lock as it is, and the keep-alive running, until the sequence ends. Any sleep, wake or restart, or a VM restart,
+sends the operator back to host preparation.
+
+**Next, with its own authorization: the diagnostic.**
+* `p9_manifest.py authorize-diag`, then `run_p9_block.py --scope p9-u2-diag`.
+* DG-0 first, 300 s, no simulator. DG-1 and DG-2 fly only if DG-0 finds a sentinel stall.
+
+Nothing was changed on the host or in the guest other than the keep-alive. Nothing was frozen, launched or flown.
+**M3 stays stopped.** Nothing was pushed.
+
+## 58. U2's diagnostic (2026-12-12): DG-0 found no stall, DG-1 and DG-2 not flown
+
+**"Authorize diagnostic"** (answering "Run U2's diagnostic next?").
+
+**The run:**
+* Authorization `state/p9-authorization-p9-u2-diag-01d1a816e89a.json` (`76900ec9…`), written with the exact phrase
+  `authorize P9 U2 diagnostic 01d1a816… running DG-0 DG-1 DG-2`, by Neura-Shadow.
+* Launched detached at 13:25:49Z on boot `eac16353…`, with the keep-alive holding the VM (§57).
+* The sequencer re-verified the candidate. Before consuming, its host checks passed:
+  * the P7 host check;
+  * R3's check (92 samples, all P5);
+  * the clock check;
+  * the host-sleep check against the record of §57.
+* It then consumed the authorization (marker `…consumed.json`) and ran DG-0. It ended at 13:31:58Z.
+* Result `state/p9-p9-u2-diag-01d1a816….result.json` (`61d12eb3…`):
+  * not stopped, no exception;
+  * no flight and no replacement; the accounting is complete (0 planned, 0 flown);
+  * the candidate unchanged at the end (drift []).
+
+**DG-0 (300.1 s, no simulator, files in `~/uav_autonomy/diag/p9-u2/DG-0/`, kept):**
+* **The pressure wrote 5.12 GB:**
+  * W1: 5.03 GB in 1 MiB appends at 16 MiB/s, with `fdatasync` every 2 s. The slowest `fdatasync` took 36 ms.
+  * W2: 15 MB from each of the six line appenders.
+  * No error, exit 0.
+* **The sentinel made 30,000 buffered writes of 120 bytes,** every 10 ms:
+  * median 0.007 ms, 99th percentile 0.036 ms, 99.9th 0.065 ms, **the slowest 0.278 ms**;
+  * no write over 10 ms;
+  * start to start at most 11.6 ms apart.
+* **Reading (U2-g, fixed before the run): `no_stall`.** No sentinel stall of 0.2 s or more.
+  * So, by U2-j, DG-1 and DG-2 were not flown (`dg_flights_not_flown: dg0_no_stall`).
+  * Overall: `reported_operator_decides`. The pressure is not tuned within the authorization.
+* **The I/O record** (5,919 samples at 50 ms, staged in `/dev/shm`, `bc225431…`):
+  * the guest's I/O was fully stalled 1.99 s in total in 300 s, at most 25 ms within one 50 ms interval;
+  * no paging (`pswpin`/`pswpout` 0), 7 major faults, at least 15.4 GB available;
+  * `tick` 10000 throughout, no clock step over 5 ms (largest 0.05 ms);
+  * the sampler's largest gap was 60 ms.
+
+**What it shows, and what it does not:**
+* **Write volume does not reproduce F-V2-9 here.** The guest took 2.3 times the depth recorder's append rate, with a
+  flush every 2 s, for 5 minutes. No write stalled even 1 ms. So the stall's trigger is not the volume of writes
+  alone.
+* **It does not show U2's effect.** DG-1 was not flown, so U2's effect is undetermined, not a pass.
+* **What else could explain the stalls,** none tested here:
+  * the simulator's own mix of writes, such as the rosbag's SQLite writes;
+  * a host or Hyper-V event;
+  * an event that pauses the whole VM.
+* The stall rate was 6 aborts in 28 V2 flights. A flight takes about 4.7 minutes of sequence time (r10: 5 flights in
+  23 minutes), so that is about one abort every 20 minutes. A 5-minute window can easily miss one, even under load.
+* **One open question bears on U2 directly: does a stall block only disk writes, or the whole guest?** If the whole
+  guest, writes to memory would block too, and U2 would not protect the controller. In r10's D3 the GPU recorder,
+  outside the namespace, had its largest gap ending within 1 ms of the stall's end. That recorder wrote to disk then.
+  From r11 on, the I/O record and the GPU record are staged in `/dev/shm`. A stall during the r11 flights would show
+  which kind it is.
+
+**State after the run:**
+* The host-preparation record of §57 still holds the boot (`eac16353…`). The keep-alive is still running.
+* The diagnostic's files are kept: 5.1 GB in `diag/p9-u2/DG-0/`, plus the sentinel and I/O records beside the result.
+* Nothing was flown, changed or deleted.
+
+**Next, the operator decides:**
+* **The V2 flights as r11, with U2** (U2 design §13 step 6), on this prepared host. It needs its own authorization:
+  `authorize P9 V2 01d1a816… running 5 flights`, stating the GPU lock (1500,3105, set by the operator before R3's
+  check, §39).
+* **Or a new diagnostic** with a longer window or a different load. That needs a code change and a new candidate,
+  because DG-0's 300 s and the pressure are frozen.
+
+V2-7, P2's limit and every threshold are unchanged. **M3 stays stopped.** Nothing was pushed.
