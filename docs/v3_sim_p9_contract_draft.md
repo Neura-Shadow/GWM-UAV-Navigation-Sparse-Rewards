@@ -703,8 +703,9 @@ No threshold changes in response to any risk.
        * **The dry run flew on 2026-12-12 and is CLEAN** (plan §10; result `06cdae45…`). V3-1 and V3-2 were both
          valid `goal_success`, with no stop reason, no failed H1–H4/H8/H9/H10, H10 980/980 and 828/828, and RTF
          0.997. V3-1 yielded once to the crossing obstacle, with a minimum truth clearance of 1.44 m.
-       * M3 step 6 is done. Step 7, the production Policy A and the real freeze, is next and needs its own plan and
-         authorization.
+       * M3 step 6 is done.
+     * **Step 7, the production Policy A and the real freeze, is planned for approval**
+       ([v3_sim_p9_freeze_plan.md](v3_sim_p9_freeze_plan.md)). Nothing of it has started.
 5. **The two V4 blocks,** each authorized separately.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
