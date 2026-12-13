@@ -29,9 +29,9 @@
       * amendment A-H10.
     * H-1, the code step, is done (design §10): A-H10 is in force, the suite passed 306 of 306, and every logged
       margin of the 63 P9 flights reproduces.
-    * H-2: the development candidate `0e8e4897` is frozen (design §11), and the host is prepared for its dry run
-      (design §12; record `dac2ea07`, boot `df87ed39`; O-H2-1, the CPU ran hot while idle). The V3 dry run needs its
-      own answer.
+    * H-2 is done (design §11-§13): the development candidate `0e8e4897`, host preparation (O-H2-1, the CPU ran hot
+      while idle), and the V3 dry run, read CLEAN (both valid `goal_success`, H10 969/969 and 829/829 under A-H10,
+      RTF 0.997). Next is H-3 (production Policy A r3 and the third real candidate), with its own answer.
 
 * **Contract:** [v3_sim_p9_contract_draft.md](v3_sim_p9_contract_draft.md) §6 (V4), §7 (H1-H11, N1-N5), §8 (FC-1..FC-10)
   and §13 item 5.

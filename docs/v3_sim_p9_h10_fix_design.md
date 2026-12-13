@@ -231,7 +231,7 @@ Each step needs its own answer:
 | Step | What |
 |---|---|
 | H-1 | The code step (§7) and the amendment written into the contract as in force. **Done (§10).** |
-| H-2 | (If D-H10-2 = a) a development approval, a development candidate, host preparation and the V3 dry run (2 flights), as M3 step 6 (v3 plan §8-§10). **Development candidate frozen, `0e8e4897` (§11); host prepared (§12).** |
+| H-2 | (If D-H10-2 = a) a development approval, a development candidate, host preparation and the V3 dry run (2 flights), as M3 step 6 (v3 plan §8-§10). **Done: `0e8e4897` frozen (§11), host prepared (§12), dry run CLEAN (§13).** |
 | H-3 | The production Policy A r3 and the third real candidate, as R-1 and R-2. |
 | H-4 | Block A: host preparation, then the authorization and launch. |
 | H-5 | Block B, after block A's result (FC-1). |
@@ -416,3 +416,87 @@ procedure. Nothing was launched or flown, and no host or guest setting was chang
   * No other heavy work may run on the host until the dry run's result (validation blocks §5).
 * **Next:** the operator's dry-run approval and the 2 flights, under their own answer. The approval needs the exact
   phrase, items V3-1 and V3-2, and `live_runs_max` 2.
+
+## 13. H-2, part 3: the V3 dry run (2026-12-13) and its reading: clean
+
+The operator answered "Approve the dry run" to "Approve the dry run (V3-1, V3-2, at most 2 live runs)?". No code,
+threshold, host or guest setting changed. The dry run is read as M3 step 6's was (v3 plan §5, §6 D6-2).
+
+* **The dry-run approval.** `state/p9-dry-run-approval-0e8e48970f67.json` (`8772dcf4…`, contract
+  `p9-dry-run-approval-v1`) was written with the exact phrase. It names items V3-1 and V3-2 and sets `live_runs_max`
+  to 2.
+* **The sequence.**
+  * Launched at 05:52:51Z on boot `df87ed39`, held by the keep-alive.
+  * Every pre-sequence check passed: the P7 host check, R3, the clock check, and the host-sleep check against
+    `dac2ea07`.
+  * It ran 05:53:47-06:01:15Z (7.5 min) and COMPLETED. It was not stopped, made no replacement, consumed no marker and
+    earned no credit. The candidate was unchanged at the end (drift `[]`).
+  * Result `state/p9-dryrun-0e8e48970f67-20261213T055316Z.result.json` (`ba87c51c…`), contract
+    `p9-dry-run-result-v1`; ledger `1bbf847d…`.
+  * Both live runs of the approval are used, so its cap is reached.
+* **Per flight.** H10 is now checked under amendment A-H10 (the repository's checker, §10).
+
+  | Item | V3-1 (D1 crossing) | V3-2 (static, P8 V5 layout) |
+  |---|---|---|
+  | run | `20261213T055438Z-p9dry-V3-1-9545eda5` | `20261213T055825Z-p9dry-V3-2-45ee4eab` |
+  | validity / outcome / stop reasons | valid / `goal_success` / none | valid / `goal_success` / none |
+  | `p9-evaluation.json` | passed, no failures (`2cba935a…`) | passed, no failures (`fe99adf8…`) |
+  | H1 contacts | 0 | 0 |
+  | H2 minimum truth clearance | 1.468 m (dynamic) | 0.770 m (static) |
+  | H3 imminent-contact states | 0 | 0 |
+  | H8 subscriptions / H9 largest deviation | ok / 0 m | ok / 0 m |
+  | H10 ledger re-check | 969 of 969 decisions reproduced, no violation | 829 of 829, no violation |
+  | transit time vs T* | 48.36 s vs 42.40 s (0.877) | 41.40 s vs 40.00 s (0.966) |
+  | path length vs L* | 8.408 m vs 8.378 m (0.996) | 8.040 m vs 8.000 m (0.995) |
+  | unnecessary waiting | 0.0 s | 0.0 s |
+  | stack safety events | 0 | 0 |
+  | largest tracking error | 0.247 m | 0.252 m |
+  | RTF | 0.9970 | 0.9968 |
+  | controller | final state COMPLETE; started before shutdown; no shutdown errors | the same |
+
+  Each evaluation's failure list is empty. It also covers H4 (native commands under Policy A), H5 (P2's timing) and
+  H7 (evidence). Against the first dry run (v3 plan §10), every item is in the same range.
+* **What the stack did** (from the decision ledgers; descriptive).
+  * **V3-1:** 969 decisions, sim 74.74-123.10 s.
+    * At 80.03 s, at x ≈ 0.78 m, it entered YIELD (HOLD, reason `dynamic_conflict`) for the crossing obstacle.
+    * Up to 85.33 s it switched from YIELD back to NORMAL 7 times, mostly for one decision each. This was at the edge
+      of S2's margin; the smallest logged margin was 0.00052 m.
+    * The longest hold was 81.68-85.23 s. In all there were 98 YIELD decisions, about 4.9 s.
+    * After that it translated to the goal with no further yield, and reported at_goal at 122.00 s at x 7.81 m.
+    * There was no SIDESTEP and no event. The evaluator counts no unnecessary waiting.
+  * **V3-2:** 829 decisions, all NORMAL, and no track. It flew straight past the two boxes and reported at_goal at
+    114.32 s.
+  * In both flights the lidar stayed fresh, there was no stale decision, and a decision step took at most 14.7 ms of
+    wall time.
+  * **O-V3-1 again** (no threshold applies): the YIELD/NORMAL alternation at S2's boundary, 7 switches this time
+    against 4 in the first dry run. Nothing acted on it. It stays noted for the V4 report, where N5 counts waiting.
+* **Host records.**
+  * Each flight's pre-flight checks passed: R3 (97 samples each, all P5), the clock check and the host-sleep check.
+  * U2's copy was verified in both: 313 files (1.24 GB, 4.2 s) and 310 files (1.31 GB, 4.3 s). No process was left.
+  * I/O record:
+    * no paging or swap; tick 10000; the largest clock step 0.14 ms;
+    * guest io_full 2.63 s and 1.23 s, the largest 50 ms sample 50.8 and 50.6 ms.
+  * GPU record: no P8 sample and nothing below the lock's minimum (P0 for 28 % and 20 % of samples, P5 for about
+    60 %).
+  * Windows record: STOPPED in both.
+    * D: write latency mean 1.35 and 1.82 ms; worst second 29.3 and 29.1 ms; no second over 50 ms.
+    * Defender CPU mean 0.3 % (at most 4.6 %) and 0.6 % (at most 6.1 %).
+* **O-H2-1 during the flights.**
+  * The CPU thermal zone averaged 91.0 and 90.7 °C, at most 91.9 °C, with the passive limit at 100 % throughout.
+  * That is the same as every earlier P9 flight with a Windows record: the first dry run's two averaged 90.0 and
+    90.1 °C, and block A's 9 flights on `ce8c9124` 89.4-90.7 °C, all at most 91.9 °C and never limited.
+  * So O-H2-1 concerns the idle host only. It had no visible effect on the flights (RTF 0.997).
+* **The reading (D6-2): CLEAN.** It meets every condition:
+  * both flights are valid;
+  * there is no stop reason;
+  * no safety item failed (H1–H4, H8, H9, H10);
+  * both reached the goal.
+
+  As planned (§8), H-3 can now be proposed: the production Policy A r3 and the third real candidate. The dry run
+  credits nothing and replaces nothing.
+* **Keep-alive.** Stopped after the result was read. A later live step needs host preparation again.
+
+**Next (each its own answer):**
+* H-3: the production Policy A approval r3 and the third real candidate, which retires `ce8c9124`.
+* H-4: block A, from slot 1, after its own host preparation.
+* H-5: block B.
