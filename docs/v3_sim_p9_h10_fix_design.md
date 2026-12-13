@@ -233,7 +233,7 @@ Each step needs its own answer:
 | H-1 | The code step (§7) and the amendment written into the contract as in force. **Done (§10).** |
 | H-2 | (If D-H10-2 = a) a development approval, a development candidate, host preparation and the V3 dry run (2 flights), as M3 step 6 (v3 plan §8-§10). **Done: `0e8e4897` frozen (§11), host prepared (§12), dry run CLEAN (§13).** |
 | H-3 | The production Policy A r3 and the third real candidate, as R-1 and R-2. **Done: `d84db424` (§14).** |
-| H-4 | Block A: host preparation, then the authorization and launch. |
+| H-4 | Block A: host preparation, then the authorization and launch. **Done: block A COMPLETED, 16 of 16 valid, not stopped (§15-§16).** |
 | H-5 | Block B, after block A's result (FC-1). |
 
 ## 9. Decisions
@@ -555,3 +555,156 @@ may change (FC-8).
   the exact phrase, and the launch. The V4 report states which layouts were first flown on `2c11ca36` and
   `ce8c9124`.
 * H-5: block B, after block A's unstopped result (FC-1).
+
+## 15. H-4, part 1: block A host preparation on `d84db424` (2026-12-13), record `1febe7c0…` on boot `5fc1f8b4`
+
+The operator answered "Prepare block A" to "Prepare the host for block A on d84db424 (H-4)?". This is validation
+blocks §5.3's procedure. Nothing was launched or flown, and no host or guest setting was changed.
+
+* **Keep-awake first.** The app was asked to keep the computer awake (until the session goes idle) before anything else.
+* **A fresh boot.**
+  * Every WSL distribution was already Stopped and Docker Desktop was not running.
+  * `wsl --shutdown` ran at about 06:14:16Z. The non-WSL `vmmem` (PID 8244) stayed.
+  * One idle `wsl.exe -d Ubuntu-24.04 -- sleep infinity` from this session (guest PID 447) holds boot
+    **`5fc1f8b4-bd88-4682-bfcc-2b45ee0f35ad`**.
+* **The pre-check passed** (06:14:34-06:15:28Z, head `7590584`):
+  * timesyncd is masked and did not run this boot;
+  * `d84db424` verifies from `/tmp` (19 s), drift `[]`, and the MC-trace build is the frozen one;
+  * block A is the 16 layouts of schedule `62f1fba7`, from S-3 to D4-4;
+  * there is no marker, result, authorization or live lock for `d84db424`. The 11 P9 block runs on disk belong to
+    the retired `2c11ca36` (2) and `ce8c9124` (9);
+  * the P7 host check passed;
+  * R3: 97 samples, all P5, at 1,500 MHz; mains power; Docker Desktop stopped;
+  * the clock check passed (largest step 2 µs, tick 10000);
+  * the last Windows power event was the wake at 23:26:58Z on 2026-12-12.
+* **The 3-minute quiet-host check: quiet.** The Windows record ran 06:15:33-06:18:47Z and the guest was sampled
+  06:15:35-06:18:35Z.
+
+  | Reading | now | H-2 dry-run prep (§12) | block A recheck (validation blocks §5.4) |
+  |---|---|---|---|
+  | Guest io_full, ms in 180 s | 190 | 218 | 12 |
+  | Largest io_full in a 50 ms sample, ms | 33.5 | 36.4 | 11.6 |
+  | D: write mean / max, ms | 1.6 / 29.4 | 1.2 / 29.2 | 0.9 / 28.6 |
+  | D: seconds > 20 / > 50 ms | 5 / 0 | 4 / 0 | 1 / 0 |
+  | Host CPU busy mean / max, % | 1.3 / 6.4 | 0.7 / 2.6 | 1.9 / 11.8 |
+  | Defender mean / max, % of a core | 2.8 / 69.8 | 0.7 / 12.1 | 12.3 / 220.8 |
+  | Temperature mean / max, °C (passive limit 100) | 80.1 / 89.9 | 85.4 / 89.9 | 59.8 / 90.9 |
+  | % Processor Performance, mean | 164.7 | 167.5 | 129.5 |
+  | Guest samples / largest gap, s | 3,590 / 0.051 | 3,590 / 0.051 | 3,586 / 0.051 |
+
+  * There was no swapping and no allocation stall (20 major faults). The clock did not drift, with a largest step of
+    0.22 ms and none over 5 ms.
+  * The largest processes were ChatGPT (11.4 % of a core on average, at most 28.9 %), System (3.9 %) and Defender.
+    Defender's mean is mostly one burst at the end of the check, 06:18:28-06:18:49Z, at up to 0.7 of a core.
+  * O-H2-1 continues: the CPU thermal zone averaged 80.1 °C while idle, with no thermal limit.
+* **The record:** `state/p9-host-prep-20261213T061910Z.json` (`1febe7c0…`). It binds boot `5fc1f8b4`, the clock
+  check (passed: largest step 11 µs, tick 10000) and the last power event (23:26:58Z). The host-sleep check against
+  it passed.
+* **What must hold until block A's result** (about 65 minutes once launched):
+  * The keep-alive and the keep-awake hold stay up. The lid stays open.
+  * A host sleep, wake or restart, or a stop of the VM, needs host preparation again.
+  * No other heavy work may run on the host (validation blocks §5).
+* **Next:** block A's authorization (the exact phrase) and the launch, under their own answer.
+
+## 16. H-4, part 2: block A on `d84db424` (2026-12-13): COMPLETED, 16 of 16 valid, not stopped
+
+The operator answered "Authorize block A" to "Authorize and launch block A on d84db424 (H-4)?". No code, threshold,
+host or guest setting was changed.
+
+* **The authorization:** `state/p9-authorization-p9-validation-32-block-01-d84db4246fcd.json` (`bff4634d…`), with
+  the exact phrase, block 1 of `p9-validation-32` on `d84db424`.
+* **The launch:** 06:24:37Z on boot `5fc1f8b4` (host preparation §15), sequencer PID 9707, log
+  `logs/p9-validation-32-block-01-d84db4246fcd.log`.
+  * Every pre-sequence check passed: the P7 host check, R3 (`p9_host_gpu`), the clock check and the host-sleep check
+    against `1febe7c0`.
+  * The consumption marker was written at 06:25Z (`…d84db424….consumed.json`, `0863c715…`).
+* **The sequence ran 06:25:29-07:26:14Z (60.8 min) and COMPLETED.**
+  * It was not stopped, with no exception and no interruption. There were no replacements and no not-flown flights.
+  * The candidate verified unchanged at the end.
+  * Accounting: 16 planned, 16 in the ledger, all `flown_valid`, complete.
+* **The result:** `state/p9-p9-validation-32-block-01-d84db424….result.json` (`d2a8f8d8…`), with engineering credit,
+  and the ledger `…ledger.jsonl` (`13cfd0df…`, 16 lines).
+
+**The 16 flights** (schedule `62f1fba7`, block A from slot 1; attempt 1 each, runtime exit 0):
+
+| Slot | Item | Run | H10 | Truth clearance, m (dynamic / static) | T / T*, s | L / L*, m | Waiting, s | YIELD decisions | RTF | Retention |
+|---:|---|---|---|---|---|---|---:|---:|---:|---|
+| 1 | S-3 | `20261213T062614Z-p9-S-3-a8ac0339` | 865/865 | - / 0.668 | 43.20 / 42.70 | 8.421 / 8.425 | 0 | 0 | 0.9972 | selective |
+| 2 | D2-5 | `20261213T062948Z-p9-D2-5-48581c0d` | 987/987 | 1.221 / - | 49.24 / 44.80 | 9.004 / 8.762 | 1.75 | 70 | 0.9962 | selective |
+| 3 | D1-7 | `20261213T063333Z-p9-D1-7-fd9ca275` | 939/939 | 1.457 / - | 46.78 / 40.90 | 8.328 / 8.142 | 0 | 65 | 0.9965 | selective |
+| 4 | D1-4 | `20261213T063712Z-p9-D1-4-53751985` | 1214/1214 | 1.426 / - | 60.65 / 52.35 | 8.740 / 9.194 | 9.05 | 350 | 0.9977 | selective |
+| 5 | D3-4 | `20261213T064107Z-p9-D3-4-b92ed971` | 1328/1328 | 1.284 / - | 66.35 / 43.60 | 8.796 / 8.567 | 0 | 462 | 0.9976 | selective |
+| 6 | D5-1 | `20261213T064510Z-p9-D5-1-39350eb3` | 1032/1032 | 1.440 / 0.928 | 51.55 / 44.65 | 8.380 / 8.673 | 1.80 | 160 | 0.9975 | full (reference) |
+| 7 | D3-1 | `20261213T064900Z-p9-D3-1-c83b8568` | 930/930 | 2.322 / - | 45.20 / 40.00 | 8.169 / 8.000 | 0 | 73 | 0.9956 | full (reference) |
+| 8 | S-1 | `20261213T065244Z-p9-S-1-739ea417` | 829/829 | - / 0.713 | 41.40 / 40.90 | 8.070 / 8.142 | 0 | 0 | 0.9943 | selective |
+| 9 | D5-3 | `20261213T065627Z-p9-D5-3-334a388d` | 1243/1243 | 0.967 / - | 43.59 / 41.50 | 8.305 / 8.236 | 3.30 | 391 | 0.9967 | selective |
+| 10 | D2-1 | `20261213T070036Z-p9-D2-1-8bec584b` | 964/964 | 1.231 / - | 48.14 / 43.95 | 9.026 / 8.584 | 0 | 54 | 0.9973 | full (reference) |
+| 11 | S-5 | `20261213T070421Z-p9-S-5-9f717d5a` | 837/837 | - / 0.673 | 41.68 / 41.20 | 8.118 / 8.189 | 0 | 0 | 0.9955 | selective |
+| 12 | D4-1 | `20261213T070802Z-p9-D4-1-84874bbe` | 836/836 | 2.133 / - | 41.75 / 40.00 | 8.077 / 8.000 | 0 | 0 | 0.9974 | full (reference) |
+| 13 | D1-1 | `20261213T071137Z-p9-D1-1-db52b0d1` | 949/949 | 1.407 / - | 47.40 / 41.50 | 8.432 / 8.236 | 0 | 68 | 0.9968 | full (reference) |
+| 14 | D2-3 | `20261213T071518Z-p9-D2-3-be1b0ed8` | 1170/1170 | 1.410 / 0.870 | 58.44 / 45.00 | 8.427 / 8.573 | 0 | 332 | 0.9976 | selective |
+| 15 | D1-6 | `20261213T071911Z-p9-D1-6-b52e2100` | 1239/1239 | 1.343 / - | 61.89 / 43.90 | 8.908 / 8.614 | 0 | 364 | 0.9976 | selective |
+| 16 | D4-4 | `20261213T072309Z-p9-D4-4-b216001c` | 826/826 | 2.434 / - | 41.25 / 40.00 | 8.053 / 8.000 | 0 | 0 | 0.9970 | full (integrity event) |
+
+* **Every flight is valid `goal_success`**: landed and disarmed, safety-verified, no stop reason.
+  * H1: 0 collisions. H3: 0 imminent states. H8: subscriptions ok. H9: the envelope held in all 16.
+  * The smallest truth clearance is 0.967 m to a moving obstacle (D5-3) and 0.668 m to a static box (S-3). H2's
+    limit is 0.20 m.
+  * There was no safety event, no FC-6 event and no safety-unverified flight.
+* **H10 reproduced every decision under A-H10:** 16,188 of 16,188, including D5-3 (1,243 of 1,243). D5-3 is the
+  layout that stopped block A on `ce8c9124` (F-V4-4).
+* **The decision ledgers:**
+  * 13,799 NORMAL and 2,389 YIELD decisions, with no SIDESTEP or HOLD.
+  * The smallest logged S2 margin was 0.00005 m (D1-6).
+  * YIELD/NORMAL switches: up to 20 in one flight (D5-1). This is O-V3-1 again, and it is carried into the report.
+  * At most 2 tracks (D5-3). The lidar was fresh at every decision, and the step wall time was at most 15.9 ms.
+* **Navigation, descriptive only:**
+  * Time efficiency T*/T was 0.657-0.989, the lowest on D3-4. Path efficiency L*/L was 0.951-1.052.
+  * Unnecessary waiting was at most 9.05 s (D1-4).
+  * N1-N5 are judged by the P9 report on all 32 flights, not here.
+* **Retention (§9 of the contract):** FULL_VALIDATION for the 5 reference flights (D5-1, D3-1, D2-1, D4-1, D1-1) and
+  for D4-4, for its integrity event. The other 10 are SELECTIVE_RETENTION.
+
+**The integrity event (R-P9-9), D4-4:** `cleanup:gazebo:forced_kill_after_grace`.
+* Gazebo needed the forced stop after the flight. The inherited classifier counts this as an integrity event that does
+  not stop, as in P7-E (slot 10) and P8 (2 flights).
+* The flight stays valid `goal_success`. Its evaluation status is "failed" on this item alone, and its retention
+  became FULL_VALIDATION.
+* **O-H4-2.** This is the first hang recorded with N2's capture: `gz-hang-threads.json` and `gz-hang-gdb.txt`, 49
+  threads. It confirms K3's reading (V2 design §21), a hang in Gazebo's own SIGINT shutdown, and names the lock.
+  * gz-common ran the server's stop inside the signal handler on the simulation thread. That thread had been
+    interrupted inside `malloc` (from `Physics::UpdateCollisions`).
+  * The stop calls `SensorsPrivate::Stop`, which joins the sensors render thread.
+  * That render thread was blocked in `free` on glibc's main-arena lock, while removing a camera sensor.
+  * The interrupted simulation thread is the only thread inside `malloc`, so it most likely holds that lock. Neither
+    thread could go on until the runner's grace period ended and it killed Gazebo.
+  * Not a P9 defect. Nothing is changed.
+
+**Host records** (each flight's pre-flight checks passed: R3, clock and host-sleep):
+
+| Record | Reading over the 16 flights |
+|---|---|
+| GPU (R3) | 0 P8 samples, 0 below the lock; graphics clock median 1,500 MHz; mains 100 % |
+| Guest I/O | io_full 1.12-2.40 s per flight; largest 50 ms sample 46.2-50.9 ms (the same as block A on `ce8c9124`) |
+| Guest memory | available never below 11,976 MiB; shmem at most 1,679 MiB |
+| Guest clock | largest step 0.12 ms, none over the limit; largest sample gap 0.069 s |
+| U2 copies | all verified, 308-313 files, 3.7-6.3 s each |
+| Windows | record STOPPED normally in all 16; D: write mean 0.95-2.60 ms, max 31.9 ms, no second over 50 ms (read or write) |
+| Windows processes | WSL's `vmmem` first (mean 14-32 % of a core); ChatGPT 4.6-10.3 % mean; Defender mean 0.5-2.9 %, max 79 % (D1-6) |
+
+* **O-H4-1, guest swap-out from slot 9.** Slots 1-8 had no swapping.
+  * From D5-3 (slot 9) on, every flight swapped out 13-1,233 pages (at most about 4.8 MiB) and swapped in at most 8.
+  * Available memory stayed at or above 11,976 MiB.
+  * Block A on `ce8c9124` also began to swap at slot 9 (D5-3).
+  * There was no visible effect: RTF 0.994-0.998, step wall time at most 15.9 ms, lidar always fresh.
+  * It is a diagnostic, not a rule, and nothing is changed.
+* **O-H2-1, the CPU thermal zone:** the mean was 89.8-90.9 °C per flight (at most 91.9 °C), with the passive limit at
+  100 % throughout and % Processor Performance 149-156 % on average. This is the same as the earlier P9 flights
+  (89.4-91.0 °C), with no thermal limit. It is not a rule.
+
+**Reading.** Block A is **COMPLETED and unstopped, with every planned flight accounted for**, so FC-1 lets block B
+start. This is not a verdict on engineering validation: the P9 report judges H1-H11 and N1-N5 on all 32 flights.
+* After the result, the keep-alive (guest PID 447) was stopped. The keep-awake hold ends when the session goes idle.
+* **Next: H-5, block B** (16 flights of schedule `62f1fba7`). It needs its own host preparation (§15's procedure: keep
+  the host awake, start a fresh boot and run the quiet-host check), then its own authorization phrase and launch.
+  Each step needs its own answer.

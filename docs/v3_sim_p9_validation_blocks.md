@@ -1,6 +1,8 @@
 # v3-SIM P9 V4 validation blocks: the real candidate `2c11ca36…`
 
-**Status: block A is STOPPED (2026-12-13, §4).**
+**Status (2026-12-13): block A on the third real candidate `d84db424` is COMPLETED, 16 of 16 valid and not
+stopped (H10 fix design §16); block B is next. The history below covers the earlier attempts: block A on
+`2c11ca36` stopped (§4), and block A on `ce8c9124` stopped (§6).**
 * Launch 1 was not flown, because the host slept (§2).
 * After host preparation was redone (§3), launch 2 flew S-3 (valid, `goal_success`) and D2-5 (valid, `failure`: a
   pre-transit controller abort).
@@ -33,8 +35,15 @@
       while idle), and the V3 dry run, read CLEAN (both valid `goal_success`, H10 969/969 and 829/829 under A-H10,
       RTF 0.997).
     * H-3 is done (design §14): the production Policy A r3 (`91813e6f`) and the third real candidate **`d84db424`**
-      (89 files `ef489d1a`). `ce8c9124` is retired. Next is H-4, block A from slot 1 after host preparation, with its
-      own answer.
+      (89 files `ef489d1a`). `ce8c9124` is retired.
+    * H-4, part 1: the host is prepared for block A on `d84db424` (design §15; record `1febe7c0`, boot `5fc1f8b4`).
+    * **H-4, part 2: block A on `d84db424` is COMPLETED (design §16).**
+      * 16 of 16 flights are valid `goal_success`, with no stop, no replacement and no safety event.
+      * H10 reproduced 16,188 of 16,188 decisions, D5-3 included. The smallest truth clearance was 0.967 m
+        (moving) and 0.668 m (static). RTF was 0.994-0.998.
+      * Result `d2a8f8d8`. D4-4 carries one integrity event, a Gazebo cleanup kill (O-H4-2, the first hang
+        recorded with N2's capture).
+      * Next is H-5: block B, with its own host preparation, authorization and launch, each with its own answer.
 
 * **Contract:** [v3_sim_p9_contract_draft.md](v3_sim_p9_contract_draft.md) §6 (V4), §7 (H1-H11, N1-N5), §8 (FC-1..FC-10)
   and §13 item 5.
