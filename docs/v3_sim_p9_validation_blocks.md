@@ -31,7 +31,10 @@
       margin of the 63 P9 flights reproduces.
     * H-2 is done (design §11-§13): the development candidate `0e8e4897`, host preparation (O-H2-1, the CPU ran hot
       while idle), and the V3 dry run, read CLEAN (both valid `goal_success`, H10 969/969 and 829/829 under A-H10,
-      RTF 0.997). Next is H-3 (production Policy A r3 and the third real candidate), with its own answer.
+      RTF 0.997).
+    * H-3 is done (design §14): the production Policy A r3 (`91813e6f`) and the third real candidate **`d84db424`**
+      (89 files `ef489d1a`). `ce8c9124` is retired. Next is H-4, block A from slot 1 after host preparation, with its
+      own answer.
 
 * **Contract:** [v3_sim_p9_contract_draft.md](v3_sim_p9_contract_draft.md) §6 (V4), §7 (H1-H11, N1-N5), §8 (FC-1..FC-10)
   and §13 item 5.

@@ -232,7 +232,7 @@ Each step needs its own answer:
 |---|---|
 | H-1 | The code step (§7) and the amendment written into the contract as in force. **Done (§10).** |
 | H-2 | (If D-H10-2 = a) a development approval, a development candidate, host preparation and the V3 dry run (2 flights), as M3 step 6 (v3 plan §8-§10). **Done: `0e8e4897` frozen (§11), host prepared (§12), dry run CLEAN (§13).** |
-| H-3 | The production Policy A r3 and the third real candidate, as R-1 and R-2. |
+| H-3 | The production Policy A r3 and the third real candidate, as R-1 and R-2. **Done: `d84db424` (§14).** |
 | H-4 | Block A: host preparation, then the authorization and launch. |
 | H-5 | Block B, after block A's result (FC-1). |
 
@@ -500,3 +500,58 @@ threshold, host or guest setting changed. The dry run is read as M3 step 6's was
 * H-3: the production Policy A approval r3 and the third real candidate, which retires `ce8c9124`.
 * H-4: block A, from slot 1, after its own host preparation.
 * H-5: block B.
+
+## 14. H-3: the production Policy A r3 and the third real candidate `d84db424` (2026-12-13)
+
+The operator answered "Write and freeze" to "Write the production Policy A r3 and freeze the third real candidate
+(H-3)?". This is R-1 and R-2's procedure (validation blocks §5.1-§5.2). Nothing was launched or flown, and no host or
+guest setting was changed.
+
+**Before writing anything, read-only:**
+* HEAD was `d1e6247` and the Windows tree was clean. Only documents changed since `e778439`.
+* The P9 tree had 89 files, `ef489d1a…`, the same files as the development candidate `0e8e4897` that flew the clean
+  dry run (§13).
+* There were no live locks and no simulator processes, and both new paths were free.
+
+**R1′, the approval.** `state/p9-policy-A-approval-d1e6247.json` (`91813e6f…`, written 06:08Z, exclusive create)
+is the production approval r3 of Policy A (`bf1ef9b1…`, the same native-command content as P3-P8).
+* It covers the 89 P9 files `ef489d1a…` at commit `d1e6247`: the third real candidate only, the 2 blocks of
+  p9-validation-32 (A, then B, each from slot 1), each separately authorized, in simulated flight only.
+* It never covers a V2 flight, a dry run, U2's diagnostic, the retired candidates `2c11ca36` and `ce8c9124`, or any
+  other candidate.
+* Against r2 (`9ea7eaee`), only the channel, the time, the file count and digest, the commit and the scope differ.
+  The phase and `development_only` false are unchanged.
+* Checks: it passes `check_policy_approval(..., development=False)`, it is refused for a development candidate, and
+  it passes P3's `load_policy` for Policy A.
+
+**R2′, the candidate.** `state/p9-candidate-d1e6247.json` (`40bf71e2…`) has manifest
+**`d84db4246fcde3980f66548a691a3e948e5c420af2c49ce6587c410f0fb0d7bc`**, frozen at 06:09:08Z on `d1e6247`. Verified
+from `/tmp`, its drift is `[]`.
+* Not development; credit possible; no execution without authorization; no stage. Scope p9-validation-32, blocks
+  A (1) and B (2), replacement cap 2. Block 3 is refused.
+* It binds P8 `fe2a0c6e`, specs `83037c29`, V1 r3 `ee8d6f40`, V2 r12 `1ba728d6`, package `60761030`, build receipt
+  `6b62c0dc`, the namespace owner `0d1c2d27`, the 34 worlds, base world `457a363a22c4` and server config `dbb151d3`.
+* **Against `ce8c9124`, only these differ:** H-1's 3 P9 files (`p9_h10_check.py`, `test_p9_flight.py`,
+  `test_p9_h10_bound.py`), the approval and its path, and the frozen commit and time. The worlds are the same.
+* **Against the development candidate `0e8e4897`:** the same P9 files and worlds. Only the development flag, the
+  credit, the approval, and the frozen commit and time differ.
+
+**The P9 suite, once, offline after the freeze:** 305 of 306 passed in 107 s.
+* The one failure was the known flaky state-D test (`test_gazebos_threads_name_the_one_with_sigint_blocked`: the
+  child `sleep` was caught in state D). R-2 had the same. It passed 3 of 3 alone.
+* The nodes check is ok, specs `83037c29` show no differences, and the package is `60761030`.
+* After the suite, `d84db424` and `0e8e4897` verify from `/tmp`. The retired `ce8c9124` and `2c11ca36` drift in
+  exactly H-1's 3 files.
+
+**Retired:** `ce8c9124` is retired as a stopped attempt, as `2c11ca36` is. Its authorization, marker, result, ledger
+and 9 runs are kept. Nothing was deleted.
+
+**State:** no block authorization, marker, result, run or lock exists for `d84db424`. From now on no P9 bound file
+may change (FC-8).
+
+**Next (each its own answer):**
+* H-4: block A, from slot 1 of the same schedule `62f1fba7`, after its own host preparation (keep-awake first,
+  `wsl --shutdown`, the keep-alive, the pre-check, the quiet-host check and the record). Then the authorization with
+  the exact phrase, and the launch. The V4 report states which layouts were first flown on `2c11ca36` and
+  `ce8c9124`.
+* H-5: block B, after block A's unstopped result (FC-1).
