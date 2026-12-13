@@ -1,12 +1,15 @@
-"""P9 H10: offline re-check of every executed action (contract §4 S1–S5, S9; FC-5).
+"""P9 H10: offline re-check of every executed action (contract §4 S1–S5, S9; FC-5; amendment A-H10).
 
 Read-only. For one run it reads `p9/decision-ledger.jsonl`, `p4/local_map.jsonl` and `p4/decisions.jsonl`, and for every
 decision:
 * **S1:** a translation is re-checked by the frozen P4 `collision_check`, on the grid snapshot that the decision names and
   the traversed cells rebuilt from the logged positions. In-place yaw is re-checked by the frozen `yaw_permitted`.
 * **S2, S3:** the executed plan, holding included, keeps `r_infl` from every logged track. **This check is written here
-  from the contract's text (with A2) and uses no P9 stack code,** so that it can find an error in the stack's own check.
-  The stack bounds each uncertainty set by a polygon, so its margin may be smaller than this one, never larger.
+  from the contract's text (with A2 and A-H10) and uses no P9 stack code,** so that it can find an error in the stack's
+  own check. Two margins are computed (`s2_rule`, the H10 fix design §4):
+  * the **exact** margin, on the sets S2 and S3 define. S2 is judged on it;
+  * S2's **computed bound** (A-H10): each reachable or line set replaced by its support-function polygon in 48 equally
+    spaced directions. The logged margin must equal it within 1e-6 m, and it may never exceed the exact margin.
 * **S4:** an action that fails S2 is executed only as `no_safe_action`, with its event.
 * **S5:** nothing translates on a stale tick.
 * **S9:** every decision the controller published has its ledger record, and the reverse.
@@ -31,8 +34,8 @@ from gwm_obstacle_avoidance.local_map import Grid  # noqa: E402
 
 CONTRACT = "p9-h10-record-v1"
 TOLERANCE = 1e-6
-POLYGON_SLACK = 0.05  # the most the stack's polygon bound may fall below the exact set's distance
 FINE = np.arange(192) * (2 * math.pi / 192)
+BOUND = np.arange(48) * (2 * math.pi / 48)  # A-H10: S2's computed bound uses these 48 directions
 
 
 def jsonl(path):
@@ -47,10 +50,11 @@ def segment_distance(q, a, b):
     return np.hypot(*(q - a - t[:, None] * d).T)
 
 
-def reachable_distance(q, v, t, a_max, v_max):
-    """A lower bound of the distance of q[k] to everything reachable from rest offset 0 after t[k] (E-2, E-3)."""
+def reachable_distance(q, v, t, a_max, v_max, angles=FINE):
+    """A lower bound of the distance of q[k] to everything reachable from rest offset 0 after t[k] (E-2, E-3), from its
+    support function in `angles`."""
     best = np.zeros(len(q))
-    for angle in FINE:
+    for angle in angles:
         n = np.array([math.cos(angle), math.sin(angle)])
         speed = float(v @ n)
         top = max(v_max, speed)
@@ -59,9 +63,19 @@ def reachable_distance(q, v, t, a_max, v_max):
     return best
 
 
-def s2_margin(record, end, params):
+def segment_polygon_distance(q, a, direction, length, angles):
+    """Distance of q[k] to the support-function polygon, in `angles`, of the segment from `a` along the unit `direction`
+    for `length[k]` (A-H10)."""
+    best = np.zeros(len(q))
+    for angle in angles:
+        n = np.array([math.cos(angle), math.sin(angle)])
+        best = np.maximum(best, (q - a) @ n - max(float(n @ direction), 0.0) * length)
+    return best
+
+
+def s2_margin(record, end, params, angles=None):
     """The smallest distance, beyond `r_infl`, from the planned positions to the predicted footprints. `end` None means
-    holding in place."""
+    holding in place. `angles` None gives the exact margin; `BOUND` gives S2's computed bound (A-H10)."""
     c = params["contract_derived"]
     pr, env = c["prediction"], c["envelope_assumed"]
     tau = np.arange(0.0, pr["horizon_s"] + 1e-9, pr["step_s"])
@@ -80,16 +94,35 @@ def s2_margin(record, end, params):
         t = tau + lag
         g = lag + np.minimum(tau, pr["growth_move_s"] if moving else pr["growth_hold_s"])
         if tr["status"] == "BLIND" and tr.get("motion_direction") is not None:
-            ahead = np.outer(env["obstacle_speed_max_m_s"] * t, np.array(tr["motion_direction"]))
-            d = segment_distance(q, np.broadcast_to(seen, q.shape), seen + ahead)
+            if angles is None:
+                ahead = np.outer(env["obstacle_speed_max_m_s"] * t, np.array(tr["motion_direction"]))
+                d = segment_distance(q, np.broadcast_to(seen, q.shape), seen + ahead)
+            else:
+                d = segment_polygon_distance(q, seen, np.array(tr["motion_direction"], dtype=float),
+                                             env["obstacle_speed_max_m_s"] * t, angles)
         elif tr["at_rest"] or tr["velocity_changed"] or tr["status"] == "BLIND":
             carried = seen + np.outer(t - g, v)
-            d = reachable_distance(q - carried, v, g, env["obstacle_accel_max_m_s2"], env["obstacle_speed_max_m_s"])
+            d = reachable_distance(q - carried, v, g, env["obstacle_accel_max_m_s2"], env["obstacle_speed_max_m_s"],
+                                   FINE if angles is None else angles)
         else:
             d = np.hypot(*(q - seen - np.outer(t, v)).T)
         e_p = np.where((not moving) & (tau + still >= pr["settle_s"] - 1e-9), 0.0, pr["e_p_m"])
         worst = min(worst, float((d - tr["radius"] - e_p - pr["e_v_m_s"] * g).min()) - c["r_infl_m"])
     return worst
+
+
+def s2_rule(record, end, logged, params, unsafe):
+    """S2 for one executed action (the H10 fix design §4, A-H10). Returns (S2 findings, reproduction findings):
+    1. the exact margin is ≥ 0, unless the action is `no_safe_action` (S4);
+    2. the logged margin equals S2's computed bound within `TOLERANCE`;
+    3. the bound does not exceed the exact margin."""
+    margin, bound = s2_margin(record, end, params), s2_margin(record, end, params, BOUND)
+    s2 = [] if unsafe or margin >= -TOLERANCE else ["an executed action fails S2 by %.3f m" % -margin]
+    if logged is not None and abs(bound - logged) > TOLERANCE:
+        return s2, ["the S2 margin does not reproduce (%.6f here, %.6f logged)" % (bound, logged)]
+    if bound > margin + TOLERANCE:
+        return s2, ["S2's bound exceeds the exact margin (%.6f, %.6f)" % (bound, margin)]
+    return s2, []
 
 
 # ---- the run ------------------------------------------------------------------------------------------------------------
@@ -143,7 +176,7 @@ def check_run(run, p4_config, params):
             valid, reason, _, _ = planner.collision_check(grid, traversed, tuple(r["target"]), tuple(d["end"]), ctx, settings, max_age)
             if not valid:
                 bad(where + ": a translation fails S1 (%s)" % reason)
-            margin, logged = s2_margin(r, d["end"], params), (d["s2"] or {}).get("margin")
+            end, logged = d["end"], (d["s2"] or {}).get("margin")
         else:
             if d["action"] == planner.HOLD:
                 out["holds"] += 1
@@ -152,12 +185,11 @@ def check_run(run, p4_config, params):
                 permitted, reason = planner.yaw_permitted(grid, traversed, ctx, settings, envelope, max_age)
                 if not permitted:
                     bad(where + ": a yaw that the frozen rule refuses (%s)" % reason)
-            margin, logged = s2_margin(r, None, params), (d["hold_s2"] or {}).get("margin")
-        if not unsafe and margin < -TOLERANCE:
-            bad(where + ": an executed action fails S2 by %.3f m" % -margin)
-        if logged is not None and not -TOLERANCE <= margin - logged <= POLYGON_SLACK:
-            bad(where + ": the S2 margin does not reproduce (%.3f here, %.3f logged)" % (margin, logged))
-        else:
+            end, logged = None, (d["hold_s2"] or {}).get("margin")
+        s2, reproduction = s2_rule(r, end, logged, params, unsafe)
+        for finding in s2 + reproduction:
+            bad(where + ": " + finding)
+        if not reproduction:
             out["reproduced"] += 1
     published = [round(x["sim_s"], 6) for x in jsonl(run / "p4/decisions.jsonl") if x.get("event") == "p4_decision"]
     if published != [round(r["sim_s"], 6) for r in ledger[1:]]:

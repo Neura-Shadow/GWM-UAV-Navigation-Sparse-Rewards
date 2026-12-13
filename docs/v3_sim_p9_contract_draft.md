@@ -129,7 +129,7 @@ recorded tracks and grid.
 | ID | Invariant |
 |---|---|
 | S1 | **Static check.** Every executed translation keeps `r_infl` 1.0 m from every OCCUPIED or UNKNOWN cell of the fused grid snapshot it used, inside the fence margin. A cell is FREE only by observation (the P4 rule, L2). |
-| S2 | **Dynamic check.** Every executed action, **HOLD included**, keeps the vehicle's planned positions over [t₀, t₀ + T_h] at least `r_infl` from every track's predicted footprint. The footprint is a disc, centred on the constant-velocity prediction, of radius r̂ + `e_p` + `e_v`·g. For a track at rest, or one whose velocity changed in the last 2 s, it is also grown by the E-2/E-3 reachable set after g. **Growth time (A2-1):** g is the time since the track was last observed, plus min(t, 4.0 s) for an action that moves (t_react + t_brake) or min(t, 1.5 s) for one that holds (t_react). **Settled hold (A2-2):** once the target has been still for t_brake = 2.5 s, a holding action leaves `e_p` out. |
+| S2 | **Dynamic check.** Every executed action, **HOLD included**, keeps the vehicle's planned positions over [t₀, t₀ + T_h] at least `r_infl` from every track's predicted footprint. The footprint is a disc, centred on the constant-velocity prediction, of radius r̂ + `e_p` + `e_v`·g. For a track at rest, or one whose velocity changed in the last 2 s, it is also grown by the E-2/E-3 reachable set after g. **Growth time (A2-1):** g is the time since the track was last observed, plus min(t, 4.0 s) for an action that moves (t_react + t_brake) or min(t, 1.5 s) for one that holds (t_react). **Settled hold (A2-2):** once the target has been still for t_brake = 2.5 s, a holding action leaves `e_p` out. **Computed bound (A-H10):** the stack evaluates S2 on a bound of each reachable or line set, its support-function polygon in 48 equally spaced directions. The polygon contains the set, so the computed margin never exceeds the exact one. An action is executed only if this computed margin clears. |
 | S3 | **Unknown is not free.** Blind zones (E-8) and unobserved cells are UNKNOWN. A track lost in a blind zone, or hidden behind a nearer object, is kept for T_h on its last line of motion, ahead of where it was last seen, at any speed from 0 to 0.40 m/s, with S2's growth (A2-3). |
 | S4 | **Safe holding (operator).** When S2 fails for holding in place, the stack moves to a point verified by S1 and S2, or retreats. If none exists, it records `no_safe_action` and takes the S1-valid action with the largest S2 margin, holding included (A2-4). Any such event is a **safety event**, and the flight is safety-unverified. |
 | S5 | **Staleness.** A stale depth or lidar input (age > 0.25 s) disables new translations. The inherited stale HOVER and the 10 s stale abort apply. If an obstacle comes within R + 1.0 m during a stale period, the flight is safety-unverified. |
@@ -192,7 +192,7 @@ recorded tracks and grid.
 | H7 | Evidence complete; batch accounted; reproducibility (inherited) | as P8 |
 | H8 | Truth independence (B4, S10): subscriptions in the allowed list; the evaluator imports no stack code | every flight |
 | H9 | Envelope compliance from truth (E-1..E-8) | every flight; otherwise infrastructure-invalid and replaced (B6) |
-| H10 | S1–S5 re-checked offline from the decision ledger for every executed action | 100 % reproduce |
+| H10 | S1–S5 re-checked offline from the decision ledger for every executed action. S2 holds on the exact sets. The logged S2 margin equals the computed bound (A-H10), recomputed from the contract within 1e-6 m, and that bound does not exceed the exact margin | 100 % reproduce |
 | H11 | V1 and V2 passed and hash-bound before V4 | all passed |
 
 **Navigation-performance criteria (operator: measurable, next to safety; adopted with §14 P9-C3):**
@@ -232,7 +232,7 @@ recorded tracks and grid.
 | ID | Condition | Behaviour |
 |---|---|---|
 | FC-4 | An action fails S1 or S2 at execution time | not executed; the S4 path; recorded (not a stop) |
-| FC-5 | The decision ledger is missing or unparseable; or the controller's close and `fsync` failed; or its line count differs from the controller's count; or (U2) its disk copy is missing, not fsynced, or differs from the file the controller closed; or H10 finds an executed action violating S1–S5 (as amended by A-U2) | **safety-unverified: the batch stops** |
+| FC-5 | The decision ledger is missing or unparseable; or the controller's close and `fsync` failed; or its line count differs from the controller's count; or (U2) its disk copy is missing, not fsynced, or differs from the file the controller closed; or H10 finds an executed action violating S1–S5, or a logged S2 margin that does not reproduce (A-H10) (as amended by A-U2 and A-H10) | **safety-unverified: the batch stops** |
 | FC-6 | `no_safe_action` (S4), or an obstacle within R + 1.0 m during a stale period (S5) | **safety event: the batch stops** |
 | FC-7 | A truth topic in the stack's subscriptions (B4) | **integrity event: the batch stops** |
 | FC-8 | The specs, stack parameters, V1/V2 records or scenario hashes drift | **the batch stops** (manifest drift) |
@@ -260,6 +260,28 @@ The wording, now in S9 (§4) and in FC-5 and FC-10 above:
   **the batch stops**."
 
 The controller, H10 and every threshold are unchanged. The amendment only adds conditions.
+
+**Amendment A-H10 (approved by the operator on 2026-12-13, "Approve as recommended"; in force; the H10 fix design
+[v3_sim_p9_h10_fix_design.md](v3_sim_p9_h10_fix_design.md) §6, decision D-H10-3).**
+
+**Why.** The stack logs S2 as a bound: the distance to each reachable or line set's support-function polygon in 48
+directions. H10 compared that with the exact margin, within a fixed 0.05 m.
+* On a BLIND track's line (A2-3), the polygon can reach L·tan(π/48)/2 beside a line of length L, 0.24 m or more over
+  the horizon.
+* So D5-3's correct margins failed H10 by 0.156 m, and block A on `ce8c9124` stopped (F-V4-4, validation blocks §6).
+
+The wording, now in S2 (§4), H10 (§7) and FC-5 (above):
+* **S2, added:** "**Computed bound (A-H10):** the stack evaluates S2 on a bound of each reachable or line set, its
+  support-function polygon in 48 equally spaced directions. The polygon contains the set, so the computed margin never
+  exceeds the exact one. An action is executed only if this computed margin clears."
+* **H10:** "S1–S5 re-checked offline from the decision ledger for every executed action. S2 holds on the exact sets.
+  The logged S2 margin equals the computed bound (A-H10), recomputed from the contract within 1e-6 m, and that bound
+  does not exceed the exact margin." The limit stays "100 % reproduce".
+* **FC-5, the H10 clause:** "… or H10 finds an executed action violating S1–S5, or a logged S2 margin that does not
+  reproduce (A-H10) → **safety-unverified: the batch stops**." This writes in what the sequencer already did.
+
+**Unchanged:** the stack, every threshold and H10's limit. The 0.05 m tolerance is replaced by an exact reproduction
+(1e-6 m), and one condition is added (the bound never exceeds the exact margin).
 
 ## 9. Evidence and retention (D8)
 
@@ -730,11 +752,13 @@ No threshold changes in response to any risk.
      * The stack's margins reproduce exactly, and the actions pass S2. The H10 checker's tolerance (0.05 m) is smaller
        than the stack's polygon can be loose on a BLIND track's line (F-V4-4).
      * Block B cannot start (FC-1). Engineering validation can no longer pass with `ce8c9124`.
-     * The operator chose "Study the H10 fix". The read-only study and design
-       ([v3_sim_p9_h10_fix_design.md](v3_sim_p9_h10_fix_design.md)) are a draft for decision.
-       * The fix it recommends: H10 reproduces the stack's 48-direction S2 bound exactly (1e-6 m), and judges S2 on
-         the exact sets.
-       * It proposes amendment A-H10 to S2, H10 and FC-5, which is not in force. No threshold changes.
+     * The operator chose "Study the H10 fix". The study and design
+       ([v3_sim_p9_h10_fix_design.md](v3_sim_p9_h10_fix_design.md)) were **approved as recommended** on 2026-12-13.
+       * The fix: H10 reproduces the stack's 48-direction S2 bound exactly (1e-6 m), and judges S2 on the exact sets.
+       * There is a V3 dry run before the real freeze.
+       * Amendment A-H10 (S2, H10, FC-5) is approved and in force (§4, §7, §8). No threshold changes.
+       * The code step H-1 is done (design §10). The P9 tree is now 89 files, `ef489d1a…`, and `ce8c9124` no longer
+         verifies. Next is H-2, the development candidate and the V3 dry run, with each part separately authorized.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
 

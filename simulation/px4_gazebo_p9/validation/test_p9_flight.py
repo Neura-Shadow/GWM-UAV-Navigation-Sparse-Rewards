@@ -160,7 +160,8 @@ def test_h10_reproduces_the_flight_and_finds_tampering(flown):
     for change, expected in (
             (lambda r: r["tracks"][0].update(position=r["target"], velocity=[0.0, 0.0], status="CONFIRMED"), "fails S2"),
             (lambda r: r["decision"].update(end=[2.0, 2.2]), "fails S1"),
-            (lambda r: r["decision"].update(stale="lidar_not_fresh"), "stale tick")):
+            (lambda r: r["decision"].update(stale="lidar_not_fresh"), "stale tick"),
+            (lambda r: r["decision"]["s2"].update(margin=r["decision"]["s2"]["margin"] + 1e-4), "does not reproduce")):
         row = json.loads(lines[k])
         change(row)
         path.write_text("\n".join(lines[:k] + [json.dumps(row)] + lines[k + 1:]) + "\n")

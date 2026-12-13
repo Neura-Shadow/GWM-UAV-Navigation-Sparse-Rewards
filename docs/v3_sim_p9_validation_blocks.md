@@ -22,8 +22,14 @@
       which is smaller than the stack's 48-direction polygon can be loose on a BLIND track's line (F-V4-4).
     * 7 flights were not flown. Block B cannot start (FC-1), and engineering validation can no longer pass with
       `ce8c9124`.
-    * The operator chose "Study the H10 fix". The read-only study and design are a draft for decision:
-      [v3_sim_p9_h10_fix_design.md](v3_sim_p9_h10_fix_design.md) (proposed amendment A-H10, not in force).
+    * The operator chose "Study the H10 fix". The study and design,
+      [v3_sim_p9_h10_fix_design.md](v3_sim_p9_h10_fix_design.md), were then **approved as recommended** (2026-12-13):
+      * F3, H10 reproduces the stack's 48-direction bound exactly;
+      * a V3 dry run before the real freeze;
+      * amendment A-H10.
+    * H-1, the code step, is done (design §10): A-H10 is in force, the suite passed 306 of 306, and every logged
+      margin of the 63 P9 flights reproduces. Each later step (H-2: the development candidate and the V3 dry run)
+      needs its own answer.
 
 * **Contract:** [v3_sim_p9_contract_draft.md](v3_sim_p9_contract_draft.md) §6 (V4), §7 (H1-H11, N1-N5), §8 (FC-1..FC-10)
   and §13 item 5.

@@ -1,7 +1,18 @@
 # v3-SIM P9 V4: H10's reproduction of the S2 margin (F-V4-4), study and design
 
-**Status: DRAFT for the operator's decision (2026-12-13).** Prepared after "Study the H10 fix" (validation blocks §6,
-F-V4-4). Nothing is approved.
+**Status: APPROVED (2026-12-13, "Approve as recommended").** The operator chose:
+* D-H10-1 = (a), F3;
+* D-H10-2 = (a), a V3 dry run on a development candidate before the real freeze;
+* D-H10-3 = (a), amendment A-H10 as worded in §6.
+
+**The code step H-1 is done** (2026-12-13, "Write the code step"; §10):
+* A-H10 is in force in the contract (§4 S2, §7 H10, §8 FC-5).
+* `p9_h10_check.py` applies F3, with new tests. The P9 suite passed 306 of 306.
+* All 63 P9 flights were re-checked: every logged margin reproduces.
+
+Each later step needs its own answer (§8), starting with H-2.
+
+The draft was prepared after "Study the H10 fix" (validation blocks §6, F-V4-4) and committed as `cd449ea`.
 
 **During the study:**
 * no program, parameter, record, candidate or setting was changed;
@@ -166,7 +177,7 @@ aborted before its first decision.
 
 The prototype's counts of translations, holds, yaws and `no_safe_action` equal the bound checker's in every flight.
 
-## 6. Proposed amendment A-H10 (not in force)
+## 6. Amendment A-H10 (approved 2026-12-13; written into the contract with H-1)
 
 **Its purpose:** to write into the contract the bound the frozen stack already computes, and H10's exact reproduction
 of it. The stack's behaviour does not change.
@@ -219,7 +230,7 @@ Each step needs its own answer:
 
 | Step | What |
 |---|---|
-| H-1 | The code step (§7) and the amendment written into the contract as in force. |
+| H-1 | The code step (§7) and the amendment written into the contract as in force. **Done (§10).** |
 | H-2 | (If D-H10-2 = a) a development approval, a development candidate, host preparation and the V3 dry run (2 flights), as M3 step 6 (v3 plan §8-§10). |
 | H-3 | The production Policy A r3 and the third real candidate, as R-1 and R-2. |
 | H-4 | Block A: host preparation, then the authorization and launch. |
@@ -227,16 +238,79 @@ Each step needs its own answer:
 
 ## 9. Decisions
 
+**Chosen on 2026-12-13 ("Approve as recommended"): (a), (a), (a).**
+
 * **D-H10-1, the fix:**
-  * **(a) F3, exact reproduction of the bound (recommended);**
+  * **(a) F3, exact reproduction of the bound (recommended; chosen);**
   * (b) F2, a per-record geometric tolerance.
 * **D-H10-2, a V3 dry run before the real freeze:**
-  * **(a) yes, a development candidate and the 2 V3 flights (recommended).** The change is in the check that stops a
-    block. Two dry-run flights test it inside the sequencer before a real candidate's single attempt.
+  * **(a) yes, a development candidate and the 2 V3 flights (recommended; chosen).** The change is in the check that
+    stops a block. Two dry-run flights test it inside the sequencer before a real candidate's single attempt.
   * (b) no, straight to the real freeze. The offline re-check of all 63 flights stands in for it.
 * **D-H10-3, the amendment:**
-  * **(a) A-H10 as worded in §6 (recommended);**
+  * **(a) A-H10 as worded in §6 (recommended; chosen);**
   * (b) changes to its wording.
 
 **Out of scope:** F-V4-3 (the frozen assessment counts a pre-transit, host-time abort as a valid navigation failure).
 It is reported, not changed, and it can be studied on its own if the operator asks.
+
+## 10. As built: the code step H-1 (2026-12-13)
+
+The operator answered "Write the code step" to "Write the code step H-1 for the H10 fix?". Everything was offline.
+Nothing was frozen, launched or flown, and no host or guest setting was changed.
+
+**The contract:** A-H10 is in force. It is in S2 (§4), H10 (§7) and FC-5 (§8), with its own paragraph after A-U2's.
+
+**`validation/p9_h10_check.py` (`82eccd6c…`)** is the prototype (§5), except that S2's rule is one function,
+`s2_rule`, which `check_run` calls. The rules are §4's three.
+* `POLYGON_SLACK` is removed. `BOUND` holds the 48 directions.
+* `segment_polygon_distance` is new.
+* `reachable_distance` takes its directions, and `s2_margin(record, end, params, angles=None)` gives the exact margin
+  or the bound.
+* The findings read:
+  * "an executed action fails S2 by … m";
+  * "the S2 margin does not reproduce (bound, logged)", now with 6 decimals;
+  * "S2's bound exceeds the exact margin (…)".
+
+**`validation/test_p9_h10_bound.py` (new, `079ee23e…`)** has 4 tests:
+* **D5-3's record 396, inline:**
+  * the bound equals the logged margin within 1e-9;
+  * `exact − logged` is 0.156 m;
+  * `s2_rule` is clear, both for the plan and for holding.
+* **The geometry:** at the polygon's corner beside a 6.67 m line, the polygon distance is 0, and the distance to the line
+  is L·tan(π/48)/2 (0.218 m).
+* **60 random records** (seed 20261213), with discs, reachable sets and lines:
+  * the checker's bound equals the stack's own `safety.Predictions` margin within 1e-9, for the plan and for holding;
+  * the bound never exceeds the exact margin.
+* **Changed records:**
+  * a logged margin changed by 1e-4 m does not reproduce;
+  * a disc in place of the logged line does not reproduce;
+  * a track moved onto the target fails S2, except as `no_safe_action`.
+
+**`validation/test_p9_flight.py` (`be0a6d45…`):** the tamper test adds one case, a logged margin changed by 1e-4 m:
+"does not reproduce".
+
+**Not changed:**
+* the stack and the package `60761030`;
+* the runner, the sequencer and the other evaluators;
+* the specs `83037c29`, the parameters, and the V1 and V2 records.
+
+**Checks:**
+* **The P9 suite, once, offline:** 306 passed in 112 s. That is the 302 before plus the 4 new ones. The known flaky
+  state-D test passed this time.
+* The nodes check is ok, specs `83037c29` show no differences, and the package is `60761030`.
+* **The P9 tree:** 89 files (the 88 and the new test file), canonical digest
+  `ef489d1ae8efa4c9bef222c4d9d9f70e7a2bfa1ef41135f9ee9ebc9b9d3e3687`. The same rule gives `f98bd9cc…` for
+  `ce8c9124`'s 88.
+* **`ce8c9124`'s drift** against the tree is exactly the three files above. It no longer verifies. It was already
+  stopped, and it is retired when the next candidate is frozen.
+* **Every P9 flight re-checked with the repository's checker:**
+  * The 12 H10 flights are all ok, and every decision reproduces (D5-3: 1258/1258). They match the prototype in ok, the
+    counts and the violations.
+  * Across all 63 flights, `s2_rule` on the 89,485 logged margins found nothing: no S2 finding and no reproduction
+    finding.
+
+**Next:** H-2 (D-H10-2 = a), as M3 step 6 (v3 plan §4, §8-§10). Each part needs its own answer:
+1. a development-only Policy A approval and the development freeze;
+2. host preparation;
+3. the dry-run approval and the 2 V3 flights.
