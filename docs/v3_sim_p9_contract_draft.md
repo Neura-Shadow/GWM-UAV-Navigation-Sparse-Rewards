@@ -724,6 +724,12 @@ No threshold changes in response to any risk.
      P7-E: `2c11ca36` is retired, and a second real candidate binding the same files flies both blocks from the start.
      The production Policy A r2 (`9ea7eaee…`) is written, and the second real candidate **`ce8c9124…`** is frozen
      and verified (§5.1-§5.2 there). Each block needs its own host preparation and answer.
+   * **Block A on `ce8c9124` STOPPED after 9 flights** on 2026-12-13 (§6 there).
+     * The 9 flights are all valid `goal_success`.
+     * D5-3 stopped the block as safety-unverified (FC-5), because H10 did not reproduce 4 of its 1,258 decisions.
+     * The stack's margins reproduce exactly, and the actions pass S2. The H10 checker's tolerance (0.05 m) is smaller
+       than the stack's polygon can be loose on a BLIND track's line (F-V4-4).
+     * Block B cannot start (FC-1). Engineering validation can no longer pass with `ce8c9124`. The operator decides.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
 

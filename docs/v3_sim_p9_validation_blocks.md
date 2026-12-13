@@ -11,7 +11,17 @@
   the same files will fly both blocks from the start. Each step needs its own answer.
   * R-1, the production Policy A r2, is written (§5.1).
   * R-2 froze the second real candidate **`ce8c9124`** (§5.2).
-  * Nothing has flown on `ce8c9124`.
+  * R-3 prepared the host for block A (§5.3). A Windows feature update had started after block A (O-V4-1). The
+    operator paused updates, the update was cancelled, and the host was checked quiet again (§5.4). During that check,
+    another project's files on D: were rewritten for about 1.5 minutes (O-V4-2).
+  * **R-4: block A on `ce8c9124` is STOPPED after 9 flights (§6).**
+    * All 9 flights are valid `goal_success`, with no collision and no imminent state.
+    * The 9th, D5-3, stopped the block as safety-unverified (FC-5). H10 did not reproduce 4 of its 1,258 decisions.
+    * The stack's logged margins reproduce exactly with the bound stack code, and the 4 actions pass S2 under both the
+      stack's bound and the checker's exact set. What failed is the H10 checker's tolerance (`POLYGON_SLACK` 0.05 m),
+      which is smaller than the stack's 48-direction polygon can be loose on a BLIND track's line (F-V4-4).
+    * 7 flights were not flown. Block B cannot start (FC-1), and engineering validation can no longer pass with
+      `ce8c9124`. The operator decides.
 
 * **Contract:** [v3_sim_p9_contract_draft.md](v3_sim_p9_contract_draft.md) §6 (V4), §7 (H1-H11, N1-N5), §8 (FC-1..FC-10)
   and §13 item 5.
@@ -319,3 +329,194 @@ The operator answered "Freeze it" to "Freeze the second real candidate (step R-2
 * **Not changed or written:** no live lock, and no block authorization, marker, result or run for `ce8c9124`.
 * **From now on,** no P9 bound file may change (FC-8), and `ce8c9124` is the candidate for both blocks.
 * Next: R-3, block A host preparation (§5's procedure rule included), needs its own answer.
+
+### 5.3 R-3: block A host preparation on `ce8c9124` (2026-12-13)
+
+The operator answered "Prepare block A" to "Prepare the host for block A on ce8c9124 (step R-3)?".
+
+* **Keep-awake first.** The app was asked to keep the computer awake (until the session goes idle) before anything else.
+* **A fresh boot.**
+  * WSL was already stopped. `wsl --shutdown` ran at 02:21:58Z, Docker Desktop was not running, and the non-WSL
+    `vmmem` (PID 8244) stayed.
+  * One idle `wsl.exe -d Ubuntu-24.04 -- sleep infinity` from this session (guest PID 453) holds boot `42a8b98e`.
+* **The pre-check passed** (02:22:16Z, head `ca9bd34`):
+  * timesyncd masked and not run this boot;
+  * `ce8c9124` verifies (24 s), drift `[]`, MC-trace build as frozen;
+  * no marker, result, authorization or lock for `ce8c9124`;
+  * the P7 host check passed;
+  * R3: 93 samples, all P5, at 1,500 MHz; power on mains; Docker Desktop stopped;
+  * the clock check passed (largest step 7 µs, tick 10000);
+  * the last power event was 23:26:58Z (before block A's second launch).
+* **Quiet-host check, 02:23:21-02:26:38Z: quiet.**
+
+  | Reading | now | block A prep 2 (§3) | dry-run prep |
+  |---|---|---|---|
+  | Guest io_full, ms in 180 s | 204 | 191 | 323 |
+  | D: write mean / max, ms | 1.6 / 29.4 | 1.4 / 29.6 | 1.5 / 29.1 |
+  | D: seconds > 20 / > 50 ms | 5 / 0 | 5 / 0 | 4 / 0 |
+  | Host CPU busy mean / max, % | 1.7 / 3.6 | 0.9 / 4.3 | 2.8 / 36.0 |
+  | Defender mean / max, % of a core | 0.8 / 30.4 | 1.2 / 22.8 | 11.4 / 250 |
+  | Temperature mean / max, °C (passive limit 100) | 56.9 / 69.9 | 48.1 / 75.9 | 60.5 / 91.9 |
+  | % Processor Performance, mean | 125.2 | 84.0 | 112.3 |
+
+  * Guest: 3,581 samples, largest gap 0.053 s; no swap, no major fault, no allocation stall; no clock step over
+    5 ms (largest 50 µs).
+  * The largest process was `SetupHost` (mean 18.5 % of a core, max 36.5 %); see O-V4-1.
+* **The record:** `state/p9-host-prep-20261213T022810Z.json` (`06bac044…`). It binds boot `42a8b98e`, and the
+  clock check passed. The host-sleep check against it passed.
+* **Observation O-V4-1: a Windows update is running.**
+  * Windows Update's pause expired on 2026-12-11 at 10:21:44Z. Active hours are 07:00-01:00 local.
+  * The update processes, still running:
+    * `MoUsoCoreWorker` from 00:55:23Z;
+    * `WindowsUpdateBox.exe` from 01:07:59Z, which started `SetupHost.exe` (Windows' setup engine for a feature
+      update; 749.9 CPU seconds by about 02:30Z);
+    * `TrustedInstaller` and `TiWorker` from 01:18:48Z.
+  * From 01:12:46Z, Windows Update started and failed to download driver and app updates many times (Realtek and Acer
+    drivers, a Store app).
+  * No restart is pending. The OS is 23H2, build 22631.5335.
+  * `SetupHost` was absent from both of block A's Windows records, and it started after block A, so it is not F-V4-1's
+    cause.
+  * A setup phase that uses many processors, or an install, during a block could repeat F-V4-1. A feature update would
+    also change the host between the blocks.
+  * Nothing was changed: Windows Update settings are the operator's.
+* **F-V4-1's process list re-checked with CIM.** `Get-Process` cannot read the start time of elevated processes, so the
+  §4 list could have missed them. `Win32_Process` creation times show no process created in 00:38-00:50Z still
+  running, elevated ones included. F-V4-1 stands as written.
+* The keep-alive and the keep-awake hold stay up. R-4 (block A's authorization and launch) needs its own answer.
+
+### 5.4 The Windows update paused; the host checked again (2026-12-13)
+
+The operator answered "I paused updates" to "How should block A handle the running Windows update?". Everything below
+was read-only. Nothing was written to `state/`, and no Windows setting was changed by me.
+
+* **The pause:** Windows Update is paused from 02:39:21Z to 2027-01-17T02:39:21Z, for feature and quality updates.
+* **The feature update stopped.**
+  * Windows Update logged "Windows 11, version 25H2" as failed at 03:15:04Z with `0x800704C7`, the operation was
+    cancelled.
+  * Setup's log (`C:\$WINDOWS.~BT\Sources\Panther\setupact.log`) was last written at 03:06:58Z.
+  * At 03:34:57Z, `WindowsUpdateBox`, `SetupHost`, `TrustedInstaller` and `TiWorker` were no longer running. A new
+    `MoUsoCoreWorker` had started at 03:34:33Z with no CPU time yet.
+  * A Defender security intelligence update (KB2267602, version 1.465.70.0) installed at 03:24:16-03:24:23Z. A pause
+    does not hold these.
+  * No restart is pending, and Windows has not restarted. There is no power event after 23:26:58Z.
+* **Quiet-host check again, 03:35:51-03:38:51Z: quiet by every reading used so far.**
+
+  | Reading | now | R-3 prep (§5.3) | block A prep 2 (§3) |
+  |---|---|---|---|
+  | Guest io_full, ms in 180 s | 12 | 204 | 191 |
+  | D: write mean / max, ms | 0.9 / 28.6 | 1.6 / 29.4 | 1.4 / 29.6 |
+  | D: seconds > 20 / > 50 ms | 1 / 0 | 5 / 0 | 5 / 0 |
+  | D: writes per second, mean | 89.7 | 0.5 | 1.1 |
+  | Host CPU busy mean / max, % | 1.9 / 11.8 | 1.7 / 3.6 | 0.9 / 4.3 |
+  | Defender mean / max, % of a core | 12.3 / 220.8 | 0.8 / 30.4 | 1.2 / 22.8 |
+  | Temperature mean / max, °C (passive limit 100) | 59.8 / 90.9 | 56.9 / 69.9 | 48.1 / 75.9 |
+  | % Processor Performance, mean | 129.5 | 125.2 | 84.0 |
+
+  * Windows: 174 samples. Guest: 3,586 samples, largest gap 0.051 s; no swap, no major fault, no allocation stall; no
+    clock step over 5 ms (largest 140 µs).
+* **Observation O-V4-2: another project's files on D: were rewritten during the check.**
+  * From 03:37:47Z, D: writes rose to 200-700 per second and 12-32 MB/s (10 s means). Defender rose to 73 % of a core
+    (10 s mean; 2.2 cores at most), and the thermal zone reached 90.9 °C.
+  * The source was a folder of another of the operator's projects on D: (not this repository and not WSL's disk). There,
+    22,129 entries (1.76 GB of files) changed between 03:34:46Z and 03:38:15Z, 21,241 of them under one web-assets
+    folder.
+  * By 03:39:34Z, D: writes were back to 0. At about 03:42Z, no process named that folder on its command line.
+  * It was not this session's work.
+  * The quiet readings were met even during it: no D: second over 50 ms, and guest io_full 12 ms. But it is the kind of
+    heavy host work §5's procedure rule excludes during a block.
+* **The pre-launch checks again, 03:40:48Z (head `ca9bd34`):**
+  * the same boot `42a8b98e` (uptime 4,719 s), and the keep-alive (guest PID 453) is up;
+  * timesyncd masked and not run this boot;
+  * `ce8c9124` verifies (28 s), drift `[]`, MC-trace build as frozen;
+  * no marker, result, authorization or lock for `ce8c9124`;
+  * the P7 host check passed;
+  * R3: 96 samples, all P5, at 1,500 MHz; power on mains; Docker Desktop stopped;
+  * the clock check passed (largest step 54 µs, tick 10000);
+  * the host-sleep check against `06bac044` passed (no events).
+* `06bac044…` stays block A's host-preparation record; no new record was written.
+* R-4 (block A's authorization and launch) needs its own answer. §5's rule applies from now until block A's result:
+  no other heavy work on the host, including work by apps or agents in other projects.
+
+## 6. Block A on `ce8c9124` (2026-12-13): STOPPED after 9 flights; H10 tolerance (F-V4-4)
+
+The operator answered "Authorize block A" to "Authorize block A on ce8c9124 and launch it?" (step R-4).
+
+* **Before the launch:**
+  * keep-awake was requested again (until the session goes idle);
+  * a 10 s host sample at 03:43:28Z showed D: at 0.9 writes per second, CPU 3.6 %, and no update process.
+* **The authorization:** `state/p9-authorization-p9-validation-32-block-01-ce8c9124baa5.json` (`fc81338d…`), with the
+  exact phrase "authorize P9 p9-validation-32 block 1 ce8c9124baa5a8f0271b96aef3f39cfdcf61bd84e57e1780df2d35e12bc7cff3".
+* **The launch:** detached at 03:44:24Z (sequencer PID 14672) on boot `42a8b98e`, with the keep-alive.
+  * Every pre-sequence check passed: the P7 host check, R3, the clock and host-sleep checks, and no simulator.
+  * The marker was consumed (`c938519c…`) at 03:45:18Z.
+* **The sequence:** 03:45:17-04:19:41Z (34.4 min). STOPPED, with stop reason
+  `stop_rule:safety_unverified:fc5_decision_ledger`.
+  * Result `f5fa7bad…`, ledger `3b6418c3…` (9 lines).
+  * 9 flown, all valid; 7 not flown: D2-1, S-5, D4-1, D1-1, D2-3, D1-6, D4-4.
+  * No replacement, no automatic retry, and the candidate was unchanged at the end.
+
+| Slot | Flight | Outcome | H2 min truth clearance, m | H10 | Transit / T*, s | Wait, s | RTF | Retention |
+|---|---|---|---|---|---|---|---|---|
+| 1 | S-3 | goal_success | 0.627 static | 866/866 | 43.24 / 42.70 | 0 | 0.9972 | SELECTIVE |
+| 2 | D2-5 | goal_success | 1.202 dynamic | 990/990 | 49.45 / 44.80 | 1.75 | 0.9966 | SELECTIVE |
+| 3 | D1-7 | goal_success | 1.457 dynamic | 915/915 | 45.56 / 40.90 | 0 | 0.9950 | SELECTIVE |
+| 4 | D1-4 | goal_success | 1.397 dynamic | 1194/1194 | 59.64 / 52.35 | 8.96 | 0.9977 | SELECTIVE |
+| 5 | D3-4 | goal_success | 1.291 dynamic | 1328/1328 | 66.35 / 43.60 | 0 | 0.9978 | SELECTIVE |
+| 6 | D5-1 | goal_success | 1.457 dynamic, 0.963 static | 1029/1029 | 51.40 / 44.65 | 1.65 | 0.9975 | FULL |
+| 7 | D3-1 | goal_success | 2.449 dynamic | 941/941 | 44.95 / 40.00 | 0 | 0.9975 | FULL |
+| 8 | S-1 | goal_success | 0.620 static | 829/829 | 41.40 / 40.90 | 0 | 0.9964 | SELECTIVE |
+| 9 | D5-3 | goal_success, **FC-5** | 0.950 dynamic | **1254/1258** | 43.70 / 41.50 | 3.90 | 0.9977 | FULL |
+
+* **Every flight:**
+  * evaluation passed with no failures;
+  * H1 0, H3 0, H8 and H9 met, no safety event, tracking at most 0.253 m;
+  * the U2 copy was verified, and the pre-flight R3, clock and host-sleep checks passed.
+* **Host records:**
+  * GPU: no P8 sample, never below the lock.
+  * Guest io_full: 1.17-2.47 s per flight, and its largest 50 ms interval at most 50.9 ms.
+  * D: writes: one second over 50 ms in D3-4 (261 ms) and one in D3-1 (132 ms); none in the others.
+  * Defender: mean at most 3.3 % of a core.
+  * The Windows records stopped normally.
+* **Observation O-V4-3:** D5-3's I/O record shows paging for the first time in a block flight: 33 pages swapped out and
+  1,082 major faults. At least 12.3 GB was available throughout. The flight's RTF was 0.9977, and the paging plays no
+  part in F-V4-4 below. Its cause is not identified.
+
+**Finding F-V4-4: H10's reproduction tolerance is smaller than the stack's polygon looseness on a BLIND track's line.**
+
+All of the following was recomputed offline and read-only, with the bound files and nothing written: `safety.py` and
+`params.py` for the stack, and `p9_h10_check.py` for the checker.
+
+* **The 4 records:** D5-3's records 396-399 (sim 93.948-94.096 s) are `TRANSLATE` (progress) decisions.
+  * Their worst track is obstacle 1, BLIND since 92.864 s, with its line of motion known. A2's `blind_path` applies: the
+    obstacle may be anywhere on a segment ahead of where it was last seen, up to `v_max` 0.4 m/s × t. That segment is
+    6.65-6.67 m long at the worst τ, 15.4-15.6 s.
+* **The stack's margin reproduces exactly.** `Predictions(...).segment(...)` gives the logged margins 0.1066, 0.0914,
+  0.0765 and 0.0613 m, with no difference.
+* **The checker's exact margin is 0.1559 m larger:** 0.2625, 0.2473, 0.2324 and 0.2172 m.
+  * The checker measures the distance to the segment itself. The stack measures the distance to the segment's
+    support-function polygon in 48 directions, which is a lower bound.
+  * H10 accepts `checker − logged` only within [−1e-6, `POLYGON_SLACK` = 0.05 m], so the 4 records "do not
+    reproduce".
+* **Why the slack is too small.** The polygon of a segment of length L in D directions can extend beside the segment by
+  up to L·tan(π/D)/2. That is 0.218-0.219 m here, so 0.156 m is within what the frozen stack does by design.
+* **Safety.** All 4 actions pass S2 under both computations, and H10 reports no S1-S5 violation. The truth clearance
+  stayed at least 0.950 m, with H1 0 and H3 0.
+* **The other 8 flights** (6,276 decisions with a logged margin) differ from the checker by at most 0.0159 m. Only D2-5
+  had BLIND records (51), and they differ by at most 0.0145 m, because their worst point was near the segment's end.
+* **The rules.**
+  * The contract's FC-5 names "H10 finds an executed action violating S1–S5". H10's row asks "100 % reproduce".
+  * The frozen sequencer stops on any H10 violation entry, including a non-reproduction. That is what happened.
+  * The checker and its tolerance are bound files of `ce8c9124` (FC-8), and nothing was changed.
+  * The tolerance is an error in the H10 checker as written in M2/M3: it did not account for A2's `blind_path` set.
+* **Consequences.**
+  * Block A is stopped, so block B cannot start (FC-1). Engineering validation can no longer pass with `ce8c9124`.
+  * P9-C9 does not apply. Nothing was retried, re-run or changed. The operator decides.
+* **State left:**
+  * the keep-alive was stopped;
+  * no live lock and no simulator process;
+  * 514 GB free in WSL;
+  * `ce8c9124` is unchanged.
+* **Files** (in `state/`): the authorization, marker, ledger and result above, and the 9 flights' GPU, I/O and Windows
+  records.
+* **Runs** (in `runs/`): `20261213T034605Z-p9-S-3-77af5de7` through `20261213T041626Z-p9-D5-3-f28d82ae`. D5-3's run
+  has `p9/h10-record.json` `f0f1b9b0…` and `p9/decision-ledger.jsonl` `7fcc3a65…`.
