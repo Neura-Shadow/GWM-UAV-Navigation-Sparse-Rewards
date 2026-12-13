@@ -231,7 +231,7 @@ Each step needs its own answer:
 | Step | What |
 |---|---|
 | H-1 | The code step (§7) and the amendment written into the contract as in force. **Done (§10).** |
-| H-2 | (If D-H10-2 = a) a development approval, a development candidate, host preparation and the V3 dry run (2 flights), as M3 step 6 (v3 plan §8-§10). |
+| H-2 | (If D-H10-2 = a) a development approval, a development candidate, host preparation and the V3 dry run (2 flights), as M3 step 6 (v3 plan §8-§10). **Development candidate frozen, `0e8e4897` (§11); host prepared (§12).** |
 | H-3 | The production Policy A r3 and the third real candidate, as R-1 and R-2. |
 | H-4 | Block A: host preparation, then the authorization and launch. |
 | H-5 | Block B, after block A's result (FC-1). |
@@ -314,3 +314,105 @@ Nothing was frozen, launched or flown, and no host or guest setting was changed.
 1. a development-only Policy A approval and the development freeze;
 2. host preparation;
 3. the dry-run approval and the 2 V3 flights.
+
+## 11. H-2, part 1: the development candidate frozen (2026-12-13), `0e8e4897…`
+
+The operator answered "Freeze the candidate" to "Freeze the development candidate for the V3 dry run (H-2)?". Nothing
+was launched or flown, and no host or guest setting was changed. This was done as M3 step 6's freeze (v3 plan §8).
+
+**Before writing anything, read-only:**
+* HEAD was `e778439` and the Windows tree was clean.
+* The P9 tree had 89 files, `ef489d1a…`. Against the last development candidate `26d96cd4`, only the 3 validation
+  files of H-1 differ.
+* There were no live locks and no simulator processes, and both new paths were free.
+
+**The approval.** `state/p9-policy-A-approval-dev-h10.json` (`f944d68e…`, written 05:41Z, exclusive create) is a
+development-only approval of Policy A (`bf1ef9b1…`, the same native-command content as P3-P8).
+* It covers the 89 P9 files with canonical digest `ef489d1a…` at commit `e778439`.
+* It allows only this candidate's V3 dry run: scope `DRY`, V3-1 and V3-2, at most 2 live runs, no replacement,
+  simulated flight only, no credit and no retry. It still needs the operator's own dry-run approval.
+* It never covers a V4 block, the stopped candidates `2c11ca36` and `ce8c9124`, or any other candidate.
+* Against `d07a9af5` (M3 step 6's development approval), only the channel, the time, the file count and digest, the
+  phase, the commit and the scope differ.
+* Checks: it passes `check_policy_approval(..., development=True)`, it is refused for a real candidate, and it passes
+  P3's `load_policy` for Policy A.
+
+**The candidate.** `state/p9-candidate-dev-e778439.json` (`2427a0df…`) has manifest
+**`0e8e48970f6728be05b55fb044275f83b015ae5d2bf14ae4e0ebded2e730c229`**, frozen at 05:42:05Z on `e778439`. Verified
+from `/tmp`, its drift is `[]`.
+* Development, no stage, no credit. As with `26d96cd4`, its `scope` field is `p9-validation-32`, but a development
+  candidate is never authorized for a block, and its dry runs use scope `DRY`.
+* It binds P8 `fe2a0c6e`, specs `83037c29`, V1 r3 `ee8d6f40`, V2 r12 `1ba728d6`, package `60761030` and build receipt
+  `6b62c0dc`.
+* It binds the 34 V3 and V4 worlds (V3-1 `bd0ca84f`, V3-2 `b1eb4288`), base world `457a363a22c4`, server config
+  `dbb151d3` and the same vehicle. The worlds block equals `26d96cd4`'s.
+* **Against `26d96cd4`, only these differ:**
+  * the 3 P9 files of H-1;
+  * the approval and its path;
+  * the frozen commit and time.
+
+**No dry-run approval, result or run of it exists.** No live lock remains.
+
+**Next,** each part needing its own answer:
+1. host preparation, as v3 plan §9 and validation blocks §5.3 (keep-awake first, `wsl --shutdown`, the keep-alive,
+   the pre-check, the 3-minute quiet-host check, the host-preparation record);
+2. the dry-run approval (the exact phrase, V3-1 and V3-2, `live_runs_max` 2) and the 2 flights.
+
+## 12. H-2, part 2: host preparation for the dry run (2026-12-13), record `dac2ea07…` on boot `df87ed39`
+
+The operator answered "Prepare the host" to "Prepare the host for the V3 dry run?". This is validation blocks §5.3's
+procedure. Nothing was launched or flown, and no host or guest setting was changed.
+
+* **Keep-awake first.** The app was asked to keep the computer awake (until the session goes idle) before anything else.
+* **A fresh boot.**
+  * Every WSL distribution was already Stopped and Docker Desktop was not running.
+  * `wsl --shutdown` ran at about 05:44:55Z. The non-WSL `vmmem` (PID 8244) stayed.
+  * One idle `wsl.exe -d Ubuntu-24.04 -- sleep infinity` from this session (guest PID 448) holds boot
+    **`df87ed39-ffbb-48a8-8650-c2eee67c5a2e`**.
+* **The pre-check passed** (05:45:12-05:46:08Z, head `e778439`):
+  * timesyncd is masked and did not run this boot;
+  * `0e8e4897` verifies from `/tmp` (21 s), drift `[]`, and the MC-trace build is the frozen one;
+  * there is no dry-run approval, result, log or live lock for it;
+  * the P7 host check passed;
+  * R3: 97 samples, all P5, at 1,500 MHz; mains power; Docker Desktop stopped;
+  * the clock check passed (largest step 3 µs, tick 10000);
+  * the last Windows power event was the wake at 23:26:58Z on 2026-12-12.
+* **The 3-minute quiet-host check: quiet.** The Windows record ran 05:46:12-05:49:28Z and the guest was sampled
+  05:46:15-05:49:15Z.
+
+  | Reading | now | block A recheck (validation blocks §5.4) | M3 step 6 dry-run prep (v3 plan §9) |
+  |---|---|---|---|
+  | Guest io_full, ms in 180 s | 218 | 12 | 323 |
+  | Largest io_full in a 50 ms sample, ms | 36.4 | 11.6 | 41.4 |
+  | D: write mean / max, ms | 1.2 / 29.2 | 0.9 / 28.6 | 1.5 / 29.1 |
+  | D: seconds > 20 / > 50 ms | 4 / 0 | 1 / 0 | 4 / 0 |
+  | Host CPU busy mean / max, % | 0.7 / 2.6 | 1.9 / 11.8 | 2.8 / 36.0 |
+  | Defender mean / max, % of a core | 0.7 / 12.1 | 12.3 / 220.8 | 11.4 / 250 |
+  | Temperature mean / max, °C (passive limit 100) | 85.4 / 89.9 | 59.8 / 90.9 | 60.5 / 91.9 |
+  | % Processor Performance, mean | 167.5 | 129.5 | 112.3 |
+  | Guest samples / largest gap, s | 3,590 / 0.051 | 3,586 / 0.051 | 3,584 / 0.052 |
+
+  * There was no swapping and no allocation stall (1 major fault). The clock did not drift, with a largest step of
+    60 µs and none over 5 ms.
+  * The largest processes were System (3.6 % of a core on average), ChatGPT (3.2 %), PredatorSense and Defender.
+* **Observation O-H2-1: the CPU ran hot while idle.**
+  * The thermal zone (`\_TZ.TZ01`) read 81.9-89.9 °C through the check, with the host CPU 0.7 % busy.
+  * A read-only re-read at 05:50:15-05:50:23Z gave 84-86 °C at 0.3-0.9 % busy, with % Processor Performance at
+    166-171 % and the passive limit at 100 % (no thermal throttling).
+  * The GPU was cool: 39 °C, 9.65 W, P5 at 1,500 MHz.
+  * The power plan is Balanced. The host is on mains, with the battery at 80 % and charging.
+  * Earlier preparations averaged 43-60 °C.
+  * The cause is not identified and none is assumed. The P9 suite, the flight re-check and the freeze ran between
+    05:13Z and 05:46Z, but the temperature did not fall during the check.
+  * Temperature is not a quiet-host rule (the check has no threshold), and there was no thermal limit. X1's Windows
+    record logs the temperature and the passive limit for each flight. Fan and power settings are the operator's, and
+    nothing was changed.
+* **The record:** `state/p9-host-prep-20261213T055043Z.json` (`dac2ea07…`). It binds boot `df87ed39`, the clock
+  check (passed: largest step 14 µs, tick 10000) and the last power event (23:26:58Z). The host-sleep check against
+  it passed.
+* **What must hold until the dry run:**
+  * The keep-alive and the keep-awake hold stay up.
+  * A host sleep, wake or restart, or a stop of the VM, needs host preparation again.
+  * No other heavy work may run on the host until the dry run's result (validation blocks §5).
+* **Next:** the operator's dry-run approval and the 2 flights, under their own answer. The approval needs the exact
+  phrase, items V3-1 and V3-2, and `live_runs_max` 2.

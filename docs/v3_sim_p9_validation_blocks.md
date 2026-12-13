@@ -28,8 +28,10 @@
       * a V3 dry run before the real freeze;
       * amendment A-H10.
     * H-1, the code step, is done (design §10): A-H10 is in force, the suite passed 306 of 306, and every logged
-      margin of the 63 P9 flights reproduces. Each later step (H-2: the development candidate and the V3 dry run)
-      needs its own answer.
+      margin of the 63 P9 flights reproduces.
+    * H-2: the development candidate `0e8e4897` is frozen (design §11), and the host is prepared for its dry run
+      (design §12; record `dac2ea07`, boot `df87ed39`; O-H2-1, the CPU ran hot while idle). The V3 dry run needs its
+      own answer.
 
 * **Contract:** [v3_sim_p9_contract_draft.md](v3_sim_p9_contract_draft.md) §6 (V4), §7 (H1-H11, N1-N5), §8 (FC-1..FC-10)
   and §13 item 5.

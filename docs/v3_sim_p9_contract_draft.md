@@ -758,7 +758,9 @@ No threshold changes in response to any risk.
        * There is a V3 dry run before the real freeze.
        * Amendment A-H10 (S2, H10, FC-5) is approved and in force (§4, §7, §8). No threshold changes.
        * The code step H-1 is done (design §10). The P9 tree is now 89 files, `ef489d1a…`, and `ce8c9124` no longer
-         verifies. Next is H-2, the development candidate and the V3 dry run, with each part separately authorized.
+         verifies.
+       * H-2: the development candidate `0e8e4897` is frozen (design §11), and the host is prepared for its dry run
+         (design §12). Next is the V3 dry run, separately authorized.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
 
