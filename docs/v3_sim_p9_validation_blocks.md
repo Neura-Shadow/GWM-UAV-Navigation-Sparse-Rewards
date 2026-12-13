@@ -4,10 +4,14 @@
 * Launch 1 was not flown, because the host slept (§2).
 * After host preparation was redone (§3), launch 2 flew S-3 (valid, `goal_success`) and D2-5 (valid, `failure`: a
   pre-transit controller abort).
-* The block then stopped on D1-7's pre-flight check, while the Windows host's CPU was saturated by a process not
-  identified (F-V4-1).
+* The block then stopped on D1-7's pre-flight check, while the Windows host's CPU was saturated by other work the
+  operator ran on the host at that time (F-V4-1).
 * 13 flights were not flown. Block B cannot start (FC-1).
-* The operator decides how P9 continues.
+* **The operator decided to re-fly with the same code (§5):** `2c11ca36` is retired, and a second real candidate with
+  the same files will fly both blocks from the start. Each step needs its own answer.
+  * R-1, the production Policy A r2, is written (§5.1).
+  * R-2 froze the second real candidate **`ce8c9124`** (§5.2).
+  * Nothing has flown on `ce8c9124`.
 
 * **Contract:** [v3_sim_p9_contract_draft.md](v3_sim_p9_contract_draft.md) §6 (V4), §7 (H1-H11, N1-N5), §8 (FC-1..FC-10)
   and §13 item 5.
@@ -200,6 +204,9 @@ The operator answered "Relaunch block A" to "Relaunch block A with the unused au
     helpers at 00:46Z and my own shells. The System, Application, Defender, Task Scheduler, Windows Update and
     Diagnostics-Performance logs have no event in that window.
   * It is not assumed to be Defender, which used at most 0.8 core.
+  * **The operator confirmed the cause:** asked "Did you run anything heavy on this PC around 08:43 local time?"
+    (00:43Z), the operator answered "Yes, something ran". So the saturation was other work on the host during the
+    block, not the stack, the simulator or the guest. What ran is not recorded.
 * **Finding F-V4-2: X1's Windows record cannot name a process that starts after the record does.** typeperf expands
   `\Process(*)` once, at its start. This is a limit of the record (descriptive, never a gate), not a cause.
 * **Finding F-V4-3: the frozen assessment counts D2-5 as a valid navigation failure.**
@@ -214,3 +221,101 @@ The operator answered "Relaunch block A" to "Relaunch block A with the unused au
   * P9-C9 does not apply (E-10 and E-11 are not involved).
   * Nothing is retried, replaced or re-run. How P9 continues is the operator's decision.
 * **Host state.** The keep-alive was stopped after the reading. The GPU lock is unchanged.
+
+## 5. Operator decision (2026-12-13): re-fly with the same code, as a second real candidate
+
+**The decision.**
+* The operator answered "Re-fly, same code" to "How should P9 continue after block A's stop?".
+* This follows P7-E's precedent: the stopped real candidate `38e23bad` was retired, and a second real candidate,
+  `e9561f05`, with the same files, flew all blocks from the start.
+
+**What it means.**
+* No code, specs, record, world, threshold or rule changes.
+* `2c11ca36` is retired as a stopped attempt. Its marker, result, ledger and the S-3 and D2-5 runs are kept as
+  evidence and are never re-used, edited or deleted. Its block B can never start (FC-1).
+* The second real candidate binds exactly what `2c11ca36` binds. Its manifest differs only in the approval, the
+  approval's path, the frozen head and the frozen time.
+* Its blocks fly the same schedule `62f1fba7` from slot 1. So S-3 and D2-5 are flown again, as block A's first
+  flights. The V4 report will state that both were first flown on `2c11ca36`.
+* F-V4-3 stays as reported. The frozen assessment would again count a host-caused abort before the transit as a
+  navigation failure.
+* **New procedure rule, from F-V4-1:** from the quiet-host check until the block's result exists, the host runs no other
+  heavy work, such as builds, games, video, other virtual machines or large downloads. Nothing checks this during a
+  block: the pre-sequence host check runs only once, at the start.
+  * A block of 16 flights takes about 65 minutes, at about 3.8 minutes a flight in the dry run and in block A.
+  * Host preparation adds about 15 minutes before that.
+
+**Readiness, read-only (2026-12-13, head `1b24194`; nothing written).**
+* The 88 P9 files have the canonical digest `f98bd9cc`, the same as in `2c11ca36`, and `2c11ca36` verifies with drift
+  `[]`. Since the freeze, only documents have changed (03f0179..1b24194).
+* Every binding is the same as `2c11ca36`'s:
+  * P8 `fe2a0c6e`, specs `83037c29`, V1 r3 `ee8d6f40`, V2 r12 `1ba728d6`;
+  * package `60761030`, build `6b62c0dc`, owner `0d1c2d27`;
+  * the 34 worlds.
+* `2c11ca36`'s block 1 result is stopped (`runtime_did_not_create_evidence`), and nothing exists for its block 2.
+* No live lock.
+* The schedule is `62f1fba7`, with 16 flights in each block.
+* The new paths are free: `state/p9-policy-A-approval-1b24194.json` and `state/p9-candidate-1b24194.json`.
+* 524.6 GiB is free, and the nodes check is ok.
+* The production approval `0f8d5fc1` still passes `check_policy_approval`. Its scope names commit `03f0179` and
+  excludes "any other candidate", so, as P7-E's r2 did, a new approval is written rather than re-used.
+
+**The steps, each with its own answer (nothing else is authorized by the decision).**
+
+| Step | What | Answer |
+|---|---|---|
+| R-1 | The production Policy A r2: `state/p9-policy-A-approval-1b24194.json`, exclusive create. Content as `0f8d5fc1` (`development_only` false, the same phase, policy `bf1ef9b1`, the same allowed and QGC fields, 88 files with `f98bd9cc` asserted at write time), with commit `1b24194` and a scope naming the second real candidate. It must pass `check_policy_approval(..., False)` and P3's `load_policy`. | "Write the approval" |
+| R-2 | The second real freeze with that approval's absolute path, no `--development`, no `--stage`: `state/p9-candidate-1b24194.json`; verify from `/tmp` (drift `[]`); compare with `2c11ca36` (only the approval, its path, the head and the time may differ); the P9 suite once offline. | "Freeze it" |
+| R-3 | Block A host preparation, keep-awake first, as §3, plus the new procedure rule. | "Prepare block A" |
+| R-4 | Block A's authorization with the exact phrase for the new manifest, then the detached launch. | "Authorize block A" |
+| R-5 | Block B, after block A's result (FC-1), with its own host preparation and phrase. | its own answers |
+
+### 5.1 R-1: the production Policy A r2 (2026-12-13)
+
+The operator answered "Write the approval" to "Write the production Policy A r2 approval (step R-1)?".
+
+* **The file:** `state/p9-policy-A-approval-1b24194.json` (`9ea7eaee…`), written at 02:11:52Z by exclusive create.
+* **Its content is that of `0f8d5fc1`, with four keys changed:** `approval_channel`, `approved_utc`,
+  `candidate_repository_commit` (`1b24194`, where only documents differ from `03f0179`) and `scope`.
+* **Kept from `0f8d5fc1`:**
+  * `development_only` false;
+  * the phase "P9 p9-dynamic-fusion-v1, the real (non-development) candidate";
+  * policy `bf1ef9b1`, and the allowed and QGC fields;
+  * the 88 P9 files with canonical digest `f98bd9cc`, asserted at write time and equal to `2c11ca36`'s.
+* **The scope** is the second real P9 candidate only: the 2 blocks of p9-validation-32, each separately authorized,
+  simulated flight only. It excludes V2 flights, dry runs, U2's diagnostic, the retired `2c11ca36` and any other
+  candidate, and any transfer.
+* **Checks:**
+  * it passes `check_policy_approval(..., False)`;
+  * it is refused for a development candidate;
+  * it passes P3's `load_policy` for Policy A.
+* No live lock. No second candidate exists yet.
+* Next: R-2, the freeze, needs its own answer.
+
+### 5.2 R-2: the second real candidate `ce8c9124` (2026-12-13)
+
+The operator answered "Freeze it" to "Freeze the second real candidate (step R-2)?".
+
+* **The freeze:** with the absolute approval path, no `--development`, no `--stage`.
+  * File: `state/p9-candidate-1b24194.json` (`fab93218…`).
+  * Manifest: **`ce8c9124baa5a8f0271b96aef3f39cfdcf61bd84e57e1780df2d35e12bc7cff3`**.
+  * Frozen at 02:15:21Z on head `1b24194`, and verified from `/tmp` with drift `[]`.
+* **What it is:**
+  * development false, engineering credit possible, no execution without authorization;
+  * scope p9-validation-32, blocks A and B, replacement cap 2.
+* **What it binds:**
+  * P8 `fe2a0c6e`, specs `83037c29`, V1 r3 `ee8d6f40`, V2 r12 `1ba728d6`;
+  * package `60761030`, build `6b62c0dc`, owner `0d1c2d27`;
+  * the 34 worlds, base world `457a363a22c4`, server config `dbb151d3`;
+  * the 88 P9 files with `f98bd9cc`;
+  * approval `9ea7eaee…`, policy `bf1ef9b1`.
+* **Against `2c11ca36`**, only these differ: `frozen_git_head`, `frozen_unix_ns`, and in the runtime's
+  native-command policy the approval and its path.
+* **The P9 suite, once, offline:** 301 of 302 passed.
+  * The one failure is the known flaky state-D test `test_gazebos_threads_name_the_one_with_sigint_blocked`, as at the
+    first freeze. It passed 3 of 3 runs alone.
+  * The nodes check is ok, specs `83037c29` show no differences, and the package is `60761030`.
+  * After the suite, `ce8c9124` verifies, and the retired `2c11ca36` still verifies.
+* **Not changed or written:** no live lock, and no block authorization, marker, result or run for `ce8c9124`.
+* **From now on,** no P9 bound file may change (FC-8), and `ce8c9124` is the candidate for both blocks.
+* Next: R-3, block A host preparation (§5's procedure rule included), needs its own answer.

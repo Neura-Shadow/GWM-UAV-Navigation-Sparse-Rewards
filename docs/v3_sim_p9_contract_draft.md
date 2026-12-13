@@ -717,10 +717,13 @@ No threshold changes in response to any risk.
      * Its first launch was not flown, because the host slept after host preparation (§2).
      * The second flew S-3 (valid, `goal_success`) and D2-5 (valid, `failure`: a controller abort before the transit,
        RTF 0.57).
-     * It then stopped on D1-7's pre-flight check, while the Windows host's CPU was saturated by a process not
-       identified (F-V4-1).
+     * It then stopped on D1-7's pre-flight check, while the Windows host's CPU was saturated by other work the
+       operator confirmed running on the host at that time (F-V4-1).
    * Block B cannot start (FC-1). Engineering validation can no longer pass with candidate `2c11ca36`.
-   * The operator decides how P9 continues.
+   * **The operator decided on 2026-12-13 to re-fly with the same code** ("Re-fly, same code"; §5 there), as in
+     P7-E: `2c11ca36` is retired, and a second real candidate binding the same files flies both blocks from the start.
+     The production Policy A r2 (`9ea7eaee…`) is written, and the second real candidate **`ce8c9124…`** is frozen
+     and verified (§5.1-§5.2 there). Each block needs its own host preparation and answer.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
 
