@@ -712,7 +712,15 @@ No threshold changes in response to any risk.
          **`2c11ca36d904d7310a3685b7c8470e7b03f4861a1421139fa5e797746e676253`**. Verified from `/tmp` with drift `[]`;
          the suite passed 301 of 302 offline (the known flaky state-D test, 3 of 3 alone).
        * **P9-M3 is COMPLETE.** No P9 bound file may change from now on (FC-8).
-5. **The two V4 blocks,** each authorized separately.
+5. **The two V4 blocks,** each authorized separately ([V4 blocks](v3_sim_p9_validation_blocks.md)).
+   * **Block A was authorized on 2026-12-13 and STOPPED after 2 flights** (§4 there; result `d18f38ac…`).
+     * Its first launch was not flown, because the host slept after host preparation (§2).
+     * The second flew S-3 (valid, `goal_success`) and D2-5 (valid, `failure`: a controller abort before the transit,
+       RTF 0.57).
+     * It then stopped on D1-7's pre-flight check, while the Windows host's CPU was saturated by a process not
+       identified (F-V4-1).
+   * Block B cannot start (FC-1). Engineering validation can no longer pass with candidate `2c11ca36`.
+   * The operator decides how P9 continues.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
 
