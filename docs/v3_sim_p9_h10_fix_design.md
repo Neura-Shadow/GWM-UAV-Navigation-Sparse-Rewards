@@ -1,0 +1,242 @@
+# v3-SIM P9 V4: H10's reproduction of the S2 margin (F-V4-4), study and design
+
+**Status: DRAFT for the operator's decision (2026-12-13).** Prepared after "Study the H10 fix" (validation blocks §6,
+F-V4-4). Nothing is approved.
+
+**During the study:**
+* no program, parameter, record, candidate or setting was changed;
+* nothing was flown or launched.
+
+**The only executed checks were offline and read-only:**
+* reads of the bound P9 files and of every P9 flight with a decision ledger in `runs/` (63 flights);
+* a recomputation of every logged S2 margin with the bound checker and with a prototype of the fix. The prototype is a
+  scratchpad copy of the checker, outside the repository (§5).
+
+**What stays as written:**
+* H10's limit (100 % reproduce), FC-5 (the batch stops) and every other threshold;
+* the stack, including its S2 check (`safety.py`, 48 directions);
+* the package `60761030`, V1 r3 `ee8d6f40`, V2 r12 `1ba728d6` and the specs `83037c29`;
+* the evidence of both stopped block A attempts.
+
+`ce8c9124` stays as it is. No bound file changes before the operator approves a design and its code step.
+
+## 1. Summary
+
+* **What failed.** In block A on `ce8c9124`, flight D5-3 stopped the block (FC-5): H10 did not reproduce 4 of its 1,258
+  decisions.
+  * The stack's logged S2 margins are correct: they reproduce exactly with the bound stack code.
+  * The 4 actions pass S2.
+  * H10 compares the logged margin with the **exact** margin, within a fixed tolerance of 0.05 m (`POLYGON_SLACK`).
+    The stack logs a **bound**: the distance to each set's support-function polygon in 48 directions. That bound can
+    fall further below the exact margin than 0.05 m. Here the gap was 0.156 m, on a BLIND track's line of motion (§2).
+* **The study (§3):**
+  * The gap is geometry, not chance. For a line set of length L, the 48-direction polygon can reach
+    L·tan(π/48)/2 beside the line, about 0.033·L. With L up to 0.40 m/s × (18 s + lag), that is 0.24 m or more.
+  * It shows only when a plan's closest point lies beside the line, not near its ends.
+  * **It has happened before.** V2 flights use their own check, not H10. A V2-D4 flight of 2026-12-12 (V2 r8) had
+    229 records whose gap exceeded 0.05 m (at most 0.126 m). H10 would have stopped it.
+  * **A bound recomputed from the contract reproduces every logged margin.** Over all 63 P9 flights, 89,485 logged
+    margins equal the 48-direction bound within 3.6e-15 m. The bound never exceeds the exact margin.
+* **The fix (recommended, option F3, §4):** H10 reproduces the stack's specified bound **exactly**, instead of the
+  exact margin within a tolerance.
+  * S2 itself is still judged on the exact margin, as now.
+  * The checker computes both margins, from the contract's text and with no stack code (H8):
+    * the exact margin must be ≥ 0, unless the action is `no_safe_action`;
+    * the logged margin must equal the bound within 1e-6 m;
+    * the bound must never exceed the exact margin.
+  * The tolerance falls from 0.05 m to 1e-6 m. Nothing is relaxed: H10 stays 100 %, and FC-5 still stops the batch.
+* **The prototype** gives the same result as the bound checker on all 12 V3 and V4 flights with decisions, except
+  D5-3, where it reproduces all 1,258 decisions (§5).
+* **It needs:**
+  * a contract amendment A-H10 (§6) that writes S2's bound and H10's reproduction rule into the contract;
+  * a code step that changes only `validation/p9_h10_check.py` and adds tests (§7);
+  * then a new candidate, because the P9 tree's digest changes (§8).
+* **Decisions** for the operator are in §9.
+
+## 2. The finding (F-V4-4)
+
+Validation blocks §6 has the full record. In short:
+* D5-3's records 396-399 (sim 93.948-94.096 s) are `TRANSLATE` decisions. Their worst track is obstacle 1, BLIND since
+  92.864 s, with its line of motion known.
+* A2-3's set applies: the obstacle may be anywhere on a segment ahead of where it was last seen, from 0 to 0.40 m/s.
+  At the worst τ (15.4-15.6 s), the segment is 6.65-6.67 m long.
+
+| Record | Logged (stack) | Stack recomputed | 48-direction bound (prototype) | Exact (checker) | Exact − logged |
+|---|---|---|---|---|---|
+| 396 | 0.1066 | 0.1066 | 0.1066 | 0.2625 | 0.1559 |
+| 397 | 0.0914 | 0.0914 | 0.0914 | 0.2473 | 0.1559 |
+| 398 | 0.0765 | 0.0765 | 0.0765 | 0.2324 | 0.1559 |
+| 399 | 0.0613 | 0.0613 | 0.0613 | 0.2172 | 0.1559 |
+
+* The bound checker accepts `exact − logged` only within [−1e-6, 0.05] m. So it reported "does not reproduce", and
+  the sequencer stopped the block (FC-5).
+* The 0.05 m tolerance is an error of the checker as written in M2/M3. It was sized for the reachable sets, and it does
+  not cover A2-3's line set.
+
+## 3. Study
+
+### 3.1 How loose the stack's bound can be
+
+The stack (`safety.py`) bounds each reachable or line set by its support function in 48 equally spaced directions. It
+then measures the distance to that polygon, which contains the set. So the polygon distance is never more than the
+true distance, and S2 can only be judged too strictly, never too loosely.
+
+* **A line set** (A2-3, a BLIND track on its line), a segment of length L:
+  * The polygon is the intersection of half-planes whose lines pass through one end of the segment or the other.
+  * Beside the segment, two such lines meet at most L·tan(π/48)/2 = 0.0327·L from it.
+  * L = 0.40 m/s × (τ + lag). Over the 18 s horizon, L reaches 7.2 m plus 0.4 m per second of lag, so the bound can be
+    0.24 m or more below the exact distance.
+  * Near the segment's ends, the gap is small. It is large only when the plan's closest point is beside the segment.
+* **A reachable set** (E-2/E-3: a track at rest, whose velocity changed, or BLIND without a line) is smooth.
+  * The bound checker's "exact" margin is itself its support polygon in 192 directions, which include the 48.
+  * In the flights, `exact − logged` stayed at most 0.045 m, whatever the set, in every flight except the V2 r8
+    V2-D4 flight and D5-3. Both of those had BLIND-line records.
+* **A track moving at constant velocity** is a disc. Bound and exact are the same formula.
+
+### 3.2 Every P9 flight with a decision ledger
+
+All 63 run folders in `runs/` with `p9/decision-ledger.jsonl` were read. Every one ran with the bound stack parameters
+(`p9_stack_params.json` equal to the repository's). For each executed, non-stale decision with a logged margin, three
+values were computed: the exact margin, the 48-direction bound and the logged margin.
+
+| Flights | Folders | Logged margins | With a BLIND line | Exact − logged, max | Over 0.05 m | Bound vs logged, max abs | Bound − exact, max |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| V2 (r1-r12, hover; V2 uses its own check) | 50 | 80,971 | 4,902 | 0.1263 | 229 (one flight) | 3.6e-15 | 0 |
+| V3 dry run | 2 | 980 | 0 | 0.0000 | 0 | 1.8e-15 | 0 |
+| V4 block A on `2c11ca36` and `ce8c9124` | 11 | 7,534 | 55 | 0.1559 | 4 (D5-3) | 2.7e-15 | 0 |
+| **All** | **63** | **89,485** | **4,957** | **0.1559** | **233** | **3.6e-15** | **0** |
+
+* **The V2 flight:** `20261212T044607Z-p9v2-V2-D4-47df9785` (V2 r8, 2026-12-12). It had 229 records over 0.05 m, at
+  most 0.1263 m. Every other V2 flight stayed at most 0.0449 m. The accepted V2 r12 flights stayed at most 0.0278 m.
+* **The bound reproduces every logged margin** to floating-point precision, in all 63 flights. This also shows that
+  the stack chose each track's set (disc, reachable or line) exactly as the contract's conditions say.
+* **The bound never exceeds the exact margin.** So the stack never judged a plan clearer than the contract's set.
+* The study read 119,733 + 1,808 + 10,216 records in 31 s.
+
+### 3.3 Options
+
+| Option | What | Assessment |
+|---|---|---|
+| F1 | Widen `POLYGON_SLACK` (for example to 0.30 m) | **Rejected.** The gap grows with L and the lag, so no fixed value is safe. A wider tolerance also hides real stack errors of that size. |
+| F2 | A tolerance per record, from the geometry (L·tan(π/48)/2 for a line set) | Works, but it is still a tolerance, and it needs its own derivation for every set type. |
+| **F3** | **Reproduce the stack's specified bound exactly** (48 directions, from the contract's text). Judge S2 on the exact margin, and require the bound ≤ the exact margin. | **Recommended.** There is no tolerance to size. It checks the ledger exactly (1e-6), and safety on the exact set. All 63 flights already satisfy it (§3.2). |
+| F4 | Change the stack (more directions, or the exact segment distance) | **Rejected.** It changes the flight code and the package `60761030`, so V1 and V2 would have to be redone. The stack is correct as it is. |
+
+## 4. The fix (F3)
+
+For every executed action, H10 computes two margins from the decision ledger. It uses the contract's text and no stack
+code (H8):
+* **exact:** the distance to each track's set as S2 and S3 define it (the disc; the E-2/E-3 reachable set; the A2-3
+  line). This is the computation H10 already does.
+* **bound:** the same, with each reachable or line set replaced by its support-function polygon in 48 equally spaced
+  directions (A-H10).
+
+The rule for each executed action:
+1. **S2:** exact ≥ −1e-6, unless the action is `no_safe_action` (S4). Unchanged.
+2. **Reproduction:** |bound − logged| ≤ 1e-6. This replaces `0 ≤ exact − logged ≤ 0.05`.
+3. **Lower bound:** bound ≤ exact + 1e-6. This is new: the stack's computation never judges a plan clearer than the
+   contract's set.
+
+Any failure is an H10 violation, as now (FC-5).
+
+**What changes in the result.** The checks are no weaker:
+* The bound checker accepted any logged margin within 0.05 m below the exact one, including a wrong one. F3 accepts
+  only the specified bound.
+* The bound checker refused a correct bound more than 0.05 m below the exact margin, as in D5-3 and V2 r8. F3 accepts it.
+
+## 5. The prototype (scratchpad only)
+
+The prototype is `p9_h10_check_f3.py` in the session scratchpad. It was written by script from the bound file, with 34
+lines added and 13 removed:
+* `BOUND`, the 48 directions, replaces `POLYGON_SLACK`;
+* `reachable_distance` takes its directions;
+* `segment_polygon_distance` is new: the distance to a segment's support polygon;
+* `s2_margin(record, end, params, angles=None)`: `None` gives the exact margin (unchanged), and `BOUND` gives the bound;
+* the check applies §4's three rules.
+
+On the 12 flights that H10 checks and that have decisions: the 2 V3 flights and 10 V4 flights. `2c11ca36`'s D2-5
+aborted before its first decision.
+
+| Flight | Bound checker | Prototype (F3) |
+|---|---|---|
+| V3-1, V3-2 | ok, 980/980, 828/828 | ok, the same |
+| S-3 (`2c11ca36`) | ok, 866/866 | ok, the same |
+| S-3, D2-5, D1-7, D1-4, D3-4, D5-1, D3-1, S-1 (`ce8c9124`) | ok, every decision | ok, the same |
+| D5-3 (`ce8c9124`) | **not ok, 1254/1258** | **ok, 1258/1258** |
+
+The prototype's counts of translations, holds, yaws and `no_safe_action` equal the bound checker's in every flight.
+
+## 6. Proposed amendment A-H10 (not in force)
+
+**Its purpose:** to write into the contract the bound the frozen stack already computes, and H10's exact reproduction
+of it. The stack's behaviour does not change.
+
+* **S2, added at the end:** "**Computed bound (A-H10):** the stack evaluates S2 on a bound of each reachable or line
+  set, its support-function polygon in 48 equally spaced directions. The polygon contains the set, so the computed
+  margin never exceeds the exact one. An action is executed only if this computed margin clears."
+* **H10, the criterion:** "S1–S5 re-checked offline from the decision ledger for every executed action. S2 holds on
+  the exact sets. The logged S2 margin equals the computed bound (A-H10), recomputed from the contract within
+  1e-6 m, and that bound does not exceed the exact margin." **The limit stays "100 % reproduce".**
+* **FC-5, the H10 clause:** "… or H10 finds an executed action violating S1–S5, or a logged S2 margin that does not
+  reproduce (A-H10) → safety-unverified: the batch stops."
+  * This writes into FC-5 what the sequencer already does: it stops on any H10 violation, a non-reproduction included.
+
+No threshold changes. The amendment adds one condition (rule 3, the lower bound) and replaces a 0.05 m tolerance by an
+exact reproduction.
+
+## 7. The code step (after approval, its own answer)
+
+**Files:**
+* `simulation/px4_gazebo_p9/validation/p9_h10_check.py`: as the prototype (§5), with its docstring naming A-H10.
+* `simulation/px4_gazebo_p9/validation/test_p9_flight.py` (or a new test file in `validation/`): new tests.
+  * **D5-3's record 396,** inline (the record's tracks, target, plan and logged margin): it reproduces, while
+    `exact − logged` is 0.156 m. The bound checker's rule would have failed it.
+  * A logged margin changed by 1e-4 m: "does not reproduce".
+  * A record whose track the stack treated with the wrong set (a reachable set where the contract asks the line): "does
+    not reproduce".
+  * The existing tamper tests (S1, S2, stale tick, S9) keep passing.
+
+**Not changed:**
+* the stack and the package `60761030`;
+* the runner, the sequencer and the rest of the evaluator;
+* the specs `83037c29`, the parameters, and the V1 and V2 records.
+
+The V1 and V2 records name the package hash, which does not change. V2 uses its own script check, not H10.
+
+**Checks in the step:**
+* the P9 suite, once, offline;
+* the new checker on all 63 flights of §3.2, offline, with its result written into this design (as built);
+* the P9 tree's files (88, or 89 with a new test file), with a new canonical digest.
+
+## 8. After the code step: a new candidate, both blocks from the start
+
+The P9 tree's digest changes, so neither `ce8c9124` nor any earlier candidate can fly V4 again.
+* `ce8c9124` is retired as a stopped attempt, like `2c11ca36`. Its marker, result, ledger and 9 runs are kept.
+* A new real candidate flies the same schedule `62f1fba7` from slot 1. The V4 report states which flights were first
+  flown on `2c11ca36` and `ce8c9124`.
+
+Each step needs its own answer:
+
+| Step | What |
+|---|---|
+| H-1 | The code step (§7) and the amendment written into the contract as in force. |
+| H-2 | (If D-H10-2 = a) a development approval, a development candidate, host preparation and the V3 dry run (2 flights), as M3 step 6 (v3 plan §8-§10). |
+| H-3 | The production Policy A r3 and the third real candidate, as R-1 and R-2. |
+| H-4 | Block A: host preparation, then the authorization and launch. |
+| H-5 | Block B, after block A's result (FC-1). |
+
+## 9. Decisions
+
+* **D-H10-1, the fix:**
+  * **(a) F3, exact reproduction of the bound (recommended);**
+  * (b) F2, a per-record geometric tolerance.
+* **D-H10-2, a V3 dry run before the real freeze:**
+  * **(a) yes, a development candidate and the 2 V3 flights (recommended).** The change is in the check that stops a
+    block. Two dry-run flights test it inside the sequencer before a real candidate's single attempt.
+  * (b) no, straight to the real freeze. The offline re-check of all 63 flights stands in for it.
+* **D-H10-3, the amendment:**
+  * **(a) A-H10 as worded in §6 (recommended);**
+  * (b) changes to its wording.
+
+**Out of scope:** F-V4-3 (the frozen assessment counts a pre-transit, host-time abort as a valid navigation failure).
+It is reported, not changed, and it can be studied on its own if the operator asks.

@@ -21,7 +21,9 @@
       stack's bound and the checker's exact set. What failed is the H10 checker's tolerance (`POLYGON_SLACK` 0.05 m),
       which is smaller than the stack's 48-direction polygon can be loose on a BLIND track's line (F-V4-4).
     * 7 flights were not flown. Block B cannot start (FC-1), and engineering validation can no longer pass with
-      `ce8c9124`. The operator decides.
+      `ce8c9124`.
+    * The operator chose "Study the H10 fix". The read-only study and design are a draft for decision:
+      [v3_sim_p9_h10_fix_design.md](v3_sim_p9_h10_fix_design.md) (proposed amendment A-H10, not in force).
 
 * **Contract:** [v3_sim_p9_contract_draft.md](v3_sim_p9_contract_draft.md) §6 (V4), §7 (H1-H11, N1-N5), §8 (FC-1..FC-10)
   and §13 item 5.

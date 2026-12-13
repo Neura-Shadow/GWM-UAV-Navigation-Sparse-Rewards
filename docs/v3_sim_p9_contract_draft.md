@@ -729,7 +729,12 @@ No threshold changes in response to any risk.
      * D5-3 stopped the block as safety-unverified (FC-5), because H10 did not reproduce 4 of its 1,258 decisions.
      * The stack's margins reproduce exactly, and the actions pass S2. The H10 checker's tolerance (0.05 m) is smaller
        than the stack's polygon can be loose on a BLIND track's line (F-V4-4).
-     * Block B cannot start (FC-1). Engineering validation can no longer pass with `ce8c9124`. The operator decides.
+     * Block B cannot start (FC-1). Engineering validation can no longer pass with `ce8c9124`.
+     * The operator chose "Study the H10 fix". The read-only study and design
+       ([v3_sim_p9_h10_fix_design.md](v3_sim_p9_h10_fix_design.md)) are a draft for decision.
+       * The fix it recommends: H10 reproduces the stack's 48-direction S2 bound exactly (1e-6 m), and judges S2 on
+         the exact sets.
+       * It proposes amendment A-H10 to S2, H10 and FC-5, which is not in force. No threshold changes.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
 
