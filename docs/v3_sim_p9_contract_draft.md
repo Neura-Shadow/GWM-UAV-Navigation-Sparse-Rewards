@@ -768,7 +768,9 @@ No threshold changes in response to any risk.
        * **Item 5 is done:** 32 of 32 flights valid `goal_success` in 2 unstopped blocks, H10 32,381 of 32,381.
 6. The P9 report, and its acceptance.
    * The report code is written and tested offline (2026-12-19, "Write the report code"; H10 fix design §21). It is
-     outside the bound folders. The report is not run: that needs its own answer.
+     outside the bound folders.
+   * **The report was run once on 2026-12-19 and records "engineering validation passed"** (`307de508…`,
+     [report](v3_sim_p9_report.md)). Its acceptance needs its own answer.
 7. Any push, tag, merge or cleanup.
 
 ## 14. Choices (decided by the contract's approval, 2026-11-29)

@@ -1040,3 +1040,4 @@ statement, verbatim. No threshold is written in it; each limit comes from bound 
 * **The P9 suite, once:** 305 of 306 passed. The known flaky state-D test failed, and passed 3 of 3 alone, as in §14.
 
 **Next: run the report once on `d84db424`,** with its own answer. Its acceptance (contract §13 item 6) is separate.
+**Run once on 2026-12-19: "engineering validation passed" ([the report](v3_sim_p9_report.md)).**

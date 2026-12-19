@@ -1,8 +1,8 @@
 # v3-SIM P9 V4 validation blocks: the real candidate `2c11ca36…`
 
 **Status (2026-12-19): both blocks on the third real candidate `d84db424` are COMPLETED, 16 of 16 valid and not
-stopped each (H10 fix design §16 and §20). The P9 report's code is written and tested (there, §21); the report is not
-run. The history below covers the earlier attempts: block A on `2c11ca36` stopped (§4), and block A on `ce8c9124`
+stopped each (H10 fix design §16 and §20). The [P9 report](v3_sim_p9_report.md) was run once and records "engineering
+validation passed"; P9's acceptance is the operator's decision. The history below covers the earlier attempts: block A on `2c11ca36` stopped (§4), and block A on `ce8c9124`
 stopped (§6).**
 * Launch 1 was not flown, because the host slept (§2).
 * After host preparation was redone (§3), launch 2 flew S-3 (valid, `goal_success`) and D2-5 (valid, `failure`: a
@@ -61,7 +61,8 @@ stopped (§6).**
       * Result `9590bb42`. Host observations O-H5-2 (Chrome's process counters, not real load) and O-H5-3 (Defender
         up to 2.6 processors in D1-5) are recorded for the report.
       * Both blocks: 32 of 32 valid `goal_success`, H10 32,381 of 32,381. Next is the P9 report (contract §13
-        item 6): its code is written (design §21), and it runs once, with its own answer.
+        item 6). It was run once on 2026-12-19 and records "engineering validation passed"
+        ([report](v3_sim_p9_report.md)).
 
 * **Contract:** [v3_sim_p9_contract_draft.md](v3_sim_p9_contract_draft.md) §6 (V4), §7 (H1-H11, N1-N5), §8 (FC-1..FC-10)
   and §13 item 5.
