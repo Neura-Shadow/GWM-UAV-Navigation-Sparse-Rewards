@@ -762,8 +762,10 @@ No threshold changes in response to any risk.
        * H-2 is done (design §11-§13): the development candidate `0e8e4897` and its V3 dry run, read CLEAN.
        * H-3 is done (design §14): the third real candidate `d84db424` is frozen, and `ce8c9124` is retired.
        * Block A on `d84db424` is COMPLETED (design §15-§16): 16 of 16 valid `goal_success`, not stopped, H10
-         16,188 of 16,188. Block B (H-5) needs its own host preparation, authorization and launch, each
-         separately authorized.
+         16,188 of 16,188.
+       * Block B on `d84db424` is COMPLETED (design §17-§20, its host prepared on the third attempt): 16 of 16
+         valid `goal_success`, not stopped, H10 16,193 of 16,193.
+       * **Item 5 is done:** 32 of 32 flights valid `goal_success` in 2 unstopped blocks, H10 32,381 of 32,381.
 6. The P9 report, and its acceptance.
 7. Any push, tag, merge or cleanup.
 

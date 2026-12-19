@@ -1,7 +1,7 @@
 # v3-SIM P9 V4 validation blocks: the real candidate `2c11ca36…`
 
-**Status (2026-12-13): block A on the third real candidate `d84db424` is COMPLETED, 16 of 16 valid and not
-stopped (H10 fix design §16); block B is next. The history below covers the earlier attempts: block A on
+**Status (2026-12-19): both blocks on the third real candidate `d84db424` are COMPLETED, 16 of 16 valid and not
+stopped each (H10 fix design §16 and §20); the P9 report is next. The history below covers the earlier attempts: block A on
 `2c11ca36` stopped (§4), and block A on `ce8c9124` stopped (§6).**
 * Launch 1 was not flown, because the host slept (§2).
 * After host preparation was redone (§3), launch 2 flew S-3 (valid, `goal_success`) and D2-5 (valid, `failure`: a
@@ -44,6 +44,23 @@ stopped (H10 fix design §16); block B is next. The history below covers the ear
       * Result `d2a8f8d8`. D4-4 carries one integrity event, a Gazebo cleanup kill (O-H4-2, the first hang
         recorded with N2's capture).
       * Next is H-5: block B, with its own host preparation, authorization and launch, each with its own answer.
+    * H-5, part 1, attempt 1: block B host preparation was NOT QUIET (design §17). Docker Desktop was started
+      outside the session 2 minutes into the quiet-host check, and no record was written. The operator quits
+      Docker Desktop, then the preparation is repeated.
+    * H-5, part 1, attempt 2 (2026-12-19, design §18) stopped at the pre-check. After a six-day host sleep, the
+      GPU lock was no longer in effect, and R3's check failed (P8 at 210 MHz). The operator sets the lock again,
+      then the preparation is repeated.
+    * H-5, part 1, attempt 3 (design §19): the host is prepared for block B, with the lock set again (record
+      `f9f13292`, boot `2ff802d2`). The authorization and launch need their own answer.
+    * **H-5, part 2: block B on `d84db424` is COMPLETED (design §20).**
+      * 16 of 16 flights are valid `goal_success`, with no stop, no replacement, no safety event and no integrity
+        event.
+      * H10 reproduced 16,193 of 16,193 decisions. The smallest truth clearance was 1.002 m (moving) and 0.567 m
+        (static, S-2, which also logged V4's first HOLD, O-H5-1). RTF was 0.991-0.998.
+      * Result `9590bb42`. Host observations O-H5-2 (Chrome's process counters, not real load) and O-H5-3 (Defender
+        up to 2.6 processors in D1-5) are recorded for the report.
+      * Both blocks: 32 of 32 valid `goal_success`, H10 32,381 of 32,381. Next is the P9 report (contract §13
+        item 6): its code is written offline first, then it runs once, each with its own answer.
 
 * **Contract:** [v3_sim_p9_contract_draft.md](v3_sim_p9_contract_draft.md) §6 (V4), §7 (H1-H11, N1-N5), §8 (FC-1..FC-10)
   and §13 item 5.

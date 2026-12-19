@@ -234,7 +234,7 @@ Each step needs its own answer:
 | H-2 | (If D-H10-2 = a) a development approval, a development candidate, host preparation and the V3 dry run (2 flights), as M3 step 6 (v3 plan §8-§10). **Done: `0e8e4897` frozen (§11), host prepared (§12), dry run CLEAN (§13).** |
 | H-3 | The production Policy A r3 and the third real candidate, as R-1 and R-2. **Done: `d84db424` (§14).** |
 | H-4 | Block A: host preparation, then the authorization and launch. **Done: block A COMPLETED, 16 of 16 valid, not stopped (§15-§16).** |
-| H-5 | Block B, after block A's result (FC-1). |
+| H-5 | Block B, after block A's result (FC-1). **Done: host prepared on the third attempt (§17-§19); block B COMPLETED, 16 of 16 valid, not stopped (§20).** |
 
 ## 9. Decisions
 
@@ -708,3 +708,278 @@ start. This is not a verdict on engineering validation: the P9 report judges H1-
 * **Next: H-5, block B** (16 flights of schedule `62f1fba7`). It needs its own host preparation (§15's procedure: keep
   the host awake, start a fresh boot and run the quiet-host check), then its own authorization phrase and launch.
   Each step needs its own answer.
+
+## 17. H-5, part 1, attempt 1: block B host preparation (2026-12-13): NOT QUIET, Docker Desktop started mid-check
+
+The operator answered "Prepare block B" to "Prepare the host for block B on d84db424 (H-5)?". This is §15's
+procedure. Nothing was launched or flown, and no host or guest setting was changed. **No host-preparation record was
+written.**
+
+* **Keep-awake first**, then a fresh boot.
+  * At 07:32:11Z every WSL distribution was Stopped and no Docker Desktop process ran.
+  * `wsl --shutdown` ran at 07:32:14Z (exit 0). The keep-alive (guest PID 415) held boot
+    `2ef699f7-c510-4ef0-82a3-ca176b065f3d`.
+* **The pre-check passed** (07:32:23-07:33:20Z, head `9c6801f`):
+  * timesyncd is masked and did not run this boot;
+  * `d84db424` verifies from `/tmp` (22 s), with drift `[]` and the frozen MC-trace build;
+  * block B is `D1-5, S-2, D2-4, D5-2, D5-4, S-4, D3-3, S-6, D3-2, D2-6, D4-2, D1-3, D1-8, D1-2, D2-2, D4-3`;
+  * block 1's marker and result exist, and block 2 has neither. There is no live lock. The 27 block runs on disk are
+    `2c11ca36`'s 2, `ce8c9124`'s 9 and block A's 16;
+  * the sequencer's own FC-1 gate (`previous_block_ok`, read-only) accepts block 2;
+  * the P7 host check passed;
+  * R3: 97 samples, all P5, at 1,500 MHz; mains power; Docker Desktop stopped;
+  * the clock check passed (largest step 7 µs, tick 10000);
+  * the last Windows power event was the wake at 23:26:58Z on 2026-12-12.
+* **The 3-minute quiet-host check: NOT QUIET.** The Windows record ran 07:33:41-07:36:55Z and the guest was sampled
+  07:33:42-07:36:42Z.
+  * **Docker Desktop was started at 07:35:57Z, 2 min 15 s into the check, outside this session.**
+    * It was launched by a short-lived process (PID 73744, already gone when looked up).
+    * Docker Desktop is also set to start at sign-in (the HKCU Run key). This session started no Docker process.
+    * Its `docker-desktop` distribution started in the same WSL VM. A `docker-desktop-…` process ran in Ubuntu from
+      about 07:36:05Z.
+    * This is the second time, after V2 plan §30 (2026-12-11).
+  * **Before 07:35:57Z the host was quiet.** Over 07:33:42-07:35:56Z the guest's io_full was 158.8 ms, with no major
+    fault and no swap.
+  * **From 07:35:57Z:**
+    * the guest's io_full was 19.2 s in 45 s, with 15,426 major faults and 8 pages swapped out;
+    * the VM process grew from 1.2 to 8.9 GB and reached 5.2 cores;
+    * the host's available memory fell to 6.6 GB, and commit rose to 46.1 GB;
+    * D: took up to 9,104 writes a second (162.6 on average);
+    * the host CPU reached 54.4 % (07:36:25-07:36:46Z).
+  * Over the whole check: D: write 1.2 / 28.6 ms (mean / max), 2 s over 20 ms and 0 over 50 ms; Defender 2.3 / 61.0 %
+    of a core; temperature 80.1 / 91.9 °C (O-H2-1), passive limit 100 %. The clock's largest step was 2.6 ms, none
+    over 5 ms.
+* **Afterwards:** at 07:37:25Z both Ubuntu and `docker-desktop` were Running, with Docker Desktop's processes up. Boot
+  `2ef699f7` cannot hold a block, because Docker shares its VM. The keep-alive was stopped. Docker Desktop was not
+  touched: it is not this session's process.
+* **What is needed:**
+  * the operator quits Docker Desktop (and decides whether it should keep starting at sign-in);
+  * then §15's preparation again: a fresh boot, the pre-check and the quiet-host check, then the record if quiet.
+  * R3's pre-flight check also refuses a flight while Docker Desktop runs.
+
+## 18. H-5, part 1, attempt 2: block B host preparation (2026-12-19): stopped at the pre-check, the GPU lock is off
+
+The operator answered "Docker quit, redo prep" to §17's question. This is §15's procedure again. Nothing was
+launched or flown, and no host or guest setting was changed. **No quiet-host check was run and no host-preparation
+record was written.**
+
+* **The host after §17.**
+  * Windows had not restarted since 2026-11-13.
+  * The host slept from 2026-12-13 08:57:52Z for about six days (Windows' wake records). It woke at 01:33:50Z on
+    2026-12-19, slept again at 01:35:50Z, and woke at 02:37:08Z.
+  * At 02:45:55Z no Docker process ran and every WSL distribution was Stopped. A `vmmemWSL` (started 02:39:24Z) and
+    a separate `vmmem` (started 02:38:32Z) were present.
+  * Windows Update installed only a Defender intelligence update (1.467.65.0, at 02:41Z).
+* **A fresh boot:** keep-awake first; `wsl --shutdown` at 02:46:33Z (exit 0), after which `vmmemWSL` was gone. The
+  keep-alive (guest PID 447) held boot `9ca7b384-71b6-4296-a7ed-868fddfd5fb3`.
+* **The pre-check** (02:46:51-02:48:06Z, head `9c6801f`):
+  * passed:
+    * timesyncd is masked and did not run this boot;
+    * `d84db424` verifies from `/tmp` (39 s), drift `[]`, with the frozen MC-trace build;
+    * block 1's marker and result exist, and block 2 has neither; there is no live lock;
+    * the sequencer's FC-1 gate accepts block 2;
+    * the P7 host check passed;
+    * mains power; Docker Desktop stopped;
+    * the clock check passed (largest step 89 µs, tick 10000);
+    * the last Windows power event is the wake at 02:37:08Z.
+  * **failed: R3's pre-flight GPU check.** All 90 samples were P8 at 210 MHz (memory 405 MHz), against R3's lock
+    minimum of 1,500 MHz.
+    * `nvidia-smi` reports driver 571.96 (unchanged), the idle clock reason active and no applications-clock
+      setting.
+    * The operator's lock (`nvidia-smi --lock-gpu-clocks=1500,3105`, V2 plan §39) is no longer in effect.
+    * Windows did not restart and the driver did not change, so the six-day sleep most likely reset it.
+* **Afterwards:** the keep-alive was stopped. The lock is the operator's setting, and this session did not set it.
+* **What is needed:**
+  * the operator sets the lock again in an administrator PowerShell: `nvidia-smi --lock-gpu-clocks=1500,3105`. This
+    is the V2 plan §40 step "the GPU lock confirmed, or set again";
+  * then §15's preparation again: a fresh boot, the pre-check with R3, and the quiet-host check, then the record if
+    quiet.
+
+## 19. H-5, part 1, attempt 3: block B host preparation (2026-12-19), record `f9f13292…` on boot `2ff802d2`
+
+The operator answered "Lock set, redo prep" to §18's question. This is §15's procedure again. Nothing was launched or
+flown, and this session changed no host or guest setting.
+
+* **Before the boot (02:51:56Z):**
+  * the GPU was at P5 and 1,500 MHz (driver 571.96), so the operator's lock is in effect again;
+  * there was no Docker process, and every WSL distribution was Stopped;
+  * no new power event since the wake at 02:37:08Z, and no new update.
+* **A fresh boot:** keep-awake first; `wsl --shutdown` at 02:52:10Z (exit 0). The keep-alive (guest PID 444) holds boot
+  **`2ff802d2-94be-4bf0-9cc3-039d55ec51e4`**.
+* **The pre-check passed** (02:52:25-02:53:22Z, head `9c6801f`):
+  * timesyncd is masked and did not run this boot;
+  * `d84db424` verifies from `/tmp` (22 s), drift `[]`, with the frozen MC-trace build;
+  * block B is the 16 layouts of schedule `62f1fba7` (§17). Block 1's marker and result exist, block 2 has neither,
+    and there is no live lock;
+  * the sequencer's FC-1 gate accepts block 2;
+  * the P7 host check passed;
+  * **R3: 93 samples, all P5, at 1,500 MHz**; mains power; Docker Desktop stopped;
+  * the clock check passed (largest step 4 µs, tick 10000);
+  * the last Windows power event is the wake at 02:37:08Z.
+* **The 3-minute quiet-host check: quiet.** The Windows record ran 02:53:31-02:56:45Z and the guest was sampled
+  02:53:32-02:56:33Z.
+
+  | Reading | now | attempt 1 (§17) | block A prep (§15) |
+  |---|---|---|---|
+  | Guest io_full, ms in 180 s | 202 | 19,379 | 190 |
+  | Largest io_full in a 50 ms sample, ms | 33.9 | 49.7 | 33.5 |
+  | D: write mean / max, ms | 1.4 / 29.4 | 1.2 / 28.6 | 1.6 / 29.4 |
+  | D: seconds > 20 / > 50 ms | 4 / 0 | 2 / 0 | 5 / 0 |
+  | Host CPU busy mean / max, % | 1.3 / 3.7 | 2.7 / 54.4 | 1.3 / 6.4 |
+  | Defender mean / max, % of a core | 2.2 / 38.1 | 2.3 / 61.0 | 2.8 / 69.8 |
+  | VM working set, GB | 1.21-3.58 | 1.20-8.93 | 1.18-3.59 |
+  | Temperature mean / max, °C (passive limit 100) | 42.1 / 72.9 | 80.1 / 91.9 | 80.1 / 89.9 |
+  | % Processor Performance, mean | 104.2 | 159.3 | 164.7 |
+  | Guest samples / largest gap, s | 3,580 / 0.062 | 3,590 / 0.059 | 3,590 / 0.051 |
+
+  * There was no swapping, no allocation stall and no major fault. The clock did not drift: the largest step was
+    0.06 ms, with none over 5 ms.
+  * The largest processes were System (6.3 % of a core on average), Windows Search (SearchFilterHost 2.3 %,
+    SearchIndexer 1.7 %) and Defender.
+  * Defender reached 0.8 of a core at 02:56:36Z. That is after the guest sampling ended, as this session's next
+    commands started.
+  * **O-H2-1 is gone at idle:** the CPU thermal zone averaged 42.1 °C, as in the preparations before §12 (43-60 °C).
+* **The record:** `state/p9-host-prep-20261219T025711Z.json` (`f9f13292…`). It binds boot `2ff802d2`, the clock check
+  (passed: largest step 12 µs, tick 10000) and the last power event (02:37:08Z). The host-sleep check against it
+  passed.
+* **What must hold until block B's result** (about 65 minutes once launched):
+  * The keep-alive and the keep-awake hold stay up. The lid stays open.
+  * Docker Desktop is not started.
+  * A host sleep, wake or restart, or a stop of the VM, needs host preparation again. So does a reset of the GPU lock,
+    which R3's pre-flight check would refuse anyway.
+  * No other heavy work may run on the host (validation blocks §5).
+* **Next:** block B's authorization (the exact phrase for block 2) and the launch, under their own answer.
+
+
+## 20. H-5, part 2: block B on `d84db424` (2026-12-19): COMPLETED, 16 of 16 valid, not stopped
+
+The operator answered "Authorize block B" to "Authorize and launch block B on d84db424 (H-5)?". No code, threshold,
+host or guest setting was changed.
+
+* **The authorization:** `state/p9-authorization-p9-validation-32-block-02-d84db4246fcd.json` (`5bf35382…`), with
+  the exact phrase, block 2 of `p9-validation-32` on `d84db424`.
+* **The launch:** 03:05:59Z on boot `2ff802d2` (host preparation §19), sequencer PID 9838, log
+  `logs/p9-validation-32-block-02-d84db4246fcd.log`.
+  * Every pre-sequence check passed: FC-1 (block A's result `d2a8f8d8`, unstopped), the P7 host check, R3
+    (`p9_host_gpu`), the clock check and the host-sleep check against `f9f13292`.
+  * The consumption marker was written at 03:06Z (`…block-02-d84db424….consumed.json`, `0f9ab6aa…`).
+* **The sequence ran 03:06:53-04:07:35Z (60.7 min) and COMPLETED.**
+  * It was not stopped, with no exception and no interruption. There were no replacements, no not-flown flights and no
+    missing pairs.
+  * The candidate verified unchanged at the end (drift `[]`).
+  * Accounting: 16 planned, 16 in the ledger, all `flown_valid`, complete.
+* **The result:** `state/p9-p9-validation-32-block-02-d84db424….result.json` (`9590bb42…`), with engineering credit,
+  and the ledger `…ledger.jsonl` (`9e8f9905…`, 16 lines).
+
+**The 16 flights** (schedule `62f1fba7`, block B from slot 1; attempt 1 each, runtime exit 0, evaluation passed,
+SELECTIVE_RETENTION each):
+
+| Slot | Item | Run | H10 | Truth clearance, m (dynamic / static) | T / T*, s | L / L*, m | Waiting, s | YIELD decisions | RTF |
+|---:|---|---|---|---|---|---|---:|---:|---:|
+| 1 | D1-5 | `20261219T030744Z-p9-D1-5-c0cbba68` | 931/931 | 1.440 / - | 46.50 / 41.50 | 8.570 / 8.236 | 0 | 48 | 0.9971 |
+| 2 | S-2 | `20261219T031130Z-p9-S-2-20d43cc2` | 908/908 | - / 0.567 | 45.18 / 41.80 | 8.301 / 8.283 | 0 | 0 (57 HOLD) | 0.9955 |
+| 3 | D2-4 | `20261219T031518Z-p9-D2-4-8eec543a` | 995/995 | 1.225 / - | 49.58 / 44.80 | 8.953 / 8.762 | 1.80 | 74 | 0.9941 |
+| 4 | D5-2 | `20261219T031909Z-p9-D5-2-51b098a2` | 1024/1024 | 1.438 / 0.937 | 51.15 / 43.00 | 8.582 / 8.472 | 0.05 | 142 | 0.9975 |
+| 5 | D5-4 | `20261219T032254Z-p9-D5-4-28faa048` | 1268/1268 | 1.002 / - | 43.86 / 41.50 | 8.270 / 8.236 | 4.40 | 415 | 0.9968 |
+| 6 | S-4 | `20261219T032656Z-p9-S-4-8acbdee2` | 824/824 | - / 2.049 | 41.15 / 40.00 | 8.035 / 8.000 | 0 | 0 | 0.9975 |
+| 7 | D3-3 | `20261219T033028Z-p9-D3-3-75119384` | 1345/1345 | 1.297 / - | 67.20 / 44.20 | 8.663 / 8.661 | 0 | 483 | 0.9974 |
+| 8 | S-6 | `20261219T033431Z-p9-S-6-a2931ed6` | 835/835 | - / 0.627 | 41.70 / 41.20 | 8.189 / 8.189 | 0 | 0 | 0.9975 |
+| 9 | D3-2 | `20261219T033806Z-p9-D3-2-2ba4498b` | 892/892 | 2.475 / - | 44.55 / 40.00 | 8.159 / 8.000 | 0 | 11 | 0.9965 |
+| 10 | D2-6 | `20261219T034149Z-p9-D2-6-f9b44a92` | 1173/1173 | 1.272 / 0.919 | 57.59 / 44.90 | 8.539 / 8.773 | 7.25 | 316 | 0.9912 |
+| 11 | D4-2 | `20261219T034548Z-p9-D4-2-0810b9f6` | 837/837 | 2.434 / - | 41.80 / 40.00 | 8.064 / 8.000 | 0 | 0 | 0.9962 |
+| 12 | D1-3 | `20261219T034922Z-p9-D1-3-89e8482f` | 927/927 | 1.440 / - | 46.27 / 40.90 | 8.217 / 8.142 | 0 | 56 | 0.9974 |
+| 13 | D1-8 | `20261219T035300Z-p9-D1-8-108b293a` | 1193/1193 | 1.251 / - | 59.60 / 52.35 | 8.437 / 9.194 | 7.30 | 343 | 0.9947 |
+| 14 | D1-2 | `20261219T035657Z-p9-D1-2-d953fc31` | 1233/1233 | 1.412 / - | 61.60 / 43.90 | 8.843 / 8.614 | 0 | 359 | 0.9975 |
+| 15 | D2-2 | `20261219T040058Z-p9-D2-2-b2a4ef1f` | 976/976 | 1.254 / - | 48.75 / 43.95 | 8.837 / 8.584 | 0 | 67 | 0.9963 |
+| 16 | D4-3 | `20261219T040443Z-p9-D4-3-60065d0a` | 832/832 | 2.053 / - | 41.52 / 40.00 | 8.039 / 8.000 | 0 | 0 | 0.9974 |
+
+* **Every flight is valid `goal_success`**: landed and disarmed, safety-verified, no stop reason.
+  * H1: 0 collisions. H3: 0 imminent states. H8: subscriptions ok. H9: the envelope held in all 16.
+  * The smallest truth clearance is 1.002 m to a moving obstacle (D5-4) and 0.567 m to a static box (S-2). H2's
+    limit is 0.20 m.
+  * There was no safety event, no FC-6 event and no safety-unverified flight.
+  * **No integrity event:** no run records `cleanup:gazebo:forced_kill_after_grace` (D4-4 recorded it in its flight
+    record and evaluation), and no Gazebo hang capture was written. So no flight needed FULL_VALIDATION; none of block
+    B's flights is a reference flight.
+* **H10 reproduced every decision under A-H10:** 16,193 of 16,193.
+* **The decision ledgers:**
+  * 13,822 NORMAL, 2,314 YIELD and 57 HOLD decisions, with no SIDESTEP.
+  * The smallest logged S2 margin was 0.00001 m (D2-2).
+  * YIELD/NORMAL switches: up to 22 in one flight (D1-3). This is O-V3-1 again, and it is carried into the report.
+  * At most 2 tracks (D5-4). The lidar was fresh at every decision, and the step wall time was at most 20.1 ms (D2-6).
+* **O-H5-1, the first HOLD in a V4 flight (S-2).**
+  * The 57 HOLD decisions ran from 101.868 to 104.644 s sim time (2.78 s), about 5.1 m along the 8 m route.
+  * Each is the inherited static decision with reason `no_collision_valid_progress_candidate`: no progress candidate
+    was collision-valid. This reason string comes from P4's planner and is kept by P5's `decision.py`.
+  * There was no track, S2 and the hold check were clear, and the lidar was fresh. The vehicle drifted about 0.19 m
+    during the hold, and then TRANSLATE resumed.
+  * The evaluator counted no unnecessary waiting. S-2's T*/T is 0.925.
+  * S-2's 0.567 m is the smallest static clearance of the 32 flights, well above H2's 0.20 m.
+  * No earlier P9 flight logged this HOLD reason. The other HOLD states in P9 ledgers are V2's `v2_observe` and
+    `v2_stop` script phases. This is a description for the report, not a rule, and nothing is changed.
+* **Navigation, descriptive only:**
+  * Time efficiency T*/T was 0.658-0.988, the lowest on D3-3. Path efficiency L*/L was 0.961-1.090.
+  * Unnecessary waiting was at most 7.30 s (D1-8).
+  * N1-N5 are judged by the P9 report on all 32 flights, not here.
+
+**Host records** (each flight's pre-flight checks passed: R3, clock and host-sleep, all on boot `2ff802d2`):
+
+| Record | Reading over the 16 flights |
+|---|---|
+| GPU (R3) | 0 P8 samples, 0 below the lock; graphics clock 1,500-2,250 MHz, median 1,500 MHz; mains 100 % |
+| Guest I/O | io_full 1.21-2.54 s per flight; largest 50 ms sample 50.3-50.7 ms |
+| Guest memory | available never below 11,886 MiB; shmem at most 1,735 MiB |
+| Guest clock | largest step 0.14 ms, none over the limit; largest sample gap 0.075 s (D2-6) |
+| U2 copies | all verified, 308-313 files, 3.65-4.85 s each |
+| Windows | record STOPPED normally in all 16; D: write mean 0.98-2.05 ms, max 31.4 ms, no second over 50 ms (read or write) |
+| Windows CPU | host-wide busy (`Processor(_Total)`) mean 1.7-2.7 %, max 8.5-19.6 % of the 24 logical processors; WSL's `vmmem` first (mean 26-33 % of one processor) |
+
+* **The first flight's I/O:** D1-5 (slot 1) had block B's most guest io_full (2.54 s) and major faults (2,052). Block A's
+  slot 1 (S-3) read 2.40 s and 2,058, so this is the first flight after a fresh boot, not a new effect.
+* **O-H4-1 again, guest swap-out from slot 9.** Slots 1-8 had no swapping.
+  * From D3-2 (slot 9) on, 6 of the 8 flights swapped out 72-3,630 pages (at most about 14 MiB) and swapped in at most 8.
+    D4-2 and D1-3 (slots 11 and 12) swapped none.
+  * Block A on `d84db424` and on `ce8c9124` also began at slot 9. D4-3's 3,630 pages is more than block A's largest
+    (1,233).
+  * Available memory stayed at or above 11,886 MiB. There was no visible effect: RTF 0.991-0.998, lidar always fresh.
+  * It is a diagnostic, not a rule, and nothing is changed.
+* **O-H5-2, Chrome's process counters.** Chrome was already running in §19's quiet-host check (33 processes) and in
+  every flight of block A (20-29). In block B its process count changed from flight to flight (24-46), so Chrome
+  processes started and ended during the block.
+  * Summed over its instances, Chrome's counters read over 100 % in 10 seconds of D3-2 (up to 2,552 % at 03:40:10Z)
+    and in 8 seconds of D2-6 (up to 293 % at 03:43:05Z). In block A, S-1 read up to 444 %.
+  * **These readings are not real load.** The host has 24 logical processors. In those same seconds the host-wide
+    busy time (`Processor(_Total)`) was 1.0-6.8 %, at most about 1.6 processors.
+  * The high reading moved to the next lower instance number every few seconds (`chrome#22`, `#21`, `#20`, …).
+    typeperf renumbers same-name instances when one ends, and that gives such deltas.
+  * D2-6 has block B's lowest RTF (0.9912), its largest guest sample gap (0.075 s at 03:43:06Z) and its largest step
+    wall time (20.1 ms). No host load was measured in those seconds, so their cause is not established.
+  * The host-wide busy time stayed at a mean of 1.7-2.7 % per flight (the table above), so no heavy host work was
+    measured during the block (validation blocks §5). This is recorded for the report only.
+* **O-H5-3, Defender:** its mean was 0.05-8.9 % of one processor per flight.
+  * In D1-5 it went over one processor in 4 seconds (03:07:39-03:08:01Z), at most 265 % at 03:08:01Z. The host-wide
+    busy time in those seconds was 13.0-19.6 %, so this load was real.
+  * In D4-2 it reached 111 % at 03:47:02Z (host-wide 9.8 %). Block A's highest Defender peak was 79 %.
+  * RTF stayed at 0.9971 and 0.9962. What Defender scanned is not measured, so nothing is assumed about its cause.
+* **O-H2-1, the CPU thermal zone:** the mean was 84.9-90.3 °C per flight (at most 91.9 °C), with the passive limit at
+  100 % throughout and % Processor Performance 137-157 % on average. This is the same as block A (89.8-90.9 °C), with no
+  thermal limit. It is not a rule.
+
+**Both blocks together** (on `d84db424`, schedule `62f1fba7`):
+* 32 of 32 flights flown, all valid `goal_success`, in 2 blocks of 16, neither stopped, every planned flight accounted
+  for, with no replacement.
+* H1 0 and H3 0 in every flight. The smallest truth clearance was 0.967 m to a moving obstacle (D5-3, block A) and
+  0.567 m to a static box (S-2, block B).
+* H10 reproduced 32,381 of 32,381 decisions under A-H10. There was no safety event and no safety-unverified flight.
+* There was one integrity event (D4-4, block A, R-P9-9). RTF was 0.991-0.998.
+
+**Reading.** Block B is **COMPLETED and unstopped, with every planned flight accounted for**. With block A (§16), the
+V4 flights of contract §13 item 5 are done. This is not a verdict on engineering validation: the P9 report judges
+H1-H11 and N1-N5 on all 32 flights.
+* After the result, the keep-alive (guest PID 444) was stopped. The keep-awake hold ends when the session goes idle.
+* **Next: the P9 report (contract §13 item 6).** The report plan (`configs/p9_report_plan.json`) is bound and runs
+  once.
+  * No program that computes the V4 report exists yet. The P9 tree has only V0's `report` command
+    (`validation/p9_v0_evaluate.py`). P8's `analysis/p8_report.py` was written with P8-M2.
+  * So the next step is to write that report code offline, against the bound plan, without changing any bound P9
+    file (FC-8), and then to run it once. Each step needs its own answer.
