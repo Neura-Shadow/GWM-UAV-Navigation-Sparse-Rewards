@@ -1,8 +1,9 @@
 # v3-SIM P10 proposal: onboard inference and edge deployment
 
 **Status: SCOPE AND MILESTONES APPROVED by the operator on 2026-12-19 ("核准，開始 M1"): P10-D2 to P10-D5 (§7).**
-P10-D1, the board, is open. M1 is the [runtime and interface specification](v3_sim_p10_runtime_spec.md), a draft that
-awaits approval. No P10 code exists and nothing was flown. Every later milestone needs its own authorization.
+**M1 and M2 are done** (2026-12-19). The [runtime specification](v3_sim_p10_runtime_spec.md) holds the rules and M2's
+results (its §17). Nothing was flown. **P10-D1, the board, is open, and M3 cannot start without it.** Every later milestone
+needs its own authorization.
 
 This document rests on a read-only audit of the accepted P5, P8 and P9 code and runs, and on public documentation for the
 boards (sources at the end).
@@ -12,6 +13,9 @@ boards (sources at the end).
   99th percentile 50 ms, maximum 90 ms (P4 contract §6.1, inherited by P9). §2, §3 and the conclusions now use it.
 * **The ground station.** The navigation code does not need one, but PX4 does as the simulated airframe is configured (§1).
 * **PX4's return altitude** (§1.1).
+
+**Corrected in M2 (2026-12-19):** the navigation code needs Python 3.9 or newer, so the original Nano's own Python 3.6
+cannot run it (§3). The first version only checked that the files can be read by 3.6.
 
 **Conclusions:**
 * **P9 uses no AI model.** It is deterministic CPU code. P10's main work is therefore a portable runtime, not model
@@ -123,7 +127,7 @@ processors. They show an order of magnitude and can be wrong by a wide margin. T
 | Model conversion, ONNX | The P5 ranker would convert easily. It gains nothing: the model takes under 0.4 ms of a step that takes milliseconds. |
 | TensorRT, GPU | **Slower for this model.** P5's benchmark found a 99th percentile of 13.0 ms on the GPU against 2.3 ms on the CPU, and scores that were not bit-identical. Useful only for a future perception network. |
 | ARM64 | The cores need only Python and NumPy, so they should run. Not tested. Results may differ in the last digits from x86, so P10 needs a stated comparison rule. |
-| Python version | The navigation packages parse under Python 3.6, so a replay without ROS may run natively on the original Nano. Not tested. |
+| Python version | **3.9 or newer is needed** (found in M2: `math.dist` and joining dictionaries with `|`). The original Nano's own Python 3.6 cannot run the code; it would need a newer Python or a container even for a replay without ROS. |
 | ROS 2 dependencies | `rclpy`, standard messages, PX4's messages matching v1.17, and the DDS agent. Rosbag is used for records only. |
 | Memory | About 600 MB. Not a limit on either board. |
 | Throughput | Perception at 10 Hz and decisions at 20 Hz are the fixed targets. |
@@ -163,8 +167,8 @@ One meaningful commit per milestone. Documents are updated in place, not multipl
 | Milestone | Content | Done when | Flights | Board needed |
 |---|---|---|---|---|
 | **M0** Audit | This document | **Done** (2026-12-19) | 0 | no |
-| **M1** Runtime and interface specification | Topics, rates, time base, units, frames, sensor formats, configuration without simulation constants, reaction to loss of the onboard computer, separation of records from control, and the limits. Limits come from existing contracts (0.25 s data age, 0.2 s state gap, 20 Hz decisions). | The specification is approved | 0 | no |
-| **M2** Onboard package and model interface | A new package that imports the accepted cores unchanged, with an asynchronous recorder (Recorder V2) and a replay input. ONNX comparison for the P5 ranker. Storage stall test. | On the workstation, the package repeats the recorded decisions of the 11 V4 reference flights exactly from their recorded inputs. M1 states the comparison rule for perception and for ARM64 | 0 | no |
+| **M1** Runtime and interface specification | Topics, rates, time base, units, frames, sensor formats, configuration without simulation constants, reaction to loss of the onboard computer, separation of records from control, and the limits. Limits come from existing contracts (0.25 s data age, 0.2 s state gap, 20 Hz decisions). | **Done** (2026-12-19): the specification is approved | 0 | no |
+| **M2** Onboard package and model interface | A new package that imports the accepted cores unchanged, with an asynchronous recorder (Recorder V2) and a replay input. ONNX comparison for the P5 ranker. Storage stall test. | On the workstation, the package repeats the recorded decisions of the 11 V4 reference flights exactly from their recorded inputs. M1 states the comparison rule for perception and for ARM64. **Done** (2026-12-19), M1 §17 | 0 | no |
 | **M3** Replay and profiling | The 16 reference flights replayed, plus versions with realistic sensor noise and offline scenarios for `no_safe_action`. Latency, CPU, memory, then power and temperature on the board. | **Go or no-go for the board**, against M1's limits | 0 | for the board part |
 | **M4** Edge integration | The board runs navigation while PX4 and Gazebo stay on the workstation, linked by cable | All flights of a small fixed list pass | **at most 6** | yes |
 | **M5** Acceptance and release | One report, one release note, one tag | The operator accepts | 0 | no |
@@ -190,6 +194,7 @@ integration. Neither is designed here.
 | P10-D3 | Leave P8's recovery out of P10 | **approved 2026-12-19** |
 | P10-D4 | The milestones of §6, with M3 as go or no-go and at most 6 flights, all in M4 | **approved 2026-12-19** |
 | P10-D5 | Start M1: the specification only, no code | **approved 2026-12-19** |
+| P10-D6 to D8 | The specification, and PX4's two failsafe settings for M4 (M1 §15) | **approved 2026-12-19** ("核准，開始 M2") |
 
 ## Sources for the board data (read 2026-12)
 

@@ -1,7 +1,8 @@
 # v3-SIM P10-M1: onboard runtime and interface specification
 
-**Status: DRAFT for approval, 2026-12-19.** Written under the operator's "核准，開始 M1". Documents only: no P10 code
-exists and nothing was flown. The [P10 proposal](v3_sim_p10_architecture_proposal.md) holds the scope and the milestones.
+**Status: APPROVED 2026-12-19** by the operator's "核准，開始 M2", which also decided P10-D6, D7 and D8 and started M2.
+Written under "核准，開始 M1". M2's results and the points where the code made this document more precise are in §17.
+The [P10 proposal](v3_sim_p10_architecture_proposal.md) holds the scope and the milestones.
 
 **What this fixes:** how the accepted P9 navigation runs on an onboard computer, and how M2, M3 and M4 are judged.
 
@@ -35,7 +36,7 @@ The runtime arms the vehicle and takes off by itself, so it must refuse to start
 |---|---|---|
 | `onboard_perception` | checks depth and lidar, fuses, tracks, publishes the local map **and the depth health message** | P9 perception node and the P3 depth adapter |
 | `onboard_control` | mission, planner, supervisor; position targets and commands at 20 Hz | P9 control node |
-| `onboard_monitor` | checks once per second who publishes to PX4; logs processor load, memory, temperature and power | part of the control node |
+| `onboard_monitor` | checks twice per second who publishes to PX4; logs processor load, memory, temperature and power | part of the control node |
 | DDS agent | link to PX4 | unchanged, v2.4.3 as pinned in P3 |
 
 **Why the depth adapter disappears.** P9's perception already extends the adapter's own class, so it can report the same
@@ -78,6 +79,7 @@ All topics are best effort and volatile, as today. The names are settings. The v
 | `<px4>/fmu/in/offboard_control_mode` | `px4_msgs/OffboardControlMode` | 20 Hz | control |
 | `<px4>/fmu/in/trajectory_setpoint` | `px4_msgs/TrajectorySetpoint` | 20 Hz | control |
 | `<px4>/fmu/in/vehicle_command` | `px4_msgs/VehicleCommand` | on event | control |
+| `/gwm/onboard/graph` | `std_msgs/String`, JSON: who publishes to and reads PX4's topics | 2 Hz | monitor, read by control |
 
 * **Control inputs to PX4:** position and yaw targets only. No velocity, acceleration, attitude or motor commands.
 * **Commands:** 176 (Offboard), 400 (arm, never forced) and 21 (land), each sent at most once per flight.
@@ -199,7 +201,7 @@ Every value is in force today. "P4 §6.1" means the performance limits in `p4_va
 | PX4's state for more than 0.2 s | control | lands, if a fresh state is back; otherwise PX4 reacts as in the next row | as P2 |
 | **Control process, onboard computer or its link** | PX4, after 1.0 s | **proposed: PX4 lands in place.** Today: PX4 returns home | **P10-D7** |
 | A control step over 50 ms | control | lands | as P2 |
-| Monitor | control, after 1.5 s | lands | as P2's graph check |
+| Monitor | control, after 1.5 s | lands (§17.3) | as P2's graph check |
 | Recording | the writer | none in flight; the record is marked incomplete | new |
 | Ground station | PX4, after 10 s | today: waits 5 s, then returns home | **P10-D8** |
 
@@ -344,9 +346,12 @@ repeated without a new authorization.
 
 | | Original Jetson Nano | Jetson Orin Nano |
 |---|---|---|
-| M3 step 1 | can be tried natively, without ROS | yes |
+| M3 step 1 | needs Python 3.9 or newer, which its own system does not have | yes |
 | M3 step 2 and M4 | need ROS 2 Jazzy in a container, untested | native on Ubuntu 24.04 |
-| Expected from the estimates | fails step 1 by a factor of 4 to 5 | misses by a factor of about 2 without §11.2 |
+| Expected from the estimates | fails step 1 by a factor of 4 to 5, or about 2 with §17.2 | misses by a factor of about 2; with §17.2 just inside the limit |
+
+**Found in M2:** the accepted code needs Python 3.9 or newer. The original Nano's own system has Python 3.6, so even step 1
+would need a newer Python or a container first.
 
 M2 does not depend on this answer. M3 does.
 
@@ -355,13 +360,85 @@ M2 does not depend on this answer. M3 does.
 | ID | Decision | Recommendation |
 |---|---|---|
 | P10-D1 | Which board: the original Nano or the Orin Nano? | needed before M3 |
-| P10-D6 | Approve this specification, with §11 to §13 as the rules for M2, M3 and M4 | approve |
-| P10-D7 | If the onboard computer is lost in M4, PX4 lands in place (`COM_OBL_RC_ACT` 4) instead of returning home | approve |
-| P10-D8 | Flight 5 alone runs with `NAV_DLL_ACT` 0 | approve |
+| P10-D6 | Approve this specification, with §11 to §13 as the rules for M2, M3 and M4 | **approved 2026-12-19** |
+| P10-D7 | If the onboard computer is lost in M4, PX4 lands in place (`COM_OBL_RC_ACT` 4) instead of returning home | **approved 2026-12-19** |
+| P10-D8 | Flight 5 alone runs with `NAV_DLL_ACT` 0 | **approved 2026-12-19** |
 
-Approval authorizes no code. M2 needs its own authorization, and so do M3, the candidate and each M4 flight.
+M3, the candidate and each M4 flight need their own authorization.
 
 ## 16. Not covered
 
 Real sensors and their time alignment, heading errors, wind, a real flight controller, more than one vehicle, and P8's
 recovery. The [infrastructure report](v3_sim_infrastructure_integration_repair.md), §10, lists what hardware needs first.
+
+## 17. M2 results (2026-12-19)
+
+**M2 is done: every test of §11 passes.** Everything ran offline on the workstation. No PX4, Gazebo or flight was started,
+and nothing under `simulation/` changed. The code is in [`onboard/`](../onboard/README.md).
+
+### 17.1 Tests
+
+| Test | Result |
+|---|---|
+| Decisions | **11,512 of 11,512 identical**; so are all 26,304 position targets, 33 commands and 198 phase changes |
+| Perception | **14,520 of 14,520 maps identical**, computed by the faster version (§17.2) |
+| Whole chain | **identical**: the same counts again, with the decisions computed from the package's own maps |
+| Storage stall | **passed in 5 of 5 flights**, see below |
+| Start gate and losses | each has a test, and all pass (`tests/test_onboard_runtime.py`, `tests/test_onboard_ros.py`) |
+| P5 model in ONNX | **passed**: on the 833 inputs every choice is equal and the largest score difference is 1.1e-14. All 4,267 inputs that P5 recorded in five flights pass too (at most 1.2e-14) |
+
+**Storage stall.** Five recorded flights (D1-1, D2-6, D3-4, D5-3, S-2) were played in real time over ROS 2 through the real
+processes. In each one the writers of all three processes were blocked for 1.0 s, 95 to 100 s after the start.
+
+| | Worst of the five flights | Limit |
+|---|---|---|
+| Control step | 21.7 ms | 50 ms |
+| Perception computation, 99th percentile and maximum | 14.0 ms and 27.6 ms | 50 ms and 90 ms |
+| Local map rate | 9.9 Hz | at least 8 Hz |
+| Local map delay, 95th percentile and maximum | 0.048 s and 0.136 s | 0.15 s and 0.25 s |
+| Decisions, maps, events and frames lost | 0 | 0 |
+
+**One more paced run failed, because of the test player.** In the first run of D3-4, the player went back in the record
+twice within a moment. That left a gap of 0.216 s in PX4's state, and the runtime aborted, as P2's limit of 0.2 s demands.
+The player was corrected, a test now covers it, and D3-4 then passed. The runtime was not changed.
+
+### 17.2 Faster perception
+
+`onboard/gwm_onboard/fast.py` computes the same numbers in fewer steps, and the package uses it by default. Measured
+offline, one flight at a time, over every map of the flight:
+
+| Flight | Accepted version, mean / 99th percentile | Faster version, mean / 99th percentile |
+|---|---|---|
+| D1-1 | 16.2 / 20.7 ms | 5.5 / 7.5 ms |
+| D3-4 | 18.8 / 27.6 ms | 6.2 / 10.2 ms |
+| D5-3 | 18.8 / 28.1 ms | 7.8 / 12.2 ms |
+| S-2 | 16.6 / 22.8 ms | 5.3 / 8.0 ms |
+
+It is 2.4 to 3.2 times as fast on average, and 2.3 to 2.9 times at the 99th percentile. All 5,398 maps of these four flights
+were identical in both versions. D1-1 was measured twice: in the first run something else held up the accepted version
+(one step took 698 ms), so the table shows the second.
+
+**What this suggests for the Orin Nano.** The proposal estimated a 99th percentile of about 100 ms against the limit of
+50 ms. With this gain, the same estimate gives about 35 to 45 ms: inside the limit, without much margin. It is still an
+estimate, so M3 has to measure it.
+
+### 17.3 Where the code is more precise than this document
+
+* **The monitor has a topic of its own,** `/gwm/onboard/graph` (§3). It reports twice per second, not once, so that a single
+  lost message does not land the vehicle.
+* **A dead monitor.** P2 lets no command out when the check is too old, and then LAND could not go out either. The runtime
+  therefore sends LAND even so. A landing that has already begun is not disturbed. While another node is seen publishing to
+  PX4, nothing at all is sent, as today.
+* **Before the start gate passes,** the runtime is not even a publisher on PX4's inputs. Any error in that time is a refusal
+  and never a LAND, because the vehicle may belong to somebody else.
+* **`replay` mode has no start gate.** Its PX4 topics must lie under `/gwm_replay`, so it cannot reach a real PX4.
+* **The PX4 state behind each map** is recorded next to the maps, not inside them. The map message keeps its format.
+* **Python's garbage collector** is told to ignore everything loaded before the start. In the replay one collection took
+  over 50 ms.
+
+### 17.4 What M2 does not show
+
+* **The board:** speed, heat and the last digits on ARM64 are M3's questions.
+* **A real PX4.** The `sitl` mode was tested only against a synthetic one. M4 is the first time it meets PX4.
+* **The reactions in flight.** The recorded vehicle does not respond, so a paced replay shows timing and records, not
+  flying.

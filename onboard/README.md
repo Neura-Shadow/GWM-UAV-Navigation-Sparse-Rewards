@@ -1,0 +1,53 @@
+# Onboard runtime (P10)
+
+Runs the accepted P9 navigation on an onboard computer. The rules are in the
+[runtime specification](../docs/v3_sim_p10_runtime_spec.md).
+
+* **It imports the accepted code** from `simulation/` and changes none of it. At start it checks every one of these files
+  against `gwm_onboard/accepted_sha256.json` and refuses to run if one differs.
+* **It arms and flies a simulated vehicle by itself.** It refuses to start without an explicit mode, and it refuses the mode
+  for a real vehicle.
+
+## Processes
+
+| Process | Does |
+|---|---|
+| `perception` | depth and lidar to the local map and the sensor health |
+| `control` | mission, planner, supervisor; position targets and commands to PX4 at 20 Hz |
+| `monitor` | who publishes to PX4 (twice per second); board load, memory, temperature, power (once per second) |
+
+```
+cd onboard
+python3 -m gwm_onboard <process> --mode replay|sitl --config configs/<mode>.json --records DIR
+```
+
+ROS 2 Jazzy with `px4_msgs` for PX4 v1.17.0 must be sourced. `control` also needs P2's transport settings and, in `sitl`
+mode, P2's four permission variables. It names what is missing. Python 3.9 or newer is required.
+
+## Files
+
+| File | Content |
+|---|---|
+| `gwm_onboard/accepted.py` | finds and checks the accepted code |
+| `gwm_onboard/config.py` | the settings that may change per deployment; everything else is fixed |
+| `gwm_onboard/gate.py` | the start gate |
+| `gwm_onboard/control.py`, `perception.py` | the two cores, without ROS |
+| `gwm_onboard/fast.py` | faster perception with identical results |
+| `gwm_onboard/records.py` | recording that never delays the flight |
+| `gwm_onboard/monitor.py` | board and topic checks |
+| `gwm_onboard/ros_nodes.py` | the processes as ROS 2 nodes |
+| `gwm_onboard/replay.py` | exact comparison with recorded flights |
+| `tools/player.py`, `tools/paced_replay.py` | a recorded flight in real time through the real processes |
+| `tools/p5_onnx.py` | P5's ranker as ONNX, compared with its recorded flights |
+| `tools/write_accepted_hashes.py` | writes the hash list, for a new accepted release only |
+
+## Checks
+
+```
+python3 -m pytest tests/test_onboard_runtime.py tests/test_onboard_replay.py tests/test_onboard_ros.py   # from the repository
+python3 -m gwm_onboard.replay RUN...                        # decisions and maps of recorded flights, as fast as possible
+python3 tools/paced_replay.py RUN --out DIR                 # the same flight in real time, over ROS 2
+python3 tools/paced_replay.py RUN --out DIR --stall-after 95 --stall-for 1.0   # with a blocked disk
+```
+
+None of these starts PX4 or a simulator.
