@@ -979,7 +979,64 @@ H1-H11 and N1-N5 on all 32 flights.
 * After the result, the keep-alive (guest PID 444) was stopped. The keep-awake hold ends when the session goes idle.
 * **Next: the P9 report (contract §13 item 6).** The report plan (`configs/p9_report_plan.json`) is bound and runs
   once.
-  * No program that computes the V4 report exists yet. The P9 tree has only V0's `report` command
-    (`validation/p9_v0_evaluate.py`). P8's `analysis/p8_report.py` was written with P8-M2.
+  * No program computes the whole V4 report yet. The bound `validation/p9_evaluate.py batch` judges N1-N5 and a part of
+    the hard criteria. The rest of H1-H11, R-P9-1 to R-P9-9 and the verdict have no code. (Corrected on 2026-12-19: this
+    line first said that only V0's `report` command existed.)
   * So the next step is to write that report code offline, against the bound plan, without changing any bound P9
-    file (FC-8), and then to run it once. Each step needs its own answer.
+    file (FC-8), and then to run it once. Each step needs its own answer. **The code is written (§21).**
+
+## 21. The P9 report code (2026-12-19), written and tested offline; the report is NOT run
+
+The operator answered "Write the report code". Nothing was launched, no bound P9 file was changed, and **no criterion was
+computed on the 32 flights of `d84db424`**. (Their per-flight values in §16 and §20 were read before this code existed.)
+
+**The files:**
+* `simulation/px4_gazebo_p9/analysis/p9_report.py` (`705395ff…`, contract `p9-engineering-report-v1`);
+* `tests/test_px4_gazebo_p9_report.py`.
+* Both are outside the folders that the candidate binds. After them, the P9 tree is still 89 files (`ef489d1a…`), and
+  `d84db424` verifies with drift `[]`.
+
+**What it computes:** the bound plan `configs/p9_report_plan.json`: H1-H11, N1-N5, R-P9-1 to R-P9-9, the label and the
+statement, verbatim. No threshold is written in it; each limit comes from bound code or from the plan.
+* H1-H3, H8, H9 and N1-N5 come from the bound `p9_evaluate.py`. H4-H6 come from the accepted P7-E report functions.
+* **H7 reruns the sequencer's own `assess`** on a symlink view of each run, and compares its three records with the
+  recorded ones in **every field, labels included**. P8's finding F-R1 was a label that the comparison did not expect.
+  * It also recomputes the truth record, verifies the candidate, checks every world against its bound hashes, and
+    checks that no file of any run changed.
+  * Every run file that the report reads must still match its hash in the block result or in the flight's copy receipt.
+* H8 adds an import audit of 41 evaluator files: none reaches the P9 stack package.
+
+**It runs once.** The output path is fixed by the code (`state/p9-engineering-report-<manifest>.json`, exclusive create).
+* It refuses a development candidate, a missing block result, a changed ledger, a live sequence or an existing report.
+* `--precheck` reads only hashes and states. On `d84db424` it found no problem: 2 blocks, 16 flights each, unstopped.
+
+**Interpretations that the plan leaves open** (a run of the report applies them):
+
+| # | Item | Reading |
+|---|---|---|
+| I-R1 | H2, H5 | Judged on every valid flight, as in P7-E. H1, H3, H4, H6, H8 and H10 are judged on every flown flight. |
+| I-R2 | H7 | Two floats of the truth record may differ by 1e-9: the evaluator's and the report's NumPy versions differ. The sequencer's three records must be equal. |
+| I-R3 | H9 | A breach is accepted only if its flight was infrastructure-invalid (FC-9) and its slot has a valid replacement. |
+| I-R4 | H11 | The candidate, which binds V1 and V2, must have been frozen before the first block started. |
+| I-R5 | N1-N5 | On the valid final attempt of each slot. If one of the 32 slots has none, all five fail. |
+| I-R6 | R-P9-3 | Tracks come from the decision ledger, which holds only tracks that have moved. An obstacle behind a static box does not count. |
+| I-R7 | R-P9-4 | A cell is a phantom if its centre is more than 0.3 m from every truth surface. Persistence runs from the last snapshot with an obstacle within 0.3 m of it. |
+| I-R8 | R-P9-6 | The ledger records one wall time per supervisor step, so planning and the safety checks are reported together. |
+| I-R9 | Outcome | Stricter than the plan: a safety event that no criterion covers also makes the report "not passed". |
+
+**Tests and rehearsals:**
+* **The new tests:** 65 of 65 passed. They use a synthetic 32-flight batch whose records the real evaluator, classifier
+  and `assess` write. Each hard criterion has its own negative case, and N1-N5 are tested on both sides of their limits.
+* **16 rules were broken on purpose, one at a time.** The first pass caught 14. Two cases were added for the other two,
+  and both are now caught.
+* **Rehearsals on real flights that are not in the report.** Every reported item computed without an error.
+  * The V3 dry run on `0e8e4897` (2 flights): 16 reproduction checks, 0 differ.
+  * The retired `ce8c9124` (9 flights): 65 checks, 3 differ, as expected. These are D5-3's H10 record and assessment
+    (judged under the rule before A-H10) and the candidate itself (H-1 changed 3 of its files).
+* **The rehearsals showed long phantom trails.** On the retired D5-3, occupied cells stayed for up to 24.4 s after the
+  obstacle passed. At the largest count (123 cells) they were 6-9 m from the vehicle. Of all its phantom cells, summed
+  over the snapshots, 4 % (633 of 15,810) were inside the geofence. So R-P9-4 also counts the cells inside the
+  geofence alone. This is descriptive, with no limit in the plan.
+* **The P9 suite, once:** 305 of 306 passed. The known flaky state-D test failed, and passed 3 of 3 alone, as in §14.
+
+**Next: run the report once on `d84db424`,** with its own answer. Its acceptance (contract §13 item 6) is separate.
