@@ -335,6 +335,13 @@ See [P0/P1 validation](v3_sim_p0_p1_validation.md) and [P2 validation](v3_sim_p2
   [report](v3_sim_p8_report.md), [validation blocks](v3_sim_p8_validation_blocks.md),
   [contract](v3_sim_p8_contract_draft.md). The Evidence Retention Manager and the executed cleanup C-7 are part of
   the same release ([design](v3_sim_evidence_retention_design.md)).
+- [x] P9 Dynamic environment and sensor fusion — **COMPLETE (2026-12-19; tag `v3.9.0-p9-dynamic-fusion`)**: a new
+  depth-and-lidar stack that tracks and avoids moving obstacles inside a declared avoidability envelope, candidate
+  `d84db424`; 32 SITL flights (26 dynamic, 6 static) in 2 blocks, none stopped, 32 of 32 valid, 0 collisions; report
+  "engineering validation passed" (H1–H11 and N1–N5 met), accepted. It is the third real candidate: two earlier ones
+  stopped and stay on record. The flights establish no rate. [Release](v3_sim_p9_release.md),
+  [report](v3_sim_p9_report.md), [validation blocks](v3_sim_p9_validation_blocks.md),
+  [contract](v3_sim_p9_contract_draft.md).
 
 Runtime-free tests and actual simulated-flight evidence are separate categories.
 The existing Isaac and Cosys-AirSim integration paths retain their own status.

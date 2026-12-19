@@ -82,6 +82,17 @@ once each; they do not establish a rate, and they say nothing about obstacles ou
     (F-V4-1, F-V4-3). It flew the same P9 stack.
   * `ce8c9124` stopped after 9 valid `goal_success` flights, because the H10 checker did not reproduce 4 decisions of
     D5-3 (F-V4-4). The stack itself reproduced them. Amendment A-H10 then changed the checker, before `d84db424` flew.
+* **Which scenarios had been flown before** (added on 2026-12-19, after the acceptance, with the release note). The blocks
+  record and the H10 fix design (§8, §14) require this statement, and the first version of this document lacked it.
+  * 9 of the 32 scenarios had already been flown on a retired real candidate. 23 were first flown on `d84db424`.
+
+  | Scenario | On `2c11ca36` | On `ce8c9124` | On `d84db424` (this report) |
+  |---|---|---|---|
+  | S-3 | `goal_success` | `goal_success` | `goal_success` |
+  | D2-5 | **`failure`** | `goal_success` | `goal_success` |
+  | D1-7, D1-4, D3-4, D5-1, D3-1, S-1, D5-3 | not flown | `goal_success` | `goal_success` |
+
+  * All of these flights are valid. The stack's code and parameters were the same in all three candidates.
 * **The report code was written after the flights.** Their per-flight values were known by then (§16 and §20 of the H10
   fix design). The criteria and limits come from the plan, which was bound before any V4 flight.
 * **The host conditions were controlled:** GPU clocks locked (R3), run files in memory during the flight (U2), and a

@@ -469,7 +469,7 @@ flight's files are in memory.
 | At the 600 s cap | 9.4 GiB | 180 MB | 7 MB | at most 9.6 GiB |
 
 * **Total:** about **14.4 GiB** written for the three runs as expected, at most **24 GiB** at the caps.
-* **Location:** `/home/joker0625/uav_autonomy/diag/p9-u2/<DG-n>/`, on the guest's ext4 (`/dev/sdd`, 545 GB free).
+* **Location:** `~/uav_autonomy/diag/p9-u2/<DG-n>/`, on the guest's ext4 (`/dev/sdd`, 545 GB free).
   That is the same file system and virtual disk as `runs/` (`D:\WSL\Ubuntu-24.04\ext4.vhdx`).
 * **Files:** `w1-bulk.bin`, `w2-lines-1.jsonl` … `w2-lines-6.jsonl`, `sentinel.jsonl`.
 * **Nothing is deleted.** These files are not evidence; the latency records copied to `state/` are. Removing the files
