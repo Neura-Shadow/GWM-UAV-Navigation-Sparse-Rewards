@@ -1,5 +1,7 @@
 # v3-SIM P9: Dynamic Environment & Sensor Fusion (preliminary proposal)
 
+**P9 was carried out and ACCEPTED on 2026-12-19 ([report](v3_sim_p9_report.md)). The status below is of 2026-11-29.**
+
 **Status: PROPOSAL; DECISIONS P9-D1..D9 APPROVED WITH ADJUSTMENTS (operator, 2026-11-29; §8).**
 * It was prepared under read-only auditing and proposal preparation only ("Begin P9 planning").
 * Nothing of the P9 stack is implemented. No candidate exists, and no P2–P8 file has changed.

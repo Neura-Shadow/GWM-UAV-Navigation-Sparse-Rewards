@@ -1,8 +1,9 @@
 # v3-SIM P9: the engineering report
 
-**Status: run once on 2026-12-19 (operator: "執行報告", "run the report"). The report records "engineering validation
-passed".** All of H1-H11 and N1-N5 are met, and every reported item was computed. **P9 is not accepted yet:** that is a
-separate decision of the operator (contract §13 item 6).
+**Status: P9 ACCEPTED by the operator on 2026-12-19 ("驗收 P9", "accept P9"), on this report. P9 is COMPLETE (§5).**
+
+The report was run once on 2026-12-19 (operator: "執行報告", "run the report"). It records "engineering validation
+passed": all of H1-H11 and N1-N5 are met, and every reported item was computed.
 
 | | |
 |---|---|
@@ -73,7 +74,7 @@ once each; they do not establish a rate, and they say nothing about obstacles ou
 * **R-P9-8, V1's static replay:** median agreement with P4's grid 0.991. It says nothing about moving obstacles.
 * **R-P9-9, integrity events:** one, D4-4's `cleanup:gazebo:forced_kill_after_grace` (O-H4-2).
 
-## 4. What to know before accepting
+## 4. What was stated before the acceptance
 
 * **`d84db424` is the third real candidate.** The flights of the two before it are kept and are not part of this report.
   * `2c11ca36` stopped after 2 flights; the third could not start. **One of the 2 (D2-5) was a valid `failure`:** the
@@ -86,7 +87,23 @@ once each; they do not establish a rate, and they say nothing about obstacles ou
 * **The host conditions were controlled:** GPU clocks locked (R3), run files in memory during the flight (U2), and a
   quiet host checked before each block. The result holds for these conditions.
 
-## 5. Next
+## 5. What the acceptance means (2026-12-19, "驗收 P9")
 
-The operator's decision on P9's acceptance (contract §13 item 6). Any push, tag, merge or cleanup (item 7) is separate.
-The report is never rerun to change an outcome.
+**What was accepted:** P9 under contract `p9-dynamic-fusion-v1` (with A1-A3, A-U2 and A-H10), on the report `307de508…`
+for candidate `d84db424…`. Just before this was recorded, the candidate verified again (P9 tree 89 files, `ef489d1a…`),
+and the report, its copy and both block results matched their hashes.
+
+**How it is to be read:**
+* The plan's statement applies: 32 flights, one per scenario, in simulation and inside the declared envelope. They do
+  not establish a rate.
+* §4 stays part of the record: the two stopped candidates, the valid failure of D2-5 and the amendment A-H10.
+* SIDESTEP and the `no_safe_action` path were not exercised in the 32 flights.
+* O-V3-1, the low-speed velocity reading and the phantom trails (§3) stay open observations. Nothing is changed for them.
+* The risk register (contract §10) is unchanged.
+
+**It authorizes nothing else:**
+* No push, tag or merge (contract §13 item 7).
+* No cleanup or deletion. Contract §11 protected the V0 and V0b runs and the P8 inputs that V1 replays until P9's
+  acceptance, so that period ends now. Nothing becomes deletable by it: that needs a separate decision and a separately
+  approved cleanup.
+* No change to the P9 bound files, the runs or the records, nor to P2-P8. The report is never rerun.

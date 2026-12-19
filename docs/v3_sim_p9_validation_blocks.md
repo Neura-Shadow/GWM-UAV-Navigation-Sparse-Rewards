@@ -2,8 +2,8 @@
 
 **Status (2026-12-19): both blocks on the third real candidate `d84db424` are COMPLETED, 16 of 16 valid and not
 stopped each (H10 fix design §16 and §20). The [P9 report](v3_sim_p9_report.md) was run once and records "engineering
-validation passed"; P9's acceptance is the operator's decision. The history below covers the earlier attempts: block A on `2c11ca36` stopped (§4), and block A on `ce8c9124`
-stopped (§6).**
+validation passed", and P9 is ACCEPTED on it. The history below covers the earlier attempts: block A on `2c11ca36`
+stopped (§4), and block A on `ce8c9124` stopped (§6).**
 * Launch 1 was not flown, because the host slept (§2).
 * After host preparation was redone (§3), launch 2 flew S-3 (valid, `goal_success`) and D2-5 (valid, `failure`: a
   pre-transit controller abort).

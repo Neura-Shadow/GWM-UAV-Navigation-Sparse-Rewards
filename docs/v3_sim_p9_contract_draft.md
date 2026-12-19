@@ -770,7 +770,8 @@ No threshold changes in response to any risk.
    * The report code is written and tested offline (2026-12-19, "Write the report code"; H10 fix design §21). It is
      outside the bound folders.
    * **The report was run once on 2026-12-19 and records "engineering validation passed"** (`307de508…`,
-     [report](v3_sim_p9_report.md)). Its acceptance needs its own answer.
+     [report](v3_sim_p9_report.md)).
+   * **P9 was ACCEPTED on 2026-12-19 ("驗收 P9") on that report. P9 is COMPLETE** (report §5). Item 7 stays separate.
 7. Any push, tag, merge or cleanup.
 
 ## 14. Choices (decided by the contract's approval, 2026-11-29)
