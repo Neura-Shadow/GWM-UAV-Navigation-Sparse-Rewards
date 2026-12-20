@@ -2,7 +2,9 @@
 
 **Status: APPROVED 2026-12-19** by the operator's "核准，開始 M2", which also decided P10-D6, D7 and D8 and started M2.
 Written under "核准，開始 M1". M2's results and the points where the code made this document more precise are in §17.
-The [P10 proposal](v3_sim_p10_architecture_proposal.md) holds the scope and the milestones.
+The [P10 proposal](v3_sim_p10_architecture_proposal.md) holds the scope and the milestones. Since 2026-12-19 the board
+part, §12 to §14, belongs to P10-B and waits for a board; its rules are unchanged. §12 step 3 was done without a board as
+M3A ([scope amendment](v3_sim_p10_scope_amendment.md) §9).
 
 **What this fixes:** how the accepted P9 navigation runs on an onboard computer, and how M2, M3 and M4 are judged.
 
@@ -198,7 +200,7 @@ Every value is in force today. "P4 §6.1" means the performance limits in `p4_va
 | Loss | Noticed by | Reaction | State |
 |---|---|---|---|
 | Depth or lidar data, or the perception process | control, after 0.25 s | no new movement, hover; land after 10 s | as P9 |
-| PX4's state for more than 0.2 s | control | lands, if a fresh state is back; otherwise PX4 reacts as in the next row | as P2 |
+| PX4's state for more than 0.2 s | control | lands, if a fresh state is already back when control notices (a gap up to 0.25 s); otherwise control stays silent for good and PX4 reacts as in the next row | as P2 |
 | **Control process, onboard computer or its link** | PX4, after 1.0 s | **proposed: PX4 lands in place.** Today: PX4 returns home | **P10-D7** |
 | A control step over 50 ms | control | lands | as P2 |
 | Monitor | control, after 1.5 s | lands (§17.3) | as P2's graph check |
@@ -431,6 +433,8 @@ estimate, so M3 has to measure it.
   PX4, nothing at all is sent, as today.
 * **Before the start gate passes,** the runtime is not even a publisher on PX4's inputs. Any error in that time is a refusal
   and never a LAND, because the vehicle may belong to somebody else.
+* **Right after the start,** ROS may list the runtime's own publishers before it knows their node's name. One publisher without
+  a name then means "not ready yet"; a second one still stops everything (M3A, [amendment §9.3](v3_sim_p10_scope_amendment.md)).
 * **`replay` mode has no start gate.** Its PX4 topics must lie under `/gwm_replay`, so it cannot reach a real PX4.
 * **The PX4 state behind each map** is recorded next to the maps, not inside them. The map message keeps its format.
 * **Python's garbage collector** is told to ignore everything loaded before the start. In the replay one collection took

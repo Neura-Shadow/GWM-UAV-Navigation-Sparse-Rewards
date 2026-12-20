@@ -298,6 +298,28 @@ def test_the_start_gate_needs_an_advancing_clock():
         gate.StartGate(rig.s.p2, 1.5, rig.wall).check(cache, rig.sim, rig.wall + 76, state)
 
 
+class LateName(Rig):
+    """After the start, ROS shows this node's publishers `delay` seconds before it knows the node's name."""
+    delay = 0.9
+
+    def facts(self):
+        facts = json.loads(super().facts())
+        for key, names in self.publishers.items():
+            if names == [OWN] and self.sim - self.t0 < self.delay:
+                facts["topics"][key]["publishers"] = [control.UNNAMED]
+        return json.dumps(facts)
+
+
+def test_the_start_waits_for_its_own_name_but_not_for_ever():
+    rig = LateName()
+    rig.until(lambda: rig.core.done, 150)
+    assert rig.core.result()["outcome"] == "completed" and rig.sent[0][2] >= rig.t0 + 0.9
+    rig = LateName()
+    rig.delay = math.inf
+    rig.until(lambda: rig.core.done, 150)
+    assert rig.core.result()["outcome"] == "failed" and rig.sent == []
+
+
 def test_an_error_before_the_gate_never_lands_a_foreign_vehicle():
     rig = Rig()
     rig.run(0.05)
@@ -620,6 +642,24 @@ def test_the_monitors_facts_are_judged_by_p2s_rules():
     facts = json.loads(rig.facts())
     facts["topics"]["vehicle_status"]["types"] = ["px4_msgs/msg/VehicleStatusV0"]
     assert not control.graph_state(facts, OWN, True)["valid"]
+
+
+def test_a_publisher_without_a_name_is_waited_for_but_never_a_second_one():
+    rig = Rig()
+    rig.start()
+
+    def judge(publishers, started=True, keys=("offboard_control_mode", "trajectory_setpoint", "vehicle_command")):
+        facts = json.loads(rig.facts())
+        for key in keys:
+            facts["topics"][key]["publishers"] = publishers
+        state = control.graph_state(facts, OWN, started)
+        return state["valid"], len(state["competing"])
+    unnamed = control.UNNAMED
+    assert judge([OWN]) == (True, 0)
+    assert judge([unnamed]) == judge([unnamed], keys=("vehicle_command",)) == (False, 0)  # not ready, and nobody else
+    assert judge([OWN, unnamed]) == judge([unnamed, OWN]) == judge([unnamed, unnamed]) == (False, 3)
+    assert judge(["/other/node"]) == judge([OWN, "/other/node"]) == (False, 3)
+    assert judge([unnamed], started=False) == (False, 3)  # before the start nobody may publish
 
 
 @pytest.mark.skipif(not Path("/proc/stat").exists(), reason="Linux only")

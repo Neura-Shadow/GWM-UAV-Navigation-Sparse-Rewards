@@ -1,14 +1,24 @@
 """Play one recorded P9 flight over ROS 2 in real time, for a paced replay (M1 §11, §12 step 2).
 
-  player.py RUN_DIR [--prefix /gwm_replay] [--speed 1.0] [--out result.json]
+  player.py RUN_DIR [--prefix /gwm_replay] [--speed 1.0] [--out result.json] [--wait]
+                    [--drop depth@95+0.5 ...] [--lose 0.1]
 
 It publishes what the flight's processes received, at the recorded times: depth images, camera information, lidar scans,
 /clock and PX4's output topics. It plays the part of PX4 only under the replay prefix, never on a real PX4's topics.
 
 PX4's answer to a command must not come before the command. If the runtime is a little later than in the flight, the player
 repeats the last 2 s of the record, with continuing time stamps, until the command arrives. It then goes on from there.
+If the runtime lands much earlier than the flight did, the player goes on from the recorded landing.
+At each such step it sends PX4's rare states once more, as they were there, because the runtime allows them an age of 1.5 s.
 The recorded vehicle does not react to the runtime, so the decisions are similar to the flight's but not the same. The
 exact comparison is `gwm_onboard.replay`.
+
+**Faults (P10-M3A).** `--drop` leaves out a stream for a time: its name (depth, lidar, px4, clock), the start in the recorded
+simulation time, and the duration. `--lose` leaves out that share of the depth frames and lidar scans at random; the
+choice is the same in every run.
+
+**Several flights.** With `--wait` the player loads the flight, says so, and waits for a line with the time to add to every
+stamp. So the next flight can begin at once, with stamps that go on.
 """
 import argparse
 import array
@@ -16,6 +26,8 @@ from collections import Counter, deque
 import json
 import math
 from pathlib import Path
+import random
+import re
 import sys
 import threading
 import time
@@ -28,10 +40,14 @@ import gwm_onboard  # noqa: E402,F401
 from gwm_onboard.replay import Flight, lines  # noqa: E402
 from gwm_px4_control.contracts import TOPICS, topic_name  # noqa: E402
 
-REPEAT_S, MARGIN_S, GIVE_UP_S = 2.0, 0.1, 20.0
-SETTLE_S = 0.3  # each jump leaves a gap of MARGIN_S in the stamps; two at once would exceed P2's limit of 0.2 s
+REPEAT_S, GIVE_UP_S = 2.0, 20.0
+MARGIN_S = 0.05  # each jump raises the stamps by this; a PX4 state may come before /clock, and P2 allows it 0.1 s ahead
+SETTLE_S = 0.3  # two jumps at once would add up
 LEAD_S = 0.05  # after a jump /clock must arrive before PX4's answer
-OURS = (176, 400, 21)
+LAND = 21
+RARE = ("vehicle_status", "vehicle_land_detected", "estimator_status_flags", "failsafe_flags")  # some come every 1.4 s only
+OURS = (176, 400, LAND)
+STREAMS = {"depth": ("depth",), "lidar": ("scan",), "px4": ("vehicle_local_position", "vehicle_attitude"), "clock": ("clock",)}
 
 
 def timeline(flight):
@@ -49,6 +65,29 @@ def timeline(flight):
     return sorted((i for i in items if wall[0] <= i[0] <= wall[-1]), key=lambda i: i[0])
 
 
+def drop(text):
+    """`depth@95+0.5` as (stream, first second, last second)."""
+    m = re.fullmatch(r"(%s)@([0-9.]+)\+([0-9.]+)" % "|".join(STREAMS), text)
+    if not m:
+        raise argparse.ArgumentTypeError("expected STREAM@START+DURATION with one of " + ", ".join(STREAMS))
+    return m[1], float(m[2]), float(m[2]) + float(m[3])
+
+
+def without(items, drops, lose):
+    """The timeline without what is dropped or lost, and how many messages of each kind are missing."""
+    chance, kept, missing = random.Random(1), [], Counter()
+    for item in items:
+        _, sim, kind, _ = item
+        gone = any(kind in STREAMS[s] and a <= sim < b for s, a, b in drops)
+        if kind in ("depth", "scan"):
+            gone |= chance.random() < lose
+        if gone:
+            missing[kind] += 1
+        else:
+            kept.append(item)
+    return kept, missing
+
+
 class Player:
     def __init__(self, flight, prefix, speed):
         import px4_msgs.msg
@@ -63,7 +102,7 @@ class Player:
         self.node = rclpy.create_node("replay_player", namespace="/gwm")
         qos = QoSProfile(history=HistoryPolicy.KEEP_LAST, depth=50, reliability=ReliabilityPolicy.BEST_EFFORT,
                          durability=DurabilityPolicy.VOLATILE)
-        self.commands, self.sent, self.repeats, self.late = [], Counter(), 0, 0.0
+        self.commands, self.sent, self.repeats, self.late, self.last_sim = [], Counter(), 0, 0.0, None
         self.pubs = {}
         for key, (direction, cls_name) in TOPICS.items():
             cls = getattr(self.px4, cls_name)
@@ -129,9 +168,9 @@ class Player:
                 setattr(m, name, value)
         self.pubs[kind].publish(m)
 
-    def play(self, items):
-        wall0, base, shift = items[0][0], time.monotonic() + 0.5, 0.0
-        i, last_sim, waiting, done, jumped = 0, items[0][1], None, set(), -math.inf
+    def play(self, items, offset=0.0):
+        wall0, base, shift = items[0][0], time.monotonic() + 0.5, offset
+        i, last_sim, waiting, done, jumped = 0, items[0][1] + offset, None, set(), -math.inf
         upcoming = [x[3] for x in items if x[2] == "depth"]
         position = {r["receipt_id"]: n for n, r in enumerate(upcoming)}
         ready, stop = deque(), threading.Event()
@@ -157,10 +196,24 @@ class Player:
             shift = last_sim + MARGIN_S - items[to][1]
             shift = round(shift * 250) / 250  # whole 4 ms steps, as Gazebo's clock
             jumped = last_sim
+            for kind in RARE:
+                last = next((x for x in reversed(items[:to]) if x[2] == kind), None)
+                after = next((x for x in items[to:] if x[2] == kind), None)
+                if last:  # some states arrived up to 0.2 s after their own stamp: stay older than the next one
+                    stamp = int(items[to][1] * 1e6) - 20000
+                    stamp = min(stamp, after[3]["timestamp"] - 4000) if after else stamp
+                    self.publish(kind, {**last[3], "timestamp": stamp}, int(round(shift * 1e9)))
             return to
         at = lambda wall: next(n for n, x in enumerate(items) if x[0] >= wall)
+        answer = lambda item, command: item[2] == "vehicle_command_ack" and item[3]["command"] == command \
+            and item[3]["target_system"] == 201
+        landing = next((n for n, x in enumerate(items) if answer(x, LAND)), 0)
         while i < len(items):
             wall, sim, kind, payload = items[i]
+            early = LAND in self.commands and LAND not in done and items[landing][0] - wall > REPEAT_S
+            if early and last_sim - jumped >= SETTLE_S:
+                i, waiting = jump(at(items[landing][0] - LEAD_S)), None
+                continue
             if kind == "vehicle_command_ack" and payload["command"] in OURS and payload["target_system"] == 201:
                 command = payload["command"]
                 if command in done:  # answered before the player went back
@@ -187,7 +240,7 @@ class Player:
             if kind == "depth":
                 ready.append(position[payload["receipt_id"]])
             self.publish(kind, payload, int(round(shift * 1e9)))
-            last_sim = max(last_sim, sim + shift)
+            last_sim = self.last_sim = max(last_sim, sim + shift)
             i += 1
         stop.set()
         return None
@@ -199,27 +252,37 @@ def main(argv=None):
     parser.add_argument("--prefix", default="/gwm_replay")
     parser.add_argument("--speed", type=float, default=1.0)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--wait", action="store_true", help="after loading, read the time offset from the standard input")
+    parser.add_argument("--drop", type=drop, action="append", default=[], metavar="STREAM@START+DURATION")
+    parser.add_argument("--lose", type=float, default=0.0, metavar="SHARE")
     args = parser.parse_args(argv)
     import rclpy
     flight = Flight(args.run)
-    items = timeline(flight)
+    items, missing = without(timeline(flight), args.drop, args.lose)
+    offset = 0.0
+    if args.wait:
+        print("loaded", flush=True)
+        offset = float(sys.stdin.readline())
     rclpy.init(args=None)
     player = Player(flight, args.prefix, args.speed)
-    threading.Thread(target=rclpy.spin, args=(player.node,), daemon=True).start()
+    receiving = threading.Thread(target=rclpy.spin, args=(player.node,), daemon=True)
+    receiving.start()
     deadline = time.monotonic() + 30  # every topic needs its reader before the first message
     quiet = lambda: [k for k, p in player.pubs.items() if p.get_subscription_count() == 0]
     while quiet() and time.monotonic() < deadline:
         time.sleep(0.05)
     error = "nobody reads: " + ",".join(quiet()) if quiet() else None
     start, cpu = time.monotonic(), time.process_time()
-    error = error or player.play(items)
-    result = {"run": args.run.name, "error": error, "wall_s": time.monotonic() - start, "cpu_s": time.process_time() - cpu,
+    error = error or player.play(items, offset)
+    result = {"run": args.run.name, "error": error, "start_wall_s": start, "end_wall_s": time.monotonic(),
+              "last_sim_s": player.last_sim, "offset_s": offset, "left_out": missing, "cpu_s": time.process_time() - cpu,
               "sent": player.sent, "received": player.inputs, "commands": player.commands, "repeated_segments": player.repeats,
               "latest_s": player.late}
     if args.out:
         args.out.write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps(result))
     rclpy.shutdown()
+    receiving.join(5)  # a thread still inside rclpy would abort the process at its end
     return 0 if error is None else 1
 
 

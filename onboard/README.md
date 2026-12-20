@@ -21,6 +21,8 @@ cd onboard
 python3 -m gwm_onboard <process> --mode replay|sitl --config configs/<mode>.json --records DIR
 ```
 
+`python3 start.py --mode ... --config ... --records DIR` starts all three with the right transport settings.
+
 ROS 2 Jazzy with `px4_msgs` for PX4 v1.17.0 must be sourced. `control` also needs P2's transport settings and, in `sitl`
 mode, P2's four permission variables. It names what is missing. Python 3.9 or newer is required.
 
@@ -28,6 +30,7 @@ mode, P2's four permission variables. It names what is missing. Python 3.9 or ne
 
 | File | Content |
 |---|---|
+| `start.py` | starts the three processes together |
 | `gwm_onboard/accepted.py` | finds and checks the accepted code |
 | `gwm_onboard/config.py` | the settings that may change per deployment; everything else is fixed |
 | `gwm_onboard/gate.py` | the start gate |
@@ -37,17 +40,25 @@ mode, P2's four permission variables. It names what is missing. Python 3.9 or ne
 | `gwm_onboard/monitor.py` | board and topic checks |
 | `gwm_onboard/ros_nodes.py` | the processes as ROS 2 nodes |
 | `gwm_onboard/replay.py` | exact comparison with recorded flights |
-| `tools/player.py`, `tools/paced_replay.py` | a recorded flight in real time through the real processes |
+| `tools/player.py`, `tools/paced_replay.py` | recorded flights in real time through the real processes, also with lost data |
+| `tools/limits.py` | processor and memory limits for these runs; **a limited PC processor is not a Jetson** |
+| `tools/noise_study.py` | recorded flights and the offline closed loop with the noise of real sensors |
+| `tools/scenario_search.py` | new scenarios in P9's offline closed loop, searched for SIDESTEP and `no_safe_action` |
+| `tools/package.py` | builds one folder that needs nothing else from this repository, and checks it in a sealed environment |
+| `arm64/Dockerfile` | recipe for the check of the numbers on an emulated ARM64 processor; not run yet |
 | `tools/p5_onnx.py` | P5's ranker as ONNX, compared with its recorded flights |
 | `tools/write_accepted_hashes.py` | writes the hash list, for a new accepted release only |
 
 ## Checks
 
 ```
-python3 -m pytest tests/test_onboard_runtime.py tests/test_onboard_replay.py tests/test_onboard_ros.py   # from the repository
+python3 -m pytest tests/test_onboard_*.py                   # from the repository
 python3 -m gwm_onboard.replay RUN...                        # decisions and maps of recorded flights, as fast as possible
 python3 tools/paced_replay.py RUN --out DIR                 # the same flight in real time, over ROS 2
 python3 tools/paced_replay.py RUN --out DIR --stall-after 95 --stall-for 1.0   # with a blocked disk
+python3 tools/paced_replay.py RUN... --out DIR --small --minutes 120            # 6 processors and 4 GB, for two hours
+python3 tools/paced_replay.py RUN --out DIR --small --drop depth@90+0.5         # half a second without the camera
+python3 tools/package.py build --out DIR                    # the portable folder; `check` repeats flights with it
 ```
 
 None of these starts PX4 or a simulator.

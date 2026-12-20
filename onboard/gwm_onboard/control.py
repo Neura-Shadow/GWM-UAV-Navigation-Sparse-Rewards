@@ -22,6 +22,7 @@ from gwm_px4_control.timing import StateCache
 from .gate import StartGate, StartRefused
 
 LAND, OFFBOARD = 21, 176
+UNNAMED = "_NODE_NAMESPACE_UNKNOWN_/_NODE_NAME_UNKNOWN_"  # ROS lists a publisher before it knows its node's name
 # The message fields that the mission reads. Copying only these keeps the callbacks short.
 FIELDS = {
     "vehicle_local_position": ("timestamp", "x", "y", "z", "vx", "vy", "vz", "xy_valid", "z_valid", "v_xy_valid", "v_z_valid",
@@ -40,7 +41,8 @@ FIELDS = {
 
 def graph_state(facts, own_node, started):
     """Judge the monitor's facts by P2's rules: PX4's outputs have one publisher, its inputs have a reader, and nobody
-    else publishes to the inputs. Before the start gate passes, this node does not publish there either."""
+    else publishes to the inputs. Before the start gate passes, this node does not publish there either. Right after it,
+    ROS may list this node's publishers up to a second before their name: a single one without a name means "not ready"."""
     competing, valid = [], True
     for key, (direction, class_name) in TOPICS.items():
         t = facts["topics"][key]
@@ -50,7 +52,8 @@ def graph_state(facts, own_node, started):
             valid = valid and len(t["publishers"]) == 1
             continue
         own = [own_node] if started else []
-        if len(t["publishers"]) > len(own) or any(p not in own for p in t["publishers"]):
+        unnamed = started and t["publishers"] == [UNNAMED]
+        if len(t["publishers"]) > len(own) or (any(p not in own for p in t["publishers"]) and not unnamed):
             competing.append(t["topic"])
         valid = valid and t["publishers"] == own and t["subscribers"] >= 1
     return {"valid": valid and not competing, "competing": competing, "checked_wall_s": facts["checked_wall_s"]}

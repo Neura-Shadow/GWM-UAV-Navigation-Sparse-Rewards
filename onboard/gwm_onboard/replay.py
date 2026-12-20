@@ -127,8 +127,9 @@ class RecordedStateAssociator(NotingAssociator):
         return self.last
 
 
-def replay_maps(flight, settings, tolerance=0.0, processor=FastProcessor, limit=None):
-    """Every recorded map again. Returns the texts that control would receive, and the comparison."""
+def replay_maps(flight, settings, tolerance=0.0, processor=FastProcessor, limit=None, alter=None):
+    """Every recorded map again. Returns the texts that control would receive, and the comparison.
+    `alter(kind, distances)` may change each depth image and lidar scan first, for a study of sensor noise."""
     sensors = settings.sensors
     now = {"wall": 0.0}
     texts, difference, steps = {}, Difference(tolerance), []
@@ -154,7 +155,11 @@ def replay_maps(flight, settings, tolerance=0.0, processor=FastProcessor, limit=
         if used is not None and used != last_scan:
             last_scan = used
             ns = int(round(used * 1e9))
-            p.on_scan({"ranges": np.frombuffer(scans[ns], "<f4").astype(float), **flight.lidar}, ns)
+            ranges = np.frombuffer(scans[ns], "<f4").astype(float)
+            p.on_scan({"ranges": alter("lidar", ranges) if alter else ranges, **flight.lidar}, ns)
+        if alter:
+            image = np.frombuffer(raw, "<f4").reshape(sensors["height"], sensors["width"])
+            raw = alter("depth", image).astype("<f4").tobytes()
         p.associator.snapshot, sent = m, []
         core.on_clock(m["processing_sim_s"])
         core.on_image({"width": sensors["width"], "height": sensors["height"], "encoding": sensors["encoding"],

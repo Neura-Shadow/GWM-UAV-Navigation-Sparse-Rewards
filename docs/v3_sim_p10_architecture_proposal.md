@@ -2,8 +2,11 @@
 
 **Status: SCOPE AND MILESTONES APPROVED by the operator on 2026-12-19 ("核准，開始 M1"): P10-D2 to P10-D5 (§7).**
 **M1 and M2 are done** (2026-12-19). The [runtime specification](v3_sim_p10_runtime_spec.md) holds the rules and M2's
-results (its §17). Nothing was flown. **P10-D1, the board, is open, and M3 cannot start without it.** Every later milestone
-needs its own authorization.
+results (its §17). Nothing was flown. Every later milestone needs its own authorization.
+
+**Split on 2026-12-19, because no board exists** ([scope amendment](v3_sim_p10_scope_amendment.md)): P10-A shows on the
+workstation that the software is ready to be deployed (M3A, done 2026-12-20; M4A; M5A). P10-B is this document's M3 to M5 on a real
+board. It is deferred, and P10-D1, the board, stays open.
 
 This document rests on a read-only audit of the accepted P5, P8 and P9 code and runs, and on public documentation for the
 boards (sources at the end).
@@ -169,9 +172,9 @@ One meaningful commit per milestone. Documents are updated in place, not multipl
 | **M0** Audit | This document | **Done** (2026-12-19) | 0 | no |
 | **M1** Runtime and interface specification | Topics, rates, time base, units, frames, sensor formats, configuration without simulation constants, reaction to loss of the onboard computer, separation of records from control, and the limits. Limits come from existing contracts (0.25 s data age, 0.2 s state gap, 20 Hz decisions). | **Done** (2026-12-19): the specification is approved | 0 | no |
 | **M2** Onboard package and model interface | A new package that imports the accepted cores unchanged, with an asynchronous recorder (Recorder V2) and a replay input. ONNX comparison for the P5 ranker. Storage stall test. | On the workstation, the package repeats the recorded decisions of the 11 V4 reference flights exactly from their recorded inputs. M1 states the comparison rule for perception and for ARM64. **Done** (2026-12-19), M1 §17 | 0 | no |
-| **M3** Replay and profiling | The 16 reference flights replayed, plus versions with realistic sensor noise and offline scenarios for `no_safe_action`. Latency, CPU, memory, then power and temperature on the board. | **Go or no-go for the board**, against M1's limits | 0 | for the board part |
-| **M4** Edge integration | The board runs navigation while PX4 and Gazebo stay on the workstation, linked by cable | All flights of a small fixed list pass | **at most 6** | yes |
-| **M5** Acceptance and release | One report, one release note, one tag | The operator accepts | 0 | no |
+| **M3** Replay and profiling (P10-B, deferred) | The 16 reference flights replayed, plus versions with realistic sensor noise and offline scenarios for `no_safe_action`. Latency, CPU, memory, then power and temperature on the board. | **Go or no-go for the board**, against M1's limits | 0 | for the board part |
+| **M4** Edge integration (P10-B, deferred) | The board runs navigation while PX4 and Gazebo stay on the workstation, linked by cable | All flights of a small fixed list pass | **at most 6** | yes |
+| **M5** Acceptance and release (P10-B, deferred) | One report, one release note, one tag | The operator accepts | 0 | no |
 
 **The M4 list** (details in M1 §13, not started automatically): one static, one crossing, one creeping obstacle, one
 directed SIDESTEP, one without a ground station, and one in which the onboard computer stops.
@@ -195,6 +198,7 @@ integration. Neither is designed here.
 | P10-D4 | The milestones of §6, with M3 as go or no-go and at most 6 flights, all in M4 | **approved 2026-12-19** |
 | P10-D5 | Start M1: the specification only, no code | **approved 2026-12-19** |
 | P10-D6 to D8 | The specification, and PX4's two failsafe settings for M4 (M1 §15) | **approved 2026-12-19** ("核准，開始 M2") |
+| P10-D9 to D13 | The split into P10-A and P10-B, M3A, M4A's design, AI as a later milestone; D11 (ARM64 check) is open | [amendment §8](v3_sim_p10_scope_amendment.md) |
 
 ## Sources for the board data (read 2026-12)
 
