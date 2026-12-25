@@ -381,6 +381,10 @@ and nothing under `simulation/` changed. The code is in [`onboard/`](../onboard/
 
 ### 17.1 Tests
 
+*Corrected on 2026-12-25: two of the 11 flights (D3-1, D5-1) came from P9's stopped candidate `ce8c9124`, not from the accepted one.
+The results stand, and the final software has since repeated all 32 accepted flights exactly
+([amendment §11.2 and §11.3](v3_sim_p10_scope_amendment.md)).*
+
 | Test | Result |
 |---|---|
 | Decisions | **11,512 of 11,512 identical**; so are all 26,304 position targets, 33 commands and 198 phase changes |

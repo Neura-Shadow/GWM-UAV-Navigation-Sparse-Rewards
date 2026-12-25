@@ -6,9 +6,12 @@ results are in §4.4. **Step 2**, the ground rehearsal, is done (2026-12-25, "�
 attempt stopped, the second one passed (§4.5). **Step 3**, the frozen candidate, is done (2026-12-25, "開始第 3 步"; §4.6).
 **Step 4**, the flights, is done (2026-12-25): the first attempt ("開始第 4 步") stopped before take-off (§4.7); after a
 correction and a new freeze ("一路做到飛完") all five flights met the criteria of §4.2 (§4.8). **Step 5**, the report, is done
-(2026-12-25, "開始第 5 步"; §10). **The report leaves one point for the operator: P10-D14**, 1.2 s without a safe action in
-flight 3 (§10.2). M5A and the ARM64 check (P10-D11) still need their own authorization. The
-[proposal](v3_sim_p10_architecture_proposal.md) and the [runtime specification](v3_sim_p10_runtime_spec.md) apply in all other points.
+(2026-12-25, "開始第 5 步"; §10). Its one open point, 1.2 s without a safe action in flight 3, was
+decided on the same day: accepted, with the event on record (P10-D14, "接受並記錄"; §10.2). **M5A**, the report on
+P10-A as a whole, is written (2026-12-25, "開始 M5A"; §11). **P10-A IS ACCEPTED by the operator (2026-12-25, "接受 P10-A";
+P10-D15)**, with the open points of §11.5 on record. P10-B waits for a board. The ARM64 check (P10-D11) stays open.
+The [proposal](v3_sim_p10_architecture_proposal.md) and the [runtime specification](v3_sim_p10_runtime_spec.md) apply in all
+other points.
 
 **Why.** There is no Jetson or other onboard computer, and none has to be bought. P10's approved M3 and M4 both need one.
 
@@ -24,11 +27,11 @@ flight 3 (§10.2). M5A and the ARM64 check (P10-D11) still need their own author
 
 | Milestone | Content | Status |
 |---|---|---|
-| **P10-A: software deployment readiness** | | |
+| **P10-A: software deployment readiness** | | **ACCEPTED 2026-12-25** (§11) |
 | M0, M1, M2 | audit, specification, onboard package | **done**, unchanged |
 | **M3A** | validation without hardware, offline (§3) | **done** (2026-12-20), §9 |
-| **M4A** | the onboard runtime in its own sealed environment, with PX4 and Gazebo next to it; at most 5 flights (§4) | **done** (2026-12-25), report in §10; all five flights meet §4.2, one point open (P10-D14) |
-| M5A | one report; you accept or reject P10-A | approved, not started |
+| **M4A** | the onboard runtime in its own sealed environment, with PX4 and Gazebo next to it; at most 5 flights (§4) | **done** (2026-12-25), report in §10; all five flights meet §4.2; flight 3 accepted with an event on record (P10-D14) |
+| **M5A** | one report; you accept or reject P10-A | **done** (2026-12-25), §11; accepted (P10-D15) |
 | **P10-B: physical edge deployment** | | **deferred until a board exists** |
 | M3 | specification §12, steps 1 and 2: replay on the board, go or no-go | approved rules, unchanged |
 | M4 | specification §13: at most 6 flights with the board | approved rules, unchanged |
@@ -458,7 +461,8 @@ own time is an estimate from M1 (24 minutes) and M2 (82 minutes, replays include
 | P10-D11 | The ARM64 check in Docker, step 1, about 52 MB of downloads (§3.4) | **open**; recommended |
 | P10-D12 | M4A's design and flight list (§4) as the direction; building it waits for M3A | **approved 2026-12-19** as the direction; built, flown and reported by 2026-12-25 (§10) |
 | P10-D13 | AI navigation as a separate later milestone | **approved 2026-12-19** |
-| P10-D14 | How the 1.2 s without a safe action in flight 3 counts (§10.2) | **open**; needed for M5A |
+| P10-D14 | How the 1.2 s without a safe action in flight 3 counts (§10.2) | **decided 2026-12-25** ("接受並記錄"): flight 3 is accepted, the event stays on record |
+| P10-D15 | Accept P10-A (§11.6) | **accepted 2026-12-25** ("接受 P10-A"), with the open points of §11.5 on record |
 | P9-R5 (open) | Copy evidence to C:, at least the 16 reference flights | **open**; put off by the operator on 2026-12-24 |
 
 The status and milestone tables of the two older documents follow this table.
@@ -672,9 +676,9 @@ and all results are in `~/uav_autonomy/p10_m3a/`.
 ## 10. M4A report (2026-12-25)
 
 **Conclusion.** The onboard runtime flies the simulated vehicle from its own sealed environment, over a network link, inside
-every timing limit. All five flights meet the criteria written in §4.2. **One point is open: in flight 3 the runtime had no safe
-action for 1.2 s. P9 counts that as a safety event. You decide how it counts here (§10.2, P10-D14)** before P10-A can be accepted.
-Nothing here was measured on a Jetson or on ARM64.
+every timing limit. All five flights meet the criteria written in §4.2. **In flight 3 the runtime had no safe action for 1.2 s. P9
+counts that as a safety event. The operator accepted the flight with this event on record (§10.2, P10-D14).** Nothing here
+was measured on a Jetson or on ARM64.
 
 ### 10.1 What M4A was to show
 
@@ -685,9 +689,9 @@ Nothing here was measured on a Jetson or on ARM64.
 | Does it need a ground station? | **no** (flight 1) | §4.8 |
 | Does PX4 bring the vehicle down alone? | **yes**, twice: landing about 1 s after the last message, on the ground after 7.7 s, 0.3 m of movement | §4.8 |
 | Does it stay silent after a cut link comes back? | **yes** (flight 5) | §4.8 |
-| SIDESTEP in flight | **yes**, goal reached with 0.79 m of clearance, **but with the open point of §10.2** | §10.2 |
+| SIDESTEP in flight | **yes**, goal reached with 0.79 m of clearance, **but with the event of §10.2** | §10.2 |
 
-### 10.2 Flight 3: 1.2 s without a safe action (open)
+### 10.2 Flight 3: 1.2 s without a safe action (accepted, on record)
 
 **Found while this report was written.** The evaluator had counted the 25 decisions without judging them. §4.8 and the message
 to you after the flights left them out; they should not have.
@@ -710,19 +714,20 @@ recorded `no_safe_action` and took the least bad way. After that a safe way exis
   safe", and the sequence stops (contract FC-6 and H6). The specification keeps P9's safety criteria for the flights with a
   board (§13).
 * **§4.2 does not repeat that rule, and the evaluator does not check it.** So flights 4 and 5 followed without a question to you.
-  Whether §4.2 was meant to include it is for you to say.
+  Whether §4.2 was meant to include it was the operator's question to answer (below).
 * **The scenario was chosen because this did not happen offline.** §9.1 names 15 scenarios with a SIDESTEP and without such a
   decision. The offline vehicle model is simple. What exactly made the difference in flight was not examined.
 
 **What speaks for the flight:** the reaction was the prescribed one, an independent check confirms every decision (§10.3), the
 obstacle was about 6 m away, and the smallest real clearance was almost four times the limit.
 
-**P10-D14, your choice:**
-* **(a) Accept flight 3 with this event on record** (recommended). M4A was to show the runtime as a separate system, and it
+**P10-D14, decided on 2026-12-25 ("接受並記錄"): (a).** The two choices were:
+* **(a) Accept flight 3 with this event on record.** M4A was to show the runtime as a separate system, and it
   behaved exactly as P9 prescribes. P9 as a navigation method is not judged again here.
-* **(b) Apply P9's rule.** Flight 3 is then not passed, and SIDESTEP stays an open item before hardware.
-* A new flight with another scenario is possible in both cases. It needs a new candidate, and it could show the same.
-* **For P10-B** the rule must be settled before its SIDESTEP flight, because the specification applies P9's criteria there.
+* **(b) Apply P9's rule.** Flight 3 would then not have passed, and SIDESTEP would have stayed an open item before hardware.
+
+**The decision covers this one flight.** P9's rule is unchanged. For P10-B it must be settled before the SIDESTEP flight, because
+the specification applies P9's criteria there.
 
 ### 10.3 Independent check of every decision
 
@@ -802,3 +807,90 @@ were only read for this report. There is no second copy.
 | 3 | `346ba1632da39f34` | `840eacc1873dec47` | `d042572928a44941` |
 | 4 | `a04f3531df30f7e2` | `6e63505ab38372e3` | `0dbbfcec569555c6` |
 | 5 | `bc277667bcf72a46` | `7382f4f6eccbdcc3` | `9cf83158b5a75c9e` |
+
+## 11. P10-A report (M5A, 2026-12-25)
+
+**Conclusion.** The onboard software is ready to be put on a board. It is a portable package, it gives the same results as P9 in
+every recorded P9 flight that can be repeated, and it has flown the simulated vehicle as a separate system. **This does not say that it works on a
+board:** nothing has run on ARM64, not even in emulation. **The operator accepted P10-A on 2026-12-25 with the open
+points of §11.5 on record (P10-D15, §11.6).**
+
+### 11.1 What was asked, and what came out
+
+| Topic | Result | State | Where |
+|---|---|---|---|
+| Same behaviour as P9 | every decision identical in all 42 recorded flights that can be repeated | met | §11.2 |
+| Limited processor and memory | 6 processors and 4 GB: every limit kept. 2.5 times slower passes, 3 times slower misses | met | §9.2 |
+| Two hours without a pause | 54 of 54 flights inside every limit; memory growth small and explained | met, third run | §9.3 |
+| Lost data | 5 of 5 cases as specified | met | §9.4 |
+| Sensor noise | no close call with data-sheet noise; little reserve with a rougher lidar | reported | §9.5 |
+| SIDESTEP, `no_safe_action` | both understood offline and seen once in flight | met; event on record (P10-D14) | §9.1, §10.2 |
+| Portable package | 60 files; repeats flights without the repository or a network | met | §9.6 |
+| **ARM64 compatibility** | packages and versions listed, recipe written, **nothing run** | **partly** (P10-D11) | §9.6 |
+| Flying as a separate system | five flights, all inside §4.2: no ground station, kill and cable cut included | met | §4.8, §10 |
+| Independent evaluation | new evaluator; two checks are missing and were done by hand | met, with a gap | §10.3, §10.5 |
+| AI navigation | assessed; nothing integrated or trained | done | [assessment](v3_sim_p10_ai_navigation_assessment.md) |
+| Real-vehicle mode | still refused; a test covers it | kept | `onboard/README.md` |
+
+No limit was changed. Nothing under `simulation/` was changed. No hardware was bought.
+
+### 11.2 New check: the final software against every recorded P9 flight
+
+**Why it was repeated.** M2 showed the exact match with its own version. `control.py` changed after that, in M3A and M4A, and the
+final version had repeated only one flight. So the replay was run again, offline, with the committed version that also flew
+(`4c4c8b4`), and this time over all 43 recorded V4 flights.
+
+| | Flights | Maps | Decisions | Position targets |
+|---|---|---|---|---|
+| Repeated exactly | **42 of 42** | 54,776 | 42,597 | 99,060 |
+| – of these, P9's 32 accepted flights | **32 of 32** | 41,713 | 32,381 | 75,407 |
+
+* **One of the 43 cannot be repeated:** D2-5 of P9's first candidate. It was aborted during the climb, before any decision, and its
+  lidar record starts too late.
+* **In 4 flights the replay tool first reported differences** (D3-4 of a stopped candidate, and D2-3, D1-8 and D4-3). The cause is
+  the tool, not the runtime. At the start of a flight some maps are unusable because PX4's state has not arrived yet. The tool
+  guesses that moment, and guessed wrong. With the recorded answer all 4 are identical. Their decisions, computed from the
+  recorded maps, were identical from the start.
+* The tool belongs to the frozen candidate and was not changed. The corrected version and all results are in
+  `~/uav_autonomy/p10_m5a/` (`SHA256SUMS`: `63ee33a0fc18ab73…`).
+
+### 11.3 Correction: two of the eleven reference flights
+
+The 11 reference flights of M2 and M3A should all be accepted P9 flights ([retention document](v3_sim_p9_closure_and_retention.md)
+§2.1). 9 of them are. For D3-1 and D5-1 the runs of the stopped candidate `ce8c9124` were taken by mistake
+(`…6a607454`, `…43fd8cb2`), not the accepted ones (`…c83b8568`, `…39350eb3`).
+
+* **The results stand.** Both flights were complete and are repeated exactly. The check of §11.2 now covers the accepted ones too.
+* **For P10-B** the accepted runs are the reference. The two other runs are on the retention document's list for a possible
+  cleanup. If they are removed, M2's and M3A's exact numbers can no longer be repeated.
+
+### 11.4 What P10-A does not show
+
+* **Anything about a board:** speed, heat, power, a real cable, the last digits on ARM64. A limited PC is not a Jetson.
+* **How often something works.** Each of the five flights was flown once.
+* **Real sensors.** Noise was studied offline only.
+* **The long runs with the final version.** The runs with a limited processor, two hours, lost data and noise used the version of
+  2026-12-20. M4A then added the ground rehearsal, a start record of each process and the network profile. The five flights show the
+  timing of the final version; all tests pass with it (124 on Linux, 107 on Windows).
+
+### 11.5 Open points
+
+| Point | Needed for | Yours to decide |
+|---|---|---|
+| Which board (P10-D1) | P10-B | yes, when there is one |
+| ARM64 check in emulation, 52 MB of downloads (P10-D11) | nothing in P10-A; an early warning before a board is chosen | yes |
+| How P9's rule on `no_safe_action` applies to the SIDESTEP flight with a board | P10-B | yes |
+| Evaluator: add P9's two checks. Replay tool: use the recorded state for unusable maps | P10-B | no; both need a new candidate |
+| Measure the noise of a real lidar before choosing it (§9.5) | P10-B, real sensors | no |
+| P9-R1 to R5, retention and copies of the evidence | – | yes |
+
+### 11.6 P10-D15: P10-A is accepted
+
+Decided on 2026-12-25 ("接受 P10-A"): **(a)**. The choices were:
+* **(a) Accept, with the open points on record.** Most of them need a board, or are needed only when there is one.
+  The ARM64 check can be done now, but by the approved rules it only informs (§3.3).
+* **(b) ARM64 check first, then decide.** It would show whether the packages install and whether the numbers are the same.
+* **(c) Do not accept.**
+
+**P10 now waits for a board.** P10-B and each of its steps need their own authorization. The next work that needs no board is
+the separate milestone from the AI assessment: recovery from dead ends, first without AI. It needs its own proposal and your word.
