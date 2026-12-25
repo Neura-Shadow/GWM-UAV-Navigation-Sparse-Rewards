@@ -34,6 +34,7 @@ class Settings:
     def __init__(self, mode, p2, timing, sensors, p4, p9, topics, recording):
         self.mode, self.p2, self.timing, self.sensors, self.p4, self.p9 = mode, p2, timing, sensors, p4, p9
         self.topics, self.recording = topics, recording
+        self.rehearse = None  # seconds; only `__main__` sets it
 
 
 def load(path, mode):

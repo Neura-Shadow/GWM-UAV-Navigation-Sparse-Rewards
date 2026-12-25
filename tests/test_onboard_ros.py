@@ -39,7 +39,7 @@ def message_class(key):
 class FakePx4:
     """The offline rig's vehicle, its answers sent as real messages. It records everything that reaches PX4's inputs."""
 
-    def __init__(self, tmp_path, env=ENV, processes=("monitor", "control")):
+    def __init__(self, tmp_path, env=ENV, processes=("monitor", "control"), more=()):
         import rclpy  # here, not above: other tests check that nothing has imported it
         self.domain = random.randint(150, 220)
         self.context = rclpy.Context()
@@ -62,7 +62,8 @@ class FakePx4:
         self.process = {}
         for name in processes:
             self.process[name] = subprocess.Popen(
-                [sys.executable, "-m", "gwm_onboard", name, "--mode", "sitl", "--config", str(SITL), "--records", str(tmp_path / "r")],
+                [sys.executable, "-m", "gwm_onboard", name, "--mode", "sitl", "--config", str(SITL), "--records", str(tmp_path / "r"),
+                 *(more if name == "control" else ())],
                 cwd=ROOT / "onboard", env={**os.environ, **env, "ROS_DOMAIN_ID": str(self.domain)},
                 stdout=open(tmp_path / (name + ".log"), "w"), stderr=subprocess.STDOUT)
 
@@ -156,6 +157,17 @@ def test_the_processes_pass_the_gate_take_off_and_land_when_the_monitor_dies(fak
     assert not any("ground_truth" in t or "truth" in t for t in result["subscriptions"])
     board = [json.loads(line) for line in (tmp_path / "r/monitor/board.jsonl").read_text().splitlines()]
     assert len(board) > 3 and f.result("monitor")["records_complete"]
+
+
+def test_a_rehearsal_ends_by_itself_and_px4_receives_nothing(fake, tmp_path):
+    f = fake(env={**ENV, "GWM_ALLOW_SITL_COMMANDS": "0"}, more=("--rehearse", "3"))
+    assert f.until(f.ended), (tmp_path / "control.log").read_text()
+    result = f.result()
+    assert f.process["control"].returncode == 0 and result["outcome"] == "rehearsed" and f.inputs == [] and f.vehicle.armed == 1
+    assert all(f.node.count_publishers(f.topic(k)) == 0 for k, v in TOPICS.items() if v[0] == "in")
+    started = json.loads((tmp_path / "r/control/process.json").read_text())  # written at the start: a killed process leaves it
+    assert started["subscriptions"] == result["subscriptions"] and len(started["subscriptions"]) == 11
+    assert any("libfastrtps" in p for p in started["libraries"]) and not any("gz" in Path(p).name for p in started["libraries"])
 
 
 def test_an_armed_vehicle_is_left_alone(fake):

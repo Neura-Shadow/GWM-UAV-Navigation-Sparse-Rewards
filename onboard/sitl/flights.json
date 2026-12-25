@@ -1,0 +1,66 @@
+{
+ "contract": "p10-m4a-flights-v1",
+ "rehearsals": [
+  {
+   "name": "r1-simulator-first",
+   "scenario": "S-2",
+   "ending": "rehearsed",
+   "ground_station": true,
+   "onboard_first": false
+  },
+  {
+   "name": "r2-onboard-first",
+   "scenario": "S-2",
+   "ending": "rehearsed",
+   "ground_station": true,
+   "onboard_first": true
+  },
+  {
+   "name": "r3-no-ground-station",
+   "scenario": "S-2",
+   "ending": "rehearsed",
+   "ground_station": false,
+   "onboard_first": false
+  }
+ ],
+ "flights": [
+  {
+   "name": "1-no-ground-station",
+   "scenario": "S-2",
+   "ending": "completed",
+   "ground_station": false,
+   "onboard_first": false
+  },
+  {
+   "name": "2-crossing",
+   "scenario": "D1-1",
+   "ending": "completed",
+   "ground_station": true,
+   "onboard_first": false
+  },
+  {
+   "name": "3-sidestep",
+   "scenario": "M12190007-D2-20",
+   "ending": "completed",
+   "ground_station": true,
+   "onboard_first": false,
+   "must_use": [
+    "SIDESTEP"
+   ]
+  },
+  {
+   "name": "4-onboard-killed",
+   "scenario": "S-2",
+   "ending": "killed",
+   "ground_station": true,
+   "onboard_first": false
+  },
+  {
+   "name": "5-cable-cut",
+   "scenario": "S-2",
+   "ending": "cut",
+   "ground_station": true,
+   "onboard_first": false
+  }
+ ]
+}

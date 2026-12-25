@@ -24,6 +24,18 @@ def enter(argv):
                               sys.executable, "-B", *argv])
 
 
+def own_group():
+    return Path(ROOT + Path("/proc/self/cgroup").read_text().strip().split("::", 1)[1])
+
+
+def step_aside():
+    """Move this process out of the way: a group with subgroups may hold no process itself. `Groups` does it too, but a script
+    that enters another process namespace first must do it before that."""
+    own = own_group()
+    (own / "outside").mkdir()
+    (own / "outside/cgroup.procs").write_text("0")
+
+
 def numbers(path):
     """{name: number} of a control group file with one "name number" per line."""
     return {k: int(v) for k, v in (line.split() for line in Path(path).read_text().splitlines())}
@@ -35,15 +47,15 @@ class Groups:
     other processors."""
 
     def __init__(self, names, processors, memory_bytes, slower=None):
-        own = Path(ROOT + Path("/proc/self/cgroup").read_text().strip().split("::", 1)[1])
+        if own_group().name != "outside":
+            step_aside()
+        own = own_group().parent
         if os.environ.get("GWM_ONBOARD_SCOPE") != "1" or not own.name.endswith(".scope"):
             raise RuntimeError("the limits need limits.enter() first: " + str(own))
         self.processors, self.all, self.slower = set(range(processors)), own / "onboard", slower
         others = os.sched_getaffinity(0) - self.processors
         if not others or not self.processors <= os.sched_getaffinity(0):
             raise RuntimeError("this machine has too few processors for the limit and the test player")
-        (own / "outside").mkdir()
-        (own / "outside/cgroup.procs").write_text("0")  # a group with subgroups may hold no process itself
         os.sched_setaffinity(0, others)
         (own / "cgroup.subtree_control").write_text("+cpu +memory")
         self.all.mkdir()
@@ -63,6 +75,12 @@ class Groups:
             (self.groups[name] / "cgroup.procs").write_text("0")
             os.sched_setaffinity(0, self.processors)
         return run
+
+    def prefix(self, name):
+        """The same for a program that has threads of its own: words to put before the command, so that nothing of Python runs
+        between the start of the new process and its command."""
+        cores = ",".join(map(str, sorted(self.processors)))
+        return ["sh", "-c", 'echo 0 > "$0/cgroup.procs" && exec taskset --cpu-list ' + cores + ' "$@"', str(self.groups[name])]
 
     def sample(self):
         """Processor time and memory now. `own_bytes` is the process's own memory; the rest of `total_bytes` is mostly file

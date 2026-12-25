@@ -283,6 +283,34 @@ def test_the_start_gate_gives_up_when_something_stays_missing(change, reason):
     assert refused(rig).startswith("startup_timeout:" + reason)
 
 
+def test_a_rehearsal_passes_the_gate_and_sends_nothing():
+    rig = Rig()
+    rig.core.rehearse = 2.0
+    rig.until(lambda: rig.core.done, 10)
+    result = rig.core.result()
+    assert (result["outcome"], result["refused"], result["failure"], result["steps"]) == ("rehearsed", None, None, 0)
+    passed = rig.events("start_gate_passed")
+    assert len(passed) == 1 and rig.sim == pytest.approx(passed[0]["sim_s"] + 2.0, abs=0.06)
+    rig.run(1)
+    assert rig.sent == [] and rig.t0 is None  # it never even became a publisher
+    rig = Rig()
+    rig.core.rehearse, rig.armed = 2.0, 2
+    assert refused(rig, 1) == "vehicle_is_armed"
+    rig = Rig()
+    rig.core.rehearse = 2.0
+    rig.until(lambda: rig.events("start_gate_passed"), 10)
+    rig.core.fail("control_process_error")  # a failure during the rehearsal sends nothing either
+    assert rig.core.result()["outcome"] == "refused" and rig.sent == []
+
+
+@pytest.mark.parametrize("words", [["control", "--mode", "replay"], ["monitor", "--mode", "sitl"], ["perception", "--mode", "sitl"]])
+def test_only_control_in_sitl_mode_can_rehearse(tmp_path, words):
+    path = SITL.with_name(words[2] + ".json")
+    done = subprocess.run([sys.executable, "-B", "-m", "gwm_onboard", *words, "--config", str(path), "--records", str(tmp_path / "r"),
+                           "--rehearse", "5"], cwd=ROOT / "onboard", capture_output=True, text=True)
+    assert done.returncode == 2 and "--rehearse is for control" in done.stderr and not (tmp_path / "r").exists()
+
+
 def test_the_start_gate_needs_an_advancing_clock():
     rig = Rig()
     cache = rig.core.cache
@@ -433,7 +461,7 @@ def test_the_player_never_leaves_a_gap_the_runtime_must_abort_on(late_s):
     class Quiet(player.Player):
         def __init__(self):
             self.commands, self.stamps, self.repeats, self.late, self.images = [], [], 0, 0.0, {}
-            self.due = None
+            self.due, self.stopped = None, False
 
         def publish(self, kind, payload, shift_ns):
             sim = payload if kind == "clock" else payload["timestamp"] / 1e6

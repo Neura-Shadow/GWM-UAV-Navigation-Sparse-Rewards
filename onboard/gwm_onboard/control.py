@@ -73,17 +73,23 @@ class ControlCore:
         self.gate = StartGate(c, t["graph_fresh_wall_s"], self.start_wall) if settings.mode == "sitl" else None
         self.sim = 0.0
         self.graph = self.recovery_request = self.refused = self.last_entry = None
+        self.rehearse, self.rehearsal_end = settings.rehearse, None
         self.steps = self.max_step_s = self.max_gap_s = 0
         self.received = {"local_map": 0, "health": 0}
         record("decisions", {"ledger": LEDGER, "kind": "header", "params_sha256": settings.p9["sha256"]})
 
     @property
     def started(self):
-        return self.gate is None or self.gate.passed
+        """May this node send to PX4? Never in a rehearsal."""
+        return self.gate is None or (self.gate.passed and self.rehearse is None)
 
     @property
     def done(self):
-        return self.refused is not None or self.mission.done
+        return self.refused is not None or self.mission.done or self.rehearsed
+
+    @property
+    def rehearsed(self):
+        return self.rehearsal_end is not None and self.sim >= self.rehearsal_end
 
     # Inputs -----------------------------------------------------------------------------------------------------
     def on_clock(self, sim):
@@ -146,7 +152,12 @@ class ControlCore:
         except StartRefused as exc:
             self._refuse(str(exc))
             return
+        if self.rehearsal_end is not None:
+            return
         self._event({"event": "start_gate_passed"})
+        if self.rehearse is not None:
+            self.rehearsal_end = self.sim + self.rehearse
+            return
         if self.on_start:
             self.on_start()  # only now do publishers to PX4 exist; the mission waits until the monitor has seen them
 
@@ -244,7 +255,8 @@ class ControlCore:
 
     def result(self):
         m = self.mission
-        return {"outcome": "refused" if self.refused else outcome(m, True), "refused": self.refused, "failure": m.failure,
+        ended = "refused" if self.refused else "rehearsed" if self.rehearsed else outcome(m, True)
+        return {"outcome": ended, "refused": self.refused, "failure": m.failure,
                 "final_state": m.state, "origin_ned": m.origin, "initial_yaw_ned": m.initial_yaw, "windows": m.windows,
                 "transitions": m.transitions, "transactions": m.transactions.records, "mission": m.summary(),
                 "reference": m.reference.summary() if m.reference else None, "handover": m.handover,

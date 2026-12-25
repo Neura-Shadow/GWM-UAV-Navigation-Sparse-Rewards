@@ -4,7 +4,8 @@
 Written under "核准，開始 M1". M2's results and the points where the code made this document more precise are in §17.
 The [P10 proposal](v3_sim_p10_architecture_proposal.md) holds the scope and the milestones. Since 2026-12-19 the board
 part, §12 to §14, belongs to P10-B and waits for a board; its rules are unchanged. §12 step 3 was done without a board as
-M3A ([scope amendment](v3_sim_p10_scope_amendment.md) §9).
+M3A ([scope amendment](v3_sim_p10_scope_amendment.md) §9). M4A flew the runtime against a real PX4 in simulation (2026-12-25,
+amendment §10); its §10.6 lists what the flights with a board take over.
 
 **What this fixes:** how the accepted P9 navigation runs on an onboard computer, and how M2, M3 and M4 are judged.
 

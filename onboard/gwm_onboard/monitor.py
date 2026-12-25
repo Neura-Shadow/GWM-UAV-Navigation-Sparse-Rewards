@@ -55,6 +55,12 @@ class Board:
                 "cpu_mhz": [None if c is None else c / 1000 for c in clocks]}
 
 
+def loaded_libraries():
+    """The files of program code that this process has loaded, from Linux's own list."""
+    parts = (line.split(None, 5) for line in Path("/proc/self/maps").read_text().splitlines())
+    return sorted({p[5] for p in parts if len(p) == 6 and "x" in p[1] and p[5].startswith("/")})
+
+
 def graph_facts(node, topics, wall):
     """`topics`: {key: full topic name}. The answer carries the time the question was asked."""
     types = dict(node.get_topic_names_and_types())

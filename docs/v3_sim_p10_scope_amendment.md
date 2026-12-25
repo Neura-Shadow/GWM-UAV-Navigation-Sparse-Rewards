@@ -1,9 +1,14 @@
 # v3-SIM P10 scope amendment: progress without an onboard computer
 
 **Status: APPROVED 2026-12-19** by the operator's "核准，開始 M3A": P10-D9, D10, D12 and D13 (§8). **M3A is
-done** (2026-12-20); its results are in §9. The ARM64 check (P10-D11) and everything in M4A still need their own
-authorization. The [proposal](v3_sim_p10_architecture_proposal.md) and
-the [runtime specification](v3_sim_p10_runtime_spec.md) apply in all other points.
+done** (2026-12-20); its results are in §9. **M4A's step 1**, code and offline tests, is done (2026-12-24, "開始第 1 步"); its
+results are in §4.4. **Step 2**, the ground rehearsal, is done (2026-12-25, "開始第 2 步" and "重跑第 2 步"): the first
+attempt stopped, the second one passed (§4.5). **Step 3**, the frozen candidate, is done (2026-12-25, "開始第 3 步"; §4.6).
+**Step 4**, the flights, is done (2026-12-25): the first attempt ("開始第 4 步") stopped before take-off (§4.7); after a
+correction and a new freeze ("一路做到飛完") all five flights met the criteria of §4.2 (§4.8). **Step 5**, the report, is done
+(2026-12-25, "開始第 5 步"; §10). **The report leaves one point for the operator: P10-D14**, 1.2 s without a safe action in
+flight 3 (§10.2). M5A and the ARM64 check (P10-D11) still need their own authorization. The
+[proposal](v3_sim_p10_architecture_proposal.md) and the [runtime specification](v3_sim_p10_runtime_spec.md) apply in all other points.
 
 **Why.** There is no Jetson or other onboard computer, and none has to be bought. P10's approved M3 and M4 both need one.
 
@@ -22,7 +27,7 @@ the [runtime specification](v3_sim_p10_runtime_spec.md) apply in all other point
 | **P10-A: software deployment readiness** | | |
 | M0, M1, M2 | audit, specification, onboard package | **done**, unchanged |
 | **M3A** | validation without hardware, offline (§3) | **done** (2026-12-20), §9 |
-| **M4A** | the onboard runtime in its own sealed environment, with PX4 and Gazebo next to it; at most 5 flights (§4) | design approved; not started |
+| **M4A** | the onboard runtime in its own sealed environment, with PX4 and Gazebo next to it; at most 5 flights (§4) | **done** (2026-12-25), report in §10; all five flights meet §4.2, one point open (P10-D14) |
 | M5A | one report; you accept or reject P10-A | approved, not started |
 | **P10-B: physical edge deployment** | | **deferred until a board exists** |
 | M3 | specification §12, steps 1 and 2: replay on the board, go or no-go | approved rules, unchanged |
@@ -179,6 +184,228 @@ First a **ground rehearsal** without arming. It needs a new option that ends aft
 **Order:** code and tests; ground rehearsal; frozen candidate; host preparation; flights. The rehearsal, the candidate and
 the flights each need your separate word. A spoiled flight is not repeated without it.
 
+### 4.3 Build plan (2026-12-24)
+
+**Checked first, with throw-away probes.** No PX4 or Gazebo was started, and nothing was installed or changed on the host.
+
+| Question | Answer |
+|---|---|
+| Can two sealed environments be joined by a virtual cable, and can it be cut at an exact moment? | yes, without administrator rights |
+| Does PX4 find the DDS agent on the other side without a change to PX4? | yes: it starts its client without an address and then reads `UXRCE_DDS_AG_IP` |
+| Does the runtime work across the cable? | yes: the recorded flight S-2 was replayed from one side to the other, twice, each time to its landing and inside every limit |
+| Do the depth images arrive? | **8 % are lost with the default network buffer, 0 % with 4 MB** (two runs of 50 s each, 304 Mbit/s). The larger buffer is set in a DDS profile; the host's limit already allows it |
+| Can P9's runner be used unchanged? | yes, by import. The table below lists what M4A replaces |
+
+A real board has the same buffer question, so the new DDS profile belongs to the portable package.
+
+**What M4A replaces in P9's launch:**
+
+| P9 | M4A |
+|---|---|
+| its candidate, schedule and authorization | M4A's own, limited to the rehearsal and the five flights |
+| DDS agent next to PX4 | started on the onboard side |
+| P3's depth adapter | the new depth recorder. The adapter must not run: it publishes the same health topic as the onboard perception |
+| P9's perception and control | `start.py` from the portable package, on the onboard side |
+| ground station | not started in flight 1 |
+| the wait for control's result | five expected endings, one per flight (§4.2) |
+| scenarios | plus `M12190007-D2-20` for flight 3 |
+
+**Steps.** Each needs your word, except that step 1 ends with a report to you.
+
+| # | Step | Starts PX4 | Done when |
+|---|---|---|---|
+| 1 | Code and tests, all offline. The kill of flight 4 and the cut of flight 5 are first tried with recorded flights across the cable | no | all tests pass; the new evaluator accepts recorded good flights and rejects damaged ones; `simulation/` is unchanged |
+| 2 | Ground rehearsal, without arming | yes | both sides start in either order, the start gate passes, an orderly stop leaves nothing running, no image is lost |
+| 3 | Frozen candidate | no | every file, setting and package version is recorded and verified again |
+| 4 | Host preparation by you, then the five flights | yes | §4.2 |
+| 5 | Report and one commit; then M5A | no | you decide |
+
+**Risks and how each is met:**
+
+| Risk | Answer |
+|---|---|
+| The simulator slows down with two sides on one computer | the real-time factor is checked in the rehearsal, before anything is frozen |
+| About 8 of the 15 GB that Linux has are in use while nothing runs. Cause: Docker Desktop's built-in Kubernetes, which runs another application of yours (`opsbridge-staging`) | closing Docker frees about 7 GB. It is closed for the flights anyway, as for P9; that is yours to do. The rehearsal records the free memory |
+| Linux updates packages by itself between the freeze and the flights | the candidate records the versions, and each flight checks them |
+| PX4's reaction to a dead onboard computer cannot be shown offline | flight 4 is the first proof, so it comes after flights 1 to 3 |
+| There is no second copy of the reference flights | the copy was put off on 2026-12-24. M4A only reads them; it never writes to or deletes from `runs/` except its own new flights |
+
+### 4.4 Step 1 results (2026-12-24)
+
+**Step 1 meets its conditions.** Everything ran offline: no PX4 and no Gazebo was started, and nothing under `simulation/`
+changed. The code is in `onboard/sitl/`, the tests in `tests/test_onboard_sitl.py`.
+
+| Check | Result |
+|---|---|
+| Recorded S-2 across the virtual cable, sealed onboard side, "small computer" | passed: 9.98 maps per second, map computed in at most 9.4 ms, delay at most 0.084 s, control step at most 12.8 ms, no image lost |
+| The same with all onboard processes killed after 2.0 m (flight 4) | passed: silent at once, nothing left running |
+| The same with the cable cut for 3 s (flight 5) | passed 3 times of 3 after the fix below: control notices after 1.0 s, nothing arrives when the cable is back, and control ends by itself |
+| The new evaluator on all 43 recorded P9 flights (simulator's side) | 41 accepted. 2 rejected, both rightly: one ran at 0.57 of real time, in the other Gazebo had to be killed |
+| The new evaluator on damaged records | every damage is found (22 kinds on the onboard side; contact, clearance, height, gaps, changed files, PX4's log and others on the simulator's side) |
+| The whole runner with stand-ins for PX4 and Gazebo, endings 1, 4 and 5 | started, ended and cleaned up in order; every depth image stored; records copied back and verified |
+
+**Fault found and fixed: old setpoints after a cut.** Control needs about 1 s to notice a cut, so it still sends into the dead
+cable. Linux keeps such messages for up to about 3 s and delivers them the moment the other side speaks again. In one trial
+an old setpoint arrived that way, and the evaluator rejected the trial. It was repeated with cuts of 1 to 3.1 s, each time with
+the same result. With a fixed hardware address for PX4's side nothing arrived late in 7 cut lengths, and a test now covers it.
+**A real board needs the same setting**, so P10-B takes it over (`onboard/README.md`).
+
+**Also learned:**
+* **PX4 lands without a pause.** According to PX4's source, it starts the landing 1 s after the last message
+  (`COM_OF_LOSS_T`). The usual 5 s of hovering before a failsafe action do not apply here. Flight 4 has to confirm this.
+* **Each flight checks PX4's settings** by reading them back before it starts: the address of the DDS agent, landing after a
+  lost link, and in flight 1 the missing ground station.
+* **A failed flight stops the sequence.** Nothing is repeated by itself, and each authorization works once per flight.
+
+**Not shown yet, because it needs PX4 and Gazebo:** real speed with both sides on one computer, PX4 finding the agent across the
+cable, and PX4's own landing. The first two belong to the rehearsal (step 2), the third to flight 4.
+
+### 4.5 Step 2 results (2026-12-25)
+
+**Step 2 meets its conditions, in the second attempt.** Both sides start in either order, the start gate passes, no image is
+lost, and the orderly stop leaves nothing running. Nothing was armed and the vehicle never moved.
+
+| Second attempt (candidate `09b5a382`, development) | Simulator first | Onboard side first |
+|---|---|---|
+| Verdict of the evaluator | passed | passed |
+| Start gate passed after | 15.7 s | 15.6 s |
+| Messages from the runtime to PX4 | none | none |
+| Real-time factor, at least 0.95 | 0.988 | 0.990 |
+| Depth images made / received | 910 / 910 | 912 / 912 |
+| Maps per second, at least 8 | 9.99 | 10.0 |
+| Map computed in at most (limit 90 ms) | 15.9 ms | 13.0 ms |
+| Map delay at most (limit 0.25 s) | 0.052 s | 0.052 s |
+| Memory of the onboard side at most | 215 MB | 214 MB |
+| Orderly end of every process | yes | yes |
+| Run | `20261225T003403Z-…-5be7160c` | `20261225T003559Z-…-7cc7de05` |
+
+* **Docker was open**, and at least 6.7 GB of memory stayed free. The other conditions of P9's host preparation (locked GPU
+  clock, no recent sleep) were recorded but not demanded. The flights demand them.
+* **A rehearsal cannot show** the speed during a flight, arming without a ground station, and PX4's own landing.
+
+**First attempt: stopped.** The first rehearsal (simulator first) ran to its end but did not pass, so the second one was not
+started. The records are in run `20261225T002330Z-p10m4a-r1-simulator-first-209f7732`.
+
+| What the rehearsal was for | Result of the first attempt |
+|---|---|
+| PX4 finds the DDS agent across the cable | **yes** |
+| PX4 has M4A's settings | **yes**, all four read back |
+| The start gate passes | **yes**, 3.3 s after the onboard side was started; it then stayed 30 s without sending anything |
+| Real-time factor, at least 0.95 | **0.989** |
+| Depth images | 910 made, 910 received |
+| Maps | 9.99 per second; computed in at most 20.0 ms; delay at most 0.056 s |
+| Memory | onboard side at most 215 MB; at least 6.7 GB stayed free with Docker still open |
+| Orderly stop | **no**: the ground station had to be killed |
+
+**Two causes, both in M4A's own code and both fixed offline:**
+
+1. **The ground station refused to end.** Its shutdown guard, built for P3, only allows an orderly end when its network holds
+   nothing but the loopback. The virtual cable is a second network interface, so it refused, and was killed after 5 s. None of
+   the 460 earlier runs had to do that. The guard stays as it is. The runner now removes the cable first, once the vehicle
+   is on the ground and disarmed and the onboard runtime has ended.
+2. **The evaluator took PX4's own setpoints for the runtime's.** PX4 publishes `trajectory_setpoint` itself while it holds or
+   lands. The evaluator now uses only `offboard_control_mode`, which the runtime alone sends. This error would also have
+   rejected good flights 4 and 5. With the correction, the same records show only the first problem.
+
+**Found before the start, and fixed:** the frozen candidate could not be verified from its file, because of a wrong data type.
+The tests had replaced that step; a new test covers it. Ubuntu had also updated 8 packages overnight, which the check of the
+onboard image found, so the image was built again.
+
+### 4.6 Step 3 results (2026-12-25): the frozen candidate
+
+**The candidate is `8a90533be5aa6514ca4f98d0c179595d92f868fdefd4a5476e51b122111bbc5c`** (`state/p10-m4a-candidate-v1.json`). PX4 was
+not started for this step. *Replaced on the same day by `dad3af6d` after §4.7; nothing has flown with `8a90533b`.*
+
+* **It holds** P9's accepted candidate `d84db424` (verified again as a whole), M4A's 48 files, the onboard image with its 275
+  packages, the five flights, the world of flight 3, and the approval of the ground station's commands for these five flights.
+* **It is what was rehearsed:** the files, the image, the flights and the worlds are the same as in the development candidate
+  that passed step 2.
+* **Checked before the freeze:** all onboard tests pass (121 on Linux). The preparation of flights 1 to 3 ran up to the
+  start of PX4. Each made its bound world, and Gazebo's format check accepts all three.
+* **Checked after it:** it verifies from its file. Four manipulated copies and the rehearsals' authorization are refused.
+
+**From here, any change to these files needs a new candidate.** Ubuntu's automatic updates count too: the next one is due on
+2026-12-26 at about 06:40, so the flights belong before that.
+
+**Host preparation for step 4,** as for P9. The operator closes Docker Desktop, locks the GPU clock
+(`nvidia-smi --lock-gpu-clocks=1500,3105` as administrator) and keeps the computer on mains power and awake. Then Linux is
+restarted (`wsl --shutdown`), and its clock is checked and recorded. Every flight checks all of this again before it starts.
+
+### 4.7 Step 4, first attempt (2026-12-25): stopped before take-off
+
+**Flight 1, without a ground station, ended while PX4 was starting. Flights 2 to 5 were not started.** Nothing was armed, the
+onboard side was never started, and nothing was left running. Every check of the host had passed. The records are in run
+`20261225T005850Z-p10m4a-1-no-ground-station-6714fbef`.
+
+* **What happened:** the runner reads PX4's settings back before anything else starts. `NAV_DLL_ACT` was 2 (react to a lost
+  ground station) instead of 0, so the runner stopped (`px4_settings_not_applied`). With 2, PX4 refuses to arm without a
+  ground station.
+* **Cause, a mistake in our runner:** it hands the setting over when PX4 starts. PX4 applies such settings before the
+  vehicle's own file, and it skips a value that equals the current one. The firmware's default is 0, so our 0 was skipped, and
+  the vehicle's file (`4001_gz_x500`) then made 2 the default. The two settings that differ from the firmware's default were
+  applied correctly.
+* **Why no earlier step found it:** both rehearsals had a ground station, and the test of flight 1 used a stand-in for PX4
+  that always answers with the expected value.
+* **A side effect, not a second fault:** the control trace was empty because PX4 ran only for seconds, and the runner reports
+  that as an error at the end. The evaluator then named a missing clock file instead of the real reason.
+* **Checked in PX4's source:** with 0, arming needs no ground station, and losing it triggers nothing in the flight mode that
+  we use.
+
+**The correction** ("一路做到飛完") needed a new candidate, because the runner is one of the frozen files:
+* **The setting:** the runner sets `NAV_DLL_ACT` on PX4's console after PX4 has started, for a flight without a ground station
+  only, and reads it back as before.
+* **The test:** its stand-in now follows PX4's own rules for settings. With the old code it fails with the same message as the
+  real flight.
+* **The evaluator** names the runner's own reason first.
+* **One more ground rehearsal,** `r3-no-ground-station`, passed (run `20261225T012916Z-…-c09d278c`, development candidate
+  `ab778b08`). PX4's own log shows the setting change from 2 to 0 and, from 4.2 s on, that PX4 would allow arming, with no
+  ground station at any time. It was never armed. Rehearsals 1 and 2 were not repeated: nothing changed for them.
+* **All onboard tests pass** (124 on Linux). **The new candidate is
+  `dad3af6dd22a2cd3dd9aafbd2114b2236badd8c77c55afd6ff90bf8c8e08660f`** (`state/p10-m4a-candidate-v2.json`): the files, image and
+  worlds that were rehearsed. It verifies from its file, and four manipulated copies and both older authorizations are refused.
+
+### 4.8 Step 4 results (2026-12-25): all five flights meet §4.2
+
+Flown once each, in order, between 09:33 and 09:50, with candidate `dad3af6d`. Before each flight the host met every check. The
+values below were also computed a second time from the raw records, without the evaluator, and agree.
+
+| | 1 no ground station | 2 crossing obstacle | 3 SIDESTEP | 4 onboard side killed | 5 cable cut |
+|---|---|---|---|---|---|
+| Ended with | goal, landed | goal, landed | goal, landed | landed by PX4 | landed by PX4 |
+| Smallest clearance (at least 0.20 m) | 0.66 m | 1.42 m | 0.79 m | 1.96 m | 1.96 m |
+| Greatest height (at most 3.0 m) | 2.03 m | 2.04 m | 2.02 m | 2.10 m | 2.02 m |
+| Real-time factor (at least 0.95) | 0.997 | 0.997 | 0.998 | 0.996 | 0.996 |
+| Maps per second (at least 8) | 10.0 | 10.0 | 10.0 | 10.0 | 10.0 |
+| Map computed, p99 / max (50 / 90 ms) | 8.2 / 11.1 | 11.6 / 14.9 | 15.5 / 20.8 | 9.4 / 12.5 | 8.6 / 9.9 |
+| Map delay, max (0.25 s) | 0.048 s | 0.048 s | 0.052 s | 0.052 s | 0.052 s |
+| Longest control step (50 ms) | 10.8 ms | 10.1 ms | 20.2 ms | 7.8 ms | 7.0 ms |
+| Depth images made / received | 3679 / 3679 | 3824 / 3824 | 4415 / 4415 | 2372 / 2372 | 2391 / 2391 |
+| Image to setpoint, p95 | 0.108 s | 0.142 s | 0.123 s | 0.114 s | 0.134 s |
+| Memory of the onboard side, max (4 GB) | 305 MB | 293 MB | 311 MB | 269 MB | 280 MB |
+| Records | 451 MB | 399 MB | 446 MB | 353 MB | 356 MB |
+| Run | `…013504Z…9cc27b99` | `…013827Z…bd9c0249` | `…014156Z…14211144` | `…014544Z…4844dae0` | `…014835Z…ee54c0ea` |
+
+* **Flight 1:** no message from any ground station, and PX4 armed, flew and landed. P10-D8 works in flight.
+* **Flight 2:** the vehicle waited for the obstacle (64 decisions in YIELD) and then passed.
+* **Flight 3:** 96 decisions in SIDESTEP, for the first time in flight, and 344 in YIELD. *Added on the same day with the report:
+  in 25 of the 96 there was no safe action. P9 counts that as a safety event; see §10.2.*
+* **Flights 4 and 5, PX4 alone:**
+
+| | 4 killed | 5 cut for 3.0 s |
+|---|---|---|
+| Last message from the onboard side | at the fault | at the fault |
+| PX4 starts to land after | 0.99 s | 1.03 s |
+| On the ground and disarmed after | 7.7 s | 7.7 s |
+| Horizontal movement from the fault to the ground | 0.29 m | 0.31 m |
+| Sent by control once the cable was back | – | nothing |
+
+* **Confirmed:** PX4 lands about 1 s after the last message, without the usual 5 s of hovering (§4.4).
+* **Clean end:** nothing was left running, every process ended in order except the one side killed on purpose, and all records
+  were copied and verified.
+
+**What this does not show:** each flight was flown once, in simulation, with an onboard side limited to 6 processors and 4 GB
+of a PC. It says nothing about the speed or heat of a real board (P10-B).
+
 ## 5. Time and storage
 
 Computer times follow from measured runs (a flight takes about 3 minutes, 3.8 with copying; a paced replay about 2.5). My
@@ -209,7 +436,7 @@ own time is an estimate from M1 (24 minutes) and M2 (82 minutes, replays include
 | memory and delays over two hours | sustained speed under heat |
 | reactions to noise and lost data | power, temperature, throttling |
 | answer on SIDESTEP and `no_safe_action` | the official ARM64 comparison |
-| the runtime flying in simulation as a separate system | the six flights over a real cable |
+| the runtime flying in simulation as a separate system | the six flights over a real cable, with the fixed address of §4.4 |
 | a new evaluator that P10-B can use again | |
 
 ## 7. Recommended order
@@ -229,9 +456,10 @@ own time is an estimate from M1 (24 minutes) and M2 (82 minutes, replays include
 | P10-D9 | Split P10 into P10-A and P10-B (§1) | **approved 2026-12-19** |
 | P10-D10 | Start M3A with §3's rules | **approved 2026-12-19**, done 2026-12-20 (§9) |
 | P10-D11 | The ARM64 check in Docker, step 1, about 52 MB of downloads (§3.4) | **open**; recommended |
-| P10-D12 | M4A's design and flight list (§4) as the direction; building it waits for M3A | **approved 2026-12-19** as the direction; building and flying need their own words |
+| P10-D12 | M4A's design and flight list (§4) as the direction; building it waits for M3A | **approved 2026-12-19** as the direction; built, flown and reported by 2026-12-25 (§10) |
 | P10-D13 | AI navigation as a separate later milestone | **approved 2026-12-19** |
-| P9-R5 (open) | Copy evidence to C:, at least the 16 reference flights | **open**; recommended before M4A |
+| P10-D14 | How the 1.2 s without a safe action in flight 3 counts (§10.2) | **open**; needed for M5A |
+| P9-R5 (open) | Copy evidence to C:, at least the 16 reference flights | **open**; put off by the operator on 2026-12-24 |
 
 The status and milestone tables of the two older documents follow this table.
 
@@ -271,7 +499,8 @@ Offline, with P9's generator, its closed loop and a simple vehicle model. No PX4
 * **A SIDESTEP lasts** 1.7 s in the median case and 8.4 s at most. 15 of the 65 scenarios have no `no_safe_action`.
 * **Where it occurs:** mostly with a slanted crossing at 0.4 m/s (family D2, 37 of the 65).
 * **Best scenario for M4A's flight 3:** `M12190007-D2-20`. The obstacle crosses at 65°; the vehicle moves aside for 4.0 s in
-  two moves, never without a safe action, and keeps 0.97 m. Second choice: `M12190006-D2-32`, 50°, 2.7 s, 1.04 m.
+  two moves, never without a safe action, and keeps 0.97 m (offline; in flight it was different, §10.2).
+  Second choice: `M12190006-D2-32`, 50°, 2.7 s, 1.04 m.
 * **Outside the permitted range** the close cases are obstacles that stop and then turn towards the vehicle. P9 excluded
   that movement for this reason.
 * The search runs whole seeds of about 240 scenarios, so it ended at 2,139 and not at exactly 2,000.
@@ -439,3 +668,137 @@ Sizes from the data sheets: Hokuyo UTM-30LX-EW (repeat accuracy 10 mm up to 10 m
 
 **Tests:** all onboard tests pass. Nothing under `simulation/` changed. The small records of the missed runs (17 MB)
 and all results are in `~/uav_autonomy/p10_m3a/`.
+
+## 10. M4A report (2026-12-25)
+
+**Conclusion.** The onboard runtime flies the simulated vehicle from its own sealed environment, over a network link, inside
+every timing limit. All five flights meet the criteria written in §4.2. **One point is open: in flight 3 the runtime had no safe
+action for 1.2 s. P9 counts that as a safety event. You decide how it counts here (§10.2, P10-D14)** before P10-A can be accepted.
+Nothing here was measured on a Jetson or on ARM64.
+
+### 10.1 What M4A was to show
+
+| Question (§4.1, §4.2) | Answer | Where |
+|---|---|---|
+| Does the runtime work as a separate system, across a network link? | **yes**: no image lost in five flights, every limit met | §4.8 |
+| Is it independent of Gazebo? | **yes**: no Gazebo topic or library in any of its processes; it runs from the portable package (60 files) | §4.8 |
+| Does it need a ground station? | **no** (flight 1) | §4.8 |
+| Does PX4 bring the vehicle down alone? | **yes**, twice: landing about 1 s after the last message, on the ground after 7.7 s, 0.3 m of movement | §4.8 |
+| Does it stay silent after a cut link comes back? | **yes** (flight 5) | §4.8 |
+| SIDESTEP in flight | **yes**, goal reached with 0.79 m of clearance, **but with the open point of §10.2** | §10.2 |
+
+### 10.2 Flight 3: 1.2 s without a safe action (open)
+
+**Found while this report was written.** The evaluator had counted the 25 decisions without judging them. §4.8 and the message
+to you after the flights left them out; they should not have.
+
+**What happened.** The obstacle started to move at 82.7 s, and the vehicle moved aside, as planned. From 85.70 to 86.90 s no way
+was safe for the whole time that P9 looks ahead, neither moving nor waiting. The runtime then did what P9 prescribes: it
+recorded `no_safe_action` and took the least bad way. After that a safe way existed again.
+
+| | Value |
+|---|---|
+| Decisions without a safe action | 25 of 1,334, in one stretch of 1.2 s |
+| Real clearance during that time | 6.10 m, falling to 5.80 m |
+| Predicted shortfall of the chosen way | 0.002 to 0.61 m, always 18 s ahead |
+| Predicted shortfall of waiting instead | 0.51 to 1.15 m |
+| Smallest real clearance of the flight | 0.79 m, about 18 s later, while the vehicle waited |
+| The same scenario offline (§9.1) | no such decision, 0.97 m; one such decision with lidar noise of 15 or 20 mm |
+
+**Why it matters:**
+* **P9's rule is stricter than §4.2.** In P9 every `no_safe_action` is a safety event: the flight counts as "not verified as
+  safe", and the sequence stops (contract FC-6 and H6). The specification keeps P9's safety criteria for the flights with a
+  board (§13).
+* **§4.2 does not repeat that rule, and the evaluator does not check it.** So flights 4 and 5 followed without a question to you.
+  Whether §4.2 was meant to include it is for you to say.
+* **The scenario was chosen because this did not happen offline.** §9.1 names 15 scenarios with a SIDESTEP and without such a
+  decision. The offline vehicle model is simple. What exactly made the difference in flight was not examined.
+
+**What speaks for the flight:** the reaction was the prescribed one, an independent check confirms every decision (§10.3), the
+obstacle was about 6 m away, and the smallest real clearance was almost four times the limit.
+
+**P10-D14, your choice:**
+* **(a) Accept flight 3 with this event on record** (recommended). M4A was to show the runtime as a separate system, and it
+  behaved exactly as P9 prescribes. P9 as a navigation method is not judged again here.
+* **(b) Apply P9's rule.** Flight 3 is then not passed, and SIDESTEP stays an open item before hardware.
+* A new flight with another scenario is possible in both cases. It needs a new candidate, and it could show the same.
+* **For P10-B** the rule must be settled before its SIDESTEP flight, because the specification applies P9's criteria there.
+
+### 10.3 Independent check of every decision
+
+P9's own checker (H10) works out every decision a second time, without the navigation code. M4A's evaluator does not include it,
+although the specification expected that this check could be reused. It was run for this report, unchanged.
+
+| Flight | Decisions | Confirmed | Broken safety rules |
+|---|---|---|---|
+| 1 | 844 | 844 | none |
+| 2 | 944 | 944 | none |
+| 3 | 1,334 | 1,334 | none; the 25 of §10.2 were recorded as P9 demands |
+| 4 | 220 | 220 | none |
+| 5 | 249 | 248 and 1 stop | none |
+
+In flights 4 and 5 the checker also reports that the number of decisions differs from the number of position targets. Both have a
+known cause and come from the fault itself:
+* **Flight 4:** the killed process lost the last 0.45 s of its event record, which was still in memory. PX4's log shows messages up
+  to 0.05 s before the kill.
+* **Flight 5:** the simulation clock arrives over the cable, so it stood still at 85.44 s. The planner decided 20 times in that
+  moment, and one position target was sent.
+
+### 10.4 Compared with P9's accepted flights of the same scenarios
+
+| | Clearance: P9 / M4A | Start to goal: P9 / M4A | Waiting decisions: P9 / M4A |
+|---|---|---|---|
+| Static, S-2 (flight 1) | 0.57 / 0.66 m | 42.0 / 38.7 s | 57 (HOLD) / 0 |
+| Crossing obstacle, D1-1 (flight 2) | 1.41 / 1.42 m | 44.1 / 43.7 s | 68 / 64 (YIELD) |
+
+One flight each, so small differences mean nothing. There is no sign that the separation makes navigation worse.
+
+### 10.5 Faults found on the way
+
+| Fault | Found in | State |
+|---|---|---|
+| 8 % of the depth images lost with the default network buffer | probes before step 1 | fixed: 4 MB in the new DDS profile |
+| Old position targets delivered after a cut | step 1 | fixed: fixed hardware address |
+| Candidate not verifiable from its file | step 2, before the start | fixed, tested |
+| Ground station had to be killed at the end | step 2 | fixed: the cable goes first |
+| PX4's own position targets taken for the runtime's | step 2 | fixed |
+| PX4 setting for flights without a ground station not applied | step 4, before take-off | fixed, rehearsed again |
+| Evaluator checks neither P9's rule on `no_safe_action` nor H10 | this report | **open**: the evaluator belongs to the frozen candidate; to be added before P10-B |
+
+All were in M4A's own code or settings. The accepted P9 code was not changed.
+
+### 10.6 What P10-B takes over
+
+* **The board's network settings:** buffers of 4 MB and a fixed hardware address for PX4's side (`onboard/README.md`).
+* **The evaluator,** with the two missing checks added. The delay from image to position target was easy to measure here because
+  both sides share one clock. A board has its own.
+* **The end of the records.** If the onboard computer dies, its records can end about 2 s early. PX4's log covers that time.
+* **Two confirmed facts about PX4:** it lands about 1 s after the last message without hovering first, and `NAV_DLL_ACT` 0 is
+  enough to fly the simulated vehicle without a ground station.
+
+### 10.7 Limits
+
+* Each flight was flown once, in simulation, without added sensor noise.
+* The onboard side had 6 processors and 4 GB of a PC. That is not a Jetson.
+* A virtual cable is not a real one. It has no driver, no load from others and no loose contact.
+* The creeping obstacle D3-1, heat and sustained load are left to P10-B (§4.2).
+
+### 10.8 Records
+
+Everything is in `~/uav_autonomy/`: the five flights and the ground runs 2.1 GB, the images and offline trials 1.2 GB. The runs
+were only read for this report. There is no second copy.
+
+| Record | SHA-256, first 16 digits |
+|---|---|
+| `state/p10-m4a-candidate-v2.json` (the candidate `dad3af6d`) | `625630ad854eef68` |
+| `state/p10-m4a-policy-A-approval-v2.json` | `84efd8576de8898c` |
+| `state/p10-m4a-authorization-v2.json` | `2598e28e13df1d49` |
+| `state/p10-m4a-dad3af6dd22a-2598e28e13df-1798163433579015731.json` (the sequence) | `67f4dbbb2d7fc579` |
+
+| Flight | `summary.json` | `m4a-evaluation.json` | Check of §10.3 (`p10_m4a/decision-check/`) |
+|---|---|---|---|
+| 1 | `15a61c4e6245d35f` | `13b8e6bc0235f233` | `1faf07edc319c2ca` |
+| 2 | `ee738537f5a86365` | `e70a17c417dee2df` | `4492c77cdd1c3adf` |
+| 3 | `346ba1632da39f34` | `840eacc1873dec47` | `d042572928a44941` |
+| 4 | `a04f3531df30f7e2` | `6e63505ab38372e3` | `0dbbfcec569555c6` |
+| 5 | `bc277667bcf72a46` | `7382f4f6eccbdcc3` | `9cf83158b5a75c9e` |

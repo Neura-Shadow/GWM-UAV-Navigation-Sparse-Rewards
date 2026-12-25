@@ -5,7 +5,7 @@
 results (its §17). Nothing was flown. Every later milestone needs its own authorization.
 
 **Split on 2026-12-19, because no board exists** ([scope amendment](v3_sim_p10_scope_amendment.md)): P10-A shows on the
-workstation that the software is ready to be deployed (M3A, done 2026-12-20; M4A; M5A). P10-B is this document's M3 to M5 on a real
+workstation that the software is ready to be deployed (M3A, done 2026-12-20; M4A, flown 2026-12-25; M5A). P10-B is this document's M3 to M5 on a real
 board. It is deferred, and P10-D1, the board, stays open.
 
 This document rests on a read-only audit of the accepted P5, P8 and P9 code and runs, and on public documentation for the
@@ -142,7 +142,8 @@ unknown until M3 measures it.
 
 ## 4. Open P9 issues
 
-None of these blocks P10's offline milestones (M1 to M3), and none of them changes the accepted P9.
+None of these blocks P10's offline milestones (M1 to M3), and none of them changes the accepted P9. **Since M4A (2026-12-25)** the first
+two have occurred in one simulated flight ([amendment §10.2](v3_sim_p10_scope_amendment.md)); how it counts is open (P10-D14).
 
 | Issue | Engineering impact | Covered offline? | Blocks P10? | Minimum further validation |
 |---|---|---|---|---|
@@ -198,7 +199,7 @@ integration. Neither is designed here.
 | P10-D4 | The milestones of §6, with M3 as go or no-go and at most 6 flights, all in M4 | **approved 2026-12-19** |
 | P10-D5 | Start M1: the specification only, no code | **approved 2026-12-19** |
 | P10-D6 to D8 | The specification, and PX4's two failsafe settings for M4 (M1 §15) | **approved 2026-12-19** ("核准，開始 M2") |
-| P10-D9 to D13 | The split into P10-A and P10-B, M3A, M4A's design, AI as a later milestone; D11 (ARM64 check) is open | [amendment §8](v3_sim_p10_scope_amendment.md) |
+| P10-D9 to D14 | The split into P10-A and P10-B, M3A, M4A's design, AI as a later milestone; D11 (ARM64 check) and D14 (flight 3 of M4A) are open | [amendment §8](v3_sim_p10_scope_amendment.md) |
 
 ## Sources for the board data (read 2026-12)
 

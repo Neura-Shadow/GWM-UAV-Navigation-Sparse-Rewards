@@ -14,7 +14,7 @@ from gwm_px4_control.execution_timing import controller_transport_env
 
 from .control import FIELDS, ControlCore
 from .fast import FastProcessor
-from .monitor import Board, graph_facts
+from .monitor import Board, graph_facts, loaded_libraries
 from .perception import PerceptionCore
 from .records import FrameRecorder, LineRecorder, stall_once
 
@@ -83,8 +83,15 @@ class Process:
     def every(self, period_s, callback):
         return self.node.create_timer(period_s, callback, clock=self.steady)
 
+    def facts(self):
+        """What this process listens to and which program code it uses. Written at the start, because a killed process writes
+        no result, and again at the end."""
+        return {"pid": os.getpid(), "subscriptions": sorted({s.topic_name for s in self.node.subscriptions}),
+                "libraries": loaded_libraries()}
+
     def run(self, finished=lambda: False):
         """Spin until told to stop. Returns the error, if one ended it."""
+        (self.folder / "process.json").write_text(json.dumps(self.facts(), indent=1) + "\n")
         gc.collect()
         gc.freeze()  # everything loaded so far stays: the garbage collector need not scan it during the flight
         try:
@@ -96,7 +103,7 @@ class Process:
 
     def finish(self, result, frames=None):
         """After the last message: close the records, then write the result. Control has ended by now."""
-        result["subscriptions"] = sorted({s.topic_name for s in self.node.subscriptions})
+        result.update(self.facts())
         self.node.destroy_node()
         if self.rclpy.ok():
             self.rclpy.shutdown()
@@ -156,7 +163,7 @@ def perception(settings, records):
 def control(settings, records):
     from std_msgs.msg import String
     if settings.mode == "sitl":
-        gates(os.environ, flight=True)
+        gates(os.environ, flight=settings.rehearse is None)
     transport = controller_transport_env(settings.timing)
     if {k: os.environ.get(k) for k in transport} != transport:
         raise ValueError("control needs P2's transport settings: " + ", ".join("%s=%s" % i for i in transport.items()))
@@ -192,7 +199,7 @@ def control(settings, records):
     result = p.finish({"process": "control", "mode": settings.mode, "error": error, **core.result()})
     if result["outcome"] == "refused":
         return 2
-    return 0 if result["outcome"] in ("completed", "supervisor_abort") else 1
+    return 0 if result["outcome"] in ("completed", "supervisor_abort", "rehearsed") else 1
 
 
 def monitor(settings, records):

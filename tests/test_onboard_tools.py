@@ -41,6 +41,7 @@ class Quiet(player.Player):
 
     def __init__(self, at):
         self.commands, self.stamps, self.repeats, self.late, self.images, self.at, self.speed = [], [], 0, 0.0, {}, dict(at), 40.0
+        self.stopped = False
 
     def publish(self, kind, payload, shift_ns):
         stamp = (payload if kind == "clock" else payload["timestamp"] / 1e6) + shift_ns / 1e9
@@ -189,7 +190,7 @@ def test_the_folder_works_without_the_repository(tmp_path):
 
 def test_the_start_file_gives_each_process_its_own_transport_settings():
     sensor, other = start.environments({"PYTHONPATH": "/x"})
-    assert sensor["FASTRTPS_DEFAULT_PROFILES_FILE"].endswith("p3_fastdds.xml")
+    assert sensor["FASTRTPS_DEFAULT_PROFILES_FILE"].endswith("network_fastdds.xml")
     assert other.get("FASTRTPS_DEFAULT_PROFILES_FILE") != sensor["FASTRTPS_DEFAULT_PROFILES_FILE"]
     assert all(e["PYTHONPATH"].split(os.pathsep) == [str(ROOT / "onboard"), "/x"] for e in (sensor, other))
     assert not [k for k in other if k.startswith("GWM_ALLOW")]  # it gives no permission by itself

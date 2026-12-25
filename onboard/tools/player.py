@@ -1,7 +1,7 @@
 """Play one recorded P9 flight over ROS 2 in real time, for a paced replay (M1 §11, §12 step 2).
 
   player.py RUN_DIR [--prefix /gwm_replay] [--speed 1.0] [--out result.json] [--wait]
-                    [--drop depth@95+0.5 ...] [--lose 0.1]
+                    [--drop depth@95+0.5 ...] [--lose 0.1] [--mark 2.0]
 
 It publishes what the flight's processes received, at the recorded times: depth images, camera information, lidar scans,
 /clock and PX4's output topics. It plays the part of PX4 only under the replay prefix, never on a real PX4's topics.
@@ -19,6 +19,9 @@ choice is the same in every run.
 
 **Several flights.** With `--wait` the player loads the flight, says so, and waits for a line with the time to add to every
 stamp. So the next flight can begin at once, with stamps that go on.
+
+**Faults from outside (P10-M4A).** With `--mark` the player prints `mark TIME` once, when the recorded vehicle has moved that many
+metres. SIGINT or SIGTERM ends it early, with a result. The result says when each of PX4's inputs last received something.
 """
 import argparse
 import array
@@ -28,6 +31,7 @@ import math
 from pathlib import Path
 import random
 import re
+import signal
 import sys
 import threading
 import time
@@ -118,12 +122,14 @@ class Player:
         s = flight.calibration["static"]
         self.info = CameraInfo(width=s["width"], height=s["height"], distortion_model=s["distortion_model"], d=s["d"],
                                k=s["k"], p=s["p"], r=s["r"])
-        self.inputs = Counter()
+        self.inputs, self.last_input, self.stopped = Counter(), {}, False
+        self.mark, self.start_position = None, None
         self.depth = open(flight.run / "sensors/depth.bin", "rb")
         self.images = {}
 
     def on_input(self, key, m):
         self.inputs[key] += 1
+        self.last_input[key] = time.monotonic()
         if key == "vehicle_command":
             self.commands.append(m.command)
 
@@ -167,6 +173,12 @@ class Player:
                     value += shift_ns // 1000
                 setattr(m, name, value)
         self.pubs[kind].publish(m)
+        if self.mark and kind == "vehicle_local_position":
+            place = (payload["x"], payload["y"])
+            self.start_position = self.start_position or place
+            if math.dist(place, self.start_position) >= self.mark:
+                print("mark %r" % time.monotonic(), flush=True)
+                self.mark = None
 
     def play(self, items, offset=0.0):
         wall0, base, shift = items[0][0], time.monotonic() + 0.5, offset
@@ -209,6 +221,9 @@ class Player:
             and item[3]["target_system"] == 201
         landing = next((n for n, x in enumerate(items) if answer(x, LAND)), 0)
         while i < len(items):
+            if self.stopped:
+                stop.set()
+                return "stopped from outside"
             wall, sim, kind, payload = items[i]
             early = LAND in self.commands and LAND not in done and items[landing][0] - wall > REPEAT_S
             if early and last_sim - jumped >= SETTLE_S:
@@ -255,16 +270,21 @@ def main(argv=None):
     parser.add_argument("--wait", action="store_true", help="after loading, read the time offset from the standard input")
     parser.add_argument("--drop", type=drop, action="append", default=[], metavar="STREAM@START+DURATION")
     parser.add_argument("--lose", type=float, default=0.0, metavar="SHARE")
+    parser.add_argument("--mark", type=float, metavar="METRES")
     args = parser.parse_args(argv)
     import rclpy
+    import rclpy.signals
     flight = Flight(args.run)
     items, missing = without(timeline(flight), args.drop, args.lose)
     offset = 0.0
     if args.wait:
         print("loaded", flush=True)
         offset = float(sys.stdin.readline())
-    rclpy.init(args=None)
+    rclpy.init(args=None, signal_handler_options=rclpy.signals.SignalHandlerOptions.NO)
     player = Player(flight, args.prefix, args.speed)
+    player.mark = args.mark
+    for number in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(number, lambda *_: setattr(player, "stopped", True))
     receiving = threading.Thread(target=rclpy.spin, args=(player.node,), daemon=True)
     receiving.start()
     deadline = time.monotonic() + 30  # every topic needs its reader before the first message
@@ -276,7 +296,7 @@ def main(argv=None):
     error = error or player.play(items, offset)
     result = {"run": args.run.name, "error": error, "start_wall_s": start, "end_wall_s": time.monotonic(),
               "last_sim_s": player.last_sim, "offset_s": offset, "left_out": missing, "cpu_s": time.process_time() - cpu,
-              "sent": player.sent, "received": player.inputs, "commands": player.commands, "repeated_segments": player.repeats,
+              "sent": player.sent, "received": player.inputs, "last_received_wall_s": player.last_input, "commands": player.commands, "repeated_segments": player.repeats,
               "latest_s": player.late}
     if args.out:
         args.out.write_text(json.dumps(result, indent=1) + "\n")

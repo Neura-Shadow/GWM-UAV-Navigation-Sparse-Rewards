@@ -23,8 +23,7 @@ import sys
 import tempfile
 
 REPO = Path(__file__).resolve().parents[2]
-OWN = ("onboard/start.py", "onboard/configs/*.json", "onboard/gwm_onboard/*.py", "onboard/gwm_onboard/*.json")
-DATA = ("simulation/px4_gazebo/configs/p3_fastdds.xml",)  # the sensor transport profile, which no code file names
+OWN = ("onboard/start.py", "onboard/configs/*.json", "onboard/configs/*.xml", "onboard/gwm_onboard/*.py", "onboard/gwm_onboard/*.json")
 LISTS = ("PACKAGE.json", "REQUIRED_PACKAGES.txt")
 LOADED = """
 import json, sys
@@ -66,7 +65,7 @@ def files():
     """Every repository-relative path of the folder."""
     accepted = json.loads((REPO / "onboard/gwm_onboard/accepted_sha256.json").read_text(encoding="utf-8"))["files"]
     own = [p.relative_to(REPO).as_posix() for pattern in OWN for p in REPO.glob(pattern)]
-    return sorted({*own, *accepted, *DATA})
+    return sorted({*own, *accepted})
 
 
 def run(command, **kwargs):
