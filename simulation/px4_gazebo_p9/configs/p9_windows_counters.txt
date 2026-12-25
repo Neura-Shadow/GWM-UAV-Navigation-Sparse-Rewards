@@ -1,0 +1,39 @@
+\PhysicalDisk(1 D:)\Avg. Disk sec/Write
+\PhysicalDisk(1 D:)\Avg. Disk sec/Read
+\PhysicalDisk(1 D:)\Disk Writes/sec
+\PhysicalDisk(1 D:)\Disk Reads/sec
+\PhysicalDisk(1 D:)\Disk Write Bytes/sec
+\PhysicalDisk(1 D:)\Disk Read Bytes/sec
+\PhysicalDisk(1 D:)\Current Disk Queue Length
+\PhysicalDisk(1 D:)\% Idle Time
+\PhysicalDisk(0 C:)\Avg. Disk sec/Write
+\PhysicalDisk(0 C:)\Disk Writes/sec
+\Hyper-V Virtual Storage Device(*)\Latency
+\Hyper-V Virtual Storage Device(*)\Write Operations/Sec
+\Hyper-V Virtual Storage Device(*)\Write Bytes/sec
+\Hyper-V Virtual Storage Device(*)\Queue Length
+\Hyper-V Hypervisor Virtual Processor(*)\CPU Wait Time Per Dispatch
+\Hyper-V Hypervisor Virtual Processor(*)\% Total Run Time
+\Processor Information(_Total)\% Processor Performance
+\Processor Information(_Total)\% Processor Utility
+\Processor(_Total)\% Processor Time
+\Processor(_Total)\% DPC Time
+\Processor(_Total)\% Interrupt Time
+\System\Processor Queue Length
+\Memory\Available MBytes
+\Memory\Pages Input/sec
+\Memory\Page Reads/sec
+\Memory\Pages Output/sec
+\Memory\Transition Faults/sec
+\Memory\Page Faults/sec
+\Memory\Committed Bytes
+\Process(*)\% Processor Time
+\Process(*)\IO Read Bytes/sec
+\Process(*)\IO Write Bytes/sec
+\Process(MsMpEng)\IO Data Bytes/sec
+\Process(vmmemWSL)\Working Set
+\Process(vmmemWSL)\Page Faults/sec
+\Process(Memory Compression)\Working Set
+\Thermal Zone Information(*)\Temperature
+\Thermal Zone Information(*)\% Passive Limit
+\Thermal Zone Information(*)\Throttle Reasons

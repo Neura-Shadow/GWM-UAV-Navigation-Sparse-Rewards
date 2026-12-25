@@ -1,0 +1,4732 @@
+{
+ "contract": "p9-render-source-study-v1",
+ "depth_only_selection": {
+  "P6": "Z-p6-[ABCS]-",
+  "P7-E": "Z-p7e-p[45]-p7c-",
+  "P8": "Z-p8-p8_"
+ },
+ "first_study_tool_sha256": "8800bcb550aebc16ec0f77f61b98df00fbb92f57ad266fc9e895116ec472e295",
+ "flights": [
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "ede66a33e613588f424f784749d7e36d05e42765f98f22c5e6d6b71d58783e7f",
+    "summary.json": "7f6e7a324736391b2da31a9f6633b694f70110f1f1d1dfad903c86d470057ffc"
+   },
+   "group": "P6",
+   "other_steps_mean_ms": 4.0129,
+   "render_wait": {
+    "excess_ms_per_sim_s": 17.17,
+    "long_share": 0.1002,
+    "mean_ms": 3.959,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9984,
+   "run": "20261115T090859Z-p6-B-0-c6cb047e",
+   "timing_trace": {
+    "bytes": 41346625
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "17ff75a48acce975fc7237d3f2678f1981c80c82f2c9fbd278b1434799db2645",
+    "summary.json": "d877f7dbf0384e38c4750ecac5c8133eca5c7086a92fa33950650c0a1c5736b9"
+   },
+   "group": "P6",
+   "other_steps_mean_ms": 4.0143,
+   "render_wait": {
+    "excess_ms_per_sim_s": 10.6,
+    "long_share": 0.0586,
+    "mean_ms": 3.98,
+    "steps": 2081
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9975,
+   "run": "20261115T091223Z-p6-B-1-b942e065",
+   "timing_trace": {
+    "bytes": 27161105
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "5b9d63a343cc0f056f38a25fb1fdd0d8457a63e12d62342be0e030fc92010054",
+    "summary.json": "01dabe15a34a3b301cb39caf831610f6c091fe70fcf3bb3f601ab242459ff0e8"
+   },
+   "group": "P6",
+   "other_steps_mean_ms": 3.9997,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.37,
+    "long_share": 0.0206,
+    "mean_ms": 4.005,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261115T101236Z-p6-S-1-fbfa0da3",
+   "timing_trace": {
+    "bytes": 33730197
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "3b61308ce72d992e260f5bcb660ddb808d10c7f4baa3a721374a6bf0dc9e3d1f",
+    "summary.json": "0447ffe3d711788cf94e399083964bb063d1c6a690f4d1d6cd008ff337a38e67"
+   },
+   "group": "P6",
+   "other_steps_mean_ms": 4.001,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.53,
+    "long_share": 0.0213,
+    "mean_ms": 4.012,
+    "steps": 2393
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9994,
+   "run": "20261115T101515Z-p6-S-2p-1deb786d",
+   "timing_trace": {
+    "bytes": 31026010
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "6b59f04808398a4e59dbbcdddfc66fc3a1a08359a0c41dd550a1078eb5460d3a",
+    "summary.json": "3a5ee93816718be422c05dc8408aaacac5df197c5e33d80a13d450313f40fa92"
+   },
+   "group": "P6",
+   "other_steps_mean_ms": 4.0134,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.98,
+    "long_share": 0.0266,
+    "mean_ms": 3.994,
+    "steps": 2064
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9972,
+   "run": "20261115T101746Z-p6-S-3-905a75fa",
+   "timing_trace": {
+    "bytes": 27218060
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "017a9b42b09b55d4383fc2d24386e353dc8ab4ad5f57452e9e683cff054b4b22",
+    "summary.json": "b9026a18074df3b3a24cd039d7e9d04d5be6824e4c97682fb6a0c1fd4840d4ad"
+   },
+   "group": "P6",
+   "other_steps_mean_ms": 4.0002,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.54,
+    "long_share": 0.0545,
+    "mean_ms": 4.039,
+    "steps": 2424
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9988,
+   "run": "20261115T102004Z-p6-S-4-758b6a5e",
+   "timing_trace": {
+    "bytes": 41924456
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "74a14ae35d45a84a07828311c01fb027c3d14fcb704c7e46e3ba99172f9dae78",
+    "summary.json": "bad49bdf548d29723befa473919e00d2cfb9b200b5db0e03ec4de7f502bc417f"
+   },
+   "group": "P6",
+   "other_steps_mean_ms": 4.0029,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.03,
+    "long_share": 0.016,
+    "mean_ms": 3.984,
+    "steps": 2194
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261115T102312Z-p6-S-5p-d8f52054",
+   "timing_trace": {
+    "bytes": 28651371
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "add5aeac5dbe686d5ff5d9090029b090db9bb9ea9942d80da17edacfd5a51c40",
+    "summary.json": "526302b7985d9ce7ffe675dfa36210fbfc7fa1d1fe4424b5cce62b35f31f96f2"
+   },
+   "group": "P6",
+   "other_steps_mean_ms": 4.0015,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.55,
+    "long_share": 0.0272,
+    "mean_ms": 3.991,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261115T120404Z-p6-C-1-a9b38f97",
+   "timing_trace": {
+    "bytes": 42435102
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "0007fc3a92f4f33d66d31fc1cdcc868e6ba9c5a16728918f9267fedb5a74fa3b",
+    "summary.json": "381be4fca7bcc55495eea1baf4d2675e4c9266eef6cde3b89b665e5ae88467d4"
+   },
+   "group": "P6",
+   "other_steps_mean_ms": 3.9995,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.67,
+    "long_share": 0.0462,
+    "mean_ms": 4.005,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261115T120713Z-p6-C-2-ad2766a1",
+   "timing_trace": {
+    "bytes": 42041665
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "01195c111ed62554dd2d339ccd4b0960ed0a956a922df46892f352e43710a8ac",
+    "summary.json": "723293efc8a32cfa0233e648f8090fb2efe24980b71f0c6c1015ce8bda51123b"
+   },
+   "group": "P6",
+   "other_steps_mean_ms": 4.0003,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.92,
+    "long_share": 0.028,
+    "mean_ms": 3.998,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261115T121018Z-p6-C-3-bea8cdfa",
+   "timing_trace": {
+    "bytes": 78184361
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "287a4cfefe7f43b8c4f1e0b48ea56ab41fe2ab5462119fd7a74a34cfaa8b508c",
+    "summary.json": "7aaf41734bc827cca658e67e11b0e937a7fbe7ab130c8b169a193551ae7f8445"
+   },
+   "group": "P6",
+   "other_steps_mean_ms": 4.0032,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.63,
+    "long_share": 0.0255,
+    "mean_ms": 3.979,
+    "steps": 2079
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261115T121524Z-p6-C-4-8623a241",
+   "timing_trace": {
+    "bytes": 27686527
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "24d7a5533f11dc3efe6bbe7ce279e86fbdf9eb5d1f00d50a4eb2d21d64a2b9f3",
+    "summary.json": "483cce3fe86d375b49008b3e5443dbe0cfce2be409570ad68dbcb7f24601f2d2"
+   },
+   "group": "P6",
+   "other_steps_mean_ms": 4.0798,
+   "render_wait": {
+    "excess_ms_per_sim_s": 14.4,
+    "long_share": 0.0696,
+    "mean_ms": 4.157,
+    "steps": 2098
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9782,
+   "run": "20261115T121745Z-p6-C-5-14840ae1",
+   "timing_trace": {
+    "bytes": 27673204
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "6d9c48107ea076be57e8690aacfe7460adbd6656fac3ee137c045f8b402022e8",
+    "summary.json": "b63268e49b259ff618c5d2c6f24355d4fa8967394ec6112b752b73af6aa3c4ef"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0006,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.42,
+    "long_share": 0.0334,
+    "mean_ms": 3.996,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261122T080108Z-p7e-p4-p7c-4000351-ce7909e5",
+   "timing_trace": {
+    "bytes": 40681820
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "2419b14e6509d85463144cf85ecb8447298480994a396c25137dfc41b1e4d78f",
+    "summary.json": "bdbabe4663d47ae8af31cc8e4f43f49d280eb899968e2b769631c73321c353e1"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9932,
+   "render_wait": {
+    "excess_ms_per_sim_s": 11.55,
+    "long_share": 0.0371,
+    "mean_ms": 4.056,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261122T080429Z-p7e-p5-p7c-4000351-884f1857",
+   "timing_trace": {
+    "bytes": 38833448
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "9ab09420b0342b2fced1c2beaf032a8ea05b1eadf10df95f6e22763e9276c589",
+    "summary.json": "572dfc6b8f51171b3a2b86da3bbd9076487a53666c1ab85c19090778643073a3"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9974,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.58,
+    "long_share": 0.0499,
+    "mean_ms": 4.019,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261122T080735Z-p7e-p4-p7c-4000367-65260acf",
+   "timing_trace": {
+    "bytes": 43154570
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "644ad5d0d9d474045badd4e6f457172fe732e011a1af8f2a934c0a21a2f61b2b",
+    "summary.json": "d1042eadab2a52504afb39be91d2bc814c36e7c76ebf84b44643b061077b977d"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0108,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.12,
+    "long_share": 0.04,
+    "mean_ms": 3.995,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9978,
+   "run": "20261127T130009Z-p7e-p4-p7c-4000351-94254eca",
+   "timing_trace": {
+    "bytes": 40574451
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "26c02b6c66db3f074f424f1bba600942cf182c55556391336015e51d2b6cf6ff",
+    "summary.json": "41524ecd894f0104ecdcf59b34f403a34c90de1bf66fb8ff9747d57659a4ddf8"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0026,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.36,
+    "long_share": 0.0322,
+    "mean_ms": 3.981,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T130315Z-p7e-p5-p7c-4000351-bda9f5db",
+   "timing_trace": {
+    "bytes": 40748552
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "a0fbbe0b10e28620aa9a17197ddaff9430e659423a24188c669d6c9c271d93e5",
+    "summary.json": "847dd9ab337ad9c4808ab61d0e0ddb608e17bc377b62fbdfc08149255c5f0e73"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0076,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.62,
+    "long_share": 0.0416,
+    "mean_ms": 4.024,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9976,
+   "run": "20261127T130618Z-p7e-p4-p7c-4000367-8fcf9efc",
+   "timing_trace": {
+    "bytes": 42815401
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "43637540ff060bdd6f87a08255e67204f8d998661b6fa68d0654c2d1644e2e7b",
+    "summary.json": "d2f35ff82ca9112dcdf4cacd26c69c18e75ddf0fc543d7671354ca64b3608b9b"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0052,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.06,
+    "long_share": 0.0351,
+    "mean_ms": 3.993,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.999,
+   "run": "20261127T130931Z-p7e-p5-p7c-4000367-7dc882ab",
+   "timing_trace": {
+    "bytes": 41331906
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "6d6d928a759ae8cdbb61e7bef08d7b8ba006fe0b585f069582f307c04cc78683",
+    "summary.json": "3e3d29c3f7b8aadc4b94484807c6275fb26e78ff9202cfb9c71b5666ec1884e8"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9971,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.04,
+    "long_share": 0.0363,
+    "mean_ms": 4.026,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261127T131239Z-p7e-p5-p7c-4000355-bdfaa278",
+   "timing_trace": {
+    "bytes": 40124500
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "c86e9081ac25fb06ae9524675187c7439ebbffafea74d93cd4ac02a2c64a9a1a",
+    "summary.json": "0718fb96d601aab4574da6063d7694c94cd29501f74db4b9f0ba69c43ea7fa81"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9996,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.13,
+    "long_share": 0.0375,
+    "mean_ms": 4.011,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9997,
+   "run": "20261127T131546Z-p7e-p4-p7c-4000355-254d15cf",
+   "timing_trace": {
+    "bytes": 40032860
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "0106ec0bc749b78732d20c6ccd6c88e4e170c63d9ead0ecbe9f1b8d551e4cb28",
+    "summary.json": "fd4fe6483897c0b45755a981772ddaab01675c8dec85e5d46bdb05b0cbd64ca6"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9993,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.57,
+    "long_share": 0.0425,
+    "mean_ms": 4.021,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9995,
+   "run": "20261127T131858Z-p7e-p5-p7c-4000398-0a4e1ed0",
+   "timing_trace": {
+    "bytes": 41403826
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "621dd5ff1c87392dcd04f3f31fb51684dc275b16fd73d088925d69f8f10105b5",
+    "summary.json": "80be80fd6bbb32358244f996b92b3cba600c002707996a5c8c6636989996157f"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0014,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.47,
+    "long_share": 0.033,
+    "mean_ms": 4.004,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9996,
+   "run": "20261127T132211Z-p7e-p4-p7c-4000398-a16a0a33",
+   "timing_trace": {
+    "bytes": 43066211
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "da897b8cba87bbaa6a0ac2565bf504f989cb4c382c0ec6ec99a6799fc4181637",
+    "summary.json": "88303107e0129b62a8ab320da6530f381855f561b41d1c836f6a7bb4893657ab"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0021,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.81,
+    "long_share": 0.0441,
+    "mean_ms": 3.996,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9996,
+   "run": "20261127T132524Z-p7e-p5-p7c-4000394-7f7f366b",
+   "timing_trace": {
+    "bytes": 40632826
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "52b17ad9641230d665dce6c10f9bed77f066b38fb35efe7d6b050e3e4b119680",
+    "summary.json": "60955e4e65bf298d64729ec5f29287cd025c6d961fe06a8428b4030d550037e8"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9991,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.33,
+    "long_share": 0.0293,
+    "mean_ms": 4.006,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T132829Z-p7e-p4-p7c-4000394-7e306b3d",
+   "timing_trace": {
+    "bytes": 40297301
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "ba0eb046d63913008ace93a9c91f5845624ddd19b43a1f458e29f5ba61f632c7",
+    "summary.json": "8af377e1d4862e860b62f466b493acbbb2012cba51389ce34c1d9e67c9ab089d"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0127,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.86,
+    "long_share": 0.0384,
+    "mean_ms": 3.995,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9974,
+   "run": "20261127T133131Z-p7e-p4-p7c-4000396-d4b67e6c",
+   "timing_trace": {
+    "bytes": 35489143
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "3630074f6a1e4f60fe292c45a85bf9f2da73d2f5366fb6ae503cf8b27e9e5dc8",
+    "summary.json": "b766c5103aeacb903eba03a4a46fc63cfabf083a1545982c8ece6745af81b217"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0047,
+   "render_wait": {
+    "excess_ms_per_sim_s": 3.93,
+    "long_share": 0.0227,
+    "mean_ms": 3.966,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T133417Z-p7e-p5-p7c-4000396-1cb357c1",
+   "timing_trace": {
+    "bytes": 35319348
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "51efca4e58a55837eddf7bb4520292477c562a4b46b3a82884bb7350040a3ba2",
+    "summary.json": "b457eb1a9a6978beabd782aa6198466eb07488a9da80077fba8db241f6b0afed"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9994,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.57,
+    "long_share": 0.0309,
+    "mean_ms": 4.004,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T133704Z-p7e-p5-p7c-4000381-4e9454e8",
+   "timing_trace": {
+    "bytes": 41542389
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "8813dce6f605ea715ad939ea5a70c4036662c0c3b8e26ae549622469d40ddb41",
+    "summary.json": "366aa3a3cf6db3106fe7b74c192715a93ded841f4d35406e81b2fbdbb2f28bd7"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0007,
+   "render_wait": {
+    "excess_ms_per_sim_s": 3.76,
+    "long_share": 0.0235,
+    "mean_ms": 3.995,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T134011Z-p7e-p4-p7c-4000381-3fafaa68",
+   "timing_trace": {
+    "bytes": 36249313
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "2d66e81438d93fb2ace5954dd7341c3d77cc3ee3b9ab276a1ea7ba3ef933ef01",
+    "summary.json": "566ba6167a94e65e11ddb54661ef583d7c1a6cbd380fa6235bc906cc6d22bb9b"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0014,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.25,
+    "long_share": 0.0247,
+    "mean_ms": 3.99,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T134258Z-p7e-p4-p7c-4000373-391fce64",
+   "timing_trace": {
+    "bytes": 40469084
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "d56a1270a40269e2e9871f259bb12ed23c23d2516875c76a6619c9f7afc7310e",
+    "summary.json": "c2315b0914cef80d140a4ff0758f90bb3952abe21c2e22ac7c400f93fa1c8877"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0026,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.66,
+    "long_share": 0.0268,
+    "mean_ms": 3.981,
+    "steps": 2423
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T134601Z-p7e-p5-p7c-4000373-eecacdc6",
+   "timing_trace": {
+    "bytes": 40586335
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "2a49673b3837340108a8f965c99a070f422634b38624216394b753f8c96f57a7",
+    "summary.json": "88ad9197d9abdde394571171d4d34eb26d861a0b03a329ec219410f56705f5e7"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9997,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.3,
+    "long_share": 0.0313,
+    "mean_ms": 4.002,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T134904Z-p7e-p5-p7c-4000377-41904daf",
+   "timing_trace": {
+    "bytes": 39616140
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "d19fb4da3a01d63aba4c436425b314bfcd15ae72d8083d08c8a39fec9604f3f4",
+    "summary.json": "caf1cff6c1c09bce0ba45663cd7a3e0582a1fa96eca8b463fd53cdc3ebd629cc"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.01,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.77,
+    "long_share": 0.0343,
+    "mean_ms": 4.008,
+    "steps": 2419
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.997,
+   "run": "20261127T135206Z-p7e-p4-p7c-4000377-3fb83808",
+   "timing_trace": {
+    "bytes": 38866774
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "8bb6d5b56cf876e5ac4f77bfbca9036c41e1493fe6688f49541cb5c6346b9053",
+    "summary.json": "f5e86cd581e4827c4b1c1ce9222a7f5ac75497f1aa30383fd1037c8754feb7b9"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9991,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.94,
+    "long_share": 0.0309,
+    "mean_ms": 4.01,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261127T135517Z-p7e-p4-p7c-4000349-191bfc9e",
+   "timing_trace": {
+    "bytes": 41505374
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "bbef844775d82bc447538d4ebe81f0133544cebc14cd7a8b5e7ec7058ff95d58",
+    "summary.json": "aefc843255b8f9e1fbd275625d1e14fbff7a589658502c030be3755e0e0a19bd"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0027,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.03,
+    "long_share": 0.0363,
+    "mean_ms": 3.985,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261127T135824Z-p7e-p5-p7c-4000349-581f55cf",
+   "timing_trace": {
+    "bytes": 41441547
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "f8b69e7107d155c872633d926765df20f766b9f0813fcc1a39779f7b996e6b29",
+    "summary.json": "06887666b3c9b974fe4fc84c99629220fe7a2f7a060c2d776c64c0e70d32245b"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0006,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.19,
+    "long_share": 0.0322,
+    "mean_ms": 4.002,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261127T141118Z-p7e-p5-p7c-4000357-54b8e6ef",
+   "timing_trace": {
+    "bytes": 40581953
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "de27591986f60a3db562e5a2412e0fa3fcf548fc33a70b838577a5e612b99172",
+    "summary.json": "820944bae84897523686ee21be730171ea0fd0af941db6752aaf7302a561b8fb"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0003,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.74,
+    "long_share": 0.0293,
+    "mean_ms": 3.999,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T141427Z-p7e-p4-p7c-4000357-79da0662",
+   "timing_trace": {
+    "bytes": 40374073
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "dc1158d1bf98c5020a9073f1bf2709db55b19ea30a38fc32280502044b8df156",
+    "summary.json": "87dfc7355f2605603fe8a4b421cf3e6699e301a6421a4c45cc5d9053b96d2942"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0004,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.09,
+    "long_share": 0.052,
+    "mean_ms": 4.007,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9997,
+   "run": "20261127T141729Z-p7e-p5-p7c-4000375-86eb97b9",
+   "timing_trace": {
+    "bytes": 64086827
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "5a19ee5579c6753349697c117382b57a98166a1f50ddd3f43f403fe58b72228e",
+    "summary.json": "961cbe67334b1e49b3780194bad108285c3730d48d13cfb60838c8a7410b8b53"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.998,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.92,
+    "long_share": 0.0326,
+    "mean_ms": 4.014,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T142154Z-p7e-p4-p7c-4000375-73a8b562",
+   "timing_trace": {
+    "bytes": 42539070
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "ad85b7936b498f9b90c54d173b947e38a57a44d2ff37339401105d4fc353b095",
+    "summary.json": "ab83f0647c60a692e3e3ebd9b8976db1aa822921268f22ef748dd4365e14ceba"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9993,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.56,
+    "long_share": 0.0363,
+    "mean_ms": 4.005,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T142502Z-p7e-p5-p7c-4000374-38c2dc51",
+   "timing_trace": {
+    "bytes": 45911612
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "a3cf153bbb80f13ff4198ccf41ec5b7f88b2a57ae76eead7f7a0c766c0359582",
+    "summary.json": "e89562188ad20729f8c1a0010f280388ddcca6cedb7c5cb9593c8537b54522d0"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0014,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.05,
+    "long_share": 0.0309,
+    "mean_ms": 4.0,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9997,
+   "run": "20261127T142823Z-p7e-p4-p7c-4000374-31e21ca3",
+   "timing_trace": {
+    "bytes": 41435573
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "c55cf4c398ba25b00b8061aa864139e9e9452316566dee08ee6a538eac49658d",
+    "summary.json": "771d53983766f4b3730997a9be3e5d1d2cdee2d00f59458b5c0b056c04078ce6"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9994,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.16,
+    "long_share": 0.0239,
+    "mean_ms": 4.008,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261127T143132Z-p7e-p4-p7c-4000379-c9bb5e81",
+   "timing_trace": {
+    "bytes": 35911499
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "535128f4b16a5cd0db60bf980b36a2cdc48537022a1fdce47f0fe369464e36ba",
+    "summary.json": "3215355ab2ba329ec330fd42529ac1b6084b18f0778145ec347b3eca501693c7"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9999,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.16,
+    "long_share": 0.0449,
+    "mean_ms": 4.003,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261127T143421Z-p7e-p5-p7c-4000379-75ed4ffa",
+   "timing_trace": {
+    "bytes": 36031770
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "abde1dac32b05674eef2e5785f8c87e101dec111f08e323f40e3b523257bb268",
+    "summary.json": "1a57aea28dbba3c753fa08e17393c3b42c8134167db0389c5d90e065c93a4a03"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9955,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.95,
+    "long_share": 0.0338,
+    "mean_ms": 4.033,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T143713Z-p7e-p4-p7c-4000385-51fb0e2b",
+   "timing_trace": {
+    "bytes": 48482060
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "c80954b49394318333b27e06f72e2f0b50891c0ddfa4ca4ef4341a2010ce280b",
+    "summary.json": "11f495e95712780f7af47a898ca0556ac9d38c4ead519db32fc95c0d4bd80bc7"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0011,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.27,
+    "long_share": 0.0305,
+    "mean_ms": 3.996,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261127T144043Z-p7e-p5-p7c-4000385-64889843",
+   "timing_trace": {
+    "bytes": 41581950
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "b5ec617664fab993895e7e7c9cd705e906941358d3785d085a5edca1d0256254",
+    "summary.json": "27d1ac1a814d3d9274b90fc43ff83b9abdf7db011f5e345dd75704655b6b7cf8"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9996,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.64,
+    "long_share": 0.0507,
+    "mean_ms": 4.017,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9996,
+   "run": "20261127T144355Z-p7e-p4-p7c-4000363-acb42a3c",
+   "timing_trace": {
+    "bytes": 47144907
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "6ab3d23b0985a841a24c7179832d7b7020bbd0341cf7ba0f127cc6e35de4300b",
+    "summary.json": "1d5f3052a557bff9bcdc6f254fe18d49d021c068fe07e25ec6ada73d8d9929d2"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9998,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.09,
+    "long_share": 0.0334,
+    "mean_ms": 4.015,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9996,
+   "run": "20261127T144723Z-p7e-p5-p7c-4000363-15006e59",
+   "timing_trace": {
+    "bytes": 40250856
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "a80d1d01926dba5e18b24f2686ab4d430f7677bea56c1e9508bd040dc6f7535a",
+    "summary.json": "f26b4fb36d5f95a251d06883814c23f34e16e1d6b2a62ffc227d41dd7d626762"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9974,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.65,
+    "long_share": 0.0342,
+    "mean_ms": 4.022,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261127T145028Z-p7e-p4-p7c-4000359-e858f700",
+   "timing_trace": {
+    "bytes": 40488713
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "b1d2062d16dd6b70d3bd90cffb9e12f84e21e14c468d1915c6b9e70335feb595",
+    "summary.json": "089af110e67d3e293620b32af30e38df82fb3c81ef454d0cd81d561fb0f0676a"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9986,
+   "render_wait": {
+    "excess_ms_per_sim_s": 9.81,
+    "long_share": 0.0544,
+    "mean_ms": 4.035,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9992,
+   "run": "20261127T145336Z-p7e-p5-p7c-4000359-12012861",
+   "timing_trace": {
+    "bytes": 40525570
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "a0f7322747f653e81b421a6cb01f6d31154d9e02679f5d4ee8d780c33b72db27",
+    "summary.json": "79555ffb5d284cc705a3875737998d8f8d35b8af832e7b221c255a012461434e"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.81,
+    "long_share": 0.0557,
+    "mean_ms": 4.019,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9994,
+   "run": "20261127T145643Z-p7e-p4-p7c-4000360-10b0b237",
+   "timing_trace": {
+    "bytes": 45597250
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "516ba700cf9052ad7b64b2c2e20ff2876504408a0b0332d9bb3da1b715c53cc7",
+    "summary.json": "bbd08b4a0b867c73b9c79e2b42e0b560f44fa2e40be42b58fc99d993b5d49ab2"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0034,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.72,
+    "long_share": 0.0384,
+    "mean_ms": 3.982,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261127T150007Z-p7e-p5-p7c-4000360-e42ee413",
+   "timing_trace": {
+    "bytes": 45909013
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "148e577c61324b37f819e071ed7bd2c4bb29a1b1f3f395a8a6659fe15a05bee8",
+    "summary.json": "2e0079d603b56b8acb37ffb194f270f8239282b1073aef0fb90616617334c6da"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9976,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.1,
+    "long_share": 0.0474,
+    "mean_ms": 4.021,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261127T150333Z-p7e-p5-p7c-4000382-998f6d1e",
+   "timing_trace": {
+    "bytes": 40784614
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "16b96d448229456fe1ccc96dfdfcba1b1def4304b717a31f80d6c725f0883a1f",
+    "summary.json": "faef6446bd45213e4d2e92dba480e79172d38153282d754954a518aa6d2cf288"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0047,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.27,
+    "long_share": 0.0565,
+    "mean_ms": 4.011,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9986,
+   "run": "20261127T150640Z-p7e-p4-p7c-4000382-ca6304df",
+   "timing_trace": {
+    "bytes": 40560886
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "7efd9eadabd6a99799a13a39bb921d96605e075c0bd9531786cb38eca74428ff",
+    "summary.json": "51a1a1cceb3af0b835162f4b34232eb386497bf0e13749f4413821aa8e986300"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9999,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.05,
+    "long_share": 0.0313,
+    "mean_ms": 4.001,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T150944Z-p7e-p5-p7c-4000354-0ea88d72",
+   "timing_trace": {
+    "bytes": 40656988
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "ad7a15f77328470e04ec420ece92b23b20b2f847f60911b8ce52bf54f7d45903",
+    "summary.json": "e49dec472f93d070dacfa8f6af3032a00df40028a5d3bb629e769c359981bc95"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9985,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.4,
+    "long_share": 0.0544,
+    "mean_ms": 4.014,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261127T151251Z-p7e-p4-p7c-4000354-2713c57a",
+   "timing_trace": {
+    "bytes": 40434441
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "ecdd11dfa255e3b819c4fc0ac41314b4aec9f4da3bb9d013060888ab93b25669",
+    "summary.json": "b775a2735fad393db0bb98a387b321b4bf6012876e062ff95ae800819926b0a0"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0023,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.45,
+    "long_share": 0.0301,
+    "mean_ms": 3.992,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9997,
+   "run": "20261127T152055Z-p7e-p5-p7c-4000364-c5825ec2",
+   "timing_trace": {
+    "bytes": 40601496
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "2bed9ceb82a0f3bc8c0e8bcdd45ac59a9ea4d38c1aeba5056aaa249371b0207f",
+    "summary.json": "56ff38ac5caa04484154307a155cd26811c4162140c91b8dc02da4daff04b5fb"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0036,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.86,
+    "long_share": 0.0276,
+    "mean_ms": 3.976,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261127T152358Z-p7e-p4-p7c-4000364-b1473b38",
+   "timing_trace": {
+    "bytes": 40354671
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "d81f6b56779dc0a5e700bc49ff0c2e92c437c98ebc866cc7ddd957c51f26088e",
+    "summary.json": "bb43273ba831551e7203bb1ff36a5009f2465f4898f2014ce9913e591b462392"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.003,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.65,
+    "long_share": 0.0293,
+    "mean_ms": 3.979,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T152700Z-p7e-p5-p7c-4000388-87fa0bb1",
+   "timing_trace": {
+    "bytes": 40733646
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "6fa296bf81d34593d5760fe6a4e15786db6281faf99ef3f281e0691466060431",
+    "summary.json": "174d4ec753e9313138d9360e710c76c27292fffa72be96a14c8c88e2fbf2ec29"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0026,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.78,
+    "long_share": 0.0462,
+    "mean_ms": 3.989,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261127T153003Z-p7e-p4-p7c-4000388-673c282d",
+   "timing_trace": {
+    "bytes": 40976939
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "adc75b1ecaf7a7c8a87a7846bbfb3809306a37e5e86e3790cc8c4f12ecc8068d",
+    "summary.json": "2db9d0be14ca7c715ac1b1ada56da9f3936e8dfae60f0c5e8d244aee27b9fac7"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0015,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.84,
+    "long_share": 0.0334,
+    "mean_ms": 3.994,
+    "steps": 2424
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261127T153305Z-p7e-p4-p7c-4000366-92cc2bfa",
+   "timing_trace": {
+    "bytes": 47899732
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "74d33e77ade828829ba34d6274a75912cb48f65e572e50efb689dc472dbaa3f2",
+    "summary.json": "2b0d4fe1541b5d6580d58a1f75dc3491f39f1a32568c4098b8a5766ea13361d3"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9982,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.48,
+    "long_share": 0.0466,
+    "mean_ms": 4.021,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261127T153628Z-p7e-p5-p7c-4000366-0a5df47d",
+   "timing_trace": {
+    "bytes": 46925020
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "3453780ed9fd39f121046d497c648e4439a24262b3cc5c1a7cbcc070a7a11943",
+    "summary.json": "74228c9d11ebf87511134c8d8dbe4723b14752e2278d416b69030b65e1f6f240"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0038,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.7,
+    "long_share": 0.0462,
+    "mean_ms": 3.983,
+    "steps": 2424
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261127T153950Z-p7e-p5-p7c-4000368-3d749ecf",
+   "timing_trace": {
+    "bytes": 40949735
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "624162219a1d32b664767ab2cf0f57e173762f901a88f3b48a322a609af779a5",
+    "summary.json": "4567160b667b5180488829c8aa9202e4d3754f852a7cacc87a2a5d9a640bbdac"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.999,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.91,
+    "long_share": 0.0313,
+    "mean_ms": 4.016,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9997,
+   "run": "20261127T154253Z-p7e-p4-p7c-4000368-42112895",
+   "timing_trace": {
+    "bytes": 40600606
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "50f2a4cc6837761a7c0e8417edb0d37495f690886905ddbc0a2ae90684dc73a2",
+    "summary.json": "5714135d450a1126d197f7478b90d4cd9b3b263eccd3852031de2617b6f231bd"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9991,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.36,
+    "long_share": 0.0482,
+    "mean_ms": 4.017,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9997,
+   "run": "20261127T154555Z-p7e-p4-p7c-4000378-45b3b79a",
+   "timing_trace": {
+    "bytes": 40864457
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "4b7414b37635714b28044a32ef46ccd4c996405ce989dffdf7746d592cc61fae",
+    "summary.json": "dffdd0e602d5cbd2e155409e7c35fd8b0f9ea39ca0843f08e217e9b0bfbd808a"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9991,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.9,
+    "long_share": 0.0499,
+    "mean_ms": 4.015,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261127T154900Z-p7e-p5-p7c-4000378-ae01465c",
+   "timing_trace": {
+    "bytes": 40988272
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "6aed3a1f88ce79335e79569f752ee3b204487835939322039564eb10fcfff055",
+    "summary.json": "6ab2fbb6c44aec79fb8710596a0df551d34269106309d5067cc69f143e0c3b8c"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9999,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.94,
+    "long_share": 0.0334,
+    "mean_ms": 4.009,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9997,
+   "run": "20261127T155210Z-p7e-p5-p7c-4000356-d42393a0",
+   "timing_trace": {
+    "bytes": 41593738
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "c6c39b09e442b9b1ec746d324177e9f5b8c60323ee435c72a14d27300cbc91aa",
+    "summary.json": "241b4816bb71e7489ad9f3e633198a83c6861152eb07e6ca1d1210b61939cb78"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9987,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.01,
+    "long_share": 0.0416,
+    "mean_ms": 4.032,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9993,
+   "run": "20261127T155521Z-p7e-p4-p7c-4000356-3b6e09ef",
+   "timing_trace": {
+    "bytes": 42124872
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "87ad5b12580002c3969b47f85a3efdf1af35a99fb085c13c6525041a06328b99",
+    "summary.json": "44d336bda7dd2c6441eaa43c385181f05c7006b75a07d09bdc9c68c58e938506"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0104,
+   "render_wait": {
+    "excess_ms_per_sim_s": 14.6,
+    "long_share": 0.0746,
+    "mean_ms": 4.062,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9959,
+   "run": "20261127T155834Z-p7e-p4-p7c-4000352-8ae0dc7d",
+   "timing_trace": {
+    "bytes": 43108605
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "e85cf53a049debd3a5b86c7246011371f2ab85a815158e7736c8c8da6942c3f5",
+    "summary.json": "07697fc47cdf78bd7ed95fae0a250702dba69aaf273b3b1decc50c1cb176e178"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0027,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.44,
+    "long_share": 0.0322,
+    "mean_ms": 4.0,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9994,
+   "run": "20261127T160202Z-p7e-p5-p7c-4000352-3807524a",
+   "timing_trace": {
+    "bytes": 42866536
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "afa569e2422cbf6258530bff97bbbcb533272da064f9b18a6e0e7a871a6f6d14",
+    "summary.json": "84dbcdc8eed9abcfebd840e1f677f2c9a3db53f01d019eff6c065c680d71090d"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9978,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.55,
+    "long_share": 0.0437,
+    "mean_ms": 4.016,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T160514Z-p7e-p4-p7c-4000358-1a9e443f",
+   "timing_trace": {
+    "bytes": 41953088
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "d39d30958a747060ba4a3f871309334bcc9ad79bd6d678054ac4f190d992e680",
+    "summary.json": "43396772134f92f87c0cf32215cfd317148206f2b17c2a6ba9f9af89ab897a2a"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 3.9964,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.82,
+    "long_share": 0.0462,
+    "mean_ms": 4.028,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261127T160823Z-p7e-p5-p7c-4000358-3d8d3c23",
+   "timing_trace": {
+    "bytes": 41543955
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "c3dcf408474ddb7c2c8ac072985acba2490a13b6b0c888fe9c46149101073fec",
+    "summary.json": "e8f3085bcf1ff3f38222741ff4fbc10af51e34e135fd18be6a31321cac3987a0"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0005,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.72,
+    "long_share": 0.0487,
+    "mean_ms": 3.998,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T161131Z-p7e-p5-p7c-4000389-d4e2d37e",
+   "timing_trace": {
+    "bytes": 41087918
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "9285136ae79a3ba4ba80f3c25f19b3913f60a45f08065d59f8475f8ce8b53d94",
+    "summary.json": "22039924dc39eaec27ad4d7fa97b9f2f5dee91ddfda3b6ba4add3ff79544a3d1"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0002,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.01,
+    "long_share": 0.0342,
+    "mean_ms": 4.006,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261127T161437Z-p7e-p4-p7c-4000389-d79a64df",
+   "timing_trace": {
+    "bytes": 40905334
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "f7732e5cfd3256cf0d52ecd93e751a5a740efad75dc4082c216f9a31d7c18e8a",
+    "summary.json": "0aec292676c11cb14ada33f960242fe53c5fb4953dd43adad3b4f8cd353f7881"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0008,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.32,
+    "long_share": 0.0243,
+    "mean_ms": 3.995,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T161742Z-p7e-p4-p7c-4000365-0521970e",
+   "timing_trace": {
+    "bytes": 42417295
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "751165ebfd4764ddde239a97ade721c363b3cbedd6e6152eb712bffc8a87b104",
+    "summary.json": "f76ec699c7bb8bded3fd82a784271c9d3a87404089dc7260bacb09f9be84bbe9"
+   },
+   "group": "P7-E",
+   "other_steps_mean_ms": 4.0006,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.3,
+    "long_share": 0.0272,
+    "mean_ms": 3.996,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261127T162051Z-p7e-p5-p7c-4000365-da46370b",
+   "timing_trace": {
+    "bytes": 42045162
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "3ed4e3f3eaec1ef506222ee2923ce404d10033a6c1720b6382c7638110daa268",
+    "summary.json": "fe374969a7b51d5f4f98895a873b62bb22d22faac29d11e89ee77bc9382df531"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9999,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.64,
+    "long_share": 0.0392,
+    "mean_ms": 4.008,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261128T072310Z-p8-p8_p5r-p7c-4000355-196c094b",
+   "timing_trace": {
+    "bytes": 50289451
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "3742c5cccbc9e3fef156834ade3b74bcfd61e50c57dac7e35a3e2e25030c522b",
+    "summary.json": "4f56de02d60e6ee5db11e6661ceba64dc5d1ad82d545f480ebee341d8bec0107"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0024,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.04,
+    "long_share": 0.0482,
+    "mean_ms": 3.984,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T072652Z-p8-p8_p4r-p7c-4000355-255598b1",
+   "timing_trace": {
+    "bytes": 40514253
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "039156a6c25fa9c823f040434dc81ebd67d5055a17159e1a952382c6d163af5b",
+    "summary.json": "ad19d783898c5ea5826a5b25346231c94947d47f6d6658359635d70ae9285a06"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0009,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.98,
+    "long_share": 0.0441,
+    "mean_ms": 4.0,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261128T072958Z-p8-p8_p5r-p7c-4000381-5f1a825f",
+   "timing_trace": {
+    "bytes": 42057394
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "73271d3772a1b7cc5ed6004a99ff387256a534f0e93b6dd1db99f13f19d30ca5",
+    "summary.json": "8ace79b0722edd25a1eafe14a2b011e1ef1b985cd63f284824ad1247c85d47f0"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0008,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.43,
+    "long_share": 0.0433,
+    "mean_ms": 4.007,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9996,
+   "run": "20261128T073324Z-p8-p8_p4r-p7c-4000381-f295fafd",
+   "timing_trace": {
+    "bytes": 36755485
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "9a61dfcf0ea66eda7a6b018b685b9b9850bdbda515c75f29115e1f9953a9e6ce",
+    "summary.json": "215f2b4f5e481064674bbdc72f58926fb3fa0689d67a052a99633ed0252cb0bd"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0035,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.02,
+    "long_share": 0.021,
+    "mean_ms": 3.986,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9997,
+   "run": "20261128T073616Z-p8-p8_p5r-p7c-4000396-aaed11d6",
+   "timing_trace": {
+    "bytes": 35946392
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "1cc443425cbe3cdb65efb3a9a52842db8a95c1fa9f3caac39b90920be82e4ca3",
+    "summary.json": "702f1e1f97e6befb509ea8a2873c0f4955dfec485970ee95fae49b42438800c2"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0009,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.57,
+    "long_share": 0.0322,
+    "mean_ms": 4.013,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9994,
+   "run": "20261128T073906Z-p8-p8_p4r-p7c-4000396-d5788c15",
+   "timing_trace": {
+    "bytes": 35904907
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "7b16d34a1faf2b9fd60812298bcfd85b99f4c5b6f4a0ca485d625fdba9363c9c",
+    "summary.json": "dc5894b41fe55c2d6797be79de07eca4be1afd3409820f205fe0086406f44d3e"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9965,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.61,
+    "long_share": 0.0437,
+    "mean_ms": 4.031,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261128T074200Z-p8-p8_p4r-p7c-4000375-9630d3b7",
+   "timing_trace": {
+    "bytes": 76798150
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "cc88b7b477b313d9922ebea4c23985507787d84b0f5900245df9d4b3b706a27e",
+    "summary.json": "05e282300a7d7a49f0907a5d9d1ea34c89a3ebdd1c31523225d5f206d7d52022"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9997,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.3,
+    "long_share": 0.0536,
+    "mean_ms": 4.002,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T074712Z-p8-p8_p5r-p7c-4000375-ea62ec1d",
+   "timing_trace": {
+    "bytes": 59383644
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "e0949e9b301371b846424f12548a7e8d37be47b921458be0d69e7d646d0b84d6",
+    "summary.json": "ac55931b42c3493d25d984e59909a3f51eb3ee50591fd5cbed1e8b9221016072"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9987,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.55,
+    "long_share": 0.0375,
+    "mean_ms": 4.044,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.999,
+   "run": "20261128T075127Z-p8-p8_p4r-p7c-4000377-05cc06d9",
+   "timing_trace": {
+    "bytes": 74395824
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "2b33f1d75ad63dfcedf88b9cb789ef90bc6fec3dc368be94f35f1b09fc26e442",
+    "summary.json": "9a53855c212b0988cc90fa5ca04a73eb5d8ecd964cb65bf72300205af7a46657"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0003,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.25,
+    "long_share": 0.0478,
+    "mean_ms": 4.013,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9995,
+   "run": "20261128T075629Z-p8-p8_p5r-p7c-4000377-b36053df",
+   "timing_trace": {
+    "bytes": 77445042
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "2854962780f3f8a23c3eb3c1abd129586420310120678b456aae206df6323e55",
+    "summary.json": "8e47dd1fc44ba01457f8e25d54406324cb9136a9209abe59b07ce5881a544f07"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9976,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.86,
+    "long_share": 0.0466,
+    "mean_ms": 4.024,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261128T080138Z-p8-p8_p5r-p7c-4000363-826e631d",
+   "timing_trace": {
+    "bytes": 40236105
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "49b4743f722061bc55f1717a5a3a00148977a9701f190bd86582c22dd1e0dd15",
+    "summary.json": "3a78f49924027f804bf62c6adac0ab860dd1347ce3898a189eeae2749ecd1752"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9999,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.44,
+    "long_share": 0.0577,
+    "mean_ms": 4.001,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T080450Z-p8-p8_p4r-p7c-4000363-39da3b9d",
+   "timing_trace": {
+    "bytes": 50601260
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "34c6a108dc1d4076b7b6b178a484b0c009ac7069057553a8ff875a91d7aaef7b",
+    "summary.json": "7bec8887bfb9cef6d5fa6025158b9f183838355430533346a53d2560eec21949"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0006,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.03,
+    "long_share": 0.0346,
+    "mean_ms": 4.0,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T080833Z-p8-p8_p4r-p7c-4000366-9ed6403e",
+   "timing_trace": {
+    "bytes": 76603236
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "6b2a837f4c0d293c6f43bdfc53a7d8b28b48d81a9d06b72bb9b9732cf0a019ee",
+    "summary.json": "7803e7d7ff43e259cb0fc296d85ad22d84c1d345da907ed05d7893068b432f56"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0003,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.85,
+    "long_share": 0.0437,
+    "mean_ms": 4.014,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9995,
+   "run": "20261128T081341Z-p8-p8_p5r-p7c-4000366-a9298e10",
+   "timing_trace": {
+    "bytes": 51149800
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "0bf73280155bba7599da5828b4912b7a4b8778dec1093d8696aa286073e453b4",
+    "summary.json": "a4cd620b160c2b7e4832a4c1d8eaf4bed57d61988e1941249b8ace353038b2a9"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.998,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.93,
+    "long_share": 0.0548,
+    "mean_ms": 4.014,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T081730Z-p8-p8_p4r-p7c-4000360-10ef6384",
+   "timing_trace": {
+    "bytes": 49229030
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "84791757a546ec41c75afeb2619306a953cfdae34f83f2db818d5db453b0fc76",
+    "summary.json": "bbfdf85466229799508c1e473aaffb4f425f19617351a54cebee9b1f0f721467"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9978,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.23,
+    "long_share": 0.0396,
+    "mean_ms": 4.019,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T082108Z-p8-p8_p5r-p7c-4000360-8dd65c1d",
+   "timing_trace": {
+    "bytes": 44794457
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "c2d682f403b57ea06261210e5656465f341ca78f29eeeed595aea04385d707d7",
+    "summary.json": "6e611f1b2c2aeaf74b9acf37c0e570772eb5f3988a57a186eeb3226f3f607102"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0019,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.75,
+    "long_share": 0.0466,
+    "mean_ms": 4.008,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9993,
+   "run": "20261128T082430Z-p8-p8_p5r-p7c-4000379-3ad87a84",
+   "timing_trace": {
+    "bytes": 53094514
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "058b06094008b2c17da34ca7bc35f8637189066b98c3d1d9207bcda71546deee",
+    "summary.json": "6c63cec685d66040b504af0231af0c80da3721a1703b1a1b000b87ab3a1e33e8"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9985,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.16,
+    "long_share": 0.0441,
+    "mean_ms": 4.025,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9996,
+   "run": "20261128T082820Z-p8-p8_p4r-p7c-4000379-19528637",
+   "timing_trace": {
+    "bytes": 45903971
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "5f457266ffd362222180e853e73ab6c2a0edaa68a3239648684f796567f1f5c2",
+    "summary.json": "0c696d8018c6318f9ad9fc4383a3c096a541d0bb9c5b7185bd3270d8331da7a7"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.002,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.29,
+    "long_share": 0.0433,
+    "mean_ms": 4.007,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9994,
+   "run": "20261128T083144Z-p8-p8_p4r-p7c-4000385-d0b3ef82",
+   "timing_trace": {
+    "bytes": 49306885
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "002d26eb71148743809483fc140688daffeefe63d4196b1dc38874c3d7874200",
+    "summary.json": "39514f84e95d215d2e59c5f31aa393fa8ab627e8bf6c53557330088d554c5504"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9998,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.53,
+    "long_share": 0.0309,
+    "mean_ms": 4.005,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T083519Z-p8-p8_p5r-p7c-4000385-ac3d3045",
+   "timing_trace": {
+    "bytes": 41960125
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "982060e04ddab08cf654a57f935d3003dfeae0de9aa683e044970e7b701aee25",
+    "summary.json": "4b7ddf21061f8e0083bdc54d8697695689387caa1d08ee6f967aa677a3fd1fea"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0005,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.34,
+    "long_share": 0.0276,
+    "mean_ms": 3.997,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T091709Z-p8-p8_p5r-p8h-6000027-c84f91a9",
+   "timing_trace": {
+    "bytes": 48596470
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "e1a2996e34f87d6d3e8fa8992609048e5fc65f8d02a9fb7f5d3a259c29b8a54a",
+    "summary.json": "cdb2402772db8b172c1a0de54aa7ea1281b0df4ba05087e2025faf26551ff9f4"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0122,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.1,
+    "long_share": 0.0351,
+    "mean_ms": 4.005,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9972,
+   "run": "20261128T092045Z-p8-p8_p4r-p8h-6000027-1842b4ab",
+   "timing_trace": {
+    "bytes": 39128925
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "c67858c7a1dd5ea86fae4cb48f8eac881622ff0828395a1e9d539bee37f8bc2c",
+    "summary.json": "9d584c71d11287d3d3e6f15d69687f0646318b2fc421dc9be227c4dd780e7a5a"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0032,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.93,
+    "long_share": 0.0338,
+    "mean_ms": 3.988,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9997,
+   "run": "20261128T092345Z-p8-p8_p4r-p8h-6000023-66aecff3",
+   "timing_trace": {
+    "bytes": 47862824
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "0d1617f4368ae1b71c8fbcb69817545c20604c1115d39cf135cfa16c908f508c",
+    "summary.json": "fb5113c9dd6698132aab7b0ac9349dfa605504946d60f9f1ac7235d54c05ce14"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0062,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.51,
+    "long_share": 0.0379,
+    "mean_ms": 3.964,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9997,
+   "run": "20261128T092711Z-p8-p8_p5r-p8h-6000023-84a87dca",
+   "timing_trace": {
+    "bytes": 41843437
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "d6882e9a36b41202b9aa22dbf36213476e80d09b1a5fa9753d92bd1f425189be",
+    "summary.json": "f8f3e3046301242cafdb328862e834efac3b5f9814facb90e1c5e17b6932a585"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9998,
+   "render_wait": {
+    "excess_ms_per_sim_s": 8.35,
+    "long_share": 0.0594,
+    "mean_ms": 4.025,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9993,
+   "run": "20261128T093020Z-p8-p8_p5r-p8h-6000038-20ac175d",
+   "timing_trace": {
+    "bytes": 77404352
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "5c46d8fabbfe28d0658b5476a4a2634290decf8a404f72a4d7bfe0b2fccf6d2b",
+    "summary.json": "b0c4c419e008873f45282c099e433afe15661eaed8b97c33c6a7e552991286f6"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0006,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.81,
+    "long_share": 0.0293,
+    "mean_ms": 3.999,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T093542Z-p8-p8_p4r-p8h-6000038-a94d80ab",
+   "timing_trace": {
+    "bytes": 76766549
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "870dfd12cd27a1a4f681d04bf28ec2433fe389d410e98fb179abb9301b1be31b",
+    "summary.json": "00b0d39d4f096044af328d08145debaaa45e062b9f0b407fc538e00bd7cad090"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.004,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.63,
+    "long_share": 0.0499,
+    "mean_ms": 3.979,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261128T094048Z-p8-p8_p4r-p8h-6000033-d5fee5c8",
+   "timing_trace": {
+    "bytes": 40872982
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "2f25cef3ec8048f587605fb7848b1b5426d32cfec8cac6d1b6d792bed6328551",
+    "summary.json": "03dcf0a63d0ee94ea0f806a9f757c93d106fc5025cbd5b83efb8bb7d2bafb8d2"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0048,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.97,
+    "long_share": 0.0379,
+    "mean_ms": 3.982,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9995,
+   "run": "20261128T094527Z-p8-p8_p5r-p8h-6000019-15768b71",
+   "timing_trace": {
+    "bytes": 39610418
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "d5b1a1da0cd1be15305c85d567375024a56a2112acf7e2d65aeb532747b3409f",
+    "summary.json": "5c485f7fa26527f2a5435306982e42fda4288c57cdce6a52f671da91235927f1"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0006,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.7,
+    "long_share": 0.0375,
+    "mean_ms": 3.999,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T094830Z-p8-p8_p4r-p8h-6000019-d094a8d8",
+   "timing_trace": {
+    "bytes": 42067493
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "ae37b621fc31c9966e739c9890bb231caf4093b10d5120f82001d139ac26e803",
+    "summary.json": "3588e74fe74d63039db751bda71b4986c8468300cf1b432d9ec91aba980dd742"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0021,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.91,
+    "long_share": 0.0305,
+    "mean_ms": 3.998,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9996,
+   "run": "20261128T095141Z-p8-p8_p5r-p8h-6000050-31b0a571",
+   "timing_trace": {
+    "bytes": 47413789
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "ce00b386cb88d848625698db59185e5819c0e0f31a6422d53610dc41299b53bb",
+    "summary.json": "d77ceddddacb070a5774e537c07630fe6bd7727edb4b866b973f1fd945c31021"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9988,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.8,
+    "long_share": 0.028,
+    "mean_ms": 4.011,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T095512Z-p8-p8_p4r-p8h-6000050-fc8f5536",
+   "timing_trace": {
+    "bytes": 38426858
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "a9358a7e8fb374de9bcfd48d25cc94073747e3ab237e946bc4ac06bc381dbf88",
+    "summary.json": "c1d9c9717630802f4d33b44557961251b9fdcb78551a91789ef2969c5259b708"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0014,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.28,
+    "long_share": 0.0206,
+    "mean_ms": 3.99,
+    "steps": 2424
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T095810Z-p8-p8_p4r-p8h-6000039-0b9533ef",
+   "timing_trace": {
+    "bytes": 36920049
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "bb9d5aa04f80159ba19f3f282949853559ce0cf77bd91c1e72d35c1f0d00d484",
+    "summary.json": "5de262db2fec7c1d85a1d3dbcd2ca910fd95d879ca268a21f8a0a2ea915e2e68"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9993,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.15,
+    "long_share": 0.0272,
+    "mean_ms": 4.005,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T100104Z-p8-p8_p5r-p8h-6000039-2aa8ea66",
+   "timing_trace": {
+    "bytes": 37526412
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "8cc0f9a209e41e950cfccc9b5a365aee831acaf2e2fd5fdd0c217a6daffde14b",
+    "summary.json": "0cf89eb0d8329f13e94afdd99d664fd2384c0062e47e982e5d906b1c7a9ddf57"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0018,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.84,
+    "long_share": 0.0285,
+    "mean_ms": 3.989,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T100359Z-p8-p8_p4r-p8h-6000057-365531a9",
+   "timing_trace": {
+    "bytes": 42168502
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "575e4746c04ffa56e9eb5766594d41fae5a35a6ce88875342dcb906d2af7170b",
+    "summary.json": "05b78ca12dc9e3cf6326b3eb94e84f5b55f3b6ec958fb65645941434b1d33df3"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9978,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.28,
+    "long_share": 0.0297,
+    "mean_ms": 4.016,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T100709Z-p8-p8_p5r-p8h-6000057-eb367a7a",
+   "timing_trace": {
+    "bytes": 41380509
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "48f972183ce897571a4a46e4455c2417126a9b84a7ec1f3285fda929137c11be",
+    "summary.json": "1ff5bcbc8ad753347c0c5c4af97cb2e74cde2920d1ceabf95c72ccd102e7bcd3"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0045,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.09,
+    "long_share": 0.0297,
+    "mean_ms": 3.971,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T101019Z-p8-p8_p5r-p8h-6000014-3e9a696e",
+   "timing_trace": {
+    "bytes": 48182445
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "14f8ed43bb58a2c20267d32dbbc948b257a11fe2aab09fb8291edd8eb552c076",
+    "summary.json": "b8adc6c72477ca529a8db734ffff5c76b0654eef5f5f32234101b628007c182a"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0007,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.39,
+    "long_share": 0.0487,
+    "mean_ms": 3.995,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T101350Z-p8-p8_p4r-p8h-6000014-6b5994a7",
+   "timing_trace": {
+    "bytes": 46542555
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "9ec1641bb52ab381c72d520f304915cc7ea185ebe55997eb04b84123640b0b21",
+    "summary.json": "76383db2992b805398a85f69b5d11e2b38b863396698b200286bc0634c1f7290"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0013,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.21,
+    "long_share": 0.0305,
+    "mean_ms": 3.996,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261128T101713Z-p8-p8_p4r-p8h-6000065-01c7a70d",
+   "timing_trace": {
+    "bytes": 46592605
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "d917a8eaca46da18b82478cca1d0821bfa411541f3ba45c4d98f1100c7ee13e7",
+    "summary.json": "9f82df47fd2c21f26073822e79bc64d8e3989ce692bae293536563a2e471d409"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0139,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.19,
+    "long_share": 0.0334,
+    "mean_ms": 3.957,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9982,
+   "run": "20261128T102039Z-p8-p8_p5r-p8h-6000065-2cfd17a5",
+   "timing_trace": {
+    "bytes": 42714697
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "1dc549ddda14558a2ae9cc86c1dd38c92559019b56e583814be0893d3611684e",
+    "summary.json": "6779abc8cdc38951fa2a341320cf67f415634f6b9de608908390b2d4b3d16612"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0007,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.58,
+    "long_share": 0.0351,
+    "mean_ms": 3.999,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T105108Z-p8-p8_p4r-p7c-4000351-4e029132",
+   "timing_trace": {
+    "bytes": 41040921
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "548bd1e1e3423944ea770baea8ac7677962cf11b6bfb74632dcf3ccac992f442",
+    "summary.json": "ce97aa0ab24aba1a2352254c9c7dbdfa57fac149453095b1c4edde01626255b0"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9989,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.63,
+    "long_share": 0.0379,
+    "mean_ms": 4.011,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T105416Z-p8-p8_p5r-p7c-4000351-a011dcc6",
+   "timing_trace": {
+    "bytes": 41178628
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "3cadf85a4375786fca6bf7c4b144a66b074c26dbebc53136c9dbc9ef5e1faa1f",
+    "summary.json": "573ff6770dfa1818534ca3cf0cbed351a44638261d116c850af77a1c89367023"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0003,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.29,
+    "long_share": 0.0276,
+    "mean_ms": 4.0,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T105725Z-p8-p8_p4r-p7c-4000357-527d5807",
+   "timing_trace": {
+    "bytes": 40763249
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "18d3cd90c8cfd3a7a98229e7d0921c4df4bd8ad86e5292574474f3fd0caf7a9a",
+    "summary.json": "89607c81da1949cca2b90bd08071cb996dae8f35cf3bb5f7fa1de90571aa150f"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9981,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.71,
+    "long_share": 0.0355,
+    "mean_ms": 4.016,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T110032Z-p8-p8_p5r-p7c-4000357-96b5a600",
+   "timing_trace": {
+    "bytes": 40967948
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "22e8a0f9f9b08a5a7391f8b8cbe57f9482be59d59a67b4ef5d5198c7126826aa",
+    "summary.json": "9eff4ddd5f2752ec5492276fd0e5b144dc69d1d73e478e9803939625256c1491"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9982,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.15,
+    "long_share": 0.0313,
+    "mean_ms": 4.016,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T110339Z-p8-p8_p5r-p7c-4000374-9422931d",
+   "timing_trace": {
+    "bytes": 45613634
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "b7c6936c45fdd67684b79c5471e1b851d783db69f7f2d3424086b7e825a7d6aa",
+    "summary.json": "c4b77af5c299018d1378038578835ff8ff3ea0057cc9af01b41d11ae0a4d7983"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9982,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.05,
+    "long_share": 0.0285,
+    "mean_ms": 4.015,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T110703Z-p8-p8_p4r-p7c-4000374-c942a8fd",
+   "timing_trace": {
+    "bytes": 41797950
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "e5a1c2997183ceaa65a96d4a2e77a2c683f6b71c8ae313d937f3a4307bd7e9f7",
+    "summary.json": "804093494a5ade004e616368e819182ddc85c320a5860874e8437f6adae8e2d1"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9994,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.72,
+    "long_share": 0.0553,
+    "mean_ms": 4.004,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T111012Z-p8-p8_p5r-p7c-4000354-3df650d9",
+   "timing_trace": {
+    "bytes": 40919711
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "215a25611d300ccfc614ce0c5e7d1e8ba5a59e737ec33f0c3775b0225da50bed",
+    "summary.json": "5095fe116e2a774ee2cda551602c9bd7502745f17088a3bc13fd96bb20d12e63"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0003,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.1,
+    "long_share": 0.0466,
+    "mean_ms": 3.999,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T111320Z-p8-p8_p4r-p7c-4000354-8cf98fba",
+   "timing_trace": {
+    "bytes": 40803064
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "43aae3ece2e30896a8e2907acf01d9c2c9ea83deafcb0ad2c610030a8e2b589b",
+    "summary.json": "55a9f764c76e1a54c3f59ad9ecec53845ad863a129c81fc2c401942e01a93f51"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0014,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.85,
+    "long_share": 0.0408,
+    "mean_ms": 3.997,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9998,
+   "run": "20261128T111626Z-p8-p8_p5r-p7c-4000359-57f0a14b",
+   "timing_trace": {
+    "bytes": 40970190
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "4da3ace9a57123fc2beeb46d03f2e2106d340bccbb19bfb40e67c0740e23f07d",
+    "summary.json": "53c8284a2713e5a28bfc5bfbdbebf38cead858ce617c20f11ddbe78a29ef6313"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0004,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.55,
+    "long_share": 0.0363,
+    "mean_ms": 3.997,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T111934Z-p8-p8_p4r-p7c-4000359-b5e925bc",
+   "timing_trace": {
+    "bytes": 40909970
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "be17d6c3c82ac438ff23427eca4169601e3842c9af2449e2ec8c25d98cccc911",
+    "summary.json": "57ec7b70f61b742b04d2f0030e5614b14f0554e7cf9a6144a88ac89474e13144"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.001,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.58,
+    "long_share": 0.0524,
+    "mean_ms": 3.993,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T112242Z-p8-p8_p5r-p7c-4000394-ba4671e1",
+   "timing_trace": {
+    "bytes": 40948433
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "3bd51d88c7903149333d33f977313d913dd7672b84d27e48ef0523eb29fe4bc0",
+    "summary.json": "6f111d55f0be612561f222349e56622554c244468e9408988130790d10aee698"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0015,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.58,
+    "long_share": 0.0305,
+    "mean_ms": 3.989,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T112550Z-p8-p8_p4r-p7c-4000394-e7e489ae",
+   "timing_trace": {
+    "bytes": 40897004
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "02f33308e6a27e766911657556690352a6bd08cc24db7360c7e93de6123e179e",
+    "summary.json": "6530fba635820c895a6a607c98526d40ebf58ad28f885d4c5f8b08032c7054e2"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9979,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.21,
+    "long_share": 0.0396,
+    "mean_ms": 4.015,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T112856Z-p8-p8_p5r-p7c-4000373-b127db8a",
+   "timing_trace": {
+    "bytes": 41048279
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "70b6f0f3c5f5a04a031a9c3ddcb500125d96e9878f5cc6ee98220429134286d0",
+    "summary.json": "3149f1d32859006f463e5d458dca68bb54280debee8e4d03508847cc346e093a"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0011,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.56,
+    "long_share": 0.0474,
+    "mean_ms": 3.992,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T113203Z-p8-p8_p4r-p7c-4000373-cd57cc6d",
+   "timing_trace": {
+    "bytes": 40746423
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "3ae685fec05f1b1997c205d5d50f021eaa5ee480402be958bbd938daae10a07f",
+    "summary.json": "2d7e0ce1f33ef2abe0859f6825120c6f442a4235f9dd710d68384c871afec0ff"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0005,
+   "render_wait": {
+    "excess_ms_per_sim_s": 4.62,
+    "long_share": 0.0305,
+    "mean_ms": 3.996,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T113509Z-p8-p8_p4r-p7c-4000398-cccff31a",
+   "timing_trace": {
+    "bytes": 43266667
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "cd2e5ebff5acd4e1a15349e3151379b5c363c3673954d10577ee87b2040afe82",
+    "summary.json": "cf495fae6f57e5b61b9f31eaa0cfbcccd8e60aba60ee6f9af36976ccdc9f8695"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0012,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.78,
+    "long_share": 0.0326,
+    "mean_ms": 3.991,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T113823Z-p8-p8_p5r-p7c-4000398-417034fa",
+   "timing_trace": {
+    "bytes": 41515992
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "d199627b70bbc93db1a8c201e84e4ff0e486cdf374378f73baebe16537a0c48a",
+    "summary.json": "cf19826b58dbdfe71c1f5b4f9eea3b61ca8f0435e8a7f69eb4bdeaa89a122e94"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0029,
+   "render_wait": {
+    "excess_ms_per_sim_s": 5.13,
+    "long_share": 0.0268,
+    "mean_ms": 3.983,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T114133Z-p8-p8_p4r-p7c-4000349-090ea5f8",
+   "timing_trace": {
+    "bytes": 42002313
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "aa42d24ff8db8a179e4840e6370970f7730309d8e3179ec017680a8291ab5771",
+    "summary.json": "6a0d32a7aa9079679afe022d38273510d7c6d8fffd686e39631d33f9b78de85d"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0016,
+   "render_wait": {
+    "excess_ms_per_sim_s": 6.74,
+    "long_share": 0.0371,
+    "mean_ms": 3.989,
+    "steps": 2423
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9999,
+   "run": "20261128T114444Z-p8-p8_p5r-p7c-4000349-da80d23f",
+   "timing_trace": {
+    "bytes": 41785304
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "6ee22f3a9749b5d0843519c5ab24929e8233b6fbd628701a4193b71ab9bbbf8e",
+    "summary.json": "24afdce21a84808ee788ee4b390bb2dadfb50981edd12d8b0fce64cf9c59021e"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 3.9987,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.04,
+    "long_share": 0.0511,
+    "mean_ms": 4.009,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 1.0,
+   "run": "20261128T114754Z-p8-p8_p4r-p7c-4000367-3a31fb1f",
+   "timing_trace": {
+    "bytes": 43122230
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "source/depth-headers.jsonl": "d18da7582186d68b845cfffbca7a5a36dabc5e7e25795f91fa5cdee394c7d96d",
+    "summary.json": "d902be2508194e7356dfcca2ecde6d3b4e26651ad51ce3abfc0f8c9bf40bd064"
+   },
+   "group": "P8",
+   "other_steps_mean_ms": 4.0011,
+   "render_wait": {
+    "excess_ms_per_sim_s": 7.39,
+    "long_share": 0.0454,
+    "mean_ms": 4.006,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9996,
+   "run": "20261128T115109Z-p8-p8_p5r-p7c-4000367-230ac708",
+   "timing_trace": {
+    "bytes": 41508747
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "7edb015f9332b152fb08ff2e0a050016911668a9efdf7b765786f04d6b8ac739",
+    "source/depth-headers.jsonl": "6d429621574474ad41234c56072221c11cf8cb35c4e1a160925c35c636282c7e",
+    "summary.json": "029770160c932d59c5fc33c6dd7a81037ce174ae5ac3522ed7566f7098d3b88b"
+   },
+   "group": "V2 r1",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9652,
+   "render_wait": {
+    "excess_ms_per_sim_s": 35.31,
+    "long_share": 0.2247,
+    "mean_ms": 5.075,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9756,
+   "run": "20261205T095121Z-p9v2-V2-D1-3f333347",
+   "timing_trace": {
+    "bytes": 69926847
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "2ba93e201041defed7e2162b42ab7ca4c922d64107b85cb66720a97fc98ceb30",
+    "source/depth-headers.jsonl": "ff7f373720379701b7f29c30faf7ff314b7bf2b01497c0306f4e1140fc938c41",
+    "summary.json": "ce3ca16109b1cd6604db0e2192e747f54985bff0a881ad46048450b5443fc495"
+   },
+   "group": "V2 r1",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9675,
+   "render_wait": {
+    "excess_ms_per_sim_s": 39.22,
+    "long_share": 0.2421,
+    "mean_ms": 5.206,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9714,
+   "run": "20261205T095606Z-p9v2-V2-D2-7ed4d0ab",
+   "timing_trace": {
+    "bytes": 70043167
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "1f7cd179ddb39873acf6ea15f00601df36105295e8e1eda7be501ec2efa1ae67",
+    "source/depth-headers.jsonl": "b88f431393b5ba5786c5d4400da9d339ad60a616baa14c7c6c70154c35a4e791",
+    "summary.json": "c99ec8ceb0506988e04cb2d32fb0754bb28d01e8e0305443099a872561791e2e"
+   },
+   "group": "V2 r1",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9666,
+   "render_wait": {
+    "excess_ms_per_sim_s": 28.99,
+    "long_share": 0.2058,
+    "mean_ms": 4.849,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9819,
+   "run": "20261205T100051Z-p9v2-V2-D3-230a22d9",
+   "timing_trace": {
+    "bytes": 70034703
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "ef9ef13e2011dc90fbd54752cca2422ed7a3edcf4bcaa3d31addfd587d901ed3",
+    "source/depth-headers.jsonl": "1ce367994bc5485d67d40197b36f03775fa8e3ae9b7a98c3938a26c9b0393a34",
+    "summary.json": "39a45429fba333b55259653b9c9ba8b5ae6dc3177e8a021bddd1d7b8b5aab08b"
+   },
+   "group": "V2 r1",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9718,
+   "render_wait": {
+    "excess_ms_per_sim_s": 27.06,
+    "long_share": 0.1781,
+    "mean_ms": 4.793,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9825,
+   "run": "20261205T100536Z-p9v2-V2-D4-59a5a37c",
+   "timing_trace": {
+    "bytes": 70126408
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "069227bf1190522c3c9ec6941bd3cf406dc00842dcead839a4c0c97b573580e0",
+    "source/depth-headers.jsonl": "95106a3b11261af62bbece29df021a22719fb6f601209e3222626d2850ff98ea",
+    "summary.json": "d5569aa1db3c69e7da15d16cd7d9b0f9117a6aadb36499c00e59299eb4e5c7cb"
+   },
+   "group": "V2 r1",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9413,
+   "render_wait": {
+    "excess_ms_per_sim_s": 80.27,
+    "long_share": 0.4429,
+    "mean_ms": 6.572,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9389,
+   "run": "20261205T101022Z-p9v2-V2-D5-b9c1480b",
+   "timing_trace": {
+    "bytes": 70685579
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "42e487d0f840e57fcf6c59bc63d45e011175332c6eec7ba31c89773d1e314d6e",
+    "source/depth-headers.jsonl": "5eda3c2c1545bb1306f83e03f381cd570f3aa670d8c9c01bb47f3c09c7cef446",
+    "summary.json": "9c1c165b9388b3944b7c40856dabdec3f5d3442e4c4de7855baea9cbf79ef45b"
+   },
+   "group": "V2 r2",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9524,
+   "render_wait": {
+    "excess_ms_per_sim_s": 96.19,
+    "long_share": 0.4788,
+    "mean_ms": 7.101,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9229,
+   "run": "20261205T131517Z-p9v2-V2-D1-e4f6a58f",
+   "timing_trace": {
+    "bytes": 69442826
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "69ed3987e4f070140568b9198c9cfd695ea6be8a5c15a86693c213a58008205f",
+    "source/depth-headers.jsonl": "58d7d30cb2463c314584806eb43e1468c527125186ff3d8181305a393271e303",
+    "summary.json": "985eb25782bb722e1d63e3a5af1121f993d3d3c60d3180b24005d6e3e317a277"
+   },
+   "group": "V2 r2",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9623,
+   "render_wait": {
+    "excess_ms_per_sim_s": 36.46,
+    "long_share": 0.2326,
+    "mean_ms": 5.118,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.975,
+   "run": "20261205T132016Z-p9v2-V2-D2-5b45a023",
+   "timing_trace": {
+    "bytes": 70129417
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "11f83632d3942c3fbeb79dae1f938cc52ae5c1da9d9fea87611818949a69e826",
+    "source/depth-headers.jsonl": "5dd34e6c2d7c4220b581b31f60133bcfe3ed237be397e1d8e45fe9ca51e18c25",
+    "summary.json": "bd49286fff4972328d40f00078a8b728b8f98f53a3242380333a20d90b536ea4"
+   },
+   "group": "V2 r2",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9743,
+   "render_wait": {
+    "excess_ms_per_sim_s": 26.36,
+    "long_share": 0.1732,
+    "mean_ms": 4.772,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9825,
+   "run": "20261205T132506Z-p9v2-V2-D3-8a21f1d0",
+   "timing_trace": {
+    "bytes": 70043490
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "7db43d16b6c2a02abbb0a95c14a7606ac8abb8acc0a12942ef106b8b851ebea8",
+    "source/depth-headers.jsonl": "29e51c9497208a4124cf1165b49c9b18ddbabacffe567918bbea020ad9374885",
+    "summary.json": "667e5204be50da861bcad0d78b9f2ac1c391a3e4208cb0533bc3cb4968a91a49"
+   },
+   "group": "V2 r2",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9688,
+   "render_wait": {
+    "excess_ms_per_sim_s": 26.96,
+    "long_share": 0.1852,
+    "mean_ms": 4.801,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9829,
+   "run": "20261205T132953Z-p9v2-V2-D4-9595ba11",
+   "timing_trace": {
+    "bytes": 70079065
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "b492377ea87bd066bc247c58dba8544dee14c755109dd2477bc2db3169f9705d",
+    "source/depth-headers.jsonl": "c3fe45527d7bec97a9b275c114e60a5bc93312a9fe6060aff349c8fde8fb60fc",
+    "summary.json": "f934ceaa144155bc606b35298fbbf99a97985a030e1acf54e85573c2b1fca50a"
+   },
+   "group": "V2 r2",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9681,
+   "render_wait": {
+    "excess_ms_per_sim_s": 32.04,
+    "long_share": 0.2033,
+    "mean_ms": 4.968,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9781,
+   "run": "20261205T133453Z-p9v2-V2-D5-da27de20",
+   "timing_trace": {
+    "bytes": 70066397
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "a04fac2c5e66a5fce2121644dedda5b4d77bcf57fac08a63bfee088a575d4246",
+    "source/depth-headers.jsonl": "3d8b023e72cd8c32983624a3072396a531d78651804c81253895b71663b29218",
+    "summary.json": "99dbc9b0ed89619fea6c83446e0e0533e56e8ae03bdc87f25a58d75aa9236d95"
+   },
+   "group": "V2 r4",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9297,
+   "render_wait": {
+    "excess_ms_per_sim_s": 122.3,
+    "long_share": 0.5814,
+    "mean_ms": 7.977,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9049,
+   "run": "20261206T025126Z-p9v2-V2-D1-2d6fd4bd",
+   "timing_trace": {
+    "bytes": 70614318
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "05b58ad844e84b5d82f031f69853b65de7b5340a7ac2b08213fae95c533ef34e",
+    "source/depth-headers.jsonl": "2be3b132f1b1d4124a39294b4aa28e7f611ee6b59a8798bba0a5dd91def84b6b",
+    "summary.json": "54da6e235b46417ce4c1537ffdab0a4b055c4a1b65bc1fe6e13b1f63034d4258"
+   },
+   "group": "V2 r4",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9379,
+   "render_wait": {
+    "excess_ms_per_sim_s": 87.99,
+    "long_share": 0.4445,
+    "mean_ms": 6.82,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.933,
+   "run": "20261206T025634Z-p9v2-V2-D2-5c9ecd69",
+   "timing_trace": {
+    "bytes": 70370769
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "3a29207461e0df99fa6eb3611b815b3632a8a7d93d08a9478ef9c1df48fbe741",
+    "source/depth-headers.jsonl": "7d36322e217c429582be63828d043a87986b2a5578e9d7461ef9eb1469c752de",
+    "summary.json": "4ecf8a3dd23d041515b72410bfc6c937f2faf161a25e3e7812da7a60a8828960"
+   },
+   "group": "V2 r4",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9458,
+   "render_wait": {
+    "excess_ms_per_sim_s": 63.77,
+    "long_share": 0.393,
+    "mean_ms": 6.026,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9528,
+   "run": "20261206T030135Z-p9v2-V2-D3-94a98405",
+   "timing_trace": {
+    "bytes": 70352538
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "452792758c647d0bee4043241e4ce4738f5d15464e2aa8e94289a9f4f12176a0",
+    "source/depth-headers.jsonl": "c95271decf2f2605bf5d0b42e9e1f4ee8c9b4a8a9de4e9aa0c7ab98ca9822ac8",
+    "summary.json": "4124d9c19db82da8f97ca0417dbace0e0e287fd6b1afe7c3d89cb500f9862e90"
+   },
+   "group": "V2 r4",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9522,
+   "render_wait": {
+    "excess_ms_per_sim_s": 60.17,
+    "long_share": 0.3419,
+    "mean_ms": 5.885,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9554,
+   "run": "20261206T030637Z-p9v2-V2-D4-df8f8e54",
+   "timing_trace": {
+    "bytes": 70258633
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "ded9e28b80dcf97618817689ee3cf4f2989705ee4fd220ece84ef7e0a070fd28",
+    "source/depth-headers.jsonl": "887fa38e56d9b5041381c72da7d91dce8fa86c65390ea6056735f95a3f3b02b6",
+    "summary.json": "9af70f0752d7c46e8e5531b77016d36879dc565c5d6ab7ef290b2d3fdb3fb29c"
+   },
+   "group": "V2 r4",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9393,
+   "render_wait": {
+    "excess_ms_per_sim_s": 76.02,
+    "long_share": 0.421,
+    "mean_ms": 6.437,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9429,
+   "run": "20261206T031149Z-p9v2-V2-D5-360282f7",
+   "timing_trace": {
+    "bytes": 70304234
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "42d93e30b09cb3a444ddafd4b88786073a96f55def66f83b6099f81780b2274d",
+    "source/depth-headers.jsonl": "6e710758e17f9a8418250d98356f38067535ddc079e20894ffe7a10041c4df2e",
+    "summary.json": "5abaab1e433107de51e9a48b58a20d8399caec9c2be65c05d57c91d579e9b442"
+   },
+   "group": "V2 r5",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9753,
+   "render_wait": {
+    "excess_ms_per_sim_s": 24.75,
+    "long_share": 0.1608,
+    "mean_ms": 4.719,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9839,
+   "run": "20261206T043944Z-p9v2-V2-D1-b82734b6",
+   "timing_trace": {
+    "bytes": 60348466
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "aa2c07f1a23aad7cf748b511bc64c0e589e58438f09f3feab42775868aa2301c",
+    "source/depth-headers.jsonl": "8003d4ea93d39806390d6e6997c61b6ae15aaa57a789f946b7a0adfb0ca985c6",
+    "summary.json": "265d084a87f3677c9e0b1d96316ad4e631fe78b4cd2d2ebe45186aa6acda48b9"
+   },
+   "group": "V2 r5",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.968,
+   "render_wait": {
+    "excess_ms_per_sim_s": 28.88,
+    "long_share": 0.1955,
+    "mean_ms": 4.862,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9813,
+   "run": "20261206T044350Z-p9v2-V2-D2-8e7e0d8b",
+   "timing_trace": {
+    "bytes": 48591888
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "c63e9febe18b7964ebb0de414423f5da2d442b8623a832a46cde77bb3d4df2da",
+    "source/depth-headers.jsonl": "d37a3ede8aa166c95cffe11bf40167c0b66899efcc8b66dcabe7538d336292db",
+    "summary.json": "ef0f2fe290164d16f747b4f0a2887791cc3a9c60649fa501e163fc507f5a337f"
+   },
+   "group": "V2 r5",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9663,
+   "render_wait": {
+    "excess_ms_per_sim_s": 27.8,
+    "long_share": 0.1955,
+    "mean_ms": 4.827,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9826,
+   "run": "20261206T044718Z-p9v2-V2-D3-4fa7d29f",
+   "timing_trace": {
+    "bytes": 69823821
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "8f581bf298ad0c22fd3977968e5e1f759f1061b580ac3d2064027a9fc33428ed",
+    "source/depth-headers.jsonl": "f14bbd82697ba1dfc40b5d1901e850b3a374a1b57451e55e65f231d897dec4b8",
+    "summary.json": "b4780b6f6f0cfb198b5fa1adce91918b566092b6a5cffd7c43fefd287bb50bbd"
+   },
+   "group": "V2 r5",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9721,
+   "render_wait": {
+    "excess_ms_per_sim_s": 25.94,
+    "long_share": 0.1703,
+    "mean_ms": 4.767,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9832,
+   "run": "20261206T045204Z-p9v2-V2-D4-1fee3e87",
+   "timing_trace": {
+    "bytes": 69859172
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "f326c65838ca6593bfc1ee5cd0da0ca8b57ebc70af40273246c3214765111ae5",
+    "source/depth-headers.jsonl": "9d8b57382c60043187b015acc09c35eb95895024eb58cc725abfbf524b8b3ca3",
+    "summary.json": "9c93856498c35365f727481630ac5bd0e86ab8edb8c08cb2859781ad343e5c81"
+   },
+   "group": "V2 r5",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9688,
+   "render_wait": {
+    "excess_ms_per_sim_s": 29.32,
+    "long_share": 0.2045,
+    "mean_ms": 4.865,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.981,
+   "run": "20261206T045650Z-p9v2-V2-D5-f2c141a7",
+   "timing_trace": {
+    "bytes": 69907974
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "16550540143fc20c68de899a7ffd615e6602e2cac1b5ba98fcdb7ae8a5b88e0a",
+    "source/depth-headers.jsonl": "cef39c8824f51fcb5dfb6e739c6bf61d91fda0e72197cdcb4d86b1a1f809434b",
+    "summary.json": "04b419027a40445b13fe0f0845f45d36c2e4bd3934de4003dd8947eb0a586503"
+   },
+   "group": "V2 r6",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.922,
+   "render_wait": {
+    "excess_ms_per_sim_s": 127.42,
+    "long_share": 0.6734,
+    "mean_ms": 8.159,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9018,
+   "run": "20261206T063800Z-p9v2-V2-D1-310156cc",
+   "timing_trace": {
+    "bytes": 70332418
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "65f6d3f310eee1c5eee50d924f5a761b782ee0cc72b9ffbbe06b0245c6a9863a",
+    "source/depth-headers.jsonl": "f180e82d29fe46c4ef44ebb5a9df5c78d75e561e110c2ddfbc61e04f283589fe",
+    "summary.json": "92b89e6bbcc60c0117d641848565610d65ecc8176d11ea67a1402283ef7ca6c1"
+   },
+   "group": "V2 r6",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9259,
+   "render_wait": {
+    "excess_ms_per_sim_s": 128.19,
+    "long_share": 0.6565,
+    "mean_ms": 8.182,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9005,
+   "run": "20261206T064314Z-p9v2-V2-D2-166cd0ef",
+   "timing_trace": {
+    "bytes": 70616543
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "e1d6d5801ff508bc4f4f26fb51223a504d160406db7955a130a4baa1caab8780",
+    "source/depth-headers.jsonl": "3795fbb1b337a45c7a2243deed5efa012fd69cf58c91e62f13f4998d4a9162cb",
+    "summary.json": "7618ef0d1aa69c6661e0e1c35e62da6987ae0e2b7323e8bfa23734bf71e31359"
+   },
+   "group": "V2 r6",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9506,
+   "render_wait": {
+    "excess_ms_per_sim_s": 60.89,
+    "long_share": 0.3616,
+    "mean_ms": 5.915,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9549,
+   "run": "20261206T064827Z-p9v2-V2-D3-890c3202",
+   "timing_trace": {
+    "bytes": 73049246
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "615eaacd0297d4ddd8c24c7da855bcf36ab72b4d2f361dc1dfb5e59cf7ee0f7a",
+    "source/depth-headers.jsonl": "861a43cac402c84220bdf563fbdf80498c5c4de9dd5905152580d3a5b5d05487",
+    "summary.json": "86b153499d7aa70d97a45ad4d0ca5ba21781ceec68c6cfe5122266384106167e"
+   },
+   "group": "V2 r7",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9721,
+   "render_wait": {
+    "excess_ms_per_sim_s": 60.56,
+    "long_share": 0.3254,
+    "mean_ms": 5.881,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9516,
+   "run": "20261211T140621Z-p9v2-V2-D1-f6bc5309",
+   "timing_trace": {
+    "bytes": 68996488
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "4406f57bdda6662c83ce636b18f49e85cc206eb297ed0b83529c0c671860ef84",
+    "source/depth-headers.jsonl": "11242ef90a343f71d173c052cf45a302a823ad189b84e2c9156e35e03bf4bd52",
+    "summary.json": "822163a1c299cd6d30b90047dbe0a08ede25edd723d1f3759001abfafe817a35"
+   },
+   "group": "V2 r7",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9694,
+   "render_wait": {
+    "excess_ms_per_sim_s": 62.56,
+    "long_share": 0.3456,
+    "mean_ms": 5.958,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.95,
+   "run": "20261211T141114Z-p9v2-V2-D2-267e172f",
+   "timing_trace": {
+    "bytes": 68983372
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "9aa815481e9fa4fb5079de868e7b33f054b066453a27d51407375d3f99278840",
+    "source/depth-headers.jsonl": "f4d575d59051d8f295f23c67ce76ca778b0647de3b6bdd05f41c8ddd33467f33",
+    "summary.json": "ecee7d7332a19a9b77e6a0650f2cebff647a4df75424efa5174963665b7422af"
+   },
+   "group": "V2 r7",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9649,
+   "render_wait": {
+    "excess_ms_per_sim_s": 71.9,
+    "long_share": 0.3975,
+    "mean_ms": 6.275,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9423,
+   "run": "20261211T141609Z-p9v2-V2-D3-8e217acb",
+   "timing_trace": {
+    "bytes": 68993462
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "04099d29c6615415b43b9e7b9d8ab5497446bd82e122c0f8ceee2f1552a53a6b",
+    "source/depth-headers.jsonl": "bc9c391d97d572bfe2ae3248ea3c9051fec126a35f1b0140f099f7876067e5d6",
+    "summary.json": "29ee4196e9ca62242da73454836138e326b77cafcd17d07ecd86e9afaddc9a0e"
+   },
+   "group": "V2 r7",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.959,
+   "render_wait": {
+    "excess_ms_per_sim_s": 79.21,
+    "long_share": 0.4115,
+    "mean_ms": 6.524,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.9368,
+   "run": "20261211T142107Z-p9v2-V2-D4-2288c72d",
+   "timing_trace": {
+    "bytes": 69572447
+   },
+   "unchanged": true
+  },
+  {
+   "files_sha256": {
+    "p9/lidar-scans.jsonl": "2455fed3930ba9086b1e31260a29617f4b075bd343b754ef91cb071d8736549a",
+    "source/depth-headers.jsonl": "0e5ef3e9f1debf896906124b61323cd744460b57e89b3f78ed7602f0c8fecf98",
+    "summary.json": "0a67f70db054514aaa2a5841658bfca2e095bf85bee8d49508df9d891b9815a6"
+   },
+   "group": "V2 r7",
+   "lidar_vs_depth_steps": {
+    "depth": 2425,
+    "lidar": 2425,
+    "same": 2425
+   },
+   "other_steps_mean_ms": 3.9618,
+   "render_wait": {
+    "excess_ms_per_sim_s": 71.48,
+    "long_share": 0.3872,
+    "mean_ms": 6.271,
+    "steps": 2425
+   },
+   "renderer": {
+    "software": false,
+    "strings": [
+     "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+     "Microsoft Corporation"
+    ]
+   },
+   "rtf_window": 0.943,
+   "run": "20261211T142605Z-p9v2-V2-D5-47f1d291",
+   "timing_trace": {
+    "bytes": 69650018
+   },
+   "unchanged": true
+  }
+ ],
+ "render_wait_tool_sha256": "d12d58fe32d64603628f64e104e621e02d1ab05dfe279e79aa3763df24adead4",
+ "skipped_under_40_s": [
+  "20261115T074108Z-p6-A-1-945c6100",
+  "20261115T074208Z-p6-A-3-4acaf556",
+  "20261115T074723Z-p6-A-5.F1.01-4f0feb63",
+  "20261115T074836Z-p6-A-5.F1.02-b277af19",
+  "20261115T074949Z-p6-A-5.F1.04-45ad8db7",
+  "20261115T075107Z-p6-A-5.F1.06-06e6cb8f",
+  "20261115T075225Z-p6-A-5.F1.07-21743e98",
+  "20261115T075336Z-p6-A-5.F1.11-427c41f4",
+  "20261115T075446Z-p6-A-5.F2.09-7661bdce",
+  "20261115T075832Z-p6-A-5.F4.07-2d7c557c",
+  "20261115T075946Z-p6-A-5.F4.13-5d142e95",
+  "20261128T094355Z-p8-p8_p5r-p8h-6000033-44f39765"
+ ],
+ "summary": {
+  "by_group": {
+   "P6": {
+    "flights": 12,
+    "other_steps_mean_ms_median": 4.0022,
+    "render_wait_excess_ms_per_sim_s_max": 17.17,
+    "render_wait_excess_ms_per_sim_s_median": 5.95,
+    "render_wait_long_share_median": 0.0276,
+    "render_wait_mean_ms_median": 3.996,
+    "renderers": [
+     "{\"software\": false, \"strings\": [\"D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)\", \"Microsoft Corporation\"]}"
+    ],
+    "rtf_window_median": 0.9996,
+    "rtf_window_min": 0.9782
+   },
+   "P7-E": {
+    "flights": 63,
+    "other_steps_mean_ms_median": 4.0003,
+    "render_wait_excess_ms_per_sim_s_max": 14.6,
+    "render_wait_excess_ms_per_sim_s_median": 6.7,
+    "render_wait_long_share_median": 0.0343,
+    "render_wait_mean_ms_median": 4.005,
+    "renderers": [
+     "{\"software\": false, \"strings\": [\"D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)\", \"Microsoft Corporation\"]}"
+    ],
+    "rtf_window_median": 0.9998,
+    "rtf_window_min": 0.9959
+   },
+   "P8": {
+    "flights": 59,
+    "other_steps_mean_ms_median": 4.0006,
+    "render_wait_excess_ms_per_sim_s_max": 8.93,
+    "render_wait_excess_ms_per_sim_s_median": 6.43,
+    "render_wait_long_share_median": 0.0375,
+    "render_wait_mean_ms_median": 4.0,
+    "renderers": [
+     "{\"software\": false, \"strings\": [\"D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)\", \"Microsoft Corporation\"]}"
+    ],
+    "rtf_window_median": 0.9999,
+    "rtf_window_min": 0.9972
+   },
+   "V2 r1": {
+    "flights": 5,
+    "other_steps_mean_ms_median": 3.9666,
+    "render_wait_excess_ms_per_sim_s_max": 80.27,
+    "render_wait_excess_ms_per_sim_s_median": 35.31,
+    "render_wait_long_share_median": 0.2247,
+    "render_wait_mean_ms_median": 5.075,
+    "renderers": [
+     "{\"software\": false, \"strings\": [\"D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)\", \"Microsoft Corporation\"]}"
+    ],
+    "rtf_window_median": 0.9756,
+    "rtf_window_min": 0.9389
+   },
+   "V2 r2": {
+    "flights": 5,
+    "other_steps_mean_ms_median": 3.9681,
+    "render_wait_excess_ms_per_sim_s_max": 96.19,
+    "render_wait_excess_ms_per_sim_s_median": 32.04,
+    "render_wait_long_share_median": 0.2033,
+    "render_wait_mean_ms_median": 4.968,
+    "renderers": [
+     "{\"software\": false, \"strings\": [\"D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)\", \"Microsoft Corporation\"]}"
+    ],
+    "rtf_window_median": 0.9781,
+    "rtf_window_min": 0.9229
+   },
+   "V2 r4": {
+    "flights": 5,
+    "other_steps_mean_ms_median": 3.9393,
+    "render_wait_excess_ms_per_sim_s_max": 122.3,
+    "render_wait_excess_ms_per_sim_s_median": 76.02,
+    "render_wait_long_share_median": 0.421,
+    "render_wait_mean_ms_median": 6.437,
+    "renderers": [
+     "{\"software\": false, \"strings\": [\"D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)\", \"Microsoft Corporation\"]}"
+    ],
+    "rtf_window_median": 0.9429,
+    "rtf_window_min": 0.9049
+   },
+   "V2 r5": {
+    "flights": 5,
+    "other_steps_mean_ms_median": 3.9688,
+    "render_wait_excess_ms_per_sim_s_max": 29.32,
+    "render_wait_excess_ms_per_sim_s_median": 27.8,
+    "render_wait_long_share_median": 0.1955,
+    "render_wait_mean_ms_median": 4.827,
+    "renderers": [
+     "{\"software\": false, \"strings\": [\"D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)\", \"Microsoft Corporation\"]}"
+    ],
+    "rtf_window_median": 0.9826,
+    "rtf_window_min": 0.981
+   },
+   "V2 r6": {
+    "flights": 3,
+    "other_steps_mean_ms_median": 3.9259,
+    "render_wait_excess_ms_per_sim_s_max": 128.19,
+    "render_wait_excess_ms_per_sim_s_median": 127.42,
+    "render_wait_long_share_median": 0.6565,
+    "render_wait_mean_ms_median": 8.159,
+    "renderers": [
+     "{\"software\": false, \"strings\": [\"D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)\", \"Microsoft Corporation\"]}"
+    ],
+    "rtf_window_median": 0.9018,
+    "rtf_window_min": 0.9005
+   },
+   "V2 r7": {
+    "flights": 5,
+    "other_steps_mean_ms_median": 3.9649,
+    "render_wait_excess_ms_per_sim_s_max": 79.21,
+    "render_wait_excess_ms_per_sim_s_median": 71.48,
+    "render_wait_long_share_median": 0.3872,
+    "render_wait_mean_ms_median": 6.271,
+    "renderers": [
+     "{\"software\": false, \"strings\": [\"D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)\", \"Microsoft Corporation\"]}"
+    ],
+    "rtf_window_median": 0.943,
+    "rtf_window_min": 0.9368
+   }
+  },
+  "files_unchanged": true,
+  "v2_lidar_vs_depth_steps": {
+   "depth": 67900,
+   "lidar": 67900,
+   "same": 67900
+  }
+ },
+ "tool_sha256": "7cab27e8c926c1074dd49300dbaf620bf3963b140f4fda1f0c4192cca9cb70e6",
+ "v2_results": {
+  "r1": {
+   "candidate_manifest_sha256": "e2d28887785038492507b9337dde75aa9d281bd8e2b46ee44b0f29c3549ee56b",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-e2d28887785038492507b9337dde75aa9d281bd8e2b46ee44b0f29c3549ee56b.result.json",
+   "sha256": "615574abb799dc6683ec317412544a2b38b381c0e744964769ae01ff11400419"
+  },
+  "r2": {
+   "candidate_manifest_sha256": "2937b0da343d279e14a4e7c9148052e50992258aae3c5159eb01c8fee54ac6ee",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-2937b0da343d279e14a4e7c9148052e50992258aae3c5159eb01c8fee54ac6ee.result.json",
+   "sha256": "fc56a2d826c78c836f802638243c92e3451f4f218f409d115f5786908068246e"
+  },
+  "r4": {
+   "candidate_manifest_sha256": "7e51333ee61fdd3089e3da2ba83f181d9a32aedea8e87ce5573aa2c24b59ffa8",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-7e51333ee61fdd3089e3da2ba83f181d9a32aedea8e87ce5573aa2c24b59ffa8.result.json",
+   "sha256": "36b57132538897ce42350029e3495842e37aa8ee6a8b35fb7bea9df77eb38c41"
+  },
+  "r5": {
+   "candidate_manifest_sha256": "c6a8964c05929572a33bdf672ea05ab9272b4bd21003816643755f10a075d6eb",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-c6a8964c05929572a33bdf672ea05ab9272b4bd21003816643755f10a075d6eb.result.json",
+   "sha256": "316ccb0bfb244f173fef70e46a82af8713fc0458393084ebf11b58e0f10b62b3"
+  },
+  "r6": {
+   "candidate_manifest_sha256": "ab38d1e6b83d096a7ec5019a49f69c2c245dc13ffc6862401f040d279ec451ba",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-ab38d1e6b83d096a7ec5019a49f69c2c245dc13ffc6862401f040d279ec451ba.result.json",
+   "sha256": "83cbcfde682e9af5c0a66fa3f441f8bc9b7eb17f90eee3a556847dfc2cee3fbc"
+  },
+  "r7": {
+   "candidate_manifest_sha256": "7bcd47835ce1186dbe6f3ac945c313ae92c920070dde76ab75dfa836b764eecc",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-7bcd47835ce1186dbe6f3ac945c313ae92c920070dde76ab75dfa836b764eecc.result.json",
+   "sha256": "5eb30c38fed68c89a5f598a877cf4bd8d90896407ac22c14febee07c676f8d4b"
+  }
+ },
+ "window_sim_s": [
+  20.0,
+  100.0
+ ]
+}

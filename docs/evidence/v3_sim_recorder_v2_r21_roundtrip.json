@@ -1,0 +1,132 @@
+{
+ "contract": "gwm-recorder-v2-r21-roundtrip-v1",
+ "criterion": "spec \u00a74 C3 (part): >= 10,000 real frames round-trip byte-exact; v2_to_v1 exact on 3 recordings",
+ "environment": {
+  "machine": "x86_64",
+  "numpy": "1.26.4",
+  "python": "3.12.3",
+  "zlib": "1.3"
+ },
+ "note": "Encode speed is measured inside v1_to_v2 on one core; the real-time pipeline benchmark is R2-2.",
+ "recordings": [
+  {
+   "encode_mb_per_s": 374.5269619780038,
+   "encode_s": 13.199216349850758,
+   "frames": 4023,
+   "frames_verified_by_reader": 4023,
+   "label": "P8 V5 slot 21 P8-P4R (regression reference)",
+   "raw_bytes": 4943462400,
+   "restored": {
+    "bytes": 1087039231,
+    "sha256": "74f7e2ce9b51b1aeee5b027ef8eb3e68fca6ba11f5d5091be1d43e9792e6d8e7"
+   },
+   "restored_identical": true,
+   "run": "20261128T105108Z-p8-p8_p4r-p7c-4000351-4e029132",
+   "seconds": {
+    "read_verify": 13.465767968998989,
+    "v1_to_v2": 41.040908408002,
+    "v2_to_v1": 44.45348700400791
+   },
+   "source": {
+    "v1_compressions": [
+     "zlib-1"
+    ],
+    "v1_depth_bin_bytes": 1087039231,
+    "v1_depth_bin_sha256": "74f7e2ce9b51b1aeee5b027ef8eb3e68fca6ba11f5d5091be1d43e9792e6d8e7",
+    "v1_frames": 4023,
+    "v1_index_sha256": "7795da77bae5a9dc41bc85d3b3f60383a91ed4141051e32010dabf5eded315cb",
+    "v1_run": "20261128T105108Z-p8-p8_p4r-p7c-4000351-4e029132"
+   },
+   "v1_bytes": 1087039231,
+   "v1_unchanged": true,
+   "v2_over_v1": 0.2459764195943725,
+   "v2_payload_bytes": 267128386,
+   "v2_total_bytes": 267386018
+  },
+  {
+   "encode_mb_per_s": 364.9649451476822,
+   "encode_s": 12.019828365228022,
+   "frames": 3570,
+   "frames_verified_by_reader": 3570,
+   "label": "P8 V3 slot 3 P8-P4R (hover_timeout failure)",
+   "raw_bytes": 4386816000,
+   "restored": {
+    "bytes": 994169291,
+    "sha256": "611ee70350cf68faad6d3ee0ec96ee7df305eac16dfd1715fc3e02096a4ad7b1"
+   },
+   "restored_identical": true,
+   "run": "20261128T073906Z-p8-p8_p4r-p7c-4000396-d5788c15",
+   "seconds": {
+    "read_verify": 12.485815862994059,
+    "v1_to_v2": 37.08038316700549,
+    "v2_to_v1": 41.17145088899997
+   },
+   "source": {
+    "v1_compressions": [
+     "zlib-1"
+    ],
+    "v1_depth_bin_bytes": 994169291,
+    "v1_depth_bin_sha256": "611ee70350cf68faad6d3ee0ec96ee7df305eac16dfd1715fc3e02096a4ad7b1",
+    "v1_frames": 3570,
+    "v1_index_sha256": "d17504c054662fca99b29a2db81cda6c76c3a66c6aa9d25e7432e060d84f47db",
+    "v1_run": "20261128T073906Z-p8-p8_p4r-p7c-4000396-d5788c15"
+   },
+   "v1_bytes": 994169291,
+   "v1_unchanged": true,
+   "v2_over_v1": 0.26985416510918964,
+   "v2_payload_bytes": 268052084,
+   "v2_total_bytes": 268280724
+  },
+  {
+   "encode_mb_per_s": 358.25876076383395,
+   "encode_s": 12.203666396540939,
+   "frames": 3558,
+   "frames_verified_by_reader": 3558,
+   "label": "P7-E e9561f05 slot 3 P4 (same layout, earlier phase)",
+   "raw_bytes": 4372070400,
+   "restored": {
+    "bytes": 1063846653,
+    "sha256": "d576872b9153f6a7b86c2a892780cca4e58032634d2f835cffb14eaa25df30c4"
+   },
+   "restored_identical": true,
+   "run": "20261127T133131Z-p7e-p4-p7c-4000396-d4b67e6c",
+   "seconds": {
+    "read_verify": 12.192335694009671,
+    "v1_to_v2": 37.82431400899077,
+    "v2_to_v1": 41.0527753179922
+   },
+   "source": {
+    "v1_compressions": [
+     "zlib-1"
+    ],
+    "v1_depth_bin_bytes": 1063846653,
+    "v1_depth_bin_sha256": "d576872b9153f6a7b86c2a892780cca4e58032634d2f835cffb14eaa25df30c4",
+    "v1_frames": 3558,
+    "v1_index_sha256": "e7add01ac4df9cd114d26a6756752f27623babfacbdca945a1d4b7030aeea24c",
+    "v1_run": "20261127T133131Z-p7e-p4-p7c-4000396-d4b67e6c"
+   },
+   "v1_bytes": 1063846653,
+   "v1_unchanged": true,
+   "v2_over_v1": 0.2693893863291592,
+   "v2_payload_bytes": 286361125,
+   "v2_total_bytes": 286588997
+  }
+ ],
+ "step": "R2-1",
+ "summary": {
+  "frames": 11151,
+  "frames_round_trip_byte_exact": 11151,
+  "passed": true,
+  "recordings": 3,
+  "restored_identical": 3,
+  "v1_bytes": 3145055175,
+  "v1_unchanged": 3,
+  "v2_bytes": 822255739,
+  "v2_over_v1": 0.261443978959765
+ },
+ "tools": {
+  "gws_codecs.py": "413ce0e10e9b55845a0a89711244a076dfe1e3cbf18cab95eb1241900e9d1b51",
+  "gws_format.py": "fc8310d9174c5da63bcac57cf3be9f71d6fd004f2065625cbd4f48315a2a9334",
+  "v1_compat.py": "a7c20e3cd69453946487e3eea3f026d1ebab606ee4e359e6106aa3921d6eaae2"
+ }
+}

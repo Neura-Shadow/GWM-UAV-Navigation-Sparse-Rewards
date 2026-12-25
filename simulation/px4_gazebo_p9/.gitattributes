@@ -1,0 +1,4 @@
+# The P9 V0 plan and harness are bound by SHA-256: keep their bytes identical (LF) on every checkout.
+configs/* text eol=lf
+*.sh text eol=lf
+*.py text eol=lf

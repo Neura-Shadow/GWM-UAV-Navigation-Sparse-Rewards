@@ -1,0 +1,145 @@
+{
+ "contract": "gwm-recorder-v2-r23-eval-v1",
+ "evaluator": {
+  "contract": "gwm-stream-eval-v2",
+  "sha256": "a182ca19e24d67d46f45f50a1738f4727d54bcad011ef9cc45f0e4bb77d00cf3",
+  "version": "2.0.0"
+ },
+ "sources_unchanged": true,
+ "step": "R2-3",
+ "streams": [
+  {
+   "evaluate_s": 13.321928210003534,
+   "failure_counts": {},
+   "metrics": {
+    "dropped": 0,
+    "frames_received": 4023,
+    "not_stored_by_profile": 0,
+    "payload_bytes": 267128386,
+    "payload_over_raw": 0.054036698246152336,
+    "raw_bytes": 4943462400,
+    "stamp_gap_max_ms": 36.0,
+    "stamp_span_s": 132.728,
+    "stored": 4023
+   },
+   "profile": "FULL_VALIDATION",
+   "raw_sha256_equal_v1": true,
+   "reader_agrees": true,
+   "run": "20261128T105108Z-p8-p8_p4r-p7c-4000351-4e029132",
+   "status": "passed",
+   "stream": "pipeline"
+  },
+  {
+   "evaluate_s": 13.365188138006488,
+   "failure_counts": {},
+   "metrics": {
+    "dropped": 0,
+    "frames_received": 4023,
+    "not_stored_by_profile": 0,
+    "payload_bytes": 267128386,
+    "payload_over_raw": 0.054036698246152336,
+    "raw_bytes": 4943462400,
+    "stamp_gap_max_ms": 36.0,
+    "stamp_span_s": 132.728,
+    "stored": 4023
+   },
+   "profile": "ARCHIVE_OF_V1",
+   "raw_sha256_equal_v1": true,
+   "reader_agrees": true,
+   "run": "20261128T105108Z-p8-p8_p4r-p7c-4000351-4e029132",
+   "status": "passed",
+   "stream": "archive"
+  },
+  {
+   "evaluate_s": 12.069065264004166,
+   "failure_counts": {},
+   "metrics": {
+    "dropped": 0,
+    "frames_received": 3570,
+    "not_stored_by_profile": 0,
+    "payload_bytes": 268052084,
+    "payload_over_raw": 0.06110401803950747,
+    "raw_bytes": 4386816000,
+    "stamp_gap_max_ms": 36.0,
+    "stamp_span_s": 117.776,
+    "stored": 3570
+   },
+   "profile": "FULL_VALIDATION",
+   "raw_sha256_equal_v1": true,
+   "reader_agrees": true,
+   "run": "20261128T073906Z-p8-p8_p4r-p7c-4000396-d5788c15",
+   "status": "passed",
+   "stream": "pipeline"
+  },
+  {
+   "evaluate_s": 12.241706708999118,
+   "failure_counts": {},
+   "metrics": {
+    "dropped": 0,
+    "frames_received": 3570,
+    "not_stored_by_profile": 0,
+    "payload_bytes": 268052084,
+    "payload_over_raw": 0.06110401803950747,
+    "raw_bytes": 4386816000,
+    "stamp_gap_max_ms": 36.0,
+    "stamp_span_s": 117.776,
+    "stored": 3570
+   },
+   "profile": "ARCHIVE_OF_V1",
+   "raw_sha256_equal_v1": true,
+   "reader_agrees": true,
+   "run": "20261128T073906Z-p8-p8_p4r-p7c-4000396-d5788c15",
+   "status": "passed",
+   "stream": "archive"
+  },
+  {
+   "evaluate_s": 12.233650320005836,
+   "failure_counts": {},
+   "metrics": {
+    "dropped": 0,
+    "frames_received": 3558,
+    "not_stored_by_profile": 0,
+    "payload_bytes": 286361125,
+    "payload_over_raw": 0.06549783027281537,
+    "raw_bytes": 4372070400,
+    "stamp_gap_max_ms": 36.0,
+    "stamp_span_s": 117.38,
+    "stored": 3558
+   },
+   "profile": "FULL_VALIDATION",
+   "raw_sha256_equal_v1": true,
+   "reader_agrees": true,
+   "run": "20261127T133131Z-p7e-p4-p7c-4000396-d4b67e6c",
+   "status": "passed",
+   "stream": "pipeline"
+  },
+  {
+   "evaluate_s": 12.24650104000466,
+   "failure_counts": {},
+   "metrics": {
+    "dropped": 0,
+    "frames_received": 3558,
+    "not_stored_by_profile": 0,
+    "payload_bytes": 286361125,
+    "payload_over_raw": 0.06549783027281537,
+    "raw_bytes": 4372070400,
+    "stamp_gap_max_ms": 36.0,
+    "stamp_span_s": 117.38,
+    "stored": 3558
+   },
+   "profile": "ARCHIVE_OF_V1",
+   "raw_sha256_equal_v1": true,
+   "reader_agrees": true,
+   "run": "20261127T133131Z-p7e-p4-p7c-4000396-d4b67e6c",
+   "status": "passed",
+   "stream": "archive"
+  }
+ ],
+ "summary": {
+  "frames_evaluated": 22302,
+  "passed": 6,
+  "raw_sha256_equal_v1": 6,
+  "reader_agrees": 6,
+  "streams": 6
+ }
+}

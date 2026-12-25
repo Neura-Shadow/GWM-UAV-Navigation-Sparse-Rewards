@@ -1,0 +1,2225 @@
+{
+ "code_checks": {
+  "declination_bit0_wmm_bit1_parameter_else_0": {
+   "file": "src/modules/ekf2/EKF/aid_sources/magnetometer/mag_control.cpp",
+   "found": true,
+   "sha256": "71cae9f167678b371dc12ac3c8b5f292cc8187b7c0b6f446ca1e878ef642880e"
+  },
+  "declination_fusion_parameter_only_with_bit1_else_0": {
+   "file": "src/modules/ekf2/EKF/aid_sources/magnetometer/mag_control.cpp",
+   "found": true,
+   "sha256": "71cae9f167678b371dc12ac3c8b5f292cc8187b7c0b6f446ca1e878ef642880e"
+  },
+  "documented_bit0_clear_uses_the_parameter": {
+   "file": "src/modules/ekf2/params_magnetometer.yaml",
+   "found": true,
+   "sha256": "37a84d1b295fd257d015386452afb0dffebc9a70124de2b9a344759bd264c861"
+  },
+  "field_states_reset_from_the_wmm_table": {
+   "file": "src/modules/ekf2/EKF/aid_sources/magnetometer/mag_control.cpp",
+   "found": true,
+   "sha256": "71cae9f167678b371dc12ac3c8b5f292cc8187b7c0b6f446ca1e878ef642880e"
+  },
+  "heading_fusion_only_in_auto_or_heading_mode": {
+   "file": "src/modules/ekf2/EKF/aid_sources/magnetometer/mag_control.cpp",
+   "found": true,
+   "sha256": "71cae9f167678b371dc12ac3c8b5f292cc8187b7c0b6f446ca1e878ef642880e"
+  },
+  "heading_reset_uses_getMagDeclination": {
+   "file": "src/modules/ekf2/EKF/aid_sources/magnetometer/mag_control.cpp",
+   "found": true,
+   "sha256": "71cae9f167678b371dc12ac3c8b5f292cc8187b7c0b6f446ca1e878ef642880e"
+  },
+  "in_flight_alignment_resets_the_field_states": {
+   "file": "src/modules/ekf2/EKF/aid_sources/magnetometer/mag_control.cpp",
+   "found": true,
+   "sha256": "71cae9f167678b371dc12ac3c8b5f292cc8187b7c0b6f446ca1e878ef642880e"
+  },
+  "wmm_computed_whenever_the_origin_is_valid": {
+   "file": "src/modules/ekf2/EKF/aid_sources/magnetometer/mag_control.cpp",
+   "found": true,
+   "sha256": "71cae9f167678b371dc12ac3c8b5f292cc8187b7c0b6f446ca1e878ef642880e"
+  }
+ },
+ "contract": "p9-heading-residual-study-v1",
+ "flights": [
+  {
+   "candidate": "r1",
+   "e10": {
+    "as_flown": {
+     "all": {
+      "position_p95_m": 0.9572,
+      "radius_p95_m": 0.0038,
+      "velocity_p95_m_s": 0.0473
+     },
+     "confirmation_max_s": null,
+     "met": false,
+     "missed_intervals": 1,
+     "samples": 413
+    },
+    "heading_vs_truth": {
+     "decisions": 2549,
+     "largest_abs_rad": 0.1034,
+     "mean_rad": -0.10012,
+     "sd_rad": 0.00216
+    },
+    "turned_back": {
+     "all": {
+      "position_p95_m": 0.0566,
+      "radius_p95_m": 0.006,
+      "velocity_p95_m_s": 0.0092
+     },
+     "confirmation_max_s": 0.0,
+     "met": true,
+     "missed_intervals": 0,
+     "samples": 605
+    },
+    "vehicle_position_vs_truth_m": {
+     "p50": 0.033,
+     "p95": 0.0537
+    }
+   },
+   "ekf2": {
+    "airborne_heading_offset_deg": 5.7359,
+    "flag_changes": [
+     [
+      4.828,
+      "cs_in_air",
+      false
+     ],
+     [
+      6.364,
+      "cs_yaw_align",
+      true
+     ],
+     [
+      6.428,
+      "cs_mag_hdg",
+      true
+     ],
+     [
+      6.428,
+      "cs_mag_dec",
+      true
+     ],
+     [
+      16.78,
+      "cs_in_air",
+      true
+     ],
+     [
+      16.788,
+      "cs_mag_dec",
+      false
+     ],
+     [
+      22.46,
+      "cs_mag_aligned_in_flight",
+      true
+     ],
+     [
+      22.532,
+      "cs_mag_hdg",
+      false
+     ],
+     [
+      22.532,
+      "cs_mag_3d",
+      true
+     ],
+     [
+      209.176,
+      "cs_in_air",
+      false
+     ],
+     [
+      209.224,
+      "cs_mag_dec",
+      true
+     ]
+    ],
+    "in_flight_alignment_sim_s": 22.46,
+    "landing_sim_s": 206.328,
+    "params": {
+     "EKF2_DECL_TYPE": {
+      "first": 3,
+      "last": 3
+     },
+     "EKF2_MAG_DECL": {
+      "first": 0.0,
+      "last": 0.0
+     },
+     "EKF2_MAG_TYPE": {
+      "first": 0,
+      "last": 0
+     }
+    },
+    "sensed_declination_deg": -2.6413,
+    "takeoff_sim_s": 19.416,
+    "windows": [
+     {
+      "consistency_deg": 0.0141,
+      "field_declination_deg": 3.4111,
+      "heading_offset_deg": 6.0665,
+      "sim_s": [
+       10.0,
+       19.416
+      ],
+      "window": "ground"
+     },
+     {
+      "consistency_deg": 0.0578,
+      "field_declination_deg": 3.3935,
+      "heading_offset_deg": 6.0926,
+      "sim_s": [
+       19.416,
+       22.46
+      ],
+      "window": "climb"
+     },
+     {
+      "consistency_deg": -0.2153,
+      "field_declination_deg": 3.3449,
+      "heading_offset_deg": 5.7709,
+      "sim_s": [
+       22.46,
+       32.46
+      ],
+      "window": "aligned+0-10"
+     },
+     {
+      "consistency_deg": -0.1536,
+      "field_declination_deg": 3.3185,
+      "heading_offset_deg": 5.8062,
+      "sim_s": [
+       32.46,
+       72.46
+      ],
+      "window": "aligned+10-50"
+     },
+     {
+      "consistency_deg": -0.1365,
+      "field_declination_deg": 3.2927,
+      "heading_offset_deg": 5.7975,
+      "sim_s": [
+       72.46,
+       112.46
+      ],
+      "window": "aligned+50-90"
+     },
+     {
+      "consistency_deg": -0.0518,
+      "field_declination_deg": 3.2257,
+      "heading_offset_deg": 5.8152,
+      "sim_s": [
+       112.46,
+       152.46
+      ],
+      "window": "aligned+90-130"
+     },
+     {
+      "consistency_deg": 0.0634,
+      "field_declination_deg": 2.9365,
+      "heading_offset_deg": 5.6412,
+      "sim_s": [
+       152.46,
+       192.46
+      ],
+      "window": "aligned+130-170"
+     },
+     {
+      "consistency_deg": 0.0531,
+      "field_declination_deg": 2.678,
+      "heading_offset_deg": 5.3724,
+      "sim_s": [
+       192.46,
+       206.328
+      ],
+      "window": "aligned+170-184"
+     }
+    ],
+    "yaw_align_sim_s": 6.364
+   },
+   "files_sha256": {
+    "p9/decision-ledger.jsonl": "696a9dfec43cc26f09b82c1eb2d38462bfa2685360405adfafd53a7462d9ed3b",
+    "p9/truth_poses.jsonl": "fcf228b6d353588e93bc16537d66e0485cd5392de9e5dff3cb18eca97da780ea",
+    "rootfs/log/2026-12-05/09_51_34.ulg": "397f27d1c52930fac59463ef6828e6061dd0fa85ed9fdaf8c20022384730055d",
+    "source/poses.jsonl": "d673169370f9ae93fee7735dde441c3470c7e654b35470d3b776a3c5c0b9d6df"
+   },
+   "item": "V2-D1",
+   "run": "20261205T095121Z-p9v2-V2-D1-3f333347",
+   "ulog": "rootfs/log/2026-12-05/09_51_34.ulg",
+   "unchanged": true
+  },
+  {
+   "candidate": "r1",
+   "e10": {
+    "as_flown": {
+     "all": {
+      "position_p95_m": 0.9393,
+      "radius_p95_m": 0.0073,
+      "velocity_p95_m_s": 0.0363
+     },
+     "confirmation_max_s": 0.0,
+     "met": false,
+     "missed_intervals": 0,
+     "samples": 588
+    },
+    "heading_vs_truth": {
+     "decisions": 2561,
+     "largest_abs_rad": 0.10364,
+     "mean_rad": -0.09989,
+     "sd_rad": 0.00275
+    },
+    "turned_back": {
+     "all": {
+      "position_p95_m": 0.0445,
+      "radius_p95_m": 0.0101,
+      "velocity_p95_m_s": 0.0212
+     },
+     "confirmation_max_s": 0.0,
+     "met": true,
+     "missed_intervals": 0,
+     "samples": 850
+    },
+    "vehicle_position_vs_truth_m": {
+     "p50": 0.024,
+     "p95": 0.0523
+    }
+   },
+   "ekf2": {
+    "airborne_heading_offset_deg": 5.7688,
+    "flag_changes": [
+     [
+      5.02,
+      "cs_in_air",
+      false
+     ],
+     [
+      6.564,
+      "cs_yaw_align",
+      true
+     ],
+     [
+      6.628,
+      "cs_mag_hdg",
+      true
+     ],
+     [
+      6.628,
+      "cs_mag_dec",
+      true
+     ],
+     [
+      16.812,
+      "cs_in_air",
+      true
+     ],
+     [
+      16.852,
+      "cs_mag_dec",
+      false
+     ],
+     [
+      22.452,
+      "cs_mag_aligned_in_flight",
+      true
+     ],
+     [
+      22.524,
+      "cs_mag_hdg",
+      false
+     ],
+     [
+      22.524,
+      "cs_mag_3d",
+      true
+     ],
+     [
+      209.152,
+      "cs_in_air",
+      false
+     ],
+     [
+      209.28,
+      "cs_mag_dec",
+      true
+     ]
+    ],
+    "in_flight_alignment_sim_s": 22.452,
+    "landing_sim_s": 206.2,
+    "params": {
+     "EKF2_DECL_TYPE": {
+      "first": 3,
+      "last": 3
+     },
+     "EKF2_MAG_DECL": {
+      "first": 0.0,
+      "last": 0.0
+     },
+     "EKF2_MAG_TYPE": {
+      "first": 0,
+      "last": 0
+     }
+    },
+    "sensed_declination_deg": -2.432,
+    "takeoff_sim_s": 19.42,
+    "windows": [
+     {
+      "consistency_deg": 0.1607,
+      "field_declination_deg": 3.4075,
+      "heading_offset_deg": 6.0002,
+      "sim_s": [
+       10.0,
+       19.42
+      ],
+      "window": "ground"
+     },
+     {
+      "consistency_deg": -0.1902,
+      "field_declination_deg": 3.3755,
+      "heading_offset_deg": 5.6173,
+      "sim_s": [
+       19.42,
+       22.452
+      ],
+      "window": "climb"
+     },
+     {
+      "consistency_deg": 0.3194,
+      "field_declination_deg": 3.3719,
+      "heading_offset_deg": 6.1233,
+      "sim_s": [
+       22.452,
+       32.452
+      ],
+      "window": "aligned+0-10"
+     },
+     {
+      "consistency_deg": 0.1703,
+      "field_declination_deg": 3.3384,
+      "heading_offset_deg": 5.9407,
+      "sim_s": [
+       32.452,
+       72.452
+      ],
+      "window": "aligned+10-50"
+     },
+     {
+      "consistency_deg": 0.1059,
+      "field_declination_deg": 3.2932,
+      "heading_offset_deg": 5.8311,
+      "sim_s": [
+       72.452,
+       112.452
+      ],
+      "window": "aligned+50-90"
+     },
+     {
+      "consistency_deg": 0.1673,
+      "field_declination_deg": 3.2149,
+      "heading_offset_deg": 5.8142,
+      "sim_s": [
+       112.452,
+       152.452
+      ],
+      "window": "aligned+90-130"
+     },
+     {
+      "consistency_deg": 0.2679,
+      "field_declination_deg": 2.8846,
+      "heading_offset_deg": 5.5845,
+      "sim_s": [
+       152.452,
+       192.452
+      ],
+      "window": "aligned+130-170"
+     },
+     {
+      "consistency_deg": 0.2533,
+      "field_declination_deg": 2.5789,
+      "heading_offset_deg": 5.2642,
+      "sim_s": [
+       192.452,
+       206.2
+      ],
+      "window": "aligned+170-184"
+     }
+    ],
+    "yaw_align_sim_s": 6.564
+   },
+   "files_sha256": {
+    "p9/decision-ledger.jsonl": "030a5567788f662ee6fa21ff484bacee7a135a49ccc316381218db5345e95128",
+    "p9/truth_poses.jsonl": "83e5ca1d4a2e78adb0fb0b8c0b9d35bdf3e3d0a6b5b925d01f7317707876ea52",
+    "rootfs/log/2026-12-05/09_56_19.ulg": "e3ca156487f573abb0dea3450086f87dd07f8cfa3f54e5ac8292ecac693ea8eb",
+    "source/poses.jsonl": "8fad71c7ed5a28e760f8feb0660e772c798b607f972588df5312648fc4f030ed"
+   },
+   "item": "V2-D2",
+   "run": "20261205T095606Z-p9v2-V2-D2-7ed4d0ab",
+   "ulog": "rootfs/log/2026-12-05/09_56_19.ulg",
+   "unchanged": true
+  },
+  {
+   "candidate": "r1",
+   "e10": {
+    "as_flown": {
+     "all": {
+      "position_p95_m": 0.9082,
+      "radius_p95_m": 0.0039,
+      "velocity_p95_m_s": 0.0364
+     },
+     "confirmation_max_s": 0.0,
+     "met": false,
+     "missed_intervals": 0,
+     "samples": 676
+    },
+    "heading_vs_truth": {
+     "decisions": 2542,
+     "largest_abs_rad": 0.10315,
+     "mean_rad": -0.09916,
+     "sd_rad": 0.00182
+    },
+    "turned_back": {
+     "all": {
+      "position_p95_m": 0.0489,
+      "radius_p95_m": 0.007,
+      "velocity_p95_m_s": 0.0231
+     },
+     "confirmation_max_s": 0.0,
+     "met": true,
+     "missed_intervals": 0,
+     "samples": 904
+    },
+    "vehicle_position_vs_truth_m": {
+     "p50": 0.0256,
+     "p95": 0.0485
+    }
+   },
+   "ekf2": {
+    "airborne_heading_offset_deg": 5.7113,
+    "flag_changes": [
+     [
+      4.968,
+      "cs_in_air",
+      false
+     ],
+     [
+      6.512,
+      "cs_yaw_align",
+      true
+     ],
+     [
+      6.584,
+      "cs_mag_hdg",
+      true
+     ],
+     [
+      6.584,
+      "cs_mag_dec",
+      true
+     ],
+     [
+      16.944,
+      "cs_in_air",
+      true
+     ],
+     [
+      16.944,
+      "cs_mag_dec",
+      false
+     ],
+     [
+      22.752,
+      "cs_mag_aligned_in_flight",
+      true
+     ],
+     [
+      22.824,
+      "cs_mag_hdg",
+      false
+     ],
+     [
+      22.824,
+      "cs_mag_3d",
+      true
+     ],
+     [
+      209.232,
+      "cs_in_air",
+      false
+     ],
+     [
+      209.232,
+      "cs_mag_dec",
+      true
+     ]
+    ],
+    "in_flight_alignment_sim_s": 22.752,
+    "landing_sim_s": 206.132,
+    "params": {
+     "EKF2_DECL_TYPE": {
+      "first": 3,
+      "last": 3
+     },
+     "EKF2_MAG_DECL": {
+      "first": 0.0,
+      "last": 0.0
+     },
+     "EKF2_MAG_TYPE": {
+      "first": 0,
+      "last": 0
+     }
+    },
+    "sensed_declination_deg": -2.4841,
+    "takeoff_sim_s": 19.644,
+    "windows": [
+     {
+      "consistency_deg": 0.1728,
+      "field_declination_deg": 3.4121,
+      "heading_offset_deg": 6.069,
+      "sim_s": [
+       10.0,
+       19.644
+      ],
+      "window": "ground"
+     },
+     {
+      "consistency_deg": 0.067,
+      "field_declination_deg": 3.402,
+      "heading_offset_deg": 5.9531,
+      "sim_s": [
+       19.644,
+       22.752
+      ],
+      "window": "climb"
+     },
+     {
+      "consistency_deg": 0.075,
+      "field_declination_deg": 3.3905,
+      "heading_offset_deg": 5.9496,
+      "sim_s": [
+       22.752,
+       32.752
+      ],
+      "window": "aligned+0-10"
+     },
+     {
+      "consistency_deg": 0.022,
+      "field_declination_deg": 3.3106,
+      "heading_offset_deg": 5.8167,
+      "sim_s": [
+       32.752,
+       72.752
+      ],
+      "window": "aligned+10-50"
+     },
+     {
+      "consistency_deg": 0.0585,
+      "field_declination_deg": 3.1727,
+      "heading_offset_deg": 5.7153,
+      "sim_s": [
+       72.752,
+       112.752
+      ],
+      "window": "aligned+50-90"
+     },
+     {
+      "consistency_deg": 0.1275,
+      "field_declination_deg": 3.1453,
+      "heading_offset_deg": 5.7569,
+      "sim_s": [
+       112.752,
+       152.752
+      ],
+      "window": "aligned+90-130"
+     },
+     {
+      "consistency_deg": 0.23,
+      "field_declination_deg": 2.8902,
+      "heading_offset_deg": 5.6043,
+      "sim_s": [
+       152.752,
+       192.752
+      ],
+      "window": "aligned+130-170"
+     },
+     {
+      "consistency_deg": 0.223,
+      "field_declination_deg": 2.6771,
+      "heading_offset_deg": 5.3842,
+      "sim_s": [
+       192.752,
+       206.132
+      ],
+      "window": "aligned+170-183"
+     }
+    ],
+    "yaw_align_sim_s": 6.512
+   },
+   "files_sha256": {
+    "p9/decision-ledger.jsonl": "73ac238b3a246b1e080257c9218b56d1cdfdaf81e5e83c7454a25c0376119ffe",
+    "p9/truth_poses.jsonl": "e394ff78bd2b437c8f780bc3357493b40a1aa98798d4379e50d0d147b05a1462",
+    "rootfs/log/2026-12-05/10_01_03.ulg": "58828fe2f741bfb5a6f2238b68db1f919840caa3a04076164bd6e41457f25e67",
+    "source/poses.jsonl": "b974191a92db89f033377d872b959ce23916c5a403e629aaffe43545a9e2decb"
+   },
+   "item": "V2-D3",
+   "run": "20261205T100051Z-p9v2-V2-D3-230a22d9",
+   "ulog": "rootfs/log/2026-12-05/10_01_03.ulg",
+   "unchanged": true
+  },
+  {
+   "candidate": "r1",
+   "e10": {
+    "as_flown": {
+     "all": {
+      "position_p95_m": 0.922,
+      "radius_p95_m": 0.0034,
+      "velocity_p95_m_s": 0.0561
+     },
+     "confirmation_max_s": 0.0,
+     "met": false,
+     "missed_intervals": 0,
+     "samples": 307
+    },
+    "heading_vs_truth": {
+     "decisions": 2550,
+     "largest_abs_rad": 0.10357,
+     "mean_rad": -0.09924,
+     "sd_rad": 0.00274
+    },
+    "turned_back": {
+     "all": {
+      "position_p95_m": 0.0483,
+      "radius_p95_m": 0.0111,
+      "velocity_p95_m_s": 0.018
+     },
+     "confirmation_max_s": 0.0,
+     "met": true,
+     "missed_intervals": 0,
+     "samples": 454
+    },
+    "vehicle_position_vs_truth_m": {
+     "p50": 0.0301,
+     "p95": 0.0556
+    }
+   },
+   "ekf2": {
+    "airborne_heading_offset_deg": 5.7498,
+    "flag_changes": [
+     [
+      4.98,
+      "cs_in_air",
+      false
+     ],
+     [
+      6.524,
+      "cs_yaw_align",
+      true
+     ],
+     [
+      6.588,
+      "cs_mag_hdg",
+      true
+     ],
+     [
+      6.588,
+      "cs_mag_dec",
+      true
+     ],
+     [
+      16.852,
+      "cs_in_air",
+      true
+     ],
+     [
+      16.884,
+      "cs_mag_dec",
+      false
+     ],
+     [
+      22.548,
+      "cs_mag_aligned_in_flight",
+      true
+     ],
+     [
+      22.62,
+      "cs_mag_hdg",
+      false
+     ],
+     [
+      22.62,
+      "cs_mag_3d",
+      true
+     ],
+     [
+      209.412,
+      "cs_in_air",
+      false
+     ],
+     [
+      209.588,
+      "cs_mag_dec",
+      true
+     ]
+    ],
+    "in_flight_alignment_sim_s": 22.548,
+    "landing_sim_s": 206.524,
+    "params": {
+     "EKF2_DECL_TYPE": {
+      "first": 3,
+      "last": 3
+     },
+     "EKF2_MAG_DECL": {
+      "first": 0.0,
+      "last": 0.0
+     },
+     "EKF2_MAG_TYPE": {
+      "first": 0,
+      "last": 0
+     }
+    },
+    "sensed_declination_deg": -2.4187,
+    "takeoff_sim_s": 19.492,
+    "windows": [
+     {
+      "consistency_deg": 0.0536,
+      "field_declination_deg": 3.3984,
+      "heading_offset_deg": 5.8707,
+      "sim_s": [
+       10.0,
+       19.492
+      ],
+      "window": "ground"
+     },
+     {
+      "consistency_deg": 0.2641,
+      "field_declination_deg": 3.3932,
+      "heading_offset_deg": 6.076,
+      "sim_s": [
+       19.492,
+       22.548
+      ],
+      "window": "climb"
+     },
+     {
+      "consistency_deg": 0.3883,
+      "field_declination_deg": 3.3958,
+      "heading_offset_deg": 6.2028,
+      "sim_s": [
+       22.548,
+       32.548
+      ],
+      "window": "aligned+0-10"
+     },
+     {
+      "consistency_deg": 0.1454,
+      "field_declination_deg": 3.3669,
+      "heading_offset_deg": 5.931,
+      "sim_s": [
+       32.548,
+       72.548
+      ],
+      "window": "aligned+10-50"
+     },
+     {
+      "consistency_deg": 0.0962,
+      "field_declination_deg": 3.2693,
+      "heading_offset_deg": 5.7842,
+      "sim_s": [
+       72.548,
+       112.548
+      ],
+      "window": "aligned+50-90"
+     },
+     {
+      "consistency_deg": 0.1649,
+      "field_declination_deg": 3.2053,
+      "heading_offset_deg": 5.7889,
+      "sim_s": [
+       112.548,
+       152.548
+      ],
+      "window": "aligned+90-130"
+     },
+     {
+      "consistency_deg": 0.2878,
+      "field_declination_deg": 2.848,
+      "heading_offset_deg": 5.5545,
+      "sim_s": [
+       152.548,
+       192.548
+      ],
+      "window": "aligned+130-170"
+     },
+     {
+      "consistency_deg": 0.2717,
+      "field_declination_deg": 2.5349,
+      "heading_offset_deg": 5.2253,
+      "sim_s": [
+       192.548,
+       206.524
+      ],
+      "window": "aligned+170-184"
+     }
+    ],
+    "yaw_align_sim_s": 6.524
+   },
+   "files_sha256": {
+    "p9/decision-ledger.jsonl": "b8432ea950f0fc11bfe829b0bca401efb34f3d1b9defd0a3d43b5fcfeb86ad1d",
+    "p9/truth_poses.jsonl": "77d82ac1a31aa3570ce636fa8595cd567fe0af3a06adda9a2c2968c2554b7943",
+    "rootfs/log/2026-12-05/10_05_48.ulg": "2802893741be8bfe47b2aff660117a785e40f04494f59c2fa2bce7b2cfb7a348",
+    "source/poses.jsonl": "bff7781a3d08d19fa7cf33c7bcb262b0f59d52081e07b06478656b18e0dc6643"
+   },
+   "item": "V2-D4",
+   "run": "20261205T100536Z-p9v2-V2-D4-59a5a37c",
+   "ulog": "rootfs/log/2026-12-05/10_05_48.ulg",
+   "unchanged": true
+  },
+  {
+   "candidate": "r1",
+   "e10": {
+    "as_flown": {
+     "all": {
+      "position_p95_m": 0.9592,
+      "radius_p95_m": 0.005,
+      "velocity_p95_m_s": 0.0427
+     },
+     "confirmation_max_s": 0.0,
+     "met": false,
+     "missed_intervals": 2,
+     "samples": 989
+    },
+    "heading_vs_truth": {
+     "decisions": 2700,
+     "largest_abs_rad": 0.10202,
+     "mean_rad": -0.0993,
+     "sd_rad": 0.00179
+    },
+    "turned_back": {
+     "all": {
+      "position_p95_m": 0.0468,
+      "radius_p95_m": 0.0092,
+      "velocity_p95_m_s": 0.0216
+     },
+     "confirmation_max_s": 0.0,
+     "met": true,
+     "missed_intervals": 0,
+     "samples": 1408
+    },
+    "vehicle_position_vs_truth_m": {
+     "p50": 0.0241,
+     "p95": 0.0575
+    }
+   },
+   "ekf2": {
+    "airborne_heading_offset_deg": 5.7086,
+    "flag_changes": [
+     [
+      3.928,
+      "cs_in_air",
+      false
+     ],
+     [
+      5.408,
+      "cs_yaw_align",
+      true
+     ],
+     [
+      5.48,
+      "cs_mag_hdg",
+      true
+     ],
+     [
+      5.48,
+      "cs_mag_dec",
+      true
+     ],
+     [
+      15.66,
+      "cs_in_air",
+      true
+     ],
+     [
+      15.7,
+      "cs_mag_dec",
+      false
+     ],
+     [
+      21.444,
+      "cs_mag_aligned_in_flight",
+      true
+     ],
+     [
+      21.508,
+      "cs_mag_hdg",
+      false
+     ],
+     [
+      21.508,
+      "cs_mag_3d",
+      true
+     ],
+     [
+      209.084,
+      "cs_in_air",
+      false
+     ],
+     [
+      209.108,
+      "cs_mag_dec",
+      true
+     ]
+    ],
+    "in_flight_alignment_sim_s": 21.444,
+    "landing_sim_s": 206.176,
+    "params": {
+     "EKF2_DECL_TYPE": {
+      "first": 3,
+      "last": 3
+     },
+     "EKF2_MAG_DECL": {
+      "first": 0.0,
+      "last": 0.0
+     },
+     "EKF2_MAG_TYPE": {
+      "first": 0,
+      "last": 0
+     }
+    },
+    "sensed_declination_deg": -2.4712,
+    "takeoff_sim_s": 18.332,
+    "windows": [
+     {
+      "consistency_deg": 0.0506,
+      "field_declination_deg": 3.4058,
+      "heading_offset_deg": 5.9276,
+      "sim_s": [
+       10.0,
+       18.332
+      ],
+      "window": "ground"
+     },
+     {
+      "consistency_deg": -0.2155,
+      "field_declination_deg": 3.3708,
+      "heading_offset_deg": 5.6265,
+      "sim_s": [
+       18.332,
+       21.444
+      ],
+      "window": "climb"
+     },
+     {
+      "consistency_deg": 0.0589,
+      "field_declination_deg": 3.3539,
+      "heading_offset_deg": 5.884,
+      "sim_s": [
+       21.444,
+       31.444
+      ],
+      "window": "aligned+0-10"
+     },
+     {
+      "consistency_deg": 0.0434,
+      "field_declination_deg": 3.2926,
+      "heading_offset_deg": 5.8072,
+      "sim_s": [
+       31.444,
+       71.444
+      ],
+      "window": "aligned+10-50"
+     },
+     {
+      "consistency_deg": 0.0389,
+      "field_declination_deg": 3.2366,
+      "heading_offset_deg": 5.7467,
+      "sim_s": [
+       71.444,
+       111.444
+      ],
+      "window": "aligned+50-90"
+     },
+     {
+      "consistency_deg": 0.1157,
+      "field_declination_deg": 3.1782,
+      "heading_offset_deg": 5.7651,
+      "sim_s": [
+       111.444,
+       151.444
+      ],
+      "window": "aligned+90-130"
+     },
+     {
+      "consistency_deg": 0.2371,
+      "field_declination_deg": 2.8757,
+      "heading_offset_deg": 5.584,
+      "sim_s": [
+       151.444,
+       191.444
+      ],
+      "window": "aligned+130-170"
+     },
+     {
+      "consistency_deg": 0.2435,
+      "field_declination_deg": 2.7091,
+      "heading_offset_deg": 5.4238,
+      "sim_s": [
+       191.444,
+       206.176
+      ],
+      "window": "aligned+170-185"
+     }
+    ],
+    "yaw_align_sim_s": 5.408
+   },
+   "files_sha256": {
+    "p9/decision-ledger.jsonl": "1511eba67b3f2e025e008ed6e9a21ee70d7a6d570ea8b4582d7a7d6506e4c44e",
+    "p9/truth_poses.jsonl": "61279e708d86bcfb5cf4b238f8e088c305be3d7ef03db398342f27c8d16cd677",
+    "rootfs/log/2026-12-05/10_10_34.ulg": "46e4606c9a66c3c892a2482bd54e0f371f3be7e8a27b23569201a6709553e470",
+    "source/poses.jsonl": "1e0219ca19194281f157249200fc60c15aabf4c5589525253f381c3ffe359de2"
+   },
+   "item": "V2-D5",
+   "run": "20261205T101022Z-p9v2-V2-D5-b9c1480b",
+   "ulog": "rootfs/log/2026-12-05/10_10_34.ulg",
+   "unchanged": true
+  },
+  {
+   "candidate": "r2",
+   "e10": {
+    "as_flown": {
+     "all": {
+      "position_p95_m": 0.7899,
+      "radius_p95_m": 0.006,
+      "velocity_p95_m_s": 0.029
+     },
+     "confirmation_max_s": 0.0,
+     "met": false,
+     "missed_intervals": 0,
+     "samples": 589
+    },
+    "heading_vs_truth": {
+     "decisions": 2562,
+     "largest_abs_rad": 0.06577,
+     "mean_rad": -0.05529,
+     "sd_rad": 0.00597
+    },
+    "turned_back": {
+     "all": {
+      "position_p95_m": 0.0622,
+      "radius_p95_m": 0.006,
+      "velocity_p95_m_s": 0.0084
+     },
+     "confirmation_max_s": 0.0,
+     "met": true,
+     "missed_intervals": 0,
+     "samples": 589
+    },
+    "vehicle_position_vs_truth_m": {
+     "p50": 0.0343,
+     "p95": 0.0573
+    }
+   },
+   "ekf2": {
+    "airborne_heading_offset_deg": 3.4661,
+    "flag_changes": [
+     [
+      4.688,
+      "cs_in_air",
+      false
+     ],
+     [
+      6.224,
+      "cs_yaw_align",
+      true
+     ],
+     [
+      6.288,
+      "cs_mag_hdg",
+      true
+     ],
+     [
+      6.288,
+      "cs_mag_dec",
+      true
+     ],
+     [
+      18.408,
+      "cs_in_air",
+      true
+     ],
+     [
+      18.472,
+      "cs_mag_dec",
+      false
+     ],
+     [
+      24.0,
+      "cs_mag_aligned_in_flight",
+      true
+     ],
+     [
+      24.072,
+      "cs_mag_hdg",
+      false
+     ],
+     [
+      24.072,
+      "cs_mag_3d",
+      true
+     ],
+     [
+      209.232,
+      "cs_in_air",
+      false
+     ],
+     [
+      209.288,
+      "cs_mag_dec",
+      true
+     ]
+    ],
+    "in_flight_alignment_sim_s": 24.0,
+    "landing_sim_s": 206.284,
+    "params": {
+     "EKF2_DECL_TYPE": {
+      "first": 0,
+      "last": 0
+     },
+     "EKF2_MAG_DECL": {
+      "first": -2.563999891281128,
+      "last": -2.563999891281128
+     },
+     "EKF2_MAG_TYPE": {
+      "first": 0,
+      "last": 0
+     }
+    },
+    "sensed_declination_deg": -2.4449,
+    "takeoff_sim_s": 20.98,
+    "windows": [
+     {
+      "consistency_deg": 0.3326,
+      "field_declination_deg": 0.1416,
+      "heading_offset_deg": 2.9191,
+      "sim_s": [
+       10.0,
+       20.98
+      ],
+      "window": "ground"
+     },
+     {
+      "consistency_deg": 0.0473,
+      "field_declination_deg": 0.0886,
+      "heading_offset_deg": 2.5808,
+      "sim_s": [
+       20.98,
+       24.0
+      ],
+      "window": "climb"
+     },
+     {
+      "consistency_deg": -0.9417,
+      "field_declination_deg": 2.3708,
+      "heading_offset_deg": 3.874,
+      "sim_s": [
+       24.0,
+       34.0
+      ],
+      "window": "aligned+0-10"
+     },
+     {
+      "consistency_deg": -0.1135,
+      "field_declination_deg": 2.1363,
+      "heading_offset_deg": 4.4677,
+      "sim_s": [
+       34.0,
+       74.0
+      ],
+      "window": "aligned+10-50"
+     },
+     {
+      "consistency_deg": 0.0896,
+      "field_declination_deg": 0.9061,
+      "heading_offset_deg": 3.4406,
+      "sim_s": [
+       74.0,
+       114.0
+      ],
+      "window": "aligned+50-90"
+     },
+     {
+      "consistency_deg": 0.1542,
+      "field_declination_deg": 0.6314,
+      "heading_offset_deg": 3.2305,
+      "sim_s": [
+       114.0,
+       154.0
+      ],
+      "window": "aligned+90-130"
+     },
+     {
+      "consistency_deg": 0.2982,
+      "field_declination_deg": 0.1989,
+      "heading_offset_deg": 2.942,
+      "sim_s": [
+       154.0,
+       194.0
+      ],
+      "window": "aligned+130-170"
+     },
+     {
+      "consistency_deg": 0.2633,
+      "field_declination_deg": -0.1911,
+      "heading_offset_deg": 2.5171,
+      "sim_s": [
+       194.0,
+       206.284
+      ],
+      "window": "aligned+170-182"
+     }
+    ],
+    "yaw_align_sim_s": 6.224
+   },
+   "files_sha256": {
+    "p9/decision-ledger.jsonl": "423d7485a1a64888d0bbef8cf093383c31cc03ecb91c97492c54bf1446a4408e",
+    "p9/truth_poses.jsonl": "dd27d18dcaaf39f75c680a5ba04540c9fd44bfff755a08c6ec59a418734cd650",
+    "rootfs/log/2026-12-05/13_15_30.ulg": "c591dc1256ac6bc7d355003323a0d85db5821934cf5aef4ae95563dd08e3d56e",
+    "source/poses.jsonl": "a26ff70f5a4ddb7d483e308f2a35c1d078a07b792de53069707f98de453fd429"
+   },
+   "item": "V2-D1",
+   "run": "20261205T131517Z-p9v2-V2-D1-e4f6a58f",
+   "ulog": "rootfs/log/2026-12-05/13_15_30.ulg",
+   "unchanged": true
+  },
+  {
+   "candidate": "r2",
+   "e10": {
+    "as_flown": {
+     "all": {
+      "position_p95_m": 0.8123,
+      "radius_p95_m": 0.0106,
+      "velocity_p95_m_s": 0.0334
+     },
+     "confirmation_max_s": 0.0,
+     "met": false,
+     "missed_intervals": 0,
+     "samples": 853
+    },
+    "heading_vs_truth": {
+     "decisions": 2561,
+     "largest_abs_rad": 0.07832,
+     "mean_rad": -0.05981,
+     "sd_rad": 0.01317
+    },
+    "turned_back": {
+     "all": {
+      "position_p95_m": 0.0565,
+      "radius_p95_m": 0.0106,
+      "velocity_p95_m_s": 0.0183
+     },
+     "confirmation_max_s": 0.0,
+     "met": true,
+     "missed_intervals": 0,
+     "samples": 853
+    },
+    "vehicle_position_vs_truth_m": {
+     "p50": 0.0297,
+     "p95": 0.0559
+    }
+   },
+   "ekf2": {
+    "airborne_heading_offset_deg": 3.6113,
+    "flag_changes": [
+     [
+      5.916,
+      "cs_yaw_align",
+      true
+     ],
+     [
+      5.98,
+      "cs_mag_hdg",
+      true
+     ],
+     [
+      5.98,
+      "cs_mag_dec",
+      true
+     ],
+     [
+      16.276,
+      "cs_in_air",
+      true
+     ],
+     [
+      16.276,
+      "cs_mag_dec",
+      false
+     ],
+     [
+      22.08,
+      "cs_mag_aligned_in_flight",
+      true
+     ],
+     [
+      22.152,
+      "cs_mag_hdg",
+      false
+     ],
+     [
+      22.152,
+      "cs_mag_3d",
+      true
+     ],
+     [
+      209.3,
+      "cs_in_air",
+      false
+     ],
+     [
+      209.332,
+      "cs_mag_dec",
+      true
+     ]
+    ],
+    "in_flight_alignment_sim_s": 22.08,
+    "landing_sim_s": 206.316,
+    "params": {
+     "EKF2_DECL_TYPE": {
+      "first": 0,
+      "last": 0
+     },
+     "EKF2_MAG_DECL": {
+      "first": -2.563999891281128,
+      "last": -2.563999891281128
+     },
+     "EKF2_MAG_TYPE": {
+      "first": 0,
+      "last": 0
+     }
+    },
+    "sensed_declination_deg": -2.5785,
+    "takeoff_sim_s": 19.032,
+    "windows": [
+     {
+      "consistency_deg": 0.1961,
+      "field_declination_deg": 0.149,
+      "heading_offset_deg": 2.9236,
+      "sim_s": [
+       10.0,
+       19.032
+      ],
+      "window": "ground"
+     },
+     {
+      "consistency_deg": 0.1348,
+      "field_declination_deg": 0.1101,
+      "heading_offset_deg": 2.8234,
+      "sim_s": [
+       19.032,
+       22.08
+      ],
+      "window": "climb"
+     },
+     {
+      "consistency_deg": -1.0726,
+      "field_declination_deg": 2.5787,
+      "heading_offset_deg": 4.0846,
+      "sim_s": [
+       22.08,
+       32.08
+      ],
+      "window": "aligned+0-10"
+     },
+     {
+      "consistency_deg": -0.2763,
+      "field_declination_deg": 2.0457,
+      "heading_offset_deg": 4.3479,
+      "sim_s": [
+       32.08,
+       72.08
+      ],
+      "window": "aligned+10-50"
+     },
+     {
+      "consistency_deg": -0.0268,
+      "field_declination_deg": 1.6722,
+      "heading_offset_deg": 4.2239,
+      "sim_s": [
+       72.08,
+       112.08
+      ],
+      "window": "aligned+50-90"
+     },
+     {
+      "consistency_deg": 0.032,
+      "field_declination_deg": 0.9942,
+      "heading_offset_deg": 3.6047,
+      "sim_s": [
+       112.08,
+       152.08
+      ],
+      "window": "aligned+90-130"
+     },
+     {
+      "consistency_deg": 0.1565,
+      "field_declination_deg": 0.0459,
+      "heading_offset_deg": 2.7809,
+      "sim_s": [
+       152.08,
+       192.08
+      ],
+      "window": "aligned+130-170"
+     },
+     {
+      "consistency_deg": 0.1471,
+      "field_declination_deg": -0.7968,
+      "heading_offset_deg": 1.9288,
+      "sim_s": [
+       192.08,
+       206.316
+      ],
+      "window": "aligned+170-184"
+     }
+    ],
+    "yaw_align_sim_s": 5.916
+   },
+   "files_sha256": {
+    "p9/decision-ledger.jsonl": "ede7b970b05ecd68106bad42b085bc6671df4f1454d151ce0c0a5636523ac63a",
+    "p9/truth_poses.jsonl": "03c613a2af6c364dd01738b726f843eae5fe0190dc3271c8ec5b335221daa01a",
+    "rootfs/log/2026-12-05/13_20_28.ulg": "98aac8e93c1b2ef53ce45201e53b5f4bce23878320e86a425b67f9a9da12c274",
+    "source/poses.jsonl": "d30620aff6ba8e82e96a5b160856f9bda806a377a54fa1a250b3fdca522fe06b"
+   },
+   "item": "V2-D2",
+   "run": "20261205T132016Z-p9v2-V2-D2-5b45a023",
+   "ulog": "rootfs/log/2026-12-05/13_20_28.ulg",
+   "unchanged": true
+  },
+  {
+   "candidate": "r2",
+   "e10": {
+    "as_flown": {
+     "all": {
+      "position_p95_m": 0.807,
+      "radius_p95_m": 0.0066,
+      "velocity_p95_m_s": 0.0339
+     },
+     "confirmation_max_s": 0.0,
+     "met": false,
+     "missed_intervals": 0,
+     "samples": 907
+    },
+    "heading_vs_truth": {
+     "decisions": 2550,
+     "largest_abs_rad": 0.07781,
+     "mean_rad": -0.06096,
+     "sd_rad": 0.01348
+    },
+    "turned_back": {
+     "all": {
+      "position_p95_m": 0.0523,
+      "radius_p95_m": 0.0066,
+      "velocity_p95_m_s": 0.0271
+     },
+     "confirmation_max_s": 0.0,
+     "met": true,
+     "missed_intervals": 0,
+     "samples": 907
+    },
+    "vehicle_position_vs_truth_m": {
+     "p50": 0.0257,
+     "p95": 0.0531
+    }
+   },
+   "ekf2": {
+    "airborne_heading_offset_deg": 3.5042,
+    "flag_changes": [
+     [
+      4.976,
+      "cs_in_air",
+      false
+     ],
+     [
+      6.512,
+      "cs_yaw_align",
+      true
+     ],
+     [
+      6.584,
+      "cs_mag_hdg",
+      true
+     ],
+     [
+      6.584,
+      "cs_mag_dec",
+      true
+     ],
+     [
+      16.808,
+      "cs_in_air",
+      true
+     ],
+     [
+      16.872,
+      "cs_mag_dec",
+      false
+     ],
+     [
+      22.336,
+      "cs_mag_aligned_in_flight",
+      true
+     ],
+     [
+      22.4,
+      "cs_mag_hdg",
+      false
+     ],
+     [
+      22.4,
+      "cs_mag_3d",
+      true
+     ],
+     [
+      209.248,
+      "cs_in_air",
+      false
+     ],
+     [
+      209.304,
+      "cs_mag_dec",
+      true
+     ]
+    ],
+    "in_flight_alignment_sim_s": 22.336,
+    "landing_sim_s": 206.336,
+    "params": {
+     "EKF2_DECL_TYPE": {
+      "first": 0,
+      "last": 0
+     },
+     "EKF2_MAG_DECL": {
+      "first": -2.563999891281128,
+      "last": -2.563999891281128
+     },
+     "EKF2_MAG_TYPE": {
+      "first": 0,
+      "last": 0
+     }
+    },
+    "sensed_declination_deg": -2.4031,
+    "takeoff_sim_s": 19.332,
+    "windows": [
+     {
+      "consistency_deg": 0.4352,
+      "field_declination_deg": 0.161,
+      "heading_offset_deg": 2.9993,
+      "sim_s": [
+       10.0,
+       19.332
+      ],
+      "window": "ground"
+     },
+     {
+      "consistency_deg": 0.4998,
+      "field_declination_deg": 0.1085,
+      "heading_offset_deg": 3.0114,
+      "sim_s": [
+       19.332,
+       22.336
+      ],
+      "window": "climb"
+     },
+     {
+      "consistency_deg": -1.2659,
+      "field_declination_deg": 2.2229,
+      "heading_offset_deg": 3.3601,
+      "sim_s": [
+       22.336,
+       32.336
+      ],
+      "window": "aligned+0-10"
+     },
+     {
+      "consistency_deg": -0.1579,
+      "field_declination_deg": 1.5944,
+      "heading_offset_deg": 3.8396,
+      "sim_s": [
+       32.336,
+       72.336
+      ],
+      "window": "aligned+10-50"
+     },
+     {
+      "consistency_deg": 0.1512,
+      "field_declination_deg": 1.4953,
+      "heading_offset_deg": 4.0496,
+      "sim_s": [
+       72.336,
+       112.336
+      ],
+      "window": "aligned+50-90"
+     },
+     {
+      "consistency_deg": 0.1941,
+      "field_declination_deg": 1.4167,
+      "heading_offset_deg": 4.0139,
+      "sim_s": [
+       112.336,
+       152.336
+      ],
+      "window": "aligned+90-130"
+     },
+     {
+      "consistency_deg": 0.3187,
+      "field_declination_deg": -0.0305,
+      "heading_offset_deg": 2.6913,
+      "sim_s": [
+       152.336,
+       192.336
+      ],
+      "window": "aligned+130-170"
+     },
+     {
+      "consistency_deg": 0.317,
+      "field_declination_deg": -0.7008,
+      "heading_offset_deg": 2.0193,
+      "sim_s": [
+       192.336,
+       206.336
+      ],
+      "window": "aligned+170-184"
+     }
+    ],
+    "yaw_align_sim_s": 6.512
+   },
+   "files_sha256": {
+    "p9/decision-ledger.jsonl": "04c3443aac9cd058e0f13175515a574831c46b89e53560b55a1474d0da67ccc5",
+    "p9/truth_poses.jsonl": "66d038e0b1ed5818093976d4b3447368f4600f6444afa77a5487bb3bbfc77515",
+    "rootfs/log/2026-12-05/13_25_18.ulg": "ab959e37ef248231f8b4c83a980e28e3f287e3a69e43fc0c73932bd5098f1349",
+    "source/poses.jsonl": "86e0637e11ae00df775218e58a1a74ce0d4a14a78ff1674a327ea8e571cd2f39"
+   },
+   "item": "V2-D3",
+   "run": "20261205T132506Z-p9v2-V2-D3-8a21f1d0",
+   "ulog": "rootfs/log/2026-12-05/13_25_18.ulg",
+   "unchanged": true
+  },
+  {
+   "candidate": "r2",
+   "e10": {
+    "as_flown": {
+     "all": {
+      "position_p95_m": 0.9094,
+      "radius_p95_m": 0.0107,
+      "velocity_p95_m_s": 0.0367
+     },
+     "confirmation_max_s": 0.0,
+     "met": false,
+     "missed_intervals": 0,
+     "samples": 462
+    },
+    "heading_vs_truth": {
+     "decisions": 2546,
+     "largest_abs_rad": 0.07416,
+     "mean_rad": -0.05889,
+     "sd_rad": 0.01335
+    },
+    "turned_back": {
+     "all": {
+      "position_p95_m": 0.0517,
+      "radius_p95_m": 0.0107,
+      "velocity_p95_m_s": 0.0107
+     },
+     "confirmation_max_s": 0.0,
+     "met": true,
+     "missed_intervals": 0,
+     "samples": 462
+    },
+    "vehicle_position_vs_truth_m": {
+     "p50": 0.0249,
+     "p95": 0.0563
+    }
+   },
+   "ekf2": {
+    "airborne_heading_offset_deg": 3.4867,
+    "flag_changes": [
+     [
+      4.976,
+      "cs_in_air",
+      false
+     ],
+     [
+      6.512,
+      "cs_yaw_align",
+      true
+     ],
+     [
+      6.584,
+      "cs_mag_hdg",
+      true
+     ],
+     [
+      6.584,
+      "cs_mag_dec",
+      true
+     ],
+     [
+      16.744,
+      "cs_in_air",
+      true
+     ],
+     [
+      16.8,
+      "cs_mag_dec",
+      false
+     ],
+     [
+      22.264,
+      "cs_mag_aligned_in_flight",
+      true
+     ],
+     [
+      22.336,
+      "cs_mag_hdg",
+      false
+     ],
+     [
+      22.336,
+      "cs_mag_3d",
+      true
+     ],
+     [
+      209.392,
+      "cs_in_air",
+      false
+     ],
+     [
+      209.44,
+      "cs_mag_dec",
+      true
+     ]
+    ],
+    "in_flight_alignment_sim_s": 22.264,
+    "landing_sim_s": 206.496,
+    "params": {
+     "EKF2_DECL_TYPE": {
+      "first": 0,
+      "last": 0
+     },
+     "EKF2_MAG_DECL": {
+      "first": -2.563999891281128,
+      "last": -2.563999891281128
+     },
+     "EKF2_MAG_TYPE": {
+      "first": 0,
+      "last": 0
+     }
+    },
+    "sensed_declination_deg": -2.5715,
+    "takeoff_sim_s": 19.18,
+    "windows": [
+     {
+      "consistency_deg": 0.3174,
+      "field_declination_deg": 0.1619,
+      "heading_offset_deg": 3.0508,
+      "sim_s": [
+       10.0,
+       19.18
+      ],
+      "window": "ground"
+     },
+     {
+      "consistency_deg": 0.2042,
+      "field_declination_deg": 0.1104,
+      "heading_offset_deg": 2.8861,
+      "sim_s": [
+       19.18,
+       22.264
+      ],
+      "window": "climb"
+     },
+     {
+      "consistency_deg": -1.1488,
+      "field_declination_deg": 2.3128,
+      "heading_offset_deg": 3.7355,
+      "sim_s": [
+       22.264,
+       32.264
+      ],
+      "window": "aligned+0-10"
+     },
+     {
+      "consistency_deg": -0.3556,
+      "field_declination_deg": 1.7993,
+      "heading_offset_deg": 4.0152,
+      "sim_s": [
+       32.264,
+       72.264
+      ],
+      "window": "aligned+10-50"
+     },
+     {
+      "consistency_deg": -0.0378,
+      "field_declination_deg": 1.5624,
+      "heading_offset_deg": 4.0961,
+      "sim_s": [
+       72.264,
+       112.264
+      ],
+      "window": "aligned+50-90"
+     },
+     {
+      "consistency_deg": 0.0225,
+      "field_declination_deg": 1.1947,
+      "heading_offset_deg": 3.7887,
+      "sim_s": [
+       112.264,
+       152.264
+      ],
+      "window": "aligned+90-130"
+     },
+     {
+      "consistency_deg": 0.1488,
+      "field_declination_deg": -0.2597,
+      "heading_offset_deg": 2.4606,
+      "sim_s": [
+       152.264,
+       192.264
+      ],
+      "window": "aligned+130-170"
+     },
+     {
+      "consistency_deg": 0.1508,
+      "field_declination_deg": -0.5121,
+      "heading_offset_deg": 2.2102,
+      "sim_s": [
+       192.264,
+       206.496
+      ],
+      "window": "aligned+170-184"
+     }
+    ],
+    "yaw_align_sim_s": 6.512
+   },
+   "files_sha256": {
+    "p9/decision-ledger.jsonl": "8621cfeaae915af25e2a2ab105083e3098c932ad365a823589b30c8b06f19245",
+    "p9/truth_poses.jsonl": "613b6e771ef9c64baa9f74552fae0bed0905c56d83e3eea74ea4509b6eec183e",
+    "rootfs/log/2026-12-05/13_30_05.ulg": "2d1768728ec696c7a7a608d36fe5830884800cc1ae3e511e3f384b0e6d89cffe",
+    "source/poses.jsonl": "f09b6771e417e84a1cc576c4038b3e675b4c32e5915642921b72a69ef69278bd"
+   },
+   "item": "V2-D4",
+   "run": "20261205T132953Z-p9v2-V2-D4-9595ba11",
+   "ulog": "rootfs/log/2026-12-05/13_30_05.ulg",
+   "unchanged": true
+  },
+  {
+   "candidate": "r2",
+   "e10": {
+    "as_flown": {
+     "all": {
+      "position_p95_m": 0.9507,
+      "radius_p95_m": 0.007,
+      "velocity_p95_m_s": 0.0359
+     },
+     "confirmation_max_s": 0.0,
+     "met": false,
+     "missed_intervals": 1,
+     "samples": 1355
+    },
+    "heading_vs_truth": {
+     "decisions": 2542,
+     "largest_abs_rad": 0.07886,
+     "mean_rad": -0.06589,
+     "sd_rad": 0.01137
+    },
+    "turned_back": {
+     "all": {
+      "position_p95_m": 0.0527,
+      "radius_p95_m": 0.0073,
+      "velocity_p95_m_s": 0.0179
+     },
+     "confirmation_max_s": 0.0,
+     "met": true,
+     "missed_intervals": 0,
+     "samples": 1383
+    },
+    "vehicle_position_vs_truth_m": {
+     "p50": 0.0307,
+     "p95": 0.0537
+    }
+   },
+   "ekf2": {
+    "airborne_heading_offset_deg": 3.9507,
+    "flag_changes": [
+     [
+      4.98,
+      "cs_in_air",
+      false
+     ],
+     [
+      6.524,
+      "cs_yaw_align",
+      true
+     ],
+     [
+      6.588,
+      "cs_mag_hdg",
+      true
+     ],
+     [
+      6.588,
+      "cs_mag_dec",
+      true
+     ],
+     [
+      16.876,
+      "cs_in_air",
+      true
+     ],
+     [
+      16.884,
+      "cs_mag_dec",
+      false
+     ],
+     [
+      22.548,
+      "cs_mag_aligned_in_flight",
+      true
+     ],
+     [
+      22.62,
+      "cs_mag_hdg",
+      false
+     ],
+     [
+      22.62,
+      "cs_mag_3d",
+      true
+     ],
+     [
+      209.256,
+      "cs_in_air",
+      false
+     ],
+     [
+      209.312,
+      "cs_mag_dec",
+      true
+     ]
+    ],
+    "in_flight_alignment_sim_s": 22.548,
+    "landing_sim_s": 206.184,
+    "params": {
+     "EKF2_DECL_TYPE": {
+      "first": 0,
+      "last": 0
+     },
+     "EKF2_MAG_DECL": {
+      "first": -2.563999891281128,
+      "last": -2.563999891281128
+     },
+     "EKF2_MAG_TYPE": {
+      "first": 0,
+      "last": 0
+     }
+    },
+    "sensed_declination_deg": -2.8667,
+    "takeoff_sim_s": 19.608,
+    "windows": [
+     {
+      "consistency_deg": 0.0539,
+      "field_declination_deg": 0.1631,
+      "heading_offset_deg": 3.0837,
+      "sim_s": [
+       10.0,
+       19.608
+      ],
+      "window": "ground"
+     },
+     {
+      "consistency_deg": -0.1416,
+      "field_declination_deg": 0.1132,
+      "heading_offset_deg": 2.8383,
+      "sim_s": [
+       19.608,
+       22.548
+      ],
+      "window": "climb"
+     },
+     {
+      "consistency_deg": -0.8684,
+      "field_declination_deg": 2.6206,
+      "heading_offset_deg": 4.6189,
+      "sim_s": [
+       22.548,
+       32.548
+      ],
+      "window": "aligned+0-10"
+     },
+     {
+      "consistency_deg": -0.4892,
+      "field_declination_deg": 2.26,
+      "heading_offset_deg": 4.6375,
+      "sim_s": [
+       32.548,
+       72.548
+      ],
+      "window": "aligned+10-50"
+     },
+     {
+      "consistency_deg": -0.3576,
+      "field_declination_deg": 1.8637,
+      "heading_offset_deg": 4.3728,
+      "sim_s": [
+       72.548,
+       112.548
+      ],
+      "window": "aligned+50-90"
+     },
+     {
+      "consistency_deg": -0.2746,
+      "field_declination_deg": 1.5173,
+      "heading_offset_deg": 4.1094,
+      "sim_s": [
+       112.548,
+       152.548
+      ],
+      "window": "aligned+90-130"
+     },
+     {
+      "consistency_deg": -0.141,
+      "field_declination_deg": 0.342,
+      "heading_offset_deg": 3.0677,
+      "sim_s": [
+       152.548,
+       192.548
+      ],
+      "window": "aligned+130-170"
+     },
+     {
+      "consistency_deg": -0.1417,
+      "field_declination_deg": -0.2537,
+      "heading_offset_deg": 2.4713,
+      "sim_s": [
+       192.548,
+       206.184
+      ],
+      "window": "aligned+170-184"
+     }
+    ],
+    "yaw_align_sim_s": 6.524
+   },
+   "files_sha256": {
+    "p9/decision-ledger.jsonl": "d3e16ebca94ec66fec168879274b0eb2c6b13680865b63cff66138d9c89a91a4",
+    "p9/truth_poses.jsonl": "f3222550e06582f2a5078fcea5b4cc2a9ec2b663fde9bd54262b279a31f72435",
+    "rootfs/log/2026-12-05/13_35_05.ulg": "a4d446418a0c5d5b4f8fb386ae4149374a89325546507486a1d9f0230e909935",
+    "source/poses.jsonl": "2f4ababd6c96fb5f80b030a389e3f90f0568803143ffbc23ce3a906adabe6b54"
+   },
+   "item": "V2-D5",
+   "run": "20261205T133453Z-p9v2-V2-D5-da27de20",
+   "ulog": "rootfs/log/2026-12-05/13_35_05.ulg",
+   "unchanged": true
+  }
+ ],
+ "px4_tree": "/home/joker0625/uav_autonomy/mc_trace_builds/ecdf4eaadce421a2e940bf8ed43878c9ac41cd0db07ab38ae01c530e645c0bf9/PX4-Autopilot",
+ "summary": {
+  "files_unchanged": true,
+  "r1": {
+   "airborne_heading_offset_deg": 5.7349,
+   "climb": {
+    "field_declination_deg": 3.387,
+    "heading_offset_deg": 5.8731
+   },
+   "consistency_abs_max_deg": 0.3883,
+   "decl_type": [
+    3
+   ],
+   "e10_met_turned_back": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "e10_missed_intervals": {
+    "as_flown": 3,
+    "turned_back": 0
+   },
+   "e10_position_p95_m": {
+    "as_flown": [
+     0.9572,
+     0.9393,
+     0.9082,
+     0.922,
+     0.9592
+    ],
+    "turned_back": [
+     0.0566,
+     0.0445,
+     0.0489,
+     0.0483,
+     0.0468
+    ]
+   },
+   "ground": {
+    "field_declination_deg": 3.407,
+    "heading_offset_deg": 5.9868
+   },
+   "sensed_declination_deg": -2.4895
+  },
+  "r2": {
+   "airborne_heading_offset_deg": 3.6038,
+   "climb": {
+    "field_declination_deg": 0.1062,
+    "heading_offset_deg": 2.828
+   },
+   "consistency_abs_max_deg": 1.2659,
+   "decl_type": [
+    0
+   ],
+   "e10_met_turned_back": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "e10_missed_intervals": {
+    "as_flown": 1,
+    "turned_back": 0
+   },
+   "e10_position_p95_m": {
+    "as_flown": [
+     0.7899,
+     0.8123,
+     0.807,
+     0.9094,
+     0.9507
+    ],
+    "turned_back": [
+     0.0622,
+     0.0565,
+     0.0523,
+     0.0517,
+     0.0527
+    ]
+   },
+   "ground": {
+    "field_declination_deg": 0.1553,
+    "heading_offset_deg": 2.9953
+   },
+   "sensed_declination_deg": -2.5729
+  }
+ },
+ "tool_sha256": "2157bc6d6e0fc597a41f80897562fe39e047ac1e0b1a8e6f8fc067cf7fbc7926",
+ "v2_results": {
+  "r1": {
+   "manifest_sha256": "e2d28887785038492507b9337dde75aa9d281bd8e2b46ee44b0f29c3549ee56b",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-e2d28887785038492507b9337dde75aa9d281bd8e2b46ee44b0f29c3549ee56b.result.json",
+   "sha256": "615574abb799dc6683ec317412544a2b38b381c0e744964769ae01ff11400419"
+  },
+  "r2": {
+   "manifest_sha256": "2937b0da343d279e14a4e7c9148052e50992258aae3c5159eb01c8fee54ac6ee",
+   "path": "/home/joker0625/uav_autonomy/state/p9-p9-v2-5-2937b0da343d279e14a4e7c9148052e50992258aae3c5159eb01c8fee54ac6ee.result.json",
+   "sha256": "fc56a2d826c78c836f802638243c92e3451f4f218f409d115f5786908068246e"
+  }
+ }
+}

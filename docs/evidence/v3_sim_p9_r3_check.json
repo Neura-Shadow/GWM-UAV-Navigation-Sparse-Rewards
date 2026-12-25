@@ -1,0 +1,441 @@
+{
+ "authorization": "\u6388\u6b0a\u57f7\u884c\u4e00\u6b21 R3 \u6aa2\u67e5\uff1a\u7a0b\u5e8f\u8207 R1 \u76f8\u540c\uff086 \u5206\u9418\uff09\uff0c\u4f7f\u7528\u540c\u4e00\u5957\u91cf\u6e2c\u5de5\u5177\uff0c\u5957\u7528 \u00a736 \u7684\u540c\u4e00\u689d\u5224\u5b9a\u898f\u5247\uff08\u6c92\u6709 P8\uff0c\u4e14 excess \u2264 17.2 ms\uff09\u3002\u53ea\u57f7\u884c\u4e00\u6b21\uff0c\u4e0d\u81ea\u52d5\u91cd\u8a66\uff0c\u4e0d\u4f9d\u7d50\u679c\u6392\u9664\u4efb\u4f55\u8cc7\u6599\u3002",
+ "contract": "p9-q1-render-analysis-v1",
+ "copies": {
+  "copy_sha256": {
+   "models-as_flown/x500_depth/model.sdf": "751f51d0450d0d7ade6ced6aa25bf727648afd6183b39ece5f139248a2268aeb",
+   "models-no_camera/x500_depth/model.sdf": "3c280e11160712d0c25a424588c5f732d69fc10c3daa446fde9634a6c34656e4",
+   "models-no_lidar/x500_depth/model.sdf": "e4b2ef7253584a7989491f32c5630973511b200d39846c6fdc5a7c92cda9738b",
+   "p9_gz_server.config": "dbb151d3ad82f29d48a9a2c350b1db9da0a4ef615c374c15f2f322cc46fd800f",
+   "world/default.sdf": "08968461b6b64b2a779878c0df645634f72095acd45619b6c7611c26e1dae9af",
+   "world/obstacles.json": "660325b9df66764cc6f2567c6ce87501246be562efed9bcf306d889a08fe5c42"
+  },
+  "source_run": "20261211T140621Z-p9v2-V2-D1-f6bc5309",
+  "source_sha256": {
+   "models/x500_depth/model.sdf": "751f51d0450d0d7ade6ced6aa25bf727648afd6183b39ece5f139248a2268aeb",
+   "p9_gz_server.config": "dbb151d3ad82f29d48a9a2c350b1db9da0a4ef615c374c15f2f322cc46fd800f",
+   "rootfs/gz_env.sh": "fc2ce245279729dc0e990a0c296bc65f8f2ed63039ffa1a1e5e42e2228f5c4f5",
+   "world/default.sdf": "08968461b6b64b2a779878c0df645634f72095acd45619b6c7611c26e1dae9af",
+   "world/obstacles.json": "660325b9df66764cc6f2567c6ce87501246be562efed9bcf306d889a08fe5c42"
+  }
+ },
+ "d3d12_both_sensors_excess_on_gpu_clock": null,
+ "d3d12_libraries_match_profile": {
+  "/usr/lib/wsl/drivers/nvacui.inf_amd64_8221be02e2df3771/libnvwgf2umx.so": true,
+  "/usr/lib/wsl/lib/libd3d12.so": true,
+  "/usr/lib/wsl/lib/libd3d12core.so": true,
+  "/usr/lib/wsl/lib/libdxcore.so": true,
+  "/usr/lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so": true
+ },
+ "files_sha256": {
+  "gpu.jsonl": "2af57a56bfa87c71a7bd72976b1a4422059ad533ed372c4559ead96cada76c74",
+  "host.jsonl": "ec41b34c905be249d7a63e3d0fe2bdecefcc0850d2bc4e2f9f9e54eb641bbc65",
+  "meta.json": "38301dcd282893a60889fc10d790f85079b81c5c1e361d3ffb94e5bbbb402b9d"
+ },
+ "measurement_contract": "p9-q1-render-measurement-v1",
+ "measurement_dir": "/home/joker0625/uav_autonomy/diagnostics/p9-r3-20261212T033557Z",
+ "probe_tool_sha256": "f98c6ac89ea3be497238a53124b4119f551ed6c7ca632049c4d237c3da074209",
+ "settings": {
+  "as_flown": {
+   "completed": true,
+   "error": null,
+   "excess_on_gpu_clock": null,
+   "gazebo_stop": {
+    "exit_code": 0,
+    "killed": false,
+    "stop_wall_s": 0.315
+   },
+   "gpu": {
+    "clock_gr_mhz": {
+     "median": 1500.0,
+     "p10": 1500.0,
+     "p90": 1500.0
+    },
+    "power_w_median": 10.88,
+    "pstate_share": {
+     "P0": 0.1802,
+     "P3": 0.1254,
+     "P4": 0.1254,
+     "P5": 0.5689
+    },
+    "samples": 1132,
+    "utilization_median": 20.0
+   },
+   "host": {
+    "gazebo_cores": 0.812,
+    "gazebo_threads": 48,
+    "loadavg_1min_end": 1.37,
+    "samples": 120,
+    "steal_share": 0.0
+   },
+   "left_running": [],
+   "listener": {
+    "counts": {
+     "camera_info": 4245,
+     "clock": 35094,
+     "depth": 4245,
+     "lidar": 4245
+    },
+    "errors": [],
+    "subscribed": {
+     "camera_info": true,
+     "clock": true,
+     "depth": true,
+     "lidar": true
+    }
+   },
+   "other_steps": {
+    "long_share": 0.0014,
+    "mean_ms": 4.0122,
+    "steps": 26361
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 0.53,
+    "long_share": 0.0017,
+    "mean_ms": 3.914,
+    "median_ms": 3.928,
+    "p90_ms": 4.041,
+    "share_of_positive_excess": 0.0348,
+    "steps": 3636
+   },
+   "render_wait_by_gpu_state": {
+    "P0": {
+     "long_share": 0.0,
+     "mean_ms": 3.904,
+     "steps": 658
+    },
+    "P3": {
+     "long_share": 0.0,
+     "mean_ms": 3.908,
+     "steps": 462
+    },
+    "P4": {
+     "long_share": 0.0065,
+     "mean_ms": 3.93,
+     "steps": 461
+    },
+    "P5": {
+     "long_share": 0.0015,
+     "mean_ms": 3.916,
+     "steps": 2055
+    }
+   },
+   "renderer": "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+   "rtf": 0.9999,
+   "sensors": {
+    "both_steps": 3636,
+    "depth_per_sim_s": 30.3,
+    "lidar_per_sim_s": 30.3,
+    "render_steps": 3636
+   },
+   "setting": {
+    "model": "as_flown",
+    "name": "as_flown",
+    "renderer": "d3d12"
+   },
+   "sim_s": 119.988,
+   "subwindows": [
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.31
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.24
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.36
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.54
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 1.61
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 1.88
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.64
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.46
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.85
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.21
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.3
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.38
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.31
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.4
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.37
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.31
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.29
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.65
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.33
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.31
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.55
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.53
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.3
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.58
+    }
+   ],
+   "wall_s": 119.998
+  },
+  "as_flown_again": {
+   "completed": true,
+   "error": null,
+   "excess_on_gpu_clock": null,
+   "gazebo_stop": {
+    "exit_code": 0,
+    "killed": false,
+    "stop_wall_s": 0.315
+   },
+   "gpu": {
+    "clock_gr_mhz": {
+     "median": 1500.0,
+     "p10": 1500.0,
+     "p90": 1500.0
+    },
+    "power_w_median": 10.92,
+    "pstate_share": {
+     "P0": 0.0672,
+     "P3": 0.3484,
+     "P4": 0.0062,
+     "P5": 0.5782
+    },
+    "samples": 1131,
+    "utilization_median": 20.0
+   },
+   "host": {
+    "gazebo_cores": 0.797,
+    "gazebo_threads": 48,
+    "loadavg_1min_end": 2.07,
+    "samples": 120,
+    "steal_share": 0.0
+   },
+   "left_running": [],
+   "listener": {
+    "counts": {
+     "camera_info": 4256,
+     "clock": 35172,
+     "depth": 4256,
+     "lidar": 4256
+    },
+    "errors": [],
+    "subscribed": {
+     "camera_info": true,
+     "clock": true,
+     "depth": true,
+     "lidar": true
+    }
+   },
+   "other_steps": {
+    "long_share": 0.0008,
+    "mean_ms": 4.0132,
+    "steps": 26362
+   },
+   "render_wait": {
+    "excess_ms_per_sim_s": 0.38,
+    "long_share": 0.0008,
+    "mean_ms": 3.906,
+    "median_ms": 3.921,
+    "p90_ms": 4.02,
+    "share_of_positive_excess": 0.025,
+    "steps": 3636
+   },
+   "render_wait_by_gpu_state": {
+    "P0": {
+     "long_share": 0.0,
+     "mean_ms": 3.915,
+     "steps": 243
+    },
+    "P3": {
+     "long_share": 0.0,
+     "mean_ms": 3.897,
+     "steps": 1255
+    },
+    "P4": {
+     "long_share": 0.0,
+     "mean_ms": 3.941,
+     "steps": 22
+    },
+    "P5": {
+     "long_share": 0.0014,
+     "mean_ms": 3.91,
+     "steps": 2116
+    }
+   },
+   "renderer": "D3D12 (NVIDIA GeForce RTX 4060 Laptop GPU)",
+   "rtf": 0.9999,
+   "sensors": {
+    "both_steps": 3636,
+    "depth_per_sim_s": 30.3,
+    "lidar_per_sim_s": 30.3,
+    "render_steps": 3636
+   },
+   "setting": {
+    "model": "as_flown",
+    "name": "as_flown_again",
+    "renderer": "d3d12"
+   },
+   "sim_s": 119.992,
+   "subwindows": [
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.16
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.35
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.18
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.28
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.45
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.17
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.43
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.22
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.49
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 1.16
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.51
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.34
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.22
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.59
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.57
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.42
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.39
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.14
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.3
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.18
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.45
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.25
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.52
+    },
+    {
+     "clock_gr_mhz": 1500.0,
+     "excess_ms_per_sim_s": 0.27
+    }
+   ],
+   "wall_s": 119.999
+  },
+  "depth_only": null,
+  "lidar_only": null,
+  "software_reference": null
+ },
+ "tool_sha256": "794482b906ddfe7108c185cfe3f6cadd778b3006e13ac3be9bd32550e8765f13",
+ "uname": "6.18.58.1-microsoft-standard-WSL2"
+}

@@ -1,0 +1,14 @@
+{
+ "schema": "gwm-onboard-config-v1",
+ "mode": "sitl",
+ "vehicle": {"ros_prefix": "/px4_71", "vehicle_system": 72, "vehicle_component": 1, "source_system": 201, "source_component": 191},
+ "topics": {
+  "image": "/gwm/sensors/front_depth/image_raw",
+  "camera_info": "/gwm/sensors/front_depth/camera_info",
+  "scan": "/gwm/p9/scan",
+  "local_map": "/gwm/p4/local_map",
+  "health": "/gwm/sensors/front_depth/health",
+  "graph": "/gwm/onboard/graph"
+ },
+ "recording": {"frames": true, "frame_buffer_s": 3.0, "fsync_interval_s": 2.0}
+}

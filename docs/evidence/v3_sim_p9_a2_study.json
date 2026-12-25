@@ -1,0 +1,4454 @@
+{
+ "contract": "p9-a2-study-v1",
+ "note": "kinematic closed loop (v1/p9_closed_loop.py); descriptive; no simulator ran",
+ "runs": {
+  "dev/a2": {
+   "flights": [
+    {
+     "abort": null,
+     "id": "DEV-D1-1",
+     "min_dynamic_clearance_m": 1.407,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 49.1
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-2",
+     "min_dynamic_clearance_m": 1.401,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 45.3
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-3",
+     "min_dynamic_clearance_m": 1.371,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 58.0
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-4",
+     "min_dynamic_clearance_m": 1.227,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 64.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-5",
+     "min_dynamic_clearance_m": 1.383,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-6",
+     "min_dynamic_clearance_m": 1.396,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 50.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-1",
+     "min_dynamic_clearance_m": 1.152,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 61.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-2",
+     "min_dynamic_clearance_m": 1.299,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 47.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-3",
+     "min_dynamic_clearance_m": 1.277,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 52.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-4",
+     "min_dynamic_clearance_m": 1.14,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 51.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-5",
+     "min_dynamic_clearance_m": 1.241,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 53.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-6",
+     "min_dynamic_clearance_m": 1.284,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 54.95
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-1",
+     "min_dynamic_clearance_m": 1.343,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.9
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-2",
+     "min_dynamic_clearance_m": 1.355,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 63.75
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-3",
+     "min_dynamic_clearance_m": 1.676,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 44.2
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-4",
+     "min_dynamic_clearance_m": 1.353,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 68.0
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-1",
+     "min_dynamic_clearance_m": 0.945,
+     "min_static_clearance_m": null,
+     "no_safe_action": 185,
+     "success": true,
+     "transit_s": 77.0
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-2",
+     "min_dynamic_clearance_m": 0.906,
+     "min_static_clearance_m": null,
+     "no_safe_action": 249,
+     "success": true,
+     "transit_s": 88.15
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-3",
+     "min_dynamic_clearance_m": 0.938,
+     "min_static_clearance_m": null,
+     "no_safe_action": 123,
+     "success": true,
+     "transit_s": 78.1
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-4",
+     "min_dynamic_clearance_m": 0.534,
+     "min_static_clearance_m": null,
+     "no_safe_action": 211,
+     "success": true,
+     "transit_s": 67.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-1",
+     "min_dynamic_clearance_m": 2.305,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.8
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-2",
+     "min_dynamic_clearance_m": 2.162,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.75
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-3",
+     "min_dynamic_clearance_m": 2.558,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-4",
+     "min_dynamic_clearance_m": 2.728,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-1",
+     "min_dynamic_clearance_m": 1.428,
+     "min_static_clearance_m": 0.931,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 55.55
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-2",
+     "min_dynamic_clearance_m": 1.419,
+     "min_static_clearance_m": 0.995,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.25
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-3",
+     "min_dynamic_clearance_m": 1.415,
+     "min_static_clearance_m": 0.983,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 46.1
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-1",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-2",
+     "min_dynamic_clearance_m": 1.281,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 57.55
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-3",
+     "min_dynamic_clearance_m": 0.81,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 55.2
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-1",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.598,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-2",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.969,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    }
+   ],
+   "ordinary": {
+    "flights": 28,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 0,
+    "goal_success": 28,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.81,
+    "min_static_clearance_m": 0.598,
+    "no_safe_action_decisions": 0,
+    "of_which_holding_was_truth_free": 0,
+    "time_efficiency_median": 0.896,
+    "time_efficiency_min": 0.65
+   },
+   "terms": {
+    "blind_path": true,
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "last_resort_best": true,
+    "settle_s": 2.5
+   },
+   "turn": {
+    "flights": 4,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 4,
+    "goal_success": 4,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.534,
+    "min_static_clearance_m": null,
+    "no_safe_action_decisions": 768,
+    "of_which_holding_was_truth_free": 582,
+    "time_efficiency_median": 0.566,
+    "time_efficiency_min": 0.501
+   }
+  },
+  "dev/a2_hold_growth_4s": {
+   "flights": [
+    {
+     "abort": null,
+     "id": "DEV-D1-1",
+     "min_dynamic_clearance_m": 1.543,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 54.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-2",
+     "min_dynamic_clearance_m": 2.097,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 57.25
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-3",
+     "min_dynamic_clearance_m": 1.435,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 75.1
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-4",
+     "min_dynamic_clearance_m": 1.227,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 74.25
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-5",
+     "min_dynamic_clearance_m": 1.475,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 70.65
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-6",
+     "min_dynamic_clearance_m": 1.523,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 56.25
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-1",
+     "min_dynamic_clearance_m": 1.154,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 69.65
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-2",
+     "min_dynamic_clearance_m": 1.589,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 58.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-3",
+     "min_dynamic_clearance_m": 1.342,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 58.7
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-4",
+     "min_dynamic_clearance_m": 1.142,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 57.65
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-5",
+     "min_dynamic_clearance_m": 1.277,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 63.15
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-6",
+     "min_dynamic_clearance_m": 1.423,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 68.65
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-1",
+     "min_dynamic_clearance_m": 1.915,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 68.2
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-2",
+     "min_dynamic_clearance_m": 1.971,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 69.55
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-3",
+     "min_dynamic_clearance_m": 2.424,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.95
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-4",
+     "min_dynamic_clearance_m": 1.571,
+     "min_static_clearance_m": null,
+     "no_safe_action": 12,
+     "success": true,
+     "transit_s": 76.5
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-1",
+     "min_dynamic_clearance_m": 1.085,
+     "min_static_clearance_m": null,
+     "no_safe_action": 177,
+     "success": true,
+     "transit_s": 77.7
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-2",
+     "min_dynamic_clearance_m": 1.052,
+     "min_static_clearance_m": null,
+     "no_safe_action": 227,
+     "success": true,
+     "transit_s": 77.4
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-3",
+     "min_dynamic_clearance_m": 1.012,
+     "min_static_clearance_m": null,
+     "no_safe_action": 76,
+     "success": true,
+     "transit_s": 82.75
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-4",
+     "min_dynamic_clearance_m": 1.01,
+     "min_static_clearance_m": null,
+     "no_safe_action": 197,
+     "success": true,
+     "transit_s": 69.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-1",
+     "min_dynamic_clearance_m": 2.293,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 47.45
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-2",
+     "min_dynamic_clearance_m": 2.231,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 45.7
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-3",
+     "min_dynamic_clearance_m": 2.558,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-4",
+     "min_dynamic_clearance_m": 2.728,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-1",
+     "min_dynamic_clearance_m": 1.518,
+     "min_static_clearance_m": 0.931,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 63.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-2",
+     "min_dynamic_clearance_m": 1.638,
+     "min_static_clearance_m": 0.958,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 55.1
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-3",
+     "min_dynamic_clearance_m": 1.805,
+     "min_static_clearance_m": 0.981,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 52.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-1",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 174,
+     "success": true,
+     "transit_s": 68.9
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-2",
+     "min_dynamic_clearance_m": 1.31,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 69.65
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-3",
+     "min_dynamic_clearance_m": 0.81,
+     "min_static_clearance_m": null,
+     "no_safe_action": 76,
+     "success": true,
+     "transit_s": 66.2
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-1",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.598,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-2",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.969,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    }
+   ],
+   "ordinary": {
+    "flights": 28,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 3,
+    "goal_success": 28,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.81,
+    "min_static_clearance_m": 0.598,
+    "no_safe_action_decisions": 262,
+    "of_which_holding_was_truth_free": 262,
+    "time_efficiency_median": 0.748,
+    "time_efficiency_min": 0.567
+   },
+   "terms": {
+    "blind_path": true,
+    "growth_hold_s": 4.0,
+    "growth_move_s": 4.0,
+    "last_resort_best": true,
+    "settle_s": 2.5
+   },
+   "turn": {
+    "flights": 4,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 4,
+    "goal_success": 4,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 1.01,
+    "min_static_clearance_m": null,
+    "no_safe_action_decisions": 677,
+    "of_which_holding_was_truth_free": 543,
+    "time_efficiency_median": 0.571,
+    "time_efficiency_min": 0.534
+   }
+  },
+  "dev/a2_without_blind_path": {
+   "flights": [
+    {
+     "abort": null,
+     "id": "DEV-D1-1",
+     "min_dynamic_clearance_m": 1.407,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 49.1
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-2",
+     "min_dynamic_clearance_m": 1.401,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 45.3
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-3",
+     "min_dynamic_clearance_m": 1.371,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 58.0
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-4",
+     "min_dynamic_clearance_m": 1.227,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 64.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-5",
+     "min_dynamic_clearance_m": 1.383,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-6",
+     "min_dynamic_clearance_m": 1.396,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 50.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-1",
+     "min_dynamic_clearance_m": 1.152,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 61.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-2",
+     "min_dynamic_clearance_m": 1.299,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 47.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-3",
+     "min_dynamic_clearance_m": 1.277,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 52.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-4",
+     "min_dynamic_clearance_m": 1.14,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 51.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-5",
+     "min_dynamic_clearance_m": 1.241,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 53.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-6",
+     "min_dynamic_clearance_m": 1.284,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 54.95
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-1",
+     "min_dynamic_clearance_m": 1.343,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.9
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-2",
+     "min_dynamic_clearance_m": 1.355,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 63.75
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-3",
+     "min_dynamic_clearance_m": 1.676,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 44.2
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-4",
+     "min_dynamic_clearance_m": 1.353,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 68.0
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-1",
+     "min_dynamic_clearance_m": 0.945,
+     "min_static_clearance_m": null,
+     "no_safe_action": 310,
+     "success": true,
+     "transit_s": 97.65
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-2",
+     "min_dynamic_clearance_m": 0.906,
+     "min_static_clearance_m": null,
+     "no_safe_action": 397,
+     "success": true,
+     "transit_s": 94.0
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-3",
+     "min_dynamic_clearance_m": 0.938,
+     "min_static_clearance_m": null,
+     "no_safe_action": 227,
+     "success": true,
+     "transit_s": 93.9
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-4",
+     "min_dynamic_clearance_m": 0.534,
+     "min_static_clearance_m": null,
+     "no_safe_action": 235,
+     "success": true,
+     "transit_s": 82.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-1",
+     "min_dynamic_clearance_m": 2.652,
+     "min_static_clearance_m": null,
+     "no_safe_action": 87,
+     "success": true,
+     "transit_s": 45.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-2",
+     "min_dynamic_clearance_m": 2.095,
+     "min_static_clearance_m": null,
+     "no_safe_action": 50,
+     "success": true,
+     "transit_s": 44.55
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-3",
+     "min_dynamic_clearance_m": 2.785,
+     "min_static_clearance_m": null,
+     "no_safe_action": 111,
+     "success": true,
+     "transit_s": 42.7
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-4",
+     "min_dynamic_clearance_m": 2.728,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-1",
+     "min_dynamic_clearance_m": 1.428,
+     "min_static_clearance_m": 0.931,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 55.55
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-2",
+     "min_dynamic_clearance_m": 1.419,
+     "min_static_clearance_m": 0.995,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.25
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-3",
+     "min_dynamic_clearance_m": 1.415,
+     "min_static_clearance_m": 0.983,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 46.1
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-1",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-2",
+     "min_dynamic_clearance_m": 1.29,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 57.9
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-3",
+     "min_dynamic_clearance_m": 0.81,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 55.2
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-1",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.598,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-2",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.969,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    }
+   ],
+   "ordinary": {
+    "flights": 28,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 3,
+    "goal_success": 28,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.81,
+    "min_static_clearance_m": 0.598,
+    "no_safe_action_decisions": 248,
+    "of_which_holding_was_truth_free": 248,
+    "time_efficiency_median": 0.882,
+    "time_efficiency_min": 0.65
+   },
+   "terms": {
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "last_resort_best": true,
+    "settle_s": 2.5
+   },
+   "turn": {
+    "flights": 4,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 4,
+    "goal_success": 4,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.534,
+    "min_static_clearance_m": null,
+    "no_safe_action_decisions": 1169,
+    "of_which_holding_was_truth_free": 983,
+    "time_efficiency_median": 0.471,
+    "time_efficiency_min": 0.446
+   }
+  },
+  "dev/a2_without_growth_limits": {
+   "flights": [
+    {
+     "abort": null,
+     "id": "DEV-D1-1",
+     "min_dynamic_clearance_m": 1.193,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 46.45
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-2",
+     "min_dynamic_clearance_m": 1.26,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.2
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-3",
+     "min_dynamic_clearance_m": 1.205,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 54.15
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-4",
+     "min_dynamic_clearance_m": 1.2,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-5",
+     "min_dynamic_clearance_m": 1.203,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 55.75
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-6",
+     "min_dynamic_clearance_m": 1.191,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.25
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-1",
+     "min_dynamic_clearance_m": 1.158,
+     "min_static_clearance_m": null,
+     "no_safe_action": 49,
+     "success": true,
+     "transit_s": 51.8
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-2",
+     "min_dynamic_clearance_m": 1.197,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 44.45
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-3",
+     "min_dynamic_clearance_m": 1.17,
+     "min_static_clearance_m": null,
+     "no_safe_action": 18,
+     "success": true,
+     "transit_s": 49.7
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-4",
+     "min_dynamic_clearance_m": 1.088,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 45.45
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-5",
+     "min_dynamic_clearance_m": 1.081,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 46.25
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-6",
+     "min_dynamic_clearance_m": 1.422,
+     "min_static_clearance_m": null,
+     "no_safe_action": 132,
+     "success": true,
+     "transit_s": 68.5
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-1",
+     "min_dynamic_clearance_m": 1.045,
+     "min_static_clearance_m": null,
+     "no_safe_action": 162,
+     "success": true,
+     "transit_s": 58.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-2",
+     "min_dynamic_clearance_m": 1.108,
+     "min_static_clearance_m": null,
+     "no_safe_action": 210,
+     "success": true,
+     "transit_s": 62.95
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-3",
+     "min_dynamic_clearance_m": 1.628,
+     "min_static_clearance_m": null,
+     "no_safe_action": 26,
+     "success": true,
+     "transit_s": 44.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-4",
+     "min_dynamic_clearance_m": 1.118,
+     "min_static_clearance_m": null,
+     "no_safe_action": 172,
+     "success": true,
+     "transit_s": 64.5
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-1",
+     "min_dynamic_clearance_m": 1.006,
+     "min_static_clearance_m": null,
+     "no_safe_action": 129,
+     "success": true,
+     "transit_s": 59.0
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-2",
+     "min_dynamic_clearance_m": 0.31,
+     "min_static_clearance_m": null,
+     "no_safe_action": 267,
+     "success": true,
+     "transit_s": 66.3
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-3",
+     "min_dynamic_clearance_m": 0.789,
+     "min_static_clearance_m": null,
+     "no_safe_action": 148,
+     "success": true,
+     "transit_s": 62.8
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-4",
+     "min_dynamic_clearance_m": 0.546,
+     "min_static_clearance_m": null,
+     "no_safe_action": 147,
+     "success": true,
+     "transit_s": 59.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-1",
+     "min_dynamic_clearance_m": 2.669,
+     "min_static_clearance_m": null,
+     "no_safe_action": 20,
+     "success": true,
+     "transit_s": 45.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-2",
+     "min_dynamic_clearance_m": 2.391,
+     "min_static_clearance_m": null,
+     "no_safe_action": 49,
+     "success": true,
+     "transit_s": 45.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-3",
+     "min_dynamic_clearance_m": 3.089,
+     "min_static_clearance_m": null,
+     "no_safe_action": 57,
+     "success": true,
+     "transit_s": 46.65
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-4",
+     "min_dynamic_clearance_m": 2.598,
+     "min_static_clearance_m": null,
+     "no_safe_action": 16,
+     "success": true,
+     "transit_s": 42.25
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-1",
+     "min_dynamic_clearance_m": 1.247,
+     "min_static_clearance_m": 0.635,
+     "no_safe_action": 12,
+     "success": true,
+     "transit_s": 52.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-2",
+     "min_dynamic_clearance_m": 1.208,
+     "min_static_clearance_m": 0.735,
+     "no_safe_action": 16,
+     "success": true,
+     "transit_s": 45.7
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-3",
+     "min_dynamic_clearance_m": 1.225,
+     "min_static_clearance_m": 0.803,
+     "no_safe_action": 16,
+     "success": true,
+     "transit_s": 44.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-1",
+     "min_dynamic_clearance_m": 0.828,
+     "min_static_clearance_m": null,
+     "no_safe_action": 173,
+     "success": true,
+     "transit_s": 74.8
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-2",
+     "min_dynamic_clearance_m": 1.084,
+     "min_static_clearance_m": null,
+     "no_safe_action": 81,
+     "success": true,
+     "transit_s": 60.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-3",
+     "min_dynamic_clearance_m": 0.81,
+     "min_static_clearance_m": null,
+     "no_safe_action": 92,
+     "success": true,
+     "transit_s": 55.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-1",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.598,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-2",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.969,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    }
+   ],
+   "ordinary": {
+    "flights": 28,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 17,
+    "goal_success": 28,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.81,
+    "min_static_clearance_m": 0.598,
+    "no_safe_action_decisions": 1301,
+    "of_which_holding_was_truth_free": 1301,
+    "time_efficiency_median": 0.902,
+    "time_efficiency_min": 0.567
+   },
+   "terms": {
+    "blind_path": true,
+    "last_resort_best": true,
+    "settle_s": 2.5
+   },
+   "turn": {
+    "flights": 4,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 4,
+    "goal_success": 4,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.31,
+    "min_static_clearance_m": null,
+    "no_safe_action_decisions": 691,
+    "of_which_holding_was_truth_free": 342,
+    "time_efficiency_median": 0.728,
+    "time_efficiency_min": 0.667
+   }
+  },
+  "dev/a2_without_last_resort_best": {
+   "flights": [
+    {
+     "abort": null,
+     "id": "DEV-D1-1",
+     "min_dynamic_clearance_m": 1.407,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 49.1
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-2",
+     "min_dynamic_clearance_m": 1.401,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 45.3
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-3",
+     "min_dynamic_clearance_m": 1.371,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 58.0
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-4",
+     "min_dynamic_clearance_m": 1.227,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 64.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-5",
+     "min_dynamic_clearance_m": 1.383,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-6",
+     "min_dynamic_clearance_m": 1.396,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 50.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-1",
+     "min_dynamic_clearance_m": 1.152,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 61.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-2",
+     "min_dynamic_clearance_m": 1.299,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 47.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-3",
+     "min_dynamic_clearance_m": 1.277,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 52.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-4",
+     "min_dynamic_clearance_m": 1.14,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 51.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-5",
+     "min_dynamic_clearance_m": 1.241,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 53.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-6",
+     "min_dynamic_clearance_m": 1.284,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 54.95
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-1",
+     "min_dynamic_clearance_m": 1.343,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.9
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-2",
+     "min_dynamic_clearance_m": 1.355,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 63.75
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-3",
+     "min_dynamic_clearance_m": 1.676,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 44.2
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-4",
+     "min_dynamic_clearance_m": 1.353,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 68.0
+    },
+    {
+     "abort": "clearance_below_body_margin",
+     "id": "DEV-D3-turn-1",
+     "min_dynamic_clearance_m": 0.121,
+     "min_static_clearance_m": null,
+     "no_safe_action": 62,
+     "success": false,
+     "transit_s": null
+    },
+    {
+     "abort": "clearance_below_body_margin",
+     "id": "DEV-D3-turn-2",
+     "min_dynamic_clearance_m": 0.078,
+     "min_static_clearance_m": null,
+     "no_safe_action": 65,
+     "success": false,
+     "transit_s": null
+    },
+    {
+     "abort": "clearance_below_body_margin",
+     "id": "DEV-D3-turn-3",
+     "min_dynamic_clearance_m": 0.131,
+     "min_static_clearance_m": null,
+     "no_safe_action": 63,
+     "success": false,
+     "transit_s": null
+    },
+    {
+     "abort": "clearance_below_body_margin",
+     "id": "DEV-D3-turn-4",
+     "min_dynamic_clearance_m": 0.104,
+     "min_static_clearance_m": null,
+     "no_safe_action": 36,
+     "success": false,
+     "transit_s": null
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-1",
+     "min_dynamic_clearance_m": 2.305,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.8
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-2",
+     "min_dynamic_clearance_m": 2.162,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.75
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-3",
+     "min_dynamic_clearance_m": 2.558,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-4",
+     "min_dynamic_clearance_m": 2.728,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-1",
+     "min_dynamic_clearance_m": 1.428,
+     "min_static_clearance_m": 0.931,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 55.55
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-2",
+     "min_dynamic_clearance_m": 1.419,
+     "min_static_clearance_m": 0.995,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.25
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-3",
+     "min_dynamic_clearance_m": 1.415,
+     "min_static_clearance_m": 0.983,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 46.1
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-1",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-2",
+     "min_dynamic_clearance_m": 1.281,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 57.55
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-3",
+     "min_dynamic_clearance_m": 0.81,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 55.2
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-1",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.598,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-2",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.969,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    }
+   ],
+   "ordinary": {
+    "flights": 28,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 0,
+    "goal_success": 28,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.81,
+    "min_static_clearance_m": 0.598,
+    "no_safe_action_decisions": 0,
+    "of_which_holding_was_truth_free": 0,
+    "time_efficiency_median": 0.896,
+    "time_efficiency_min": 0.65
+   },
+   "terms": {
+    "blind_path": true,
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "settle_s": 2.5
+   },
+   "turn": {
+    "flights": 4,
+    "flights_below_0_20_m": [
+     "DEV-D3-turn-1",
+     "DEV-D3-turn-2",
+     "DEV-D3-turn-3",
+     "DEV-D3-turn-4"
+    ],
+    "flights_with_no_safe_action": 4,
+    "goal_success": 0,
+    "h3_flights": [
+     "DEV-D3-turn-1",
+     "DEV-D3-turn-2",
+     "DEV-D3-turn-3",
+     "DEV-D3-turn-4"
+    ],
+    "min_dynamic_clearance_m": 0.078,
+    "min_static_clearance_m": null,
+    "no_safe_action_decisions": 226,
+    "of_which_holding_was_truth_free": 0,
+    "time_efficiency_median": null,
+    "time_efficiency_min": null
+   }
+  },
+  "dev/a2_without_settle": {
+   "flights": [
+    {
+     "abort": null,
+     "id": "DEV-D1-1",
+     "min_dynamic_clearance_m": 1.407,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 49.1
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-2",
+     "min_dynamic_clearance_m": 1.401,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 45.3
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-3",
+     "min_dynamic_clearance_m": 1.371,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 58.0
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-4",
+     "min_dynamic_clearance_m": 1.227,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 64.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-5",
+     "min_dynamic_clearance_m": 1.383,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-6",
+     "min_dynamic_clearance_m": 1.396,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 50.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-1",
+     "min_dynamic_clearance_m": 1.152,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 61.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-2",
+     "min_dynamic_clearance_m": 1.299,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 47.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-3",
+     "min_dynamic_clearance_m": 1.277,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 52.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-4",
+     "min_dynamic_clearance_m": 1.14,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 51.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-5",
+     "min_dynamic_clearance_m": 1.241,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 53.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-6",
+     "min_dynamic_clearance_m": 1.284,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 54.95
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-1",
+     "min_dynamic_clearance_m": 1.343,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.9
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-2",
+     "min_dynamic_clearance_m": 1.355,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 63.75
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-3",
+     "min_dynamic_clearance_m": 1.676,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 44.2
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-4",
+     "min_dynamic_clearance_m": 1.353,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 68.0
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-1",
+     "min_dynamic_clearance_m": 1.01,
+     "min_static_clearance_m": null,
+     "no_safe_action": 193,
+     "success": true,
+     "transit_s": 76.7
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-2",
+     "min_dynamic_clearance_m": 0.906,
+     "min_static_clearance_m": null,
+     "no_safe_action": 231,
+     "success": true,
+     "transit_s": 86.8
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-3",
+     "min_dynamic_clearance_m": 1.008,
+     "min_static_clearance_m": null,
+     "no_safe_action": 229,
+     "success": true,
+     "transit_s": 78.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-4",
+     "min_dynamic_clearance_m": 0.555,
+     "min_static_clearance_m": null,
+     "no_safe_action": 231,
+     "success": true,
+     "transit_s": 68.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-1",
+     "min_dynamic_clearance_m": 2.305,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.8
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-2",
+     "min_dynamic_clearance_m": 2.162,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.75
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-3",
+     "min_dynamic_clearance_m": 2.558,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-4",
+     "min_dynamic_clearance_m": 2.728,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-1",
+     "min_dynamic_clearance_m": 1.428,
+     "min_static_clearance_m": 0.931,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 55.55
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-2",
+     "min_dynamic_clearance_m": 1.419,
+     "min_static_clearance_m": 0.995,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.25
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-3",
+     "min_dynamic_clearance_m": 1.415,
+     "min_static_clearance_m": 0.983,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 46.1
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-1",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 64,
+     "success": true,
+     "transit_s": 60.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-2",
+     "min_dynamic_clearance_m": 1.281,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 57.55
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-3",
+     "min_dynamic_clearance_m": 0.81,
+     "min_static_clearance_m": null,
+     "no_safe_action": 76,
+     "success": true,
+     "transit_s": 55.0
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-1",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.598,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-2",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.969,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    }
+   ],
+   "ordinary": {
+    "flights": 28,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 2,
+    "goal_success": 28,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.81,
+    "min_static_clearance_m": 0.598,
+    "no_safe_action_decisions": 140,
+    "of_which_holding_was_truth_free": 140,
+    "time_efficiency_median": 0.896,
+    "time_efficiency_min": 0.65
+   },
+   "terms": {
+    "blind_path": true,
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "last_resort_best": true
+   },
+   "turn": {
+    "flights": 4,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 4,
+    "goal_success": 4,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.555,
+    "min_static_clearance_m": null,
+    "no_safe_action_decisions": 884,
+    "of_which_holding_was_truth_free": 697,
+    "time_efficiency_median": 0.568,
+    "time_efficiency_min": 0.509
+   }
+  },
+  "dev/contract": {
+   "flights": [
+    {
+     "abort": null,
+     "id": "DEV-D1-1",
+     "min_dynamic_clearance_m": 1.193,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 46.45
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-2",
+     "min_dynamic_clearance_m": 1.26,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.2
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-3",
+     "min_dynamic_clearance_m": 1.205,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 54.15
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-4",
+     "min_dynamic_clearance_m": 1.232,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 61.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-5",
+     "min_dynamic_clearance_m": 1.219,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 56.15
+    },
+    {
+     "abort": null,
+     "id": "DEV-D1-6",
+     "min_dynamic_clearance_m": 1.191,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.25
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-1",
+     "min_dynamic_clearance_m": 1.107,
+     "min_static_clearance_m": null,
+     "no_safe_action": 68,
+     "success": true,
+     "transit_s": 53.3
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-2",
+     "min_dynamic_clearance_m": 1.196,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 44.4
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-3",
+     "min_dynamic_clearance_m": 1.165,
+     "min_static_clearance_m": null,
+     "no_safe_action": 18,
+     "success": true,
+     "transit_s": 49.0
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-4",
+     "min_dynamic_clearance_m": 1.088,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 45.45
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-5",
+     "min_dynamic_clearance_m": 1.081,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 46.25
+    },
+    {
+     "abort": null,
+     "id": "DEV-D2-6",
+     "min_dynamic_clearance_m": 1.427,
+     "min_static_clearance_m": null,
+     "no_safe_action": 146,
+     "success": true,
+     "transit_s": 68.5
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-1",
+     "min_dynamic_clearance_m": 1.045,
+     "min_static_clearance_m": null,
+     "no_safe_action": 162,
+     "success": true,
+     "transit_s": 58.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-2",
+     "min_dynamic_clearance_m": 1.108,
+     "min_static_clearance_m": null,
+     "no_safe_action": 210,
+     "success": true,
+     "transit_s": 62.95
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-3",
+     "min_dynamic_clearance_m": 1.628,
+     "min_static_clearance_m": null,
+     "no_safe_action": 26,
+     "success": true,
+     "transit_s": 44.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-4",
+     "min_dynamic_clearance_m": 1.118,
+     "min_static_clearance_m": null,
+     "no_safe_action": 172,
+     "success": true,
+     "transit_s": 64.5
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-1",
+     "min_dynamic_clearance_m": 1.005,
+     "min_static_clearance_m": null,
+     "no_safe_action": 300,
+     "success": true,
+     "transit_s": 76.2
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-2",
+     "min_dynamic_clearance_m": 0.263,
+     "min_static_clearance_m": null,
+     "no_safe_action": 398,
+     "success": true,
+     "transit_s": 82.45
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-3",
+     "min_dynamic_clearance_m": 0.758,
+     "min_static_clearance_m": null,
+     "no_safe_action": 326,
+     "success": true,
+     "transit_s": 81.2
+    },
+    {
+     "abort": null,
+     "id": "DEV-D3-turn-4",
+     "min_dynamic_clearance_m": 0.508,
+     "min_static_clearance_m": null,
+     "no_safe_action": 321,
+     "success": true,
+     "transit_s": 77.55
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-1",
+     "min_dynamic_clearance_m": 1.756,
+     "min_static_clearance_m": null,
+     "no_safe_action": 49,
+     "success": true,
+     "transit_s": 45.55
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-2",
+     "min_dynamic_clearance_m": 1.706,
+     "min_static_clearance_m": null,
+     "no_safe_action": 37,
+     "success": true,
+     "transit_s": 44.35
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-3",
+     "min_dynamic_clearance_m": 1.818,
+     "min_static_clearance_m": null,
+     "no_safe_action": 68,
+     "success": true,
+     "transit_s": 47.45
+    },
+    {
+     "abort": null,
+     "id": "DEV-D4-4",
+     "min_dynamic_clearance_m": 2.598,
+     "min_static_clearance_m": null,
+     "no_safe_action": 16,
+     "success": true,
+     "transit_s": 42.25
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-1",
+     "min_dynamic_clearance_m": 1.247,
+     "min_static_clearance_m": 0.635,
+     "no_safe_action": 12,
+     "success": true,
+     "transit_s": 52.85
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-2",
+     "min_dynamic_clearance_m": 1.212,
+     "min_static_clearance_m": 0.639,
+     "no_safe_action": 16,
+     "success": true,
+     "transit_s": 45.65
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-gate-3",
+     "min_dynamic_clearance_m": 1.225,
+     "min_static_clearance_m": 0.803,
+     "no_safe_action": 16,
+     "success": true,
+     "transit_s": 44.05
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-1",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 138,
+     "success": true,
+     "transit_s": 60.0
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-2",
+     "min_dynamic_clearance_m": 1.074,
+     "min_static_clearance_m": null,
+     "no_safe_action": 74,
+     "success": true,
+     "transit_s": 58.4
+    },
+    {
+     "abort": null,
+     "id": "DEV-D5-double-3",
+     "min_dynamic_clearance_m": 0.81,
+     "min_static_clearance_m": null,
+     "no_safe_action": 126,
+     "success": true,
+     "transit_s": 54.9
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-1",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.598,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.6
+    },
+    {
+     "abort": null,
+     "id": "DEV-S-2",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.969,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    }
+   ],
+   "ordinary": {
+    "flights": 28,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 17,
+    "goal_success": 28,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.81,
+    "min_static_clearance_m": 0.598,
+    "no_safe_action_decisions": 1354,
+    "of_which_holding_was_truth_free": 1354,
+    "time_efficiency_median": 0.902,
+    "time_efficiency_min": 0.632
+   },
+   "terms": {},
+   "turn": {
+    "flights": 4,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 4,
+    "goal_success": 4,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.263,
+    "min_static_clearance_m": null,
+    "no_safe_action_decisions": 1345,
+    "of_which_holding_was_truth_free": 983,
+    "time_efficiency_median": 0.562,
+    "time_efficiency_min": 0.536
+   }
+  },
+  "held_out/a2": {
+   "flights": [
+    {
+     "abort": null,
+     "id": "HO-D1-1",
+     "min_dynamic_clearance_m": 1.372,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 51.1
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-2",
+     "min_dynamic_clearance_m": 1.375,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 52.0
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-3",
+     "min_dynamic_clearance_m": 1.406,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 52.85
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-4",
+     "min_dynamic_clearance_m": 1.369,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 51.4
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-5",
+     "min_dynamic_clearance_m": 1.42,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.05
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-6",
+     "min_dynamic_clearance_m": 1.424,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 54.5
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-7",
+     "min_dynamic_clearance_m": 1.412,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.9
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-8",
+     "min_dynamic_clearance_m": 1.419,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 57.25
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-9",
+     "min_dynamic_clearance_m": 1.398,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 50.9
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-10",
+     "min_dynamic_clearance_m": 1.415,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 53.65
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-11",
+     "min_dynamic_clearance_m": 1.37,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 56.0
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-12",
+     "min_dynamic_clearance_m": 1.409,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 56.05
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-1",
+     "min_dynamic_clearance_m": 0.793,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 63.45
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-2",
+     "min_dynamic_clearance_m": 1.225,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 51.7
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-3",
+     "min_dynamic_clearance_m": 1.057,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.0
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-4",
+     "min_dynamic_clearance_m": 1.252,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 49.65
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-5",
+     "min_dynamic_clearance_m": 1.241,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.3
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-6",
+     "min_dynamic_clearance_m": 1.233,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 53.9
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-7",
+     "min_dynamic_clearance_m": 1.213,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 45.85
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-8",
+     "min_dynamic_clearance_m": 1.291,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 47.2
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-9",
+     "min_dynamic_clearance_m": 1.249,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 47.9
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-10",
+     "min_dynamic_clearance_m": 1.262,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 57.65
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-11",
+     "min_dynamic_clearance_m": 1.263,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 43.85
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-12",
+     "min_dynamic_clearance_m": 1.005,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 64.75
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-1",
+     "min_dynamic_clearance_m": 1.374,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 61.05
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-2",
+     "min_dynamic_clearance_m": 1.329,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 70.7
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-3",
+     "min_dynamic_clearance_m": 1.347,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 57.95
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-4",
+     "min_dynamic_clearance_m": 1.324,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 70.3
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-5",
+     "min_dynamic_clearance_m": 1.729,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 44.2
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-6",
+     "min_dynamic_clearance_m": 1.333,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 64.65
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-7",
+     "min_dynamic_clearance_m": 1.356,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 64.0
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-8",
+     "min_dynamic_clearance_m": 1.373,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.95
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-1",
+     "min_dynamic_clearance_m": 0.955,
+     "min_static_clearance_m": null,
+     "no_safe_action": 222,
+     "success": true,
+     "transit_s": 88.2
+    },
+    {
+     "abort": "clearance_below_body_margin",
+     "id": "HO-D3-turn-2",
+     "min_dynamic_clearance_m": 0.101,
+     "min_static_clearance_m": null,
+     "no_safe_action": 53,
+     "success": false,
+     "transit_s": null
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-3",
+     "min_dynamic_clearance_m": 1.196,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 69.25
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-4",
+     "min_dynamic_clearance_m": 1.21,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 70.4
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-5",
+     "min_dynamic_clearance_m": 0.739,
+     "min_static_clearance_m": null,
+     "no_safe_action": 217,
+     "success": true,
+     "transit_s": 73.05
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-6",
+     "min_dynamic_clearance_m": 0.852,
+     "min_static_clearance_m": null,
+     "no_safe_action": 37,
+     "success": true,
+     "transit_s": 62.8
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-7",
+     "min_dynamic_clearance_m": 0.864,
+     "min_static_clearance_m": null,
+     "no_safe_action": 37,
+     "success": true,
+     "transit_s": 68.15
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-8",
+     "min_dynamic_clearance_m": 1.194,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 57.35
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-1",
+     "min_dynamic_clearance_m": 2.264,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.85
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-2",
+     "min_dynamic_clearance_m": 2.118,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.0
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-3",
+     "min_dynamic_clearance_m": 2.316,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.7
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-4",
+     "min_dynamic_clearance_m": 2.317,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.8
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-5",
+     "min_dynamic_clearance_m": 2.46,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-6",
+     "min_dynamic_clearance_m": 2.267,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.8
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-7",
+     "min_dynamic_clearance_m": 2.554,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.35
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-8",
+     "min_dynamic_clearance_m": 2.403,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.95
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-gate-1",
+     "min_dynamic_clearance_m": 1.408,
+     "min_static_clearance_m": 0.991,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.5
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-gate-2",
+     "min_dynamic_clearance_m": 1.463,
+     "min_static_clearance_m": 0.831,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 54.65
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-gate-3",
+     "min_dynamic_clearance_m": 1.424,
+     "min_static_clearance_m": 0.894,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 55.3
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-gate-4",
+     "min_dynamic_clearance_m": 1.408,
+     "min_static_clearance_m": 0.953,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 47.85
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-gate-5",
+     "min_dynamic_clearance_m": 1.617,
+     "min_static_clearance_m": 0.767,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 54.15
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-gate-6",
+     "min_dynamic_clearance_m": 1.588,
+     "min_static_clearance_m": 0.8,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 51.25
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-double-1",
+     "min_dynamic_clearance_m": 1.11,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 56.6
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-double-2",
+     "min_dynamic_clearance_m": 1.233,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 58.8
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-double-3",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 57.05
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-double-4",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 58.55
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-double-5",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 56.95
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-double-6",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 62.35
+    },
+    {
+     "abort": null,
+     "id": "HO-S-1",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.621,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.1
+    }
+   ],
+   "ordinary": {
+    "flights": 53,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 0,
+    "goal_success": 53,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.793,
+    "min_static_clearance_m": 0.621,
+    "no_safe_action_decisions": 0,
+    "of_which_holding_was_truth_free": 0,
+    "time_efficiency_median": 0.867,
+    "time_efficiency_min": 0.62
+   },
+   "terms": {
+    "blind_path": true,
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "last_resort_best": true,
+    "settle_s": 2.5
+   },
+   "turn": {
+    "flights": 8,
+    "flights_below_0_20_m": [
+     "HO-D3-turn-2"
+    ],
+    "flights_with_no_safe_action": 5,
+    "goal_success": 7,
+    "h3_flights": [
+     "HO-D3-turn-2"
+    ],
+    "min_dynamic_clearance_m": 0.101,
+    "min_static_clearance_m": null,
+    "no_safe_action_decisions": 566,
+    "of_which_holding_was_truth_free": 365,
+    "time_efficiency_median": 0.63,
+    "time_efficiency_min": 0.501
+   }
+  },
+  "held_out/contract": {
+   "flights": [
+    {
+     "abort": null,
+     "id": "HO-D1-1",
+     "min_dynamic_clearance_m": 1.245,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 45.85
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-2",
+     "min_dynamic_clearance_m": 1.154,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 45.65
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-3",
+     "min_dynamic_clearance_m": 1.148,
+     "min_static_clearance_m": null,
+     "no_safe_action": 4,
+     "success": true,
+     "transit_s": 50.0
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-4",
+     "min_dynamic_clearance_m": 1.198,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 44.95
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-5",
+     "min_dynamic_clearance_m": 1.173,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 44.95
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-6",
+     "min_dynamic_clearance_m": 1.188,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 49.25
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-7",
+     "min_dynamic_clearance_m": 1.156,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 45.7
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-8",
+     "min_dynamic_clearance_m": 1.19,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 55.05
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-9",
+     "min_dynamic_clearance_m": 1.197,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.3
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-10",
+     "min_dynamic_clearance_m": 1.15,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.05
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-11",
+     "min_dynamic_clearance_m": 1.208,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 52.05
+    },
+    {
+     "abort": null,
+     "id": "HO-D1-12",
+     "min_dynamic_clearance_m": 1.175,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 53.0
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-1",
+     "min_dynamic_clearance_m": 1.146,
+     "min_static_clearance_m": null,
+     "no_safe_action": 29,
+     "success": true,
+     "transit_s": 54.95
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-2",
+     "min_dynamic_clearance_m": 1.095,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 46.35
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-3",
+     "min_dynamic_clearance_m": 1.109,
+     "min_static_clearance_m": null,
+     "no_safe_action": 53,
+     "success": true,
+     "transit_s": 52.55
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-4",
+     "min_dynamic_clearance_m": 1.191,
+     "min_static_clearance_m": null,
+     "no_safe_action": 23,
+     "success": true,
+     "transit_s": 46.95
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-5",
+     "min_dynamic_clearance_m": 1.12,
+     "min_static_clearance_m": null,
+     "no_safe_action": 58,
+     "success": true,
+     "transit_s": 53.05
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-6",
+     "min_dynamic_clearance_m": 1.115,
+     "min_static_clearance_m": null,
+     "no_safe_action": 7,
+     "success": true,
+     "transit_s": 47.95
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-7",
+     "min_dynamic_clearance_m": 1.332,
+     "min_static_clearance_m": null,
+     "no_safe_action": 22,
+     "success": true,
+     "transit_s": 46.8
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-8",
+     "min_dynamic_clearance_m": 1.191,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 44.8
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-9",
+     "min_dynamic_clearance_m": 1.304,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.7
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-10",
+     "min_dynamic_clearance_m": 1.202,
+     "min_static_clearance_m": null,
+     "no_safe_action": 26,
+     "success": true,
+     "transit_s": 53.5
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-11",
+     "min_dynamic_clearance_m": 1.342,
+     "min_static_clearance_m": null,
+     "no_safe_action": 4,
+     "success": true,
+     "transit_s": 44.3
+    },
+    {
+     "abort": null,
+     "id": "HO-D2-12",
+     "min_dynamic_clearance_m": 1.191,
+     "min_static_clearance_m": null,
+     "no_safe_action": 21,
+     "success": true,
+     "transit_s": 53.4
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-1",
+     "min_dynamic_clearance_m": 1.105,
+     "min_static_clearance_m": null,
+     "no_safe_action": 168,
+     "success": true,
+     "transit_s": 59.05
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-2",
+     "min_dynamic_clearance_m": 1.111,
+     "min_static_clearance_m": null,
+     "no_safe_action": 156,
+     "success": true,
+     "transit_s": 67.95
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-3",
+     "min_dynamic_clearance_m": 1.061,
+     "min_static_clearance_m": null,
+     "no_safe_action": 113,
+     "success": true,
+     "transit_s": 54.55
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-4",
+     "min_dynamic_clearance_m": 1.056,
+     "min_static_clearance_m": null,
+     "no_safe_action": 186,
+     "success": true,
+     "transit_s": 68.45
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-5",
+     "min_dynamic_clearance_m": 1.556,
+     "min_static_clearance_m": null,
+     "no_safe_action": 28,
+     "success": true,
+     "transit_s": 43.8
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-6",
+     "min_dynamic_clearance_m": 1.058,
+     "min_static_clearance_m": null,
+     "no_safe_action": 198,
+     "success": true,
+     "transit_s": 62.3
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-7",
+     "min_dynamic_clearance_m": 1.066,
+     "min_static_clearance_m": null,
+     "no_safe_action": 182,
+     "success": true,
+     "transit_s": 61.05
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-8",
+     "min_dynamic_clearance_m": 1.061,
+     "min_static_clearance_m": null,
+     "no_safe_action": 170,
+     "success": true,
+     "transit_s": 59.65
+    },
+    {
+     "abort": "clearance_below_body_margin",
+     "id": "HO-D3-turn-1",
+     "min_dynamic_clearance_m": 0.103,
+     "min_static_clearance_m": null,
+     "no_safe_action": 196,
+     "success": false,
+     "transit_s": null
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-2",
+     "min_dynamic_clearance_m": 0.255,
+     "min_static_clearance_m": null,
+     "no_safe_action": 365,
+     "success": true,
+     "transit_s": 83.2
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-3",
+     "min_dynamic_clearance_m": 1.048,
+     "min_static_clearance_m": null,
+     "no_safe_action": 170,
+     "success": true,
+     "transit_s": 63.5
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-4",
+     "min_dynamic_clearance_m": 1.141,
+     "min_static_clearance_m": null,
+     "no_safe_action": 157,
+     "success": true,
+     "transit_s": 66.1
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-5",
+     "min_dynamic_clearance_m": 0.852,
+     "min_static_clearance_m": null,
+     "no_safe_action": 308,
+     "success": true,
+     "transit_s": 76.0
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-6",
+     "min_dynamic_clearance_m": 0.852,
+     "min_static_clearance_m": null,
+     "no_safe_action": 281,
+     "success": true,
+     "transit_s": 71.5
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-7",
+     "min_dynamic_clearance_m": 0.89,
+     "min_static_clearance_m": null,
+     "no_safe_action": 307,
+     "success": true,
+     "transit_s": 76.95
+    },
+    {
+     "abort": null,
+     "id": "HO-D3-turn-8",
+     "min_dynamic_clearance_m": 1.113,
+     "min_static_clearance_m": null,
+     "no_safe_action": 78,
+     "success": true,
+     "transit_s": 52.1
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-1",
+     "min_dynamic_clearance_m": 1.729,
+     "min_static_clearance_m": null,
+     "no_safe_action": 50,
+     "success": true,
+     "transit_s": 45.65
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-2",
+     "min_dynamic_clearance_m": 1.724,
+     "min_static_clearance_m": null,
+     "no_safe_action": 31,
+     "success": true,
+     "transit_s": 43.75
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-3",
+     "min_dynamic_clearance_m": 1.701,
+     "min_static_clearance_m": null,
+     "no_safe_action": 62,
+     "success": true,
+     "transit_s": 46.85
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-4",
+     "min_dynamic_clearance_m": 1.873,
+     "min_static_clearance_m": null,
+     "no_safe_action": 41,
+     "success": true,
+     "transit_s": 44.75
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-5",
+     "min_dynamic_clearance_m": 2.362,
+     "min_static_clearance_m": null,
+     "no_safe_action": 16,
+     "success": true,
+     "transit_s": 42.25
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-6",
+     "min_dynamic_clearance_m": 2.056,
+     "min_static_clearance_m": null,
+     "no_safe_action": 16,
+     "success": true,
+     "transit_s": 42.25
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-7",
+     "min_dynamic_clearance_m": 1.822,
+     "min_static_clearance_m": null,
+     "no_safe_action": 63,
+     "success": true,
+     "transit_s": 46.95
+    },
+    {
+     "abort": null,
+     "id": "HO-D4-8",
+     "min_dynamic_clearance_m": 1.851,
+     "min_static_clearance_m": null,
+     "no_safe_action": 41,
+     "success": true,
+     "transit_s": 44.75
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-gate-1",
+     "min_dynamic_clearance_m": 1.251,
+     "min_static_clearance_m": 0.645,
+     "no_safe_action": 3,
+     "success": true,
+     "transit_s": 45.3
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-gate-2",
+     "min_dynamic_clearance_m": 1.264,
+     "min_static_clearance_m": 0.662,
+     "no_safe_action": 12,
+     "success": true,
+     "transit_s": 52.05
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-gate-3",
+     "min_dynamic_clearance_m": 1.251,
+     "min_static_clearance_m": 0.64,
+     "no_safe_action": 12,
+     "success": true,
+     "transit_s": 52.75
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-gate-4",
+     "min_dynamic_clearance_m": 1.258,
+     "min_static_clearance_m": 0.636,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 45.4
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-gate-5",
+     "min_dynamic_clearance_m": 1.291,
+     "min_static_clearance_m": 0.652,
+     "no_safe_action": 5,
+     "success": true,
+     "transit_s": 50.8
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-gate-6",
+     "min_dynamic_clearance_m": 1.277,
+     "min_static_clearance_m": 0.701,
+     "no_safe_action": 14,
+     "success": true,
+     "transit_s": 48.6
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-double-1",
+     "min_dynamic_clearance_m": 1.025,
+     "min_static_clearance_m": null,
+     "no_safe_action": 84,
+     "success": true,
+     "transit_s": 55.85
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-double-2",
+     "min_dynamic_clearance_m": 1.066,
+     "min_static_clearance_m": null,
+     "no_safe_action": 36,
+     "success": true,
+     "transit_s": 58.0
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-double-3",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 147,
+     "success": true,
+     "transit_s": 58.2
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-double-4",
+     "min_dynamic_clearance_m": 0.897,
+     "min_static_clearance_m": null,
+     "no_safe_action": 118,
+     "success": true,
+     "transit_s": 57.55
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-double-5",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 130,
+     "success": true,
+     "transit_s": 56.95
+    },
+    {
+     "abort": null,
+     "id": "HO-D5-double-6",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 157,
+     "success": true,
+     "transit_s": 61.35
+    },
+    {
+     "abort": null,
+     "id": "HO-S-1",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.621,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.1
+    }
+   ],
+   "ordinary": {
+    "flights": 53,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 37,
+    "goal_success": 53,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.897,
+    "min_static_clearance_m": 0.621,
+    "no_safe_action_decisions": 2486,
+    "of_which_holding_was_truth_free": 2486,
+    "time_efficiency_median": 0.892,
+    "time_efficiency_min": 0.637
+   },
+   "terms": {},
+   "turn": {
+    "flights": 8,
+    "flights_below_0_20_m": [
+     "HO-D3-turn-1"
+    ],
+    "flights_with_no_safe_action": 8,
+    "goal_success": 7,
+    "h3_flights": [
+     "HO-D3-turn-1"
+    ],
+    "min_dynamic_clearance_m": 0.103,
+    "min_static_clearance_m": null,
+    "no_safe_action_decisions": 1862,
+    "of_which_holding_was_truth_free": 1483,
+    "time_efficiency_median": 0.61,
+    "time_efficiency_min": 0.531
+   }
+  },
+  "stress/a2": {
+   "flights": [
+    {
+     "abort": null,
+     "id": "STR-D2-1",
+     "min_dynamic_clearance_m": 1.203,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 53.5
+    },
+    {
+     "abort": null,
+     "id": "STR-D2-2",
+     "min_dynamic_clearance_m": 1.196,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 53.9
+    },
+    {
+     "abort": null,
+     "id": "STR-D2-3",
+     "min_dynamic_clearance_m": 1.222,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 46.15
+    },
+    {
+     "abort": null,
+     "id": "STR-D2-4",
+     "min_dynamic_clearance_m": 0.764,
+     "min_static_clearance_m": null,
+     "no_safe_action": 15,
+     "success": true,
+     "transit_s": 60.75
+    },
+    {
+     "abort": null,
+     "id": "STR-D2-5",
+     "min_dynamic_clearance_m": 0.959,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 61.65
+    },
+    {
+     "abort": null,
+     "id": "STR-D2-6",
+     "min_dynamic_clearance_m": 1.201,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.0
+    },
+    {
+     "abort": null,
+     "id": "STR-D3-turn-1",
+     "min_dynamic_clearance_m": 0.461,
+     "min_static_clearance_m": null,
+     "no_safe_action": 232,
+     "success": true,
+     "transit_s": 70.4
+    },
+    {
+     "abort": null,
+     "id": "STR-D3-turn-2",
+     "min_dynamic_clearance_m": 1.168,
+     "min_static_clearance_m": null,
+     "no_safe_action": 15,
+     "success": true,
+     "transit_s": 56.5
+    },
+    {
+     "abort": null,
+     "id": "STR-D3-turn-3",
+     "min_dynamic_clearance_m": 1.118,
+     "min_static_clearance_m": null,
+     "no_safe_action": 28,
+     "success": true,
+     "transit_s": 66.3
+    },
+    {
+     "abort": null,
+     "id": "STR-D3-turn-4",
+     "min_dynamic_clearance_m": 1.08,
+     "min_static_clearance_m": null,
+     "no_safe_action": 30,
+     "success": true,
+     "transit_s": 71.8
+    },
+    {
+     "abort": null,
+     "id": "STR-D5-gate-1",
+     "min_dynamic_clearance_m": 1.672,
+     "min_static_clearance_m": 0.856,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 52.35
+    },
+    {
+     "abort": null,
+     "id": "STR-D5-gate-2",
+     "min_dynamic_clearance_m": 1.668,
+     "min_static_clearance_m": 0.842,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 51.95
+    },
+    {
+     "abort": null,
+     "id": "STR-D5-gate-3",
+     "min_dynamic_clearance_m": 1.736,
+     "min_static_clearance_m": 0.848,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 55.4
+    },
+    {
+     "abort": null,
+     "id": "STR-D5-double-1",
+     "min_dynamic_clearance_m": 1.23,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 57.15
+    },
+    {
+     "abort": null,
+     "id": "STR-D5-double-2",
+     "min_dynamic_clearance_m": 1.244,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 64.05
+    },
+    {
+     "abort": null,
+     "id": "STR-D5-double-3",
+     "min_dynamic_clearance_m": 1.313,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 56.85
+    }
+   ],
+   "ordinary": {
+    "flights": 12,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 1,
+    "goal_success": 12,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.764,
+    "min_static_clearance_m": 0.842,
+    "no_safe_action_decisions": 15,
+    "of_which_holding_was_truth_free": 7,
+    "time_efficiency_median": 0.851,
+    "time_efficiency_min": 0.693
+   },
+   "terms": {
+    "blind_path": true,
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "last_resort_best": true,
+    "settle_s": 2.5
+   },
+   "turn": {
+    "flights": 4,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 4,
+    "goal_success": 4,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.461,
+    "min_static_clearance_m": null,
+    "no_safe_action_decisions": 305,
+    "of_which_holding_was_truth_free": 243,
+    "time_efficiency_median": 0.667,
+    "time_efficiency_min": 0.616
+   }
+  },
+  "v4/a2": {
+   "flights": [
+    {
+     "abort": null,
+     "id": "D1-1",
+     "min_dynamic_clearance_m": 1.396,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 46.05
+    },
+    {
+     "abort": null,
+     "id": "D1-2",
+     "min_dynamic_clearance_m": 1.381,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.3
+    },
+    {
+     "abort": null,
+     "id": "D1-3",
+     "min_dynamic_clearance_m": 1.408,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 44.95
+    },
+    {
+     "abort": null,
+     "id": "D1-4",
+     "min_dynamic_clearance_m": 1.406,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 58.05
+    },
+    {
+     "abort": null,
+     "id": "D1-5",
+     "min_dynamic_clearance_m": 1.391,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 46.2
+    },
+    {
+     "abort": null,
+     "id": "D1-6",
+     "min_dynamic_clearance_m": 1.379,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 60.15
+    },
+    {
+     "abort": null,
+     "id": "D1-7",
+     "min_dynamic_clearance_m": 1.41,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 45.15
+    },
+    {
+     "abort": null,
+     "id": "D1-8",
+     "min_dynamic_clearance_m": 1.406,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 58.1
+    },
+    {
+     "abort": null,
+     "id": "D2-1",
+     "min_dynamic_clearance_m": 1.242,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 47.35
+    },
+    {
+     "abort": null,
+     "id": "D2-2",
+     "min_dynamic_clearance_m": 1.242,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 47.4
+    },
+    {
+     "abort": null,
+     "id": "D2-3",
+     "min_dynamic_clearance_m": 1.428,
+     "min_static_clearance_m": 0.898,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 56.85
+    },
+    {
+     "abort": null,
+     "id": "D2-4",
+     "min_dynamic_clearance_m": 1.219,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.25
+    },
+    {
+     "abort": null,
+     "id": "D2-5",
+     "min_dynamic_clearance_m": 1.219,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 48.25
+    },
+    {
+     "abort": null,
+     "id": "D2-6",
+     "min_dynamic_clearance_m": 1.315,
+     "min_static_clearance_m": 1.001,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 56.95
+    },
+    {
+     "abort": null,
+     "id": "D3-1",
+     "min_dynamic_clearance_m": 2.009,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 43.85
+    },
+    {
+     "abort": null,
+     "id": "D3-2",
+     "min_dynamic_clearance_m": 2.19,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 43.15
+    },
+    {
+     "abort": null,
+     "id": "D3-3",
+     "min_dynamic_clearance_m": 1.337,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 65.75
+    },
+    {
+     "abort": null,
+     "id": "D3-4",
+     "min_dynamic_clearance_m": 1.334,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 64.9
+    },
+    {
+     "abort": null,
+     "id": "D4-1",
+     "min_dynamic_clearance_m": 2.147,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.1
+    },
+    {
+     "abort": null,
+     "id": "D4-2",
+     "min_dynamic_clearance_m": 2.507,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.65
+    },
+    {
+     "abort": null,
+     "id": "D4-3",
+     "min_dynamic_clearance_m": 2.091,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.9
+    },
+    {
+     "abort": null,
+     "id": "D4-4",
+     "min_dynamic_clearance_m": 2.343,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.85
+    },
+    {
+     "abort": null,
+     "id": "D5-1",
+     "min_dynamic_clearance_m": 1.412,
+     "min_static_clearance_m": 0.934,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 49.45
+    },
+    {
+     "abort": null,
+     "id": "D5-2",
+     "min_dynamic_clearance_m": 1.399,
+     "min_static_clearance_m": 0.982,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 49.35
+    },
+    {
+     "abort": null,
+     "id": "D5-3",
+     "min_dynamic_clearance_m": 0.71,
+     "min_static_clearance_m": null,
+     "no_safe_action": 204,
+     "success": true,
+     "transit_s": 66.1
+    },
+    {
+     "abort": null,
+     "id": "D5-4",
+     "min_dynamic_clearance_m": 0.71,
+     "min_static_clearance_m": null,
+     "no_safe_action": 203,
+     "success": true,
+     "transit_s": 66.1
+    },
+    {
+     "abort": null,
+     "id": "S-1",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.643,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.8
+    },
+    {
+     "abort": null,
+     "id": "S-2",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.567,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.3
+    },
+    {
+     "abort": null,
+     "id": "S-3",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.606,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.15
+    },
+    {
+     "abort": null,
+     "id": "S-4",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 2.026,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    },
+    {
+     "abort": null,
+     "id": "S-5",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.592,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.9
+    },
+    {
+     "abort": null,
+     "id": "S-6",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.641,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.0
+    }
+   ],
+   "ordinary": {
+    "flights": 32,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 2,
+    "goal_success": 32,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.71,
+    "min_static_clearance_m": 0.567,
+    "no_safe_action_decisions": 407,
+    "of_which_holding_was_truth_free": 407,
+    "time_efficiency_median": 0.912,
+    "time_efficiency_min": 0.672
+   },
+   "terms": {
+    "blind_path": true,
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "last_resort_best": true,
+    "settle_s": 2.5
+   },
+   "turn": null
+  },
+  "v4/contract": {
+   "flights": [
+    {
+     "abort": null,
+     "id": "D1-1",
+     "min_dynamic_clearance_m": 1.242,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.4
+    },
+    {
+     "abort": null,
+     "id": "D1-2",
+     "min_dynamic_clearance_m": 1.216,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 56.0
+    },
+    {
+     "abort": null,
+     "id": "D1-3",
+     "min_dynamic_clearance_m": 1.209,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.9
+    },
+    {
+     "abort": null,
+     "id": "D1-4",
+     "min_dynamic_clearance_m": 1.201,
+     "min_static_clearance_m": null,
+     "no_safe_action": 54,
+     "success": true,
+     "transit_s": 56.55
+    },
+    {
+     "abort": null,
+     "id": "D1-5",
+     "min_dynamic_clearance_m": 1.242,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.4
+    },
+    {
+     "abort": null,
+     "id": "D1-6",
+     "min_dynamic_clearance_m": 1.224,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 56.15
+    },
+    {
+     "abort": null,
+     "id": "D1-7",
+     "min_dynamic_clearance_m": 1.209,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.9
+    },
+    {
+     "abort": null,
+     "id": "D1-8",
+     "min_dynamic_clearance_m": 1.194,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 56.1
+    },
+    {
+     "abort": null,
+     "id": "D2-1",
+     "min_dynamic_clearance_m": 1.238,
+     "min_static_clearance_m": null,
+     "no_safe_action": 188,
+     "success": true,
+     "transit_s": 65.55
+    },
+    {
+     "abort": null,
+     "id": "D2-2",
+     "min_dynamic_clearance_m": 1.245,
+     "min_static_clearance_m": null,
+     "no_safe_action": 188,
+     "success": true,
+     "transit_s": 65.7
+    },
+    {
+     "abort": "hover_timeout",
+     "id": "D2-3",
+     "min_dynamic_clearance_m": 1.889,
+     "min_static_clearance_m": 0.609,
+     "no_safe_action": 0,
+     "success": false,
+     "transit_s": null
+    },
+    {
+     "abort": null,
+     "id": "D2-4",
+     "min_dynamic_clearance_m": 1.242,
+     "min_static_clearance_m": null,
+     "no_safe_action": 21,
+     "success": true,
+     "transit_s": 48.0
+    },
+    {
+     "abort": null,
+     "id": "D2-5",
+     "min_dynamic_clearance_m": 1.277,
+     "min_static_clearance_m": null,
+     "no_safe_action": 28,
+     "success": true,
+     "transit_s": 48.55
+    },
+    {
+     "abort": null,
+     "id": "D2-6",
+     "min_dynamic_clearance_m": 1.261,
+     "min_static_clearance_m": 0.726,
+     "no_safe_action": 132,
+     "success": true,
+     "transit_s": 63.35
+    },
+    {
+     "abort": null,
+     "id": "D3-1",
+     "min_dynamic_clearance_m": 2.004,
+     "min_static_clearance_m": null,
+     "no_safe_action": 31,
+     "success": true,
+     "transit_s": 43.85
+    },
+    {
+     "abort": null,
+     "id": "D3-2",
+     "min_dynamic_clearance_m": 2.218,
+     "min_static_clearance_m": null,
+     "no_safe_action": 31,
+     "success": true,
+     "transit_s": 43.8
+    },
+    {
+     "abort": null,
+     "id": "D3-3",
+     "min_dynamic_clearance_m": 1.102,
+     "min_static_clearance_m": null,
+     "no_safe_action": 182,
+     "success": true,
+     "transit_s": 62.45
+    },
+    {
+     "abort": null,
+     "id": "D3-4",
+     "min_dynamic_clearance_m": 1.084,
+     "min_static_clearance_m": null,
+     "no_safe_action": 182,
+     "success": true,
+     "transit_s": 61.55
+    },
+    {
+     "abort": null,
+     "id": "D4-1",
+     "min_dynamic_clearance_m": 1.616,
+     "min_static_clearance_m": null,
+     "no_safe_action": 43,
+     "success": true,
+     "transit_s": 44.95
+    },
+    {
+     "abort": null,
+     "id": "D4-2",
+     "min_dynamic_clearance_m": 1.885,
+     "min_static_clearance_m": null,
+     "no_safe_action": 41,
+     "success": true,
+     "transit_s": 44.75
+    },
+    {
+     "abort": null,
+     "id": "D4-3",
+     "min_dynamic_clearance_m": 1.616,
+     "min_static_clearance_m": null,
+     "no_safe_action": 43,
+     "success": true,
+     "transit_s": 44.95
+    },
+    {
+     "abort": null,
+     "id": "D4-4",
+     "min_dynamic_clearance_m": 1.885,
+     "min_static_clearance_m": null,
+     "no_safe_action": 41,
+     "success": true,
+     "transit_s": 44.75
+    },
+    {
+     "abort": null,
+     "id": "D5-1",
+     "min_dynamic_clearance_m": 1.218,
+     "min_static_clearance_m": 0.657,
+     "no_safe_action": 16,
+     "success": true,
+     "transit_s": 47.7
+    },
+    {
+     "abort": null,
+     "id": "D5-2",
+     "min_dynamic_clearance_m": 1.245,
+     "min_static_clearance_m": 0.636,
+     "no_safe_action": 12,
+     "success": true,
+     "transit_s": 46.5
+    },
+    {
+     "abort": null,
+     "id": "D5-3",
+     "min_dynamic_clearance_m": 0.71,
+     "min_static_clearance_m": null,
+     "no_safe_action": 203,
+     "success": true,
+     "transit_s": 62.0
+    },
+    {
+     "abort": null,
+     "id": "D5-4",
+     "min_dynamic_clearance_m": 0.71,
+     "min_static_clearance_m": null,
+     "no_safe_action": 203,
+     "success": true,
+     "transit_s": 62.0
+    },
+    {
+     "abort": null,
+     "id": "S-1",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.643,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.8
+    },
+    {
+     "abort": null,
+     "id": "S-2",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.567,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.3
+    },
+    {
+     "abort": null,
+     "id": "S-3",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.606,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 42.15
+    },
+    {
+     "abort": null,
+     "id": "S-4",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 2.026,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.65
+    },
+    {
+     "abort": null,
+     "id": "S-5",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.592,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 40.9
+    },
+    {
+     "abort": null,
+     "id": "S-6",
+     "min_dynamic_clearance_m": null,
+     "min_static_clearance_m": 0.641,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 41.0
+    }
+   ],
+   "ordinary": {
+    "flights": 32,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 18,
+    "goal_success": 31,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.71,
+    "min_static_clearance_m": 0.567,
+    "no_safe_action_decisions": 1639,
+    "of_which_holding_was_truth_free": 1639,
+    "time_efficiency_median": 0.923,
+    "time_efficiency_min": 0.669
+   },
+   "terms": {},
+   "turn": null
+  },
+  "v4_changed_d5/a2": {
+   "flights": [
+    {
+     "abort": null,
+     "id": "D5-3@1.6",
+     "min_dynamic_clearance_m": 0.81,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 62.45
+    },
+    {
+     "abort": null,
+     "id": "D5-3@1.7",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 62.55
+    },
+    {
+     "abort": null,
+     "id": "D5-4@1.6",
+     "min_dynamic_clearance_m": 0.81,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 62.45
+    },
+    {
+     "abort": null,
+     "id": "D5-4@1.7",
+     "min_dynamic_clearance_m": 0.91,
+     "min_static_clearance_m": null,
+     "no_safe_action": 0,
+     "success": true,
+     "transit_s": 62.55
+    }
+   ],
+   "ordinary": {
+    "flights": 4,
+    "flights_below_0_20_m": [],
+    "flights_with_no_safe_action": 0,
+    "goal_success": 4,
+    "h3_flights": [],
+    "min_dynamic_clearance_m": 0.81,
+    "min_static_clearance_m": null,
+    "no_safe_action_decisions": 0,
+    "of_which_holding_was_truth_free": 0,
+    "time_efficiency_median": 0.767,
+    "time_efficiency_min": 0.754
+   },
+   "terms": {
+    "blind_path": true,
+    "growth_hold_s": 1.5,
+    "growth_move_s": 4.0,
+    "last_resort_best": true,
+    "settle_s": 2.5
+   },
+   "turn": null
+  }
+ },
+ "scenario_sets": {
+  "dev_scen": {
+   "prefix": "DEV",
+   "scenarios": 32,
+   "seed": 9021,
+   "sha256": "572630ac5aa079eddf9681f24aa33411e689a263ca9d87c807f23250483854f9",
+   "stats": {
+    "D1": {
+     "drawn": 48,
+     "kept": 6
+    },
+    "D2": {
+     "drawn": 48,
+     "kept": 6
+    },
+    "D3": {
+     "drawn": 48,
+     "kept": 4
+    },
+    "D3-turn": {
+     "drawn": 48,
+     "kept": 4
+    },
+    "D4": {
+     "drawn": 48,
+     "kept": 4
+    },
+    "D5-double": {
+     "drawn": 528,
+     "kept": 3
+    },
+    "D5-gate": {
+     "drawn": 48,
+     "kept": 3
+    }
+   },
+   "stress": false
+  },
+  "held_scen": {
+   "prefix": "HO",
+   "scenarios": 61,
+   "seed": 7731,
+   "sha256": "5dcc5ffb16df34fbbbbbcda0e4a33d3b9fee2da26e3af127e1f5f7e1847fd143",
+   "stats": {
+    "D1": {
+     "drawn": 48,
+     "kept": 12
+    },
+    "D2": {
+     "drawn": 96,
+     "kept": 12
+    },
+    "D3": {
+     "drawn": 48,
+     "kept": 8
+    },
+    "D3-turn": {
+     "drawn": 48,
+     "kept": 8
+    },
+    "D4": {
+     "drawn": 48,
+     "kept": 8
+    },
+    "D5-double": {
+     "drawn": 2112,
+     "kept": 6
+    },
+    "D5-gate": {
+     "drawn": 48,
+     "kept": 6
+    }
+   },
+   "stress": false
+  },
+  "stress_scen": {
+   "prefix": "STR",
+   "scenarios": 16,
+   "seed": 7732,
+   "sha256": "b46b0e6cc6370d75d1858c148c54474286f207f21374553f0316a930579f4b8f",
+   "stats": {
+    "D1": {
+     "drawn": 2400,
+     "kept": 0
+    },
+    "D2": {
+     "drawn": 48,
+     "kept": 6
+    },
+    "D3": {
+     "drawn": 2400,
+     "kept": 0
+    },
+    "D3-turn": {
+     "drawn": 48,
+     "kept": 4
+    },
+    "D4": {
+     "drawn": 2400,
+     "kept": 0
+    },
+    "D5-double": {
+     "drawn": 48,
+     "kept": 3
+    },
+    "D5-gate": {
+     "drawn": 48,
+     "kept": 3
+    }
+   },
+   "stress": true
+  },
+  "v4_scen": {
+   "scenarios": 32,
+   "sha256": "c7ab90463f00695e4f2545823675cb25138dc2128328e1fae6b66873f47c2e86"
+  },
+  "var_scen": {
+   "scenarios": 4,
+   "sha256": "280b35a42ef85f0e7250e8cb9437ce355ec57f1725709cafef73b17318a975cc"
+  }
+ },
+ "source_sha256": {
+  "configs/p9_impl_params.json": "4e6422b1ec916a3ba299d952e0a3110ab011418fabd0c950dcc0a2beacc71081",
+  "configs/p9_stack_params.json": "e251cf9cf4f6a61236008fceec747f4c3b52dcae1283612776c5ae35a71cb98a",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/fusion.py": "4f43d15440ad68ac2b828ca8d7da0fde90b626cb4dcb4d58a0e4f08b8786c043",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/params.py": "cbd87d9956fb3ba0f310e2e5bcc6e5a3f781b4b4920373e80e919d39eec48532",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/planner9.py": "e2687eeb30564bb26278dce27bd01e91a6af3bedbc91659bec1f0fb1845e9c02",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/safety.py": "c0d9734daf7cad90f853195e14eda12e913d989bfb5c0e7108df2805b298b528",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/supervisor9.py": "9e7440fae870b1339d67df220c4673086a73e6b0f711e0703778578cf205fd05",
+  "ros2_ws/src/gwm_dynamic_navigation/gwm_dynamic_navigation/tracker.py": "c4236cf40ec3136ed464c8a0b4854750a10f422fe1bf61d6e71ea5d055679234",
+  "v1/p9_closed_loop.py": "4683b9ef99d8e8ea79195b65aaf205429a6049ba6ef363e9d52157cd850f5eab",
+  "v1/p9_dev_scenarios.py": "f1be48504e0b0e886d5ab9c70d3a622a96a8a04853f1658bf83aeddb767495f0",
+  "v1/p9_hold_error.py": "2d8aa5778fbd4468a5cdc5fc7f9f22d8b31065d79cb556c146c69d836136d39a",
+  "v1/p9_lidar_sim.py": "d6fcd0a2e75685694cc036735d8aa1148ea42cd919eb5b67f9b9f1a553602e36",
+  "v1/p9_tracking_accuracy.py": "fb95df9cc0daf511afa2b3c647d4500e5ffee1df63a329bf3774f79cc6ee7c88"
+ },
+ "turn_scenarios": "ids containing 'turn': a stopped obstacle that restarts turned up to 90 degrees toward the vehicle"
+}

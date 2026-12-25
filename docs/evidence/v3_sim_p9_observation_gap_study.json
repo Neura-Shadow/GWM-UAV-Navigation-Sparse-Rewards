@@ -1,0 +1,4519 @@
+{
+ "contract": "p9-observation-gap-study-v1",
+ "record_r5_runs": [
+  "20261206T043944Z-p9v2-V2-D1-b82734b6",
+  "20261206T044350Z-p9v2-V2-D2-8e7e0d8b",
+  "20261206T044718Z-p9v2-V2-D3-4fa7d29f",
+  "20261206T045204Z-p9v2-V2-D4-1fee3e87",
+  "20261206T045650Z-p9v2-V2-D5-f2c141a7"
+ ],
+ "record_r5_sha256": "34eec40c85d7798d952b653fdd88381934478da8a4d8a67f3c87f2a94fcd44ab",
+ "report_s": 0.2,
+ "runs": [
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T031354Z-p2-observe-b7c7be32",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "observation_gap",
+   "detail": {
+    "abort": {
+     "monotonic_s": 6714.349920415,
+     "reason": "observation_gap",
+     "sim_s": 14.104
+    },
+    "stall": {
+     "across_stall": {
+      "px4_time_advance_s": 0.024,
+      "px4_time_after_s": 13.756,
+      "px4_time_before_s": 13.732,
+      "ros_time_advance_s": 0.352,
+      "ros_time_after_s": 14.088,
+      "ros_time_before_s": 13.736,
+      "wall_between_s": 0.3543
+     },
+     "chain": "control_callback > publish:offboard_control_mode",
+     "duration_wall_s": 0.3344,
+     "operations": [
+      [
+       "control_callback",
+       0.3344
+      ],
+      [
+       "publish:offboard_control_mode",
+       0.3334
+      ]
+     ],
+     "resources": [],
+     "sample_jump": null,
+     "sim_s": 13.752,
+     "stall_end_to_abort_wall_s": 0.0163,
+     "start_wall_s": 6713.999225625,
+     "writer_gaps": {},
+     "writers_blocked": []
+    }
+   },
+   "family": "p2",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.3344,
+   "run": "20260912T031516Z-p2-ground-850c231a",
+   "stalls_over_floor": 1,
+   "stalls_over_report": [
+    {
+     "duration_wall_s": 0.3344,
+     "operations": [
+      [
+       "control_callback",
+       0.3344
+      ],
+      [
+       "publish:offboard_control_mode",
+       0.3334
+      ]
+     ],
+     "sim_s": 13.752
+    }
+   ]
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T031856Z-p2-observe-aa94ea2a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T032016Z-p2-ground-b666a058",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T032305Z-p2-observe-1e71d62b",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T032421Z-p2-ground-40479b0d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T032611Z-p2-observe-d0dec3bf",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_state:vehicle_attitude",
+   "detail": {
+    "abort": {
+     "monotonic_s": 7419.275430226,
+     "reason": "stale_state:vehicle_attitude",
+     "sim_s": 14.04
+    },
+    "stall": {
+     "across_stall": {
+      "px4_time_advance_s": 0.016,
+      "px4_time_after_s": 13.704,
+      "px4_time_before_s": 13.688,
+      "ros_time_advance_s": 0.34,
+      "ros_time_after_s": 14.028,
+      "ros_time_before_s": 13.688,
+      "wall_between_s": 0.343
+     },
+     "chain": "control_callback > publish:offboard_control_mode",
+     "duration_wall_s": 0.3367,
+     "operations": [
+      [
+       "control_callback",
+       0.3367
+      ],
+      [
+       "publish:offboard_control_mode",
+       0.3354
+      ]
+     ],
+     "resources": [],
+     "sample_jump": null,
+     "sim_s": 13.692,
+     "stall_end_to_abort_wall_s": 0.0139,
+     "start_wall_s": 7418.924805963,
+     "writer_gaps": {},
+     "writers_blocked": []
+    }
+   },
+   "family": "p2",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.3367,
+   "run": "20260912T032703Z-p2-ground-c2bb34ce",
+   "stalls_over_floor": 1,
+   "stalls_over_report": [
+    {
+     "duration_wall_s": 0.3367,
+     "operations": [
+      [
+       "control_callback",
+       0.3367
+      ],
+      [
+       "publish:offboard_control_mode",
+       0.3354
+      ]
+     ],
+     "sim_s": 13.692
+    }
+   ]
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T034509Z-p2-observe-69157ddb",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T034634Z-p2-ground-c8971267",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T034735Z-p2-ground-2bea0f79",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T034826Z-p2-ground-20b540c4",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T034917Z-p2-flight-c74f35ba",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T035332Z-p2-flight-d1216632",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T035543Z-p2-flight-86de7a21",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T035753Z-p2-flight-84abf3b2",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T040005Z-p2-flight-566b98bb",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T040216Z-p2-flight-8ca1884a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T040427Z-p2-flight-f2e3b957",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T040639Z-p2-flight-f37416c2",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T040851Z-p2-flight-73943419",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T041104Z-p2-flight-fcf12e14",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T041316Z-p2-flight-82dc71c4",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T041528Z-p2-flight-cf97b26c",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T041741Z-p2-flight-2afc1c95",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T041953Z-p2-flight-72a4929c",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T042206Z-p2-flight-13ef1845",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T042419Z-p2-flight-4dfea0cf",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T042632Z-p2-flight-c2b0d96f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T042844Z-p2-flight-f5093705",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T043056Z-p2-flight-5023aba7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T043308Z-p2-flight-488bd4fd",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20260912T043525Z-p2-flight-05a058bd",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p3",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261025T160037Z-p3-readiness-4c6b725c",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p3",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261025T160901Z-p3-flight-a8b0f181",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p3",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261025T161256Z-p3-flight-fedc094c",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p3",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261025T161532Z-p3-flight-a10fef87",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p3",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261025T161811Z-p3-flight-3e3b9ec1",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T133945Z-p4-p3_readiness-bc59dadd",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T134053Z-p4-p4_readiness-c50c8b70",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T134211Z-p4-G2-e3b4e6b7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T134331Z-p4-G4-42353949",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T134447Z-p4-G6-678f5243",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T134603Z-p4-fault-adapter_stop-1031f824",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T134726Z-p4-fault-bridge_stop-16e9403b",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T141506Z-p4-flight-S2-9b8ef2b0",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T143104Z-p4-flight-S1-24276ada",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T143402Z-p4-flight-S5-e0f9816e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T143657Z-p4-flight-S6-6f435d5e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T144136Z-p4-flight-S2-abeea2d5",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T144442Z-p4-flight-S3-7907931e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p4",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261030T144757Z-p4-flight-S4-2fc2af47",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T083606Z-p5-p3_readiness-97c426b9",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T083716Z-p5-p5_readiness-1adbd6ad",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T083837Z-p5-G2-7324c0b2",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T083959Z-p5-G4-d2914d24",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T084122Z-p5-G6-93c5da18",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T092733Z-p5-p3_readiness-8d1c524a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T092843Z-p5-p5_readiness-7433047e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T093004Z-p5-G2-0031b247",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T093125Z-p5-G4-bd1f2142",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T093241Z-p5-G6-798410be",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T095045Z-p5-flight-S2-934cd1b0",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T095654Z-p5-flight-S1-62ebe544",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T100011Z-p5-flight-S5-046837cc",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "passed",
+   "max_stall_wall_s": 0.1141,
+   "run": "20261031T100443Z-p5-flight-S6-85366b4a",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261031T121719Z-p5-flight-S2-2e9825f4",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5diag",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261101T071454Z-p5diag-flight-S2-c95389ca",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5diag",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261101T071758Z-p5diag-flight-S2-d8202341",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5diag",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261101T072058Z-p5diag-flight-S2-de524fca",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261106T124223Z-p5-p3_readiness-203a1692",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261106T124337Z-p5-p5_readiness-9fbea523",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261106T124455Z-p5-G2-a791c2e6",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261106T124612Z-p5-G4-06148172",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261106T124727Z-p5-G6-cefb6bca",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261106T130044Z-p5-flight-S2-679dd050",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261106T130613Z-p5-flight-S1-ab86576e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261106T130920Z-p5-flight-S5-aa867e25",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261106T131246Z-p5-flight-S6-d907451a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261106T132442Z-p5-flight-S2-184a5a5e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261106T132750Z-p5-flight-S3-a8cf4c3b",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p5",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261106T133057Z-p5-flight-S4-ad589abe",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T032245Z-p6dry-A-3-cbd43ac6",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T032817Z-p6dry-A-1-d77b7656",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T032938Z-p6dry-A-3-4b278ded",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T033536Z-p6dry-A-5.F1.01-c155a91f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T033705Z-p6dry-A-5.F1.02-684d37e4",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T033845Z-p6dry-A-5.F1.04-cb7abf1e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T034031Z-p6dry-A-5.F1.06-bfc808fd",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T034220Z-p6dry-A-5.F1.07-f7ed1585",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T034404Z-p6dry-A-5.F1.11-d550c142",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T034536Z-p6dry-A-5.F2.09-577093e0",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T105132Z-p6dry-A-1-4b1a3af7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T105249Z-p6dry-A-3-36f185b6",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T105848Z-p6dry-A-5.F1.01-ce4026fa",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T110022Z-p6dry-A-5.F1.02-77e0e9ad",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T110155Z-p6dry-A-5.F1.04-4a0ff149",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T110345Z-p6dry-A-5.F1.06-11a42f87",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T110542Z-p6dry-A-5.F1.07-e8380ee9",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T110726Z-p6dry-A-5.F1.11-586b17d0",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T110910Z-p6dry-A-5.F2.09-d201d819",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "competing_control_publisher:/px4_71/fmu/in/trajectory_setpoint",
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T111412Z-p6dry-A-5.F4.07-1ad24ed7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "clock_stalled",
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261107T111525Z-p6dry-A-5.F4.13-ed203bc6",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T124129Z-p6dry-A-1-e80e67e7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "ground_diagnostic_deadline",
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T124245Z-p6dry-A-3-8f0d1053",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T124843Z-p6dry-A-5.F1.01-982648c8",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T125011Z-p6dry-A-5.F1.02-fa07e7ca",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T125140Z-p6dry-A-5.F1.04-eedfbaa6",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T125328Z-p6dry-A-5.F1.06-28ceacda",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T125509Z-p6dry-A-5.F1.07-8df70bb5",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T125656Z-p6dry-A-5.F1.11-ee92ade9",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_state:estimator_status_flags",
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T125904Z-p6dry-A-5.F2.09-85db0776",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "competing_control_publisher:/px4_71/fmu/in/trajectory_setpoint",
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T130623Z-p6dry-A-5.F4.07-778c1eb0",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "clock_epoch_mismatch:vehicle_local_position",
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T130825Z-p6dry-A-5.F4.13-387fafa8",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T135443Z-p6dry-A-1-0d0eaf5b",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_state:estimator_status_flags",
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T135609Z-p6dry-A-3-68c8f30d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T141409Z-p6dry-A-1-42726551",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T141513Z-p6dry-A-3-c3249703",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T141953Z-p6dry-A-1-1a023e62",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T142056Z-p6dry-A-3-4d0c4ac0",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T142659Z-p6dry-A-5.F1.01-0a894546",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T142820Z-p6dry-A-5.F1.02-35f750d2",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T142937Z-p6dry-A-5.F1.04-7555a93d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T143058Z-p6dry-A-5.F1.06-97e635ee",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T143219Z-p6dry-A-5.F1.07-60808b0f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T143335Z-p6dry-A-5.F1.11-97597123",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T143456Z-p6dry-A-5.F2.09-d5db83ba",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "competing_control_publisher:/px4_71/fmu/in/trajectory_setpoint",
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T143902Z-p6dry-A-5.F4.07-f23233db",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "clock_epoch_mismatch:vehicle_local_position",
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T144009Z-p6dry-A-5.F4.13-01b11f36",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T231421Z-p6dry-B-0-35ea24e4",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261113T231842Z-p6dry-B-1-f7dac277",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T033644Z-p6dry-S-1-c3c442bf",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T033934Z-p6dry-S-2p-0f771d96",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T034211Z-p6dry-S-3-4f7e242f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T034436Z-p6dry-S-4-897efb73",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_action",
+   "family": "p6dry",
+   "flight": "failed",
+   "max_stall_wall_s": 0.0678,
+   "run": "20261114T034747Z-p6dry-S-5p-8f5020d2",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T083341Z-p6dry-C-1-69cbc7cd",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T083702Z-p6dry-C-2-0eac95b2",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_action",
+   "family": "p6dry",
+   "flight": "failed",
+   "max_stall_wall_s": 0.0518,
+   "run": "20261114T084020Z-p6dry-C-3-5b23c559",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T084352Z-p6dry-C-4-4f6802b1",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T084636Z-p6dry-C-5-0e4be2df",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T105246Z-p6dry-C-1-79fda44d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T105556Z-p6dry-C-2-17c8932e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T105901Z-p6dry-C-3-b306a804",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T110410Z-p6dry-C-4-8f140983",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_action",
+   "family": "p6dry",
+   "flight": "failed",
+   "max_stall_wall_s": 0.0538,
+   "run": "20261114T110631Z-p6dry-C-5-3359e78d",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T122334Z-p6dry-C-1-9db1dae6",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T122644Z-p6dry-C-2-651c4f10",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T122954Z-p6dry-C-3-d96b6cbc",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261114T123502Z-p6dry-C-4-7b1725b6",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_action",
+   "family": "p6dry",
+   "flight": "failed",
+   "max_stall_wall_s": 0.0522,
+   "run": "20261114T123723Z-p6dry-C-5-1d567f81",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T030800Z-p6dry-C-1-613e3b7c",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T031108Z-p6dry-C-2-05912fd6",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T031409Z-p6dry-C-3-25cf1cad",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T031913Z-p6dry-C-4-3b64255b",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_action",
+   "family": "p6dry",
+   "flight": "failed",
+   "max_stall_wall_s": 0.0574,
+   "run": "20261115T032134Z-p6dry-C-5-54c41693",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T035014Z-p6dry-C-1-035713c4",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T035330Z-p6dry-C-2-040029df",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T035641Z-p6dry-C-3-e94a8e52",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T040152Z-p6dry-C-4-dd9d2d58",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_action",
+   "family": "p6dry",
+   "flight": "failed",
+   "max_stall_wall_s": 0.0585,
+   "run": "20261115T040414Z-p6dry-C-5-43389241",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T041337Z-p6dry-B-0-99315346",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T041641Z-p6dry-B-1-a5b585b7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T041927Z-p6dry-S-1-3d896976",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T042220Z-p6dry-S-2p-0afc09c3",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T042452Z-p6dry-S-3-34f988e9",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T042717Z-p6dry-S-4-6694f826",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_action",
+   "family": "p6dry",
+   "flight": "failed",
+   "max_stall_wall_s": 0.0658,
+   "run": "20261115T043020Z-p6dry-S-5p-0b724ca7",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T052415Z-p6dry-A-1-31234872",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T052517Z-p6dry-A-3-bd6296e7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T053048Z-p6dry-A-5.F1.01-badaec95",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T053206Z-p6dry-A-5.F1.02-ac376e30",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T053322Z-p6dry-A-5.F1.04-2e163d28",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T053444Z-p6dry-A-5.F1.06-13129c9a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T053613Z-p6dry-A-5.F1.07-8bad84dd",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T053736Z-p6dry-A-5.F1.11-da899823",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T053854Z-p6dry-A-5.F2.09-d54d1c9a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "competing_control_publisher:/px4_71/fmu/in/trajectory_setpoint",
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T054312Z-p6dry-A-5.F4.07-624b8e95",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "clock_epoch_mismatch:vehicle_local_position",
+   "family": "p6dry",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T054420Z-p6dry-A-5.F4.13-4ca138a3",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T074108Z-p6-A-1-945c6100",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T074208Z-p6-A-3-4acaf556",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T074723Z-p6-A-5.F1.01-4f0feb63",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T074836Z-p6-A-5.F1.02-b277af19",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T074949Z-p6-A-5.F1.04-45ad8db7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T075107Z-p6-A-5.F1.06-06e6cb8f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T075225Z-p6-A-5.F1.07-21743e98",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T075336Z-p6-A-5.F1.11-427c41f4",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T075446Z-p6-A-5.F2.09-7661bdce",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "competing_control_publisher:/px4_71/fmu/in/trajectory_setpoint",
+   "family": "p6",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T075832Z-p6-A-5.F4.07-2d7c557c",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "clock_epoch_mismatch:vehicle_local_position",
+   "family": "p6",
+   "flight": "not_run",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T075946Z-p6-A-5.F4.13-5d142e95",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T090859Z-p6-B-0-c6cb047e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T091223Z-p6-B-1-b942e065",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T101236Z-p6-S-1-fbfa0da3",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T101515Z-p6-S-2p-1deb786d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T101746Z-p6-S-3-905a75fa",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T102004Z-p6-S-4-758b6a5e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_action",
+   "family": "p6",
+   "flight": "failed",
+   "max_stall_wall_s": 0.0655,
+   "run": "20261115T102312Z-p6-S-5p-d8f52054",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T120404Z-p6-C-1-a9b38f97",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T120713Z-p6-C-2-ad2766a1",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T121018Z-p6-C-3-bea8cdfa",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p6",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261115T121524Z-p6-C-4-8623a241",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_action",
+   "family": "p6",
+   "flight": "failed",
+   "max_stall_wall_s": 0.0554,
+   "run": "20261115T121745Z-p6-C-5-14840ae1",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T130806Z-p7dry-p4-S2-d94cbdf7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T131125Z-p7dry-p5-S2-97a1db5f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T132917Z-p7-p5-p7p-5000010-2ce73d50",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T133229Z-p7-p4-p7p-5000010-ca37da0a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T133544Z-p7-p5-p7p-5000013-64b2c3ab",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T133923Z-p7-p4-p7p-5000013-19f26451",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T134234Z-p7-p4-p7p-5000016-d7f7dd1f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "observation_gap",
+   "detail": {
+    "abort": {
+     "monotonic_s": 40685.879614177,
+     "reason": "observation_gap",
+     "sim_s": 79.008
+    },
+    "stall": {
+     "across_stall": {
+      "px4_time_advance_s": 0.016,
+      "px4_time_after_s": 78.696,
+      "px4_time_before_s": 78.68,
+      "ros_time_advance_s": 0.308,
+      "ros_time_after_s": 78.988,
+      "ros_time_before_s": 78.68,
+      "wall_between_s": 0.3094
+     },
+     "chain": "clock_callback > bag_write:/clock",
+     "duration_wall_s": 0.2923,
+     "operations": [
+      [
+       "clock_callback",
+       0.2923
+      ],
+      [
+       "bag_write:/clock",
+       0.2923
+      ]
+     ],
+     "resources": [
+      {
+       "at_s": -2.155,
+       "interval_s": 1.001,
+       "loadavg_1m": 2.90869140625
+      },
+      {
+       "at_s": -1.154,
+       "interval_s": 1.001,
+       "loadavg_1m": 2.90869140625
+      },
+      {
+       "at_s": -0.153,
+       "interval_s": 1.001,
+       "loadavg_1m": 2.90869140625
+      },
+      {
+       "at_s": 0.848,
+       "interval_s": 1.001,
+       "loadavg_1m": 2.90869140625
+      },
+      {
+       "at_s": 1.849,
+       "interval_s": 1.001,
+       "loadavg_1m": 2.90869140625
+      },
+      {
+       "at_s": 2.85,
+       "interval_s": 1.001,
+       "loadavg_1m": 3.796875
+      }
+     ],
+     "sample_jump": {
+      "abort_tick_selected_px4_s": 79.0,
+      "jump_s": 0.32,
+      "previous_tick_selected_px4_s": 78.68
+     },
+     "sim_s": 78.692,
+     "stall_end_to_abort_wall_s": 0.0248,
+     "start_wall_s": 40685.562506541,
+     "writer_gaps": {
+      "mavlink/packets.jsonl": {
+       "from_s": 0.0117,
+       "gap_s": 0.2806,
+       "to_s": 0.2924
+      },
+      "p4/decisions.jsonl": {
+       "from_s": -0.0275,
+       "gap_s": 0.3244,
+       "to_s": 0.2969
+      },
+      "sensors/depth-index.jsonl": {
+       "from_s": 0.0386,
+       "gap_s": 0.2561,
+       "to_s": 0.2947
+      },
+      "sensors/observations.jsonl": {
+       "from_s": 0.0386,
+       "gap_s": 0.2706,
+       "to_s": 0.3092
+      },
+      "source/clock.jsonl": {
+       "from_s": -0.0648,
+       "gap_s": 0.3573,
+       "to_s": 0.2924
+      },
+      "source/depth-headers.jsonl": {
+       "from_s": 0.0055,
+       "gap_s": 0.2875,
+       "to_s": 0.293
+      },
+      "source/poses.jsonl": {
+       "from_s": -0.0843,
+       "gap_s": 0.3785,
+       "to_s": 0.2942
+      }
+     },
+     "writers_blocked": [
+      "mavlink/packets.jsonl",
+      "p4/decisions.jsonl",
+      "sensors/depth-index.jsonl",
+      "sensors/observations.jsonl",
+      "source/clock.jsonl",
+      "source/depth-headers.jsonl",
+      "source/poses.jsonl"
+     ]
+    }
+   },
+   "family": "p7",
+   "flight": "failed",
+   "max_stall_wall_s": 0.2923,
+   "run": "20261121T134526Z-p7-p5-p7p-5000016-0706459a",
+   "stalls_over_floor": 1,
+   "stalls_over_report": [
+    {
+     "duration_wall_s": 0.2923,
+     "operations": [
+      [
+       "clock_callback",
+       0.2923
+      ],
+      [
+       "bag_write:/clock",
+       0.2923
+      ]
+     ],
+     "sim_s": 78.692
+    }
+   ]
+  },
+  {
+   "controller_failure": "observation_gap",
+   "detail": {
+    "abort": {
+     "monotonic_s": 41937.449907989,
+     "reason": "observation_gap",
+     "sim_s": 103.208
+    },
+    "stall": {
+     "across_stall": {
+      "px4_time_advance_s": 0.024,
+      "px4_time_after_s": 102.94,
+      "px4_time_before_s": 102.916,
+      "ros_time_advance_s": 0.272,
+      "ros_time_after_s": 103.192,
+      "ros_time_before_s": 102.92,
+      "wall_between_s": 0.2725
+     },
+     "chain": "clock_callback > bag_write:/clock",
+     "duration_wall_s": 0.2533,
+     "operations": [
+      [
+       "clock_callback",
+       0.2533
+      ],
+      [
+       "bag_write:/clock",
+       0.2532
+      ]
+     ],
+     "resources": [
+      {
+       "at_s": -2.971,
+       "interval_s": 1.001,
+       "loadavg_1m": 2.87548828125
+      },
+      {
+       "at_s": -1.97,
+       "interval_s": 1.001,
+       "loadavg_1m": 2.87548828125
+      },
+      {
+       "at_s": -0.969,
+       "interval_s": 1.001,
+       "loadavg_1m": 2.87548828125
+      },
+      {
+       "at_s": 0.032,
+       "interval_s": 1.001,
+       "loadavg_1m": 2.87548828125
+      },
+      {
+       "at_s": 1.033,
+       "interval_s": 1.002,
+       "loadavg_1m": 2.87548828125
+      },
+      {
+       "at_s": 2.034,
+       "interval_s": 1.001,
+       "loadavg_1m": 2.72509765625
+      },
+      {
+       "at_s": 3.035,
+       "interval_s": 1.001,
+       "loadavg_1m": 2.72509765625
+      }
+     ],
+     "sample_jump": {
+      "abort_tick_selected_px4_s": 103.196,
+      "jump_s": 0.28,
+      "previous_tick_selected_px4_s": 102.916
+     },
+     "sim_s": 102.932,
+     "stall_end_to_abort_wall_s": 0.027,
+     "start_wall_s": 41937.169635992,
+     "writer_gaps": {
+      "mavlink/packets.jsonl": {
+       "from_s": 0.092,
+       "gap_s": 0.1612,
+       "to_s": 0.2532
+      },
+      "p4/decisions.jsonl": {
+       "from_s": -0.0127,
+       "gap_s": 0.2731,
+       "to_s": 0.2604
+      },
+      "sensors/depth-index.jsonl": {
+       "from_s": 0.0166,
+       "gap_s": 0.2382,
+       "to_s": 0.2548
+      },
+      "sensors/observations.jsonl": {
+       "from_s": 0.0166,
+       "gap_s": 0.2511,
+       "to_s": 0.2677
+      },
+      "source/clock.jsonl": {
+       "from_s": -0.056,
+       "gap_s": 0.3092,
+       "to_s": 0.2532
+      },
+      "source/depth-headers.jsonl": {
+       "from_s": 0.0148,
+       "gap_s": 0.239,
+       "to_s": 0.2538
+      },
+      "source/poses.jsonl": {
+       "from_s": -0.1397,
+       "gap_s": 0.3936,
+       "to_s": 0.254
+      }
+     },
+     "writers_blocked": [
+      "p4/decisions.jsonl",
+      "sensors/depth-index.jsonl",
+      "sensors/observations.jsonl",
+      "source/clock.jsonl",
+      "source/depth-headers.jsonl",
+      "source/poses.jsonl"
+     ]
+    }
+   },
+   "family": "p7",
+   "flight": "failed",
+   "max_stall_wall_s": 0.2533,
+   "run": "20261121T140556Z-p7-p5-p7p-5000010-692a5544",
+   "stalls_over_floor": 1,
+   "stalls_over_report": [
+    {
+     "duration_wall_s": 0.2533,
+     "operations": [
+      [
+       "clock_callback",
+       0.2533
+      ],
+      [
+       "bag_write:/clock",
+       0.2532
+      ]
+     ],
+     "sim_s": 102.932
+    }
+   ]
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T140835Z-p7-p4-p7p-5000010-57f3b14a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T141143Z-p7-p5-p7p-5000013-5de0ece6",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T141526Z-p7-p4-p7p-5000013-c03924e3",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T141844Z-p7-p4-p7p-5000016-f908b9c0",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T142144Z-p7-p5-p7p-5000016-b357f143",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T142444Z-p7-p4-p7p-5000001-3bf0012f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T142806Z-p7-p5-p7p-5000001-7384e1b0",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T143118Z-p7-p5-p7p-5000008-ec83f859",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T143430Z-p7-p4-p7p-5000008-e89246e9",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T143800Z-p7-p4-p7p-5000013-23625265",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T144126Z-p7-p5-p7p-5000013-5b3a9d7f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T144452Z-p7-p5-p7p-5000001-6ce92362",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T144803Z-p7-p4-p7p-5000001-7c973048",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T145112Z-p7-p4-p7p-5000004-3dc8491e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T145420Z-p7-p5-p7p-5000004-fa991910",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T145758Z-p7-p5-p7p-5000012-438c53df",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T150108Z-p7-p4-p7p-5000012-99ff0092",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T150415Z-p7-p5-p7p-5000016-4f75b2a2",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T150713Z-p7-p4-p7p-5000016-a2ec1edf",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T151009Z-p7-p4-p7p-5000002-12c586c7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T151258Z-p7-p5-p7p-5000002-c2a77f3e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T151607Z-p7-p4-p7p-5000005-44c16a22",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T151925Z-p7-p5-p7p-5000005-1f140144",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T152249Z-p7-p5-p7p-5000006-204c98c2",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.131,
+   "run": "20261121T152601Z-p7-p4-p7p-5000006-cf8f4e84",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T152909Z-p7-p4-p7p-5000010-c7219ab7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T153216Z-p7-p5-p7p-5000010-81addb13",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T153525Z-p7-p5-p7p-5000005-90049070",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T153844Z-p7-p4-p7p-5000005-ad8bf816",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T154216Z-p7-p5-p7p-5000004-ab27b1b0",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T154530Z-p7-p4-p7p-5000004-c4b7f268",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T154842Z-p7-p4-p7p-5000006-23f63f0e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T155152Z-p7-p5-p7p-5000006-9c92e761",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T155506Z-p7-p5-p7p-5000002-5e7ab6ab",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T155751Z-p7-p4-p7p-5000002-20e31541",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T160033Z-p7-p4-p7p-5000012-5ceed96c",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T160337Z-p7-p5-p7p-5000012-b35b8b0c",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T160642Z-p7-p4-p7p-5000008-d4ce54fa",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261121T161004Z-p7-p5-p7p-5000008-7a4ca9e3",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7edry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261122T071921Z-p7edry-p4-S2-e87f7cc7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7edry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261122T072244Z-p7edry-p5-S2-ff61de6e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261122T080108Z-p7e-p4-p7c-4000351-ce7909e5",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_action",
+   "family": "p7e",
+   "flight": "failed",
+   "max_stall_wall_s": 0.0667,
+   "run": "20261122T080429Z-p7e-p5-p7c-4000351-884f1857",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261122T080735Z-p7e-p4-p7c-4000367-65260acf",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T130009Z-p7e-p4-p7c-4000351-94254eca",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T130315Z-p7e-p5-p7c-4000351-bda9f5db",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T130618Z-p7e-p4-p7c-4000367-8fcf9efc",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T130931Z-p7e-p5-p7c-4000367-7dc882ab",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T131239Z-p7e-p5-p7c-4000355-bdfaa278",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T131546Z-p7e-p4-p7c-4000355-254d15cf",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T131858Z-p7e-p5-p7c-4000398-0a4e1ed0",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T132211Z-p7e-p4-p7c-4000398-a16a0a33",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T132524Z-p7e-p5-p7c-4000394-7f7f366b",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T132829Z-p7e-p4-p7c-4000394-7e306b3d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T133131Z-p7e-p4-p7c-4000396-d4b67e6c",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T133417Z-p7e-p5-p7c-4000396-1cb357c1",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T133704Z-p7e-p5-p7c-4000381-4e9454e8",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T134011Z-p7e-p4-p7c-4000381-3fafaa68",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T134258Z-p7e-p4-p7c-4000373-391fce64",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T134601Z-p7e-p5-p7c-4000373-eecacdc6",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T134904Z-p7e-p5-p7c-4000377-41904daf",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T135206Z-p7e-p4-p7c-4000377-3fb83808",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T135517Z-p7e-p4-p7c-4000349-191bfc9e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T135824Z-p7e-p5-p7c-4000349-581f55cf",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T141118Z-p7e-p5-p7c-4000357-54b8e6ef",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T141427Z-p7e-p4-p7c-4000357-79da0662",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T141729Z-p7e-p5-p7c-4000375-86eb97b9",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T142154Z-p7e-p4-p7c-4000375-73a8b562",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T142502Z-p7e-p5-p7c-4000374-38c2dc51",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T142823Z-p7e-p4-p7c-4000374-31e21ca3",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T143132Z-p7e-p4-p7c-4000379-c9bb5e81",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T143421Z-p7e-p5-p7c-4000379-75ed4ffa",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T143713Z-p7e-p4-p7c-4000385-51fb0e2b",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T144043Z-p7e-p5-p7c-4000385-64889843",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T144355Z-p7e-p4-p7c-4000363-acb42a3c",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T144723Z-p7e-p5-p7c-4000363-15006e59",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T145028Z-p7e-p4-p7c-4000359-e858f700",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T145336Z-p7e-p5-p7c-4000359-12012861",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T145643Z-p7e-p4-p7c-4000360-10b0b237",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T150007Z-p7e-p5-p7c-4000360-e42ee413",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T150333Z-p7e-p5-p7c-4000382-998f6d1e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T150640Z-p7e-p4-p7c-4000382-ca6304df",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T150944Z-p7e-p5-p7c-4000354-0ea88d72",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T151251Z-p7e-p4-p7c-4000354-2713c57a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T152055Z-p7e-p5-p7c-4000364-c5825ec2",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T152358Z-p7e-p4-p7c-4000364-b1473b38",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T152700Z-p7e-p5-p7c-4000388-87fa0bb1",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T153003Z-p7e-p4-p7c-4000388-673c282d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T153305Z-p7e-p4-p7c-4000366-92cc2bfa",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T153628Z-p7e-p5-p7c-4000366-0a5df47d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T153950Z-p7e-p5-p7c-4000368-3d749ecf",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T154253Z-p7e-p4-p7c-4000368-42112895",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T154555Z-p7e-p4-p7c-4000378-45b3b79a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T154900Z-p7e-p5-p7c-4000378-ae01465c",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T155210Z-p7e-p5-p7c-4000356-d42393a0",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T155521Z-p7e-p4-p7c-4000356-3b6e09ef",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.1976,
+   "run": "20261127T155834Z-p7e-p4-p7c-4000352-8ae0dc7d",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T160202Z-p7e-p5-p7c-4000352-3807524a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T160514Z-p7e-p4-p7c-4000358-1a9e443f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T160823Z-p7e-p5-p7c-4000358-3d8d3c23",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T161131Z-p7e-p5-p7c-4000389-d4e2d37e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T161437Z-p7e-p4-p7c-4000389-d79a64df",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T161742Z-p7e-p4-p7c-4000365-0521970e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p7e",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261127T162051Z-p7e-p5-p7c-4000365-da46370b",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T025302Z-p8dry-p8_p4r-p7c-4000360-b9b69b45",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8dry",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T025633Z-p8dry-p8_p5r-p7c-4000375-3b109641",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T072310Z-p8-p8_p5r-p7c-4000355-196c094b",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T072652Z-p8-p8_p4r-p7c-4000355-255598b1",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T072958Z-p8-p8_p5r-p7c-4000381-5f1a825f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T073324Z-p8-p8_p4r-p7c-4000381-f295fafd",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T073616Z-p8-p8_p5r-p7c-4000396-aaed11d6",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T073906Z-p8-p8_p4r-p7c-4000396-d5788c15",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0614,
+   "run": "20261128T074200Z-p8-p8_p4r-p7c-4000375-9630d3b7",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T074712Z-p8-p8_p5r-p7c-4000375-ea62ec1d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T075127Z-p8-p8_p4r-p7c-4000377-05cc06d9",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T075629Z-p8-p8_p5r-p7c-4000377-b36053df",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T080138Z-p8-p8_p5r-p7c-4000363-826e631d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T080450Z-p8-p8_p4r-p7c-4000363-39da3b9d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T080833Z-p8-p8_p4r-p7c-4000366-9ed6403e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T081341Z-p8-p8_p5r-p7c-4000366-a9298e10",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T081730Z-p8-p8_p4r-p7c-4000360-10ef6384",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T082108Z-p8-p8_p5r-p7c-4000360-8dd65c1d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T082430Z-p8-p8_p5r-p7c-4000379-3ad87a84",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T082820Z-p8-p8_p4r-p7c-4000379-19528637",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T083144Z-p8-p8_p4r-p7c-4000385-d0b3ef82",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T083519Z-p8-p8_p5r-p7c-4000385-ac3d3045",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T091709Z-p8-p8_p5r-p8h-6000027-c84f91a9",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T092045Z-p8-p8_p4r-p8h-6000027-1842b4ab",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T092345Z-p8-p8_p4r-p8h-6000023-66aecff3",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T092711Z-p8-p8_p5r-p8h-6000023-84a87dca",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T093020Z-p8-p8_p5r-p8h-6000038-20ac175d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T093542Z-p8-p8_p4r-p8h-6000038-a94d80ab",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T094048Z-p8-p8_p4r-p8h-6000033-d5fee5c8",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "stale_action",
+   "detail": {
+    "abort": {
+     "monotonic_s": 49983.534154521,
+     "reason": "stale_action",
+     "sim_s": 40.772
+    },
+    "stall": null
+   },
+   "family": "p8",
+   "flight": "failed",
+   "max_stall_wall_s": 0.7865,
+   "run": "20261128T094355Z-p8-p8_p5r-p8h-6000033-44f39765",
+   "stalls_over_floor": 1,
+   "stalls_over_report": [
+    {
+     "duration_wall_s": 0.7865,
+     "operations": [
+      [
+       "control_callback",
+       0.7865
+      ],
+      [
+       "graph_check",
+       0.7856
+      ],
+      [
+       "graph_json_persistence",
+       0.7847
+      ]
+     ],
+     "sim_s": 40.772
+    }
+   ]
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T094527Z-p8-p8_p5r-p8h-6000019-15768b71",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T094830Z-p8-p8_p4r-p8h-6000019-d094a8d8",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T095141Z-p8-p8_p5r-p8h-6000050-31b0a571",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T095512Z-p8-p8_p4r-p8h-6000050-fc8f5536",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T095810Z-p8-p8_p4r-p8h-6000039-0b9533ef",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T100104Z-p8-p8_p5r-p8h-6000039-2aa8ea66",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T100359Z-p8-p8_p4r-p8h-6000057-365531a9",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T100709Z-p8-p8_p5r-p8h-6000057-eb367a7a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T101019Z-p8-p8_p5r-p8h-6000014-3e9a696e",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T101350Z-p8-p8_p4r-p8h-6000014-6b5994a7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T101713Z-p8-p8_p4r-p8h-6000065-01c7a70d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T102039Z-p8-p8_p5r-p8h-6000065-2cfd17a5",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T105108Z-p8-p8_p4r-p7c-4000351-4e029132",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T105416Z-p8-p8_p5r-p7c-4000351-a011dcc6",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T105725Z-p8-p8_p4r-p7c-4000357-527d5807",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T110032Z-p8-p8_p5r-p7c-4000357-96b5a600",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T110339Z-p8-p8_p5r-p7c-4000374-9422931d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T110703Z-p8-p8_p4r-p7c-4000374-c942a8fd",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T111012Z-p8-p8_p5r-p7c-4000354-3df650d9",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T111320Z-p8-p8_p4r-p7c-4000354-8cf98fba",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T111626Z-p8-p8_p5r-p7c-4000359-57f0a14b",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T111934Z-p8-p8_p4r-p7c-4000359-b5e925bc",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T112242Z-p8-p8_p5r-p7c-4000394-ba4671e1",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T112550Z-p8-p8_p4r-p7c-4000394-e7e489ae",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T112856Z-p8-p8_p5r-p7c-4000373-b127db8a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T113203Z-p8-p8_p4r-p7c-4000373-cd57cc6d",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T113509Z-p8-p8_p4r-p7c-4000398-cccff31a",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T113823Z-p8-p8_p5r-p7c-4000398-417034fa",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T114133Z-p8-p8_p4r-p7c-4000349-090ea5f8",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T114444Z-p8-p8_p5r-p7c-4000349-da80d23f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T114754Z-p8-p8_p4r-p7c-4000367-3a31fb1f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p8",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261128T115109Z-p8-p8_p5r-p7c-4000367-230ac708",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261205T095121Z-p9v2-V2-D1-3f333347",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261205T095606Z-p9v2-V2-D2-7ed4d0ab",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261205T100051Z-p9v2-V2-D3-230a22d9",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261205T100536Z-p9v2-V2-D4-59a5a37c",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0807,
+   "run": "20261205T101022Z-p9v2-V2-D5-b9c1480b",
+   "stalls_over_floor": 1,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261205T131517Z-p9v2-V2-D1-e4f6a58f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261205T132016Z-p9v2-V2-D2-5b45a023",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261205T132506Z-p9v2-V2-D3-8a21f1d0",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261205T132953Z-p9v2-V2-D4-9595ba11",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261205T133453Z-p9v2-V2-D5-da27de20",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "state_transition_timeout:STABILIZE_REFERENCE",
+   "family": "p9v2",
+   "flight": "failed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261206T004114Z-p9v2-V2-D1-a5904d57",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261206T025126Z-p9v2-V2-D1-2d6fd4bd",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261206T025634Z-p9v2-V2-D2-5c9ecd69",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261206T030135Z-p9v2-V2-D3-94a98405",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261206T030637Z-p9v2-V2-D4-df8f8e54",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261206T031149Z-p9v2-V2-D5-360282f7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": "observation_gap",
+   "detail": {
+    "abort": {
+     "monotonic_s": 76700.691812801,
+     "reason": "observation_gap",
+     "sim_s": 177.064
+    },
+    "stall": {
+     "across_stall": {
+      "px4_time_advance_s": 0.032,
+      "px4_time_after_s": 176.544,
+      "px4_time_before_s": 176.512,
+      "ros_time_advance_s": 0.508,
+      "ros_time_after_s": 177.028,
+      "ros_time_before_s": 176.52,
+      "wall_between_s": 0.5827
+     },
+     "chain": "clock_callback > bag_write:/clock",
+     "duration_wall_s": 0.5532,
+     "operations": [
+      [
+       "clock_callback",
+       0.5532
+      ],
+      [
+       "bag_write:/clock",
+       0.5531
+      ]
+     ],
+     "resources": [
+      {
+       "at_s": -2.898,
+       "interval_s": 1.001,
+       "loadavg_1m": 4.880859375
+      },
+      {
+       "at_s": -1.897,
+       "interval_s": 1.001,
+       "loadavg_1m": 4.880859375
+      },
+      {
+       "at_s": -0.895,
+       "interval_s": 1.002,
+       "loadavg_1m": 4.880859375
+      },
+      {
+       "at_s": 0.106,
+       "interval_s": 1.001,
+       "loadavg_1m": 4.880859375
+      },
+      {
+       "at_s": 1.553,
+       "interval_s": 1.448,
+       "loadavg_1m": 5.291015625
+      },
+      {
+       "at_s": 2.555,
+       "interval_s": 1.001,
+       "loadavg_1m": 5.291015625
+      }
+     ],
+     "sample_jump": {
+      "abort_tick_selected_px4_s": 177.064,
+      "jump_s": 0.552,
+      "previous_tick_selected_px4_s": 176.512
+     },
+     "sim_s": 176.536,
+     "stall_end_to_abort_wall_s": 0.0488,
+     "start_wall_s": 76700.089791812,
+     "writer_gaps": {
+      "mavlink/packets.jsonl": {
+       "from_s": 0.0857,
+       "gap_s": 0.4676,
+       "to_s": 0.5534
+      },
+      "p4/decisions.jsonl": {
+       "from_s": -0.0473,
+       "gap_s": 0.6041,
+       "to_s": 0.5568
+      },
+      "p9/lidar-scans.jsonl": {
+       "from_s": 0.0275,
+       "gap_s": 0.5257,
+       "to_s": 0.5532
+      },
+      "p9/truth_poses.jsonl": {
+       "from_s": 0.0083,
+       "gap_s": 0.5449,
+       "to_s": 0.5532
+      },
+      "sensors/depth-index.jsonl": {
+       "from_s": 0.0121,
+       "gap_s": 0.5434,
+       "to_s": 0.5555
+      },
+      "sensors/observations.jsonl": {
+       "from_s": 0.0121,
+       "gap_s": 0.5542,
+       "to_s": 0.5663
+      },
+      "source/clock.jsonl": {
+       "from_s": -0.0124,
+       "gap_s": 0.5658,
+       "to_s": 0.5534
+      },
+      "source/depth-headers.jsonl": {
+       "from_s": 0.0095,
+       "gap_s": 0.5445,
+       "to_s": 0.554
+      },
+      "source/poses.jsonl": {
+       "from_s": -0.0341,
+       "gap_s": 0.5926,
+       "to_s": 0.5586
+      }
+     },
+     "writers_blocked": [
+      "mavlink/packets.jsonl",
+      "p4/decisions.jsonl",
+      "p9/lidar-scans.jsonl",
+      "p9/truth_poses.jsonl",
+      "sensors/depth-index.jsonl",
+      "sensors/observations.jsonl",
+      "source/clock.jsonl",
+      "source/depth-headers.jsonl",
+      "source/poses.jsonl"
+     ]
+    }
+   },
+   "family": "p9v2",
+   "flight": "failed",
+   "max_stall_wall_s": 0.5532,
+   "run": "20261206T043944Z-p9v2-V2-D1-b82734b6",
+   "stalls_over_floor": 1,
+   "stalls_over_report": [
+    {
+     "duration_wall_s": 0.5532,
+     "operations": [
+      [
+       "clock_callback",
+       0.5532
+      ],
+      [
+       "bag_write:/clock",
+       0.5531
+      ]
+     ],
+     "sim_s": 176.536
+    }
+   ]
+  },
+  {
+   "controller_failure": "observation_gap",
+   "detail": {
+    "abort": {
+     "monotonic_s": 76910.502769927,
+     "reason": "observation_gap",
+     "sim_s": 143.256
+    },
+    "stall": {
+     "across_stall": {
+      "px4_time_advance_s": 0.024,
+      "px4_time_after_s": 142.964,
+      "px4_time_before_s": 142.94,
+      "ros_time_advance_s": 0.296,
+      "ros_time_after_s": 143.244,
+      "ros_time_before_s": 142.948,
+      "wall_between_s": 0.3107
+     },
+     "chain": "clock_callback > bag_write:/clock",
+     "duration_wall_s": 0.2962,
+     "operations": [
+      [
+       "clock_callback",
+       0.2962
+      ],
+      [
+       "bag_write:/clock",
+       0.2961
+      ]
+     ],
+     "resources": [
+      {
+       "at_s": -2.314,
+       "interval_s": 1.001,
+       "loadavg_1m": 4.09228515625
+      },
+      {
+       "at_s": -1.313,
+       "interval_s": 1.001,
+       "loadavg_1m": 4.09228515625
+      },
+      {
+       "at_s": -0.311,
+       "interval_s": 1.002,
+       "loadavg_1m": 4.09228515625
+      },
+      {
+       "at_s": 0.69,
+       "interval_s": 1.001,
+       "loadavg_1m": 4.09228515625
+      },
+      {
+       "at_s": 1.691,
+       "interval_s": 1.001,
+       "loadavg_1m": 4.2451171875
+      },
+      {
+       "at_s": 2.692,
+       "interval_s": 1.001,
+       "loadavg_1m": 4.2451171875
+      }
+     ],
+     "sample_jump": {
+      "abort_tick_selected_px4_s": 143.244,
+      "jump_s": 0.304,
+      "previous_tick_selected_px4_s": 142.94
+     },
+     "sim_s": 142.96,
+     "stall_end_to_abort_wall_s": 0.0204,
+     "start_wall_s": 76910.186153993,
+     "writer_gaps": {
+      "mavlink/packets.jsonl": {
+       "from_s": -0.0002,
+       "gap_s": 0.2966,
+       "to_s": 0.2964
+      },
+      "p4/decisions.jsonl": {
+       "from_s": -0.0325,
+       "gap_s": 0.332,
+       "to_s": 0.2995
+      },
+      "p9/lidar-scans.jsonl": {
+       "from_s": 0.0298,
+       "gap_s": 0.2666,
+       "to_s": 0.2963
+      },
+      "p9/truth_poses.jsonl": {
+       "from_s": -0.0001,
+       "gap_s": 0.2963,
+       "to_s": 0.2962
+      },
+      "sensors/depth-index.jsonl": {
+       "from_s": -0.0195,
+       "gap_s": 0.319,
+       "to_s": 0.2995
+      },
+      "sensors/observations.jsonl": {
+       "from_s": -0.0195,
+       "gap_s": 0.3253,
+       "to_s": 0.3058
+      },
+      "source/clock.jsonl": {
+       "from_s": -0.0726,
+       "gap_s": 0.3688,
+       "to_s": 0.2962
+      },
+      "source/depth-headers.jsonl": {
+       "from_s": 0.0143,
+       "gap_s": 0.2826,
+       "to_s": 0.2968
+      },
+      "source/poses.jsonl": {
+       "from_s": -0.0996,
+       "gap_s": 0.3973,
+       "to_s": 0.2977
+      }
+     },
+     "writers_blocked": [
+      "mavlink/packets.jsonl",
+      "p4/decisions.jsonl",
+      "p9/lidar-scans.jsonl",
+      "p9/truth_poses.jsonl",
+      "sensors/depth-index.jsonl",
+      "sensors/observations.jsonl",
+      "source/clock.jsonl",
+      "source/depth-headers.jsonl",
+      "source/poses.jsonl"
+     ]
+    }
+   },
+   "family": "p9v2",
+   "flight": "failed",
+   "max_stall_wall_s": 0.2962,
+   "run": "20261206T044350Z-p9v2-V2-D2-8e7e0d8b",
+   "stalls_over_floor": 1,
+   "stalls_over_report": [
+    {
+     "duration_wall_s": 0.2962,
+     "operations": [
+      [
+       "clock_callback",
+       0.2962
+      ],
+      [
+       "bag_write:/clock",
+       0.2961
+      ]
+     ],
+     "sim_s": 142.96
+    }
+   ]
+  },
+  {
+   "controller_failure": null,
+   "detail": {
+    "abort": null,
+    "stall": null
+   },
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261206T044718Z-p9v2-V2-D3-4fa7d29f",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "detail": {
+    "abort": null,
+    "stall": null
+   },
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261206T045204Z-p9v2-V2-D4-1fee3e87",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  },
+  {
+   "controller_failure": null,
+   "detail": {
+    "abort": null,
+    "stall": null
+   },
+   "family": "p9v2",
+   "flight": "passed",
+   "max_stall_wall_s": 0.0,
+   "run": "20261206T045650Z-p9v2-V2-D5-f2c141a7",
+   "stalls_over_floor": 0,
+   "stalls_over_report": []
+  }
+ ],
+ "span_floor_s": 0.05,
+ "summary": {
+  "families": {
+   "p2": {
+    "max_stall_wall_s": 0.3367,
+    "observation_gap_failures": 1,
+    "runs": 33,
+    "runs_with_stall_over_report": 2,
+    "stale_state_failures": 1
+   },
+   "p3": {
+    "max_stall_wall_s": 0.0,
+    "observation_gap_failures": 0,
+    "runs": 5,
+    "runs_with_stall_over_report": 0,
+    "stale_state_failures": 0
+   },
+   "p4": {
+    "max_stall_wall_s": 0.0,
+    "observation_gap_failures": 0,
+    "runs": 14,
+    "runs_with_stall_over_report": 0,
+    "stale_state_failures": 0
+   },
+   "p5": {
+    "max_stall_wall_s": 0.1141,
+    "observation_gap_failures": 0,
+    "runs": 27,
+    "runs_with_stall_over_report": 0,
+    "stale_state_failures": 0
+   },
+   "p5diag": {
+    "max_stall_wall_s": 0.0,
+    "observation_gap_failures": 0,
+    "runs": 3,
+    "runs_with_stall_over_report": 0,
+    "stale_state_failures": 0
+   },
+   "p6": {
+    "max_stall_wall_s": 0.0655,
+    "observation_gap_failures": 0,
+    "runs": 23,
+    "runs_with_stall_over_report": 0,
+    "stale_state_failures": 0
+   },
+   "p6dry": {
+    "max_stall_wall_s": 0.0678,
+    "observation_gap_failures": 0,
+    "runs": 97,
+    "runs_with_stall_over_report": 0,
+    "stale_state_failures": 2
+   },
+   "p7": {
+    "max_stall_wall_s": 0.2923,
+    "observation_gap_failures": 2,
+    "runs": 46,
+    "runs_with_stall_over_report": 2,
+    "stale_state_failures": 0
+   },
+   "p7dry": {
+    "max_stall_wall_s": 0.0,
+    "observation_gap_failures": 0,
+    "runs": 2,
+    "runs_with_stall_over_report": 0,
+    "stale_state_failures": 0
+   },
+   "p7e": {
+    "max_stall_wall_s": 0.1976,
+    "observation_gap_failures": 0,
+    "runs": 63,
+    "runs_with_stall_over_report": 0,
+    "stale_state_failures": 0
+   },
+   "p7edry": {
+    "max_stall_wall_s": 0.0,
+    "observation_gap_failures": 0,
+    "runs": 2,
+    "runs_with_stall_over_report": 0,
+    "stale_state_failures": 0
+   },
+   "p8": {
+    "max_stall_wall_s": 0.7865,
+    "observation_gap_failures": 0,
+    "runs": 60,
+    "runs_with_stall_over_report": 1,
+    "stale_state_failures": 0
+   },
+   "p8dry": {
+    "max_stall_wall_s": 0.0,
+    "observation_gap_failures": 0,
+    "runs": 2,
+    "runs_with_stall_over_report": 0,
+    "stale_state_failures": 0
+   },
+   "p9v2": {
+    "max_stall_wall_s": 0.5532,
+    "observation_gap_failures": 2,
+    "runs": 21,
+    "runs_with_stall_over_report": 2,
+    "stale_state_failures": 0
+   }
+  },
+  "observation_gap_failures": [
+   {
+    "max_stall_wall_s": 0.3344,
+    "run": "20260912T031516Z-p2-ground-850c231a",
+    "sample_jump_s": null,
+    "stall_before_abort_wall_s": 0.3344
+   },
+   {
+    "max_stall_wall_s": 0.2923,
+    "run": "20261121T134526Z-p7-p5-p7p-5000016-0706459a",
+    "sample_jump_s": 0.32,
+    "stall_before_abort_wall_s": 0.2923
+   },
+   {
+    "max_stall_wall_s": 0.2533,
+    "run": "20261121T140556Z-p7-p5-p7p-5000010-692a5544",
+    "sample_jump_s": 0.28,
+    "stall_before_abort_wall_s": 0.2533
+   },
+   {
+    "max_stall_wall_s": 0.5532,
+    "run": "20261206T043944Z-p9v2-V2-D1-b82734b6",
+    "sample_jump_s": 0.552,
+    "stall_before_abort_wall_s": 0.5532
+   },
+   {
+    "max_stall_wall_s": 0.2962,
+    "run": "20261206T044350Z-p9v2-V2-D2-8e7e0d8b",
+    "sample_jump_s": 0.304,
+    "stall_before_abort_wall_s": 0.2962
+   }
+  ],
+  "p2_max_sample_gap_sim_s": 0.2,
+  "runs_with_stall_over_report": 7,
+  "runs_with_trace": 398,
+  "stalled_runs": [
+   {
+    "chain": "control_callback > publish:offboard_control_mode",
+    "controller_failure": "observation_gap",
+    "run": "20260912T031516Z-p2-ground-850c231a",
+    "stalls_wall_s": [
+     0.3344
+    ],
+    "writers_blocked": 0,
+    "writers_present": 0
+   },
+   {
+    "chain": "control_callback > publish:offboard_control_mode",
+    "controller_failure": "stale_state:vehicle_attitude",
+    "run": "20260912T032703Z-p2-ground-c2bb34ce",
+    "stalls_wall_s": [
+     0.3367
+    ],
+    "writers_blocked": 0,
+    "writers_present": 0
+   },
+   {
+    "chain": "clock_callback > bag_write:/clock",
+    "controller_failure": "observation_gap",
+    "run": "20261121T134526Z-p7-p5-p7p-5000016-0706459a",
+    "stalls_wall_s": [
+     0.2923
+    ],
+    "writers_blocked": 7,
+    "writers_present": 7
+   },
+   {
+    "chain": "clock_callback > bag_write:/clock",
+    "controller_failure": "observation_gap",
+    "run": "20261121T140556Z-p7-p5-p7p-5000010-692a5544",
+    "stalls_wall_s": [
+     0.2533
+    ],
+    "writers_blocked": 6,
+    "writers_present": 7
+   },
+   {
+    "chain": null,
+    "controller_failure": "stale_action",
+    "run": "20261128T094355Z-p8-p8_p5r-p8h-6000033-44f39765",
+    "stalls_wall_s": [
+     0.7865
+    ],
+    "writers_blocked": 0,
+    "writers_present": 0
+   },
+   {
+    "chain": "clock_callback > bag_write:/clock",
+    "controller_failure": "observation_gap",
+    "run": "20261206T043944Z-p9v2-V2-D1-b82734b6",
+    "stalls_wall_s": [
+     0.5532
+    ],
+    "writers_blocked": 9,
+    "writers_present": 9
+   },
+   {
+    "chain": "clock_callback > bag_write:/clock",
+    "controller_failure": "observation_gap",
+    "run": "20261206T044350Z-p9v2-V2-D2-8e7e0d8b",
+    "stalls_wall_s": [
+     0.2962
+    ],
+    "writers_blocked": 9,
+    "writers_present": 9
+   }
+  ],
+  "stalls_over_report_by_longest_operation": {
+   "clock_callback > bag_write:/clock": 4,
+   "control_callback > graph_check > graph_json_persistence": 1,
+   "control_callback > publish:offboard_control_mode": 2
+  },
+  "stalls_over_report_ending_in_controller_failure": 7
+ },
+ "tool_sha256": "ef7eaaf35d13e8877724d9ca25731a3cabda78de1392fb85cc48f8d568b53bf0",
+ "writers": [
+  "mavlink/packets.jsonl",
+  "p4/decisions.jsonl",
+  "p9/lidar-scans.jsonl",
+  "p9/truth_poses.jsonl",
+  "sensors/depth-index.jsonl",
+  "sensors/observations.jsonl",
+  "source/clock.jsonl",
+  "source/depth-headers.jsonl",
+  "source/poses.jsonl"
+ ]
+}

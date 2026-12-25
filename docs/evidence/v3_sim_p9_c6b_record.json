@@ -1,0 +1,86 @@
+{
+ "K-1": {
+  "20261205T032257Z-p9c6b-N1-00-feee138b": {
+   "o1": {
+    "delay_steps": 0,
+    "max_error_m": 0.0,
+    "samples": 4422
+   },
+   "o2": {
+    "delay_steps": 0,
+    "max_error_m": 0.0,
+    "samples": 4422
+   }
+  },
+  "20261205T032436Z-p9c6b-N1-01-9953a334": {
+   "o1": {
+    "delay_steps": 0,
+    "max_error_m": 0.0,
+    "samples": 4463
+   },
+   "o2": {
+    "delay_steps": 0,
+    "max_error_m": 0.0,
+    "samples": 4463
+   }
+  },
+  "20261205T032615Z-p9c6b-N2-02-68c4e406": {
+   "o1": {
+    "delay_steps": 0,
+    "max_error_m": 0.00014057768805143646,
+    "samples": 4478
+   },
+   "o2": {
+    "delay_steps": 0,
+    "max_error_m": 4.0113667995310835e-06,
+    "samples": 4478
+   }
+  }
+ },
+ "K-2": {
+  "common_stamps": 1592,
+  "max_difference_m": 0.0
+ },
+ "K-3": {
+  "beams": 99453,
+  "beams_per_obstacle": {
+   "o1": 62213,
+   "o2": 37173
+  },
+  "fraction": 0.9993263149427367
+ },
+ "K-4": {
+  "fraction": 0.9939613526570048,
+  "frames": 828
+ },
+ "K-5": {
+  "contact_rows": 633
+ },
+ "K-6": {
+  "rtf_mean": [
+   0.9864987981823935,
+   0.99412831514775,
+   0.9945065671310023
+  ]
+ },
+ "contract": "p9-c6-record-v1",
+ "decision": "model system with contacts",
+ "met": {
+  "K-1": true,
+  "K-2": true,
+  "K-3": true,
+  "K-4": true,
+  "K-5": true,
+  "K-6": true
+ },
+ "p4_style_contact_rows": {
+  "/gwm/p4/contacts/v0_rear_left": 0,
+  "/world/gwm_p9_v0/model/v0_rear_left/link/obstacle_link/sensor/contact/contact": 667
+ },
+ "plan_sha256": "4da1d6613c753e5a31d5c9e944fa665a6ff8bc413591f66c660df822111c6b2f",
+ "runs": [
+  "20261205T032257Z-p9c6b-N1-00-feee138b",
+  "20261205T032436Z-p9c6b-N1-01-9953a334",
+  "20261205T032615Z-p9c6b-N2-02-68c4e406"
+ ]
+}

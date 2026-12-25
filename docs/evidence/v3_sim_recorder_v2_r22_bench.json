@@ -1,0 +1,186 @@
+{
+ "contract": "gwm-recorder-v2-r22-bench-v1",
+ "environment": {
+  "cpus": 24,
+  "machine": "x86_64",
+  "python": "3.12.3",
+  "zlib": "1.3"
+ },
+ "frames": 11151,
+ "passed": true,
+ "passed_by_threshold": {
+  "drops": true,
+  "encode_max_ms": true,
+  "encode_p99_ms": true,
+  "peak_rss_mb": true,
+  "recorder_cpu_fraction": true,
+  "round_trip": true,
+  "stored_over_v1": true,
+  "v2_to_v1": true
+ },
+ "recordings": [
+  {
+   "complete": true,
+   "drops": 0,
+   "e2e_ms": {
+    "max": 21.839,
+    "p50": 4.297,
+    "p99": 6.213
+   },
+   "enc_q_high": 1,
+   "encode_ms": {
+    "max": 10.354,
+    "p50": 3.979,
+    "p99": 5.811
+   },
+   "error": null,
+   "frames": 4023,
+   "fsync_ms_max": 30.218,
+   "fsyncs": 64,
+   "pacing_late_max_ms": 1.845834995037876,
+   "passed": {
+    "drops": true,
+    "encode_max_ms": true,
+    "encode_p99_ms": true,
+    "peak_rss_mb": true,
+    "recorder_cpu_fraction": true,
+    "round_trip": true,
+    "stored_over_v1": true,
+    "v2_to_v1": true
+   },
+   "peak_rss_mb": 60.65234375,
+   "process_cpu_fraction": 0.2315208192387937,
+   "queue_frames_limit": 90,
+   "raw_q_high_bytes": 1228800,
+   "raw_q_high_frames": 1,
+   "raw_sha256_equal_v1": true,
+   "recorder_cpu_fraction": 0.1317277104618902,
+   "recorder_cpu_s": 17.510734878000076,
+   "replay_wall_s": 132.93129301800218,
+   "restored_identical": true,
+   "restored_sha256": "74f7e2ce9b51b1aeee5b027ef8eb3e68fca6ba11f5d5091be1d43e9792e6d8e7",
+   "round_trip_frames": 4023,
+   "run": "20261128T105108Z-p8-p8_p4r-p7c-4000351-4e029132",
+   "stored": 4023,
+   "stored_over_v1": 0.2459764195943725,
+   "submit_ms_max": 1.099,
+   "v1_bytes": 1087039231,
+   "v2_bytes": 267386018,
+   "writer_mb_per_s": 2.011460295987562
+  },
+  {
+   "complete": true,
+   "drops": 0,
+   "e2e_ms": {
+    "max": 89.033,
+    "p50": 4.549,
+    "p99": 7.209
+   },
+   "enc_q_high": 3,
+   "encode_ms": {
+    "max": 13.167,
+    "p50": 4.182,
+    "p99": 6.545
+   },
+   "error": null,
+   "frames": 3570,
+   "fsync_ms_max": 119.013,
+   "fsyncs": 57,
+   "pacing_late_max_ms": 2.854591002687812,
+   "passed": {
+    "drops": true,
+    "encode_max_ms": true,
+    "encode_p99_ms": true,
+    "peak_rss_mb": true,
+    "recorder_cpu_fraction": true,
+    "round_trip": true,
+    "stored_over_v1": true,
+    "v2_to_v1": true
+   },
+   "peak_rss_mb": 58.16796875,
+   "process_cpu_fraction": 0.24100436647409013,
+   "queue_frames_limit": 90,
+   "raw_q_high_bytes": 1228800,
+   "raw_q_high_frames": 1,
+   "raw_sha256_equal_v1": true,
+   "recorder_cpu_fraction": 0.14037110942494513,
+   "recorder_cpu_s": 16.561421509999967,
+   "replay_wall_s": 117.98312044299382,
+   "restored_identical": true,
+   "restored_sha256": "611ee70350cf68faad6d3ee0ec96ee7df305eac16dfd1715fc3e02096a4ad7b1",
+   "round_trip_frames": 3570,
+   "run": "20261128T073906Z-p8-p8_p4r-p7c-4000396-d5788c15",
+   "stored": 3570,
+   "stored_over_v1": 0.26985416510918964,
+   "submit_ms_max": 0.262,
+   "v1_bytes": 994169291,
+   "v2_bytes": 268280724,
+   "writer_mb_per_s": 2.2738907310866203
+  },
+  {
+   "complete": true,
+   "drops": 0,
+   "e2e_ms": {
+    "max": 453.736,
+    "p50": 4.453,
+    "p99": 5.923
+   },
+   "enc_q_high": 14,
+   "encode_ms": {
+    "max": 6.497,
+    "p50": 4.114,
+    "p99": 5.369
+   },
+   "error": null,
+   "frames": 3558,
+   "fsync_ms_max": 480.966,
+   "fsyncs": 57,
+   "pacing_late_max_ms": 2.697447009268217,
+   "passed": {
+    "drops": true,
+    "encode_max_ms": true,
+    "encode_p99_ms": true,
+    "peak_rss_mb": true,
+    "recorder_cpu_fraction": true,
+    "round_trip": true,
+    "stored_over_v1": true,
+    "v2_to_v1": true
+   },
+   "peak_rss_mb": 58.80859375,
+   "process_cpu_fraction": 0.23239697490196357,
+   "queue_frames_limit": 90,
+   "raw_q_high_bytes": 1228800,
+   "raw_q_high_frames": 1,
+   "raw_sha256_equal_v1": true,
+   "recorder_cpu_fraction": 0.13377378157920874,
+   "recorder_cpu_s": 15.730098427999966,
+   "replay_wall_s": 117.58730479399674,
+   "restored_identical": true,
+   "restored_sha256": "d576872b9153f6a7b86c2a892780cca4e58032634d2f835cffb14eaa25df30c4",
+   "round_trip_frames": 3558,
+   "run": "20261127T133131Z-p7e-p4-p7c-4000396-d4b67e6c",
+   "stored": 3558,
+   "stored_over_v1": 0.2693893863291592,
+   "submit_ms_max": 0.458,
+   "v1_bytes": 1063846653,
+   "v2_bytes": 286588997,
+   "writer_mb_per_s": 2.437244373464298
+  }
+ ],
+ "step": "R2-2",
+ "thresholds": {
+  "drops": 0,
+  "encode_max_ms": 33.0,
+  "encode_p99_ms": 15.0,
+  "peak_rss_mb": 300.0,
+  "recorder_cpu_fraction": 0.35,
+  "stored_over_v1": 0.35
+ },
+ "tools": {
+  "bench.py": "ec1ba70724f9b4cefb7cb8220e8567ca777719b8be84b32a43446e2182168b8d",
+  "gws_codecs.py": "413ce0e10e9b55845a0a89711244a076dfe1e3cbf18cab95eb1241900e9d1b51",
+  "gws_format.py": "b30770a9b1050e18e0f2d4abd6b8fdc4f69d3e2ba306d5fc3c1cdc1d7d1d6c70",
+  "recorder.py": "18067ddf3f3e071c1eab41f23aaf6aff8fc446ff9c4263e5991c279d76e0a54a",
+  "v1_compat.py": "a7c20e3cd69453946487e3eea3f026d1ebab606ee4e359e6106aa3921d6eaae2"
+ }
+}

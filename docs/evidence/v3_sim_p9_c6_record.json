@@ -1,0 +1,77 @@
+{
+ "K-1": {
+  "20261205T024607Z-p9c6-M1-00-7b8c2150": {
+   "o1": {
+    "delay_steps": 0,
+    "max_error_m": 0.0,
+    "samples": 4362
+   },
+   "o2": {
+    "delay_steps": 0,
+    "max_error_m": 0.0,
+    "samples": 4362
+   }
+  },
+  "20261205T024747Z-p9c6-M1-01-685cde73": {
+   "o1": {
+    "delay_steps": 0,
+    "max_error_m": 0.0,
+    "samples": 4342
+   },
+   "o2": {
+    "delay_steps": 0,
+    "max_error_m": 0.0,
+    "samples": 4342
+   }
+  },
+  "20261205T024927Z-p9c6-M2-02-cb9709c0": {
+   "o1": {
+    "delay_steps": 0,
+    "max_error_m": 0.00014057768805143646,
+    "samples": 4243
+   }
+  }
+ },
+ "K-2": {
+  "common_stamps": 1398,
+  "max_difference_m": 0.0
+ },
+ "K-3": {
+  "beams": 99453,
+  "beams_per_obstacle": {
+   "o1": 62203,
+   "o2": 37173
+  },
+  "fraction": 0.99922576493419
+ },
+ "K-4": {
+  "fraction": 0.0,
+  "frames": 584
+ },
+ "K-5": {
+  "contact_rows": 0
+ },
+ "K-6": {
+  "rtf_mean": [
+   0.98317382441987,
+   0.9689762615727919,
+   0.9482953653645524
+  ]
+ },
+ "contract": "p9-c6-record-v1",
+ "decision": "returns to the operator",
+ "met": {
+  "K-1": true,
+  "K-2": true,
+  "K-3": true,
+  "K-4": false,
+  "K-5": false,
+  "K-6": false
+ },
+ "plan_sha256": "c6a774be16349484895786ff7fdaaa646a64db9c46ac7746568a5732a1cc9dd6",
+ "runs": [
+  "20261205T024607Z-p9c6-M1-00-7b8c2150",
+  "20261205T024747Z-p9c6-M1-01-685cde73",
+  "20261205T024927Z-p9c6-M2-02-cb9709c0"
+ ]
+}

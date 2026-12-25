@@ -1,0 +1,7649 @@
+{
+ "contract": "p9-gz-shutdown-study-v1",
+ "events": [
+  [
+   "signal",
+   "Received signal"
+  ],
+  [
+   "sensors_stop",
+   "SensorsPrivate::Stop"
+  ],
+  [
+   "render_stopped",
+   "SensorsPrivate::RenderThread stopped"
+  ],
+  [
+   "main_loop_returned",
+   "Shutting down gz-sim-server"
+  ],
+  [
+   "postupdate_exit",
+   "Exiting postupdate worker thread"
+  ]
+ ],
+ "gz_logs": 679,
+ "host_utc_offset_s": 28800,
+ "match_window_s": 240.0,
+ "normal_order": [
+  "signal",
+  "sensors_stop",
+  "render_stopped",
+  "main_loop_returned",
+  "postupdate_exit",
+  "sensors_stop"
+ ],
+ "runs": [
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-26T00:00:42.102136088",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p3",
+   "run": "20261025T160037Z-p3-readiness-4c6b725c",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-26T00:01:30.906278233",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p3",
+   "run": "20261025T160130Z-p3-plane2-92fc0be1",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.543,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-26T00:02:25.649660849",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p3",
+   "run": "20261025T160225Z-p3-plane4-bb0a6a66",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.503,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-26T00:03:28.400765017",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p3",
+   "run": "20261025T160328Z-p3-plane6-13238a8b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.443,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-26T00:04:23.418381176",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p3",
+   "run": "20261025T160423Z-p3-oblique-2ef0617c",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.443,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-26T00:05:18.468035395",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p3",
+   "run": "20261025T160518Z-p3-asymmetric-a1286654",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.523,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-26T00:06:12.642126072",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p3",
+   "run": "20261025T160612Z-p3-out_of_range-d341babb",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.503,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-26T00:07:06.363094008",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p3",
+   "run": "20261025T160706Z-p3-interruption-bc9fad08",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.566,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-26T00:09:06.538547910",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p3",
+   "run": "20261025T160901Z-p3-flight-a8b0f181",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.544,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-26T00:13:02.658686660",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p3",
+   "run": "20261025T161256Z-p3-flight-fedc094c",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.565,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-26T00:15:38.723000655",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p3",
+   "run": "20261025T161532Z-p3-flight-a10fef87",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.502,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-26T00:18:16.143240997",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p3",
+   "run": "20261025T161811Z-p3-flight-3e3b9ec1",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.664,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T21:39:51.185227578",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T133945Z-p4-p3_readiness-bc59dadd",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.523,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T21:40:58.403922048",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T134053Z-p4-p4_readiness-c50c8b70",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.624,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T21:42:16.925266192",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T134211Z-p4-G2-e3b4e6b7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.583,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T21:43:36.938962652",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T134331Z-p4-G4-42353949",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.584,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T21:44:52.549472903",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T134447Z-p4-G6-678f5243",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.483,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T21:46:09.671837024",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T134603Z-p4-fault-adapter_stop-1031f824",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T21:47:32.782384276",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T134726Z-p4-fault-bridge_stop-16e9403b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.543,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T22:15:12.174581416",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T141506Z-p4-flight-S2-9b8ef2b0",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.544,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T22:31:09.750945559",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T143104Z-p4-flight-S1-24276ada",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.584,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T22:34:08.150310029",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T143402Z-p4-flight-S5-e0f9816e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.705,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T22:37:03.350142587",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T143657Z-p4-flight-S6-6f435d5e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.664,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T22:41:41.900219347",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T144136Z-p4-flight-S2-abeea2d5",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.685,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T22:44:47.827672126",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T144442Z-p4-flight-S3-7907931e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.564,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-30T22:48:03.554638486",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p4",
+   "run": "20261030T144757Z-p4-flight-S4-2fc2af47",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.604,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T16:36:11.911910672",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T083606Z-p5-p3_readiness-97c426b9",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.462,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T16:37:21.765556502",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T083716Z-p5-p5_readiness-1adbd6ad",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.504,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T16:38:43.184286712",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T083837Z-p5-G2-7324c0b2",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.503,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T16:40:05.295249920",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T083959Z-p5-G4-d2914d24",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.462,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T16:41:27.510718314",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T084122Z-p5-G6-93c5da18",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.503,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T16:42:48.585528952",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T084243Z-p5-policy-fault-checkpoint_mismatch-d9df2ecc",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.522,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T17:27:39.579588625",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T092733Z-p5-p3_readiness-8d1c524a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.483,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T17:28:47.967515855",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T092843Z-p5-p5_readiness-7433047e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.483,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T17:30:11.474591089",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T093004Z-p5-G2-0031b247",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.503,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T17:31:31.199780443",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T093125Z-p5-G4-bd1f2142",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.543,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T17:32:48.664164390",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T093241Z-p5-G6-798410be",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.422,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T17:34:09.700744902",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T093404Z-p5-policy-fault-checkpoint_mismatch-0da6e13b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.523,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T17:50:51.545907797",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T095045Z-p5-flight-S2-934cd1b0",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.544,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T17:56:59.496387141",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T095654Z-p5-flight-S1-62ebe544",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.623,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T18:00:16.64003211",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T100011Z-p5-flight-S5-046837cc",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.605,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T18:04:49.548803117",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T100443Z-p5-flight-S6-85366b4a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.523,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-10-31T20:17:26.910297825",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261031T121719Z-p5-flight-S2-2e9825f4",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.686,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-01T15:15:00.690845956",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5diag",
+   "run": "20261101T071454Z-p5diag-flight-S2-c95389ca",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.464,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-01T15:18:04.186458817",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5diag",
+   "run": "20261101T071758Z-p5diag-flight-S2-d8202341",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.523,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-01T15:21:04.104860581",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5diag",
+   "run": "20261101T072058Z-p5diag-flight-S2-de524fca",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.462,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-06T20:42:29.861142854",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261106T124223Z-p5-p3_readiness-203a1692",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.566,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-06T20:43:43.540369376",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261106T124337Z-p5-p5_readiness-9fbea523",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.523,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-06T20:45:00.916507543",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261106T124455Z-p5-G2-a791c2e6",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.525,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-06T20:46:17.41038797",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261106T124612Z-p5-G4-06148172",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.509,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-06T20:47:32.883957038",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261106T124727Z-p5-G6-cefb6bca",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-06T20:48:51.320040295",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261106T124846Z-p5-policy-fault-checkpoint_mismatch-c4c7ec00",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.525,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-06T21:00:49.953104326",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261106T130044Z-p5-flight-S2-679dd050",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-06T21:06:18.771916677",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261106T130613Z-p5-flight-S1-ab86576e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.585,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-06T21:09:25.902536761",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261106T130920Z-p5-flight-S5-aa867e25",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.686,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-06T21:12:52.258918149",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261106T131246Z-p5-flight-S6-d907451a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.627,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-06T21:24:48.437453499",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261106T132442Z-p5-flight-S2-184a5a5e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.605,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-06T21:27:55.821845439",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261106T132750Z-p5-flight-S3-a8cf4c3b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.788,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-06T21:31:02.594358481",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p5",
+   "run": "20261106T133057Z-p5-flight-S4-ad589abe",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.586,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T11:08:29.763916669",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T030823Z-p6dry-A-3-39d02069",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.161,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T11:22:51.331166722",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T032245Z-p6dry-A-3-cbd43ac6",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.506,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T11:28:23.261063424",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T032817Z-p6dry-A-1-d77b7656",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T11:29:43.572390189",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T032938Z-p6dry-A-3-4b278ded",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.565,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T11:35:41.982573325",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T033536Z-p6dry-A-5.F1.01-c155a91f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.486,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T11:37:10.430747755",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T033705Z-p6dry-A-5.F1.02-684d37e4",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T11:38:51.658032507",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T033845Z-p6dry-A-5.F1.04-cb7abf1e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.527,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T11:40:37.414557735",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T034031Z-p6dry-A-5.F1.06-bfc808fd",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.546,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T11:42:26.167939773",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T034220Z-p6dry-A-5.F1.07-f7ed1585",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.545,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T11:44:09.563105349",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T034404Z-p6dry-A-5.F1.11-d550c142",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.566,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T11:45:41.993980701",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T034536Z-p6dry-A-5.F2.09-577093e0",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.566,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T18:51:37.580342901",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T105132Z-p6dry-A-1-4b1a3af7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T18:52:55.227624109",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T105249Z-p6dry-A-3-36f185b6",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.585,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T18:58:53.890029108",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T105848Z-p6dry-A-5.F1.01-ce4026fa",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.543,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T19:00:27.965500856",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T110022Z-p6dry-A-5.F1.02-77e0e9ad",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.525,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T19:02:00.490251868",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T110155Z-p6dry-A-5.F1.04-4a0ff149",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.588,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T19:03:50.526682377",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T110345Z-p6dry-A-5.F1.06-11a42f87",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.587,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T19:05:48.619364482",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T110542Z-p6dry-A-5.F1.07-e8380ee9",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.523,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T19:07:31.812416205",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T110726Z-p6dry-A-5.F1.11-586b17d0",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T19:09:15.966291016",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T110910Z-p6dry-A-5.F2.09-d201d819",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T19:10:53.605066247",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T111047Z-p6dry-A-5.F3.01-6355a237",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.466,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T19:12:01.835306363",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T111156Z-p6dry-A-5.F3.02-8c01025f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.486,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T19:13:12.822883990",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T111307Z-p6dry-A-5.F3.03-53576882",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.503,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T19:14:17.883047743",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T111412Z-p6dry-A-5.F4.07-1ad24ed7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.444,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-07T19:15:30.852717937",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261107T111525Z-p6dry-A-5.F4.13-ed203bc6",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.464,
+   "v2_world": null
+  },
+  {
+   "exit_code": null,
+   "forced": false,
+   "gz_log": "2026-11-07T20:57:15.181216235",
+   "order": "no_signal_logged",
+   "phase": "p6dry",
+   "run": "20261107T125708Z-p6dry-A-1-b72222af",
+   "stop_signal": null,
+   "stop_to_exit_s": null,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T20:41:35.490021216",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T124129Z-p6dry-A-1-e80e67e7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.713,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T20:42:49.4714573",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T124245Z-p6dry-A-3-8f0d1053",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.51,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T20:48:48.552009970",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T124843Z-p6dry-A-5.F1.01-982648c8",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.632,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T20:50:16.90224476",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T125011Z-p6dry-A-5.F1.02-fa07e7ca",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.515,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T20:51:49.429771214",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T125140Z-p6dry-A-5.F1.04-eedfbaa6",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.511,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T20:53:31.587432753",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T125328Z-p6dry-A-5.F1.06-28ceacda",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.576,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T20:55:15.139144703",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T125509Z-p6dry-A-5.F1.07-8df70bb5",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.537,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T20:57:02.686763092",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T125656Z-p6dry-A-5.F1.11-ee92ade9",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.513,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T20:59:09.592048509",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T125904Z-p6dry-A-5.F2.09-85db0776",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.615,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T21:01:27.528514256",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T130123Z-p6dry-A-5.F3.01-15f9cf11",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.552,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T21:03:05.271143749",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T130258Z-p6dry-A-5.F3.02-ec56b38d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.601,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T21:04:44.560207441",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T130439Z-p6dry-A-5.F3.03-7d95dc4e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.535,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T21:06:30.626164826",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T130623Z-p6dry-A-5.F4.07-778c1eb0",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.593,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T21:08:30.91510100",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T130825Z-p6dry-A-5.F4.13-387fafa8",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.472,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T21:54:47.684094509",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T135443Z-p6dry-A-1-0d0eaf5b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.618,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T21:56:12.665162795",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T135609Z-p6dry-A-3-68c8f30d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.565,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:14:14.606062133",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T141409Z-p6dry-A-1-42726551",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.452,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:15:18.392066227",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T141513Z-p6dry-A-3-c3249703",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.472,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:19:58.911345892",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T141953Z-p6dry-A-1-1a023e62",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.514,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:21:01.964881183",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T142056Z-p6dry-A-3-4d0c4ac0",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.637,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:27:03.64534416",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T142659Z-p6dry-A-5.F1.01-0a894546",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.448,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:28:25.959002055",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T142820Z-p6dry-A-5.F1.02-35f750d2",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.477,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:29:42.371616847",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T142937Z-p6dry-A-5.F1.04-7555a93d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.512,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:31:02.970911764",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T143058Z-p6dry-A-5.F1.06-97e635ee",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.502,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:32:24.478092086",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T143219Z-p6dry-A-5.F1.07-60808b0f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.45,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:33:40.586197994",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T143335Z-p6dry-A-5.F1.11-97597123",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.453,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:34:58.964274925",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T143456Z-p6dry-A-5.F2.09-d5db83ba",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.45,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:36:21.745250318",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T143616Z-p6dry-A-5.F3.01-3c2d6854",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.419,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:37:15.748867287",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T143710Z-p6dry-A-5.F3.02-22d98fc3",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.457,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:38:12.893046552",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T143808Z-p6dry-A-5.F3.03-3b0b3f79",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.477,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:39:07.424147511",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T143902Z-p6dry-A-5.F4.07-f23233db",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.495,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-13T22:40:13.819241776",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T144009Z-p6dry-A-5.F4.13-01b11f36",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.477,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T07:14:26.897921134",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T231421Z-p6dry-B-0-35ea24e4",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.549,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T07:18:47.451232391",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261113T231842Z-p6dry-B-1-f7dac277",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T11:36:49.538172820",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T033644Z-p6dry-S-1-c3c442bf",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.608,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T11:39:39.544397574",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T033934Z-p6dry-S-2p-0f771d96",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.463,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T11:42:16.690129059",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T034211Z-p6dry-S-3-4f7e242f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T11:44:41.501893336",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T034436Z-p6dry-S-4-897efb73",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.565,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T11:47:52.497776630",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T034747Z-p6dry-S-5p-8f5020d2",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.444,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T16:33:47.961926809",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T083341Z-p6dry-C-1-69cbc7cd",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.463,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T16:37:07.168795606",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T083702Z-p6dry-C-2-0eac95b2",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.543,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T16:40:26.412987697",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T084020Z-p6dry-C-3-5b23c559",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.483,
+   "v2_world": null
+  },
+  {
+   "exit_code": -9,
+   "forced": true,
+   "gz_log": "2026-11-14T16:43:58.123026392",
+   "order": "no_signal_logged",
+   "phase": "p6dry",
+   "run": "20261114T084352Z-p6dry-C-4-4f6802b1",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 15.294,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T16:46:42.2685294",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T084636Z-p6dry-C-5-0e4be2df",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.644,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T18:52:51.71760134",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T105246Z-p6dry-C-1-79fda44d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T18:56:00.526596909",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T105556Z-p6dry-C-2-17c8932e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T18:59:06.496631460",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T105901Z-p6dry-C-3-b306a804",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.503,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T19:04:14.884487707",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T110410Z-p6dry-C-4-8f140983",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.505,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T19:06:36.700721166",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T110631Z-p6dry-C-5-3359e78d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.442,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T20:23:39.38694661",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T122334Z-p6dry-C-1-9db1dae6",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.443,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T20:26:49.835135797",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T122644Z-p6dry-C-2-651c4f10",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.503,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T20:29:58.733262557",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T122954Z-p6dry-C-3-d96b6cbc",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.564,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T20:35:07.616868279",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T123502Z-p6dry-C-4-7b1725b6",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.425,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-14T20:37:27.493661073",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261114T123723Z-p6dry-C-5-1d567f81",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.505,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T11:08:05.482293944",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T030800Z-p6dry-C-1-613e3b7c",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.586,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T11:11:13.141995858",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T031108Z-p6dry-C-2-05912fd6",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.544,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T11:14:13.868378289",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T031409Z-p6dry-C-3-25cf1cad",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.565,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T11:19:18.854971296",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T031913Z-p6dry-C-4-3b64255b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.544,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T11:21:39.580325825",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T032134Z-p6dry-C-5-54c41693",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T11:50:19.263954071",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T035014Z-p6dry-C-1-035713c4",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.625,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T11:53:35.796391770",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T035330Z-p6dry-C-2-040029df",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.544,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T11:56:47.727225184",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T035641Z-p6dry-C-3-e94a8e52",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.605,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T12:01:58.234088029",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T040152Z-p6dry-C-4-dd9d2d58",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.488,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T12:04:19.607513632",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T040414Z-p6dry-C-5-43389241",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T12:13:42.558968272",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T041337Z-p6dry-B-0-99315346",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.564,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T12:16:46.145317280",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T041641Z-p6dry-B-1-a5b585b7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.444,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T12:19:32.505379074",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T041927Z-p6dry-S-1-3d896976",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.483,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T12:22:26.288149666",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T042220Z-p6dry-S-2p-0afc09c3",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.608,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T12:24:56.954150101",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T042452Z-p6dry-S-3-34f988e9",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T12:27:22.76012990",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T042717Z-p6dry-S-4-6694f826",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T12:30:25.811673093",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T043020Z-p6dry-S-5p-0b724ca7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.443,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:24:20.713590336",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T052415Z-p6dry-A-1-31234872",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.303,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:25:22.588604350",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T052517Z-p6dry-A-3-bd6296e7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.464,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:30:53.642823840",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T053048Z-p6dry-A-5.F1.01-badaec95",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.463,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:32:10.950452178",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T053206Z-p6dry-A-5.F1.02-ac376e30",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.465,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:33:27.470142049",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T053322Z-p6dry-A-5.F1.04-2e163d28",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.447,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:34:49.682598824",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T053444Z-p6dry-A-5.F1.06-13129c9a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.464,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:36:18.406574286",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T053613Z-p6dry-A-5.F1.07-8bad84dd",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.443,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:37:41.216677297",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T053736Z-p6dry-A-5.F1.11-da899823",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.444,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:38:59.639045129",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T053854Z-p6dry-A-5.F2.09-d54d1c9a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.445,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:40:23.349626817",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T054018Z-p6dry-A-5.F3.01-b260aa02",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.466,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:41:21.66720470",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T054116Z-p6dry-A-5.F3.02-7d92c691",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.445,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:42:19.697488351",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T054214Z-p6dry-A-5.F3.03-232e799d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.465,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:43:16.758928599",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T054312Z-p6dry-A-5.F4.07-624b8e95",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.444,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T13:44:25.538330390",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6dry",
+   "run": "20261115T054420Z-p6dry-A-5.F4.13-4ca138a3",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.444,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:41:12.632579791",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T074108Z-p6-A-1-945c6100",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.445,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:42:12.797727228",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T074208Z-p6-A-3-4acaf556",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.423,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:47:27.996950151",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T074723Z-p6-A-5.F1.01-4f0feb63",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.423,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:48:41.5554910",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T074836Z-p6-A-5.F1.02-b277af19",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.444,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:49:54.19987736",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T074949Z-p6-A-5.F1.04-45ad8db7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.408,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:51:12.407313254",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T075107Z-p6-A-5.F1.06-06e6cb8f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.423,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:52:29.619498242",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T075225Z-p6-A-5.F1.07-21743e98",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.448,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:53:41.327931281",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T075336Z-p6-A-5.F1.11-427c41f4",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.424,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:54:51.87321929",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T075446Z-p6-A-5.F2.09-7661bdce",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.403,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:56:04.457128419",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T075600Z-p6-A-5.F3.01-7c11294f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.382,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:56:55.45341059",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T075650Z-p6-A-5.F3.02-873f7844",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.384,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:57:45.977709879",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T075741Z-p6-A-5.F3.03-8e092890",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.423,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:58:37.247466216",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T075832Z-p6-A-5.F4.07-2d7c557c",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.443,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T15:59:51.982710479",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T075946Z-p6-A-5.F4.13-5d142e95",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.423,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T17:09:04.819037808",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T090859Z-p6-B-0-c6cb047e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.786,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T17:12:28.864205516",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T091223Z-p6-B-1-b942e065",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.545,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T18:12:40.751470683",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T101236Z-p6-S-1-fbfa0da3",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T18:15:19.580854144",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T101515Z-p6-S-2p-1deb786d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.563,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T18:17:51.319868104",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T101746Z-p6-S-3-905a75fa",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.485,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T18:20:09.616965392",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T102004Z-p6-S-4-758b6a5e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.586,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T18:23:17.8062433",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T102312Z-p6-S-5p-d8f52054",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.503,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T20:04:09.340559279",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T120404Z-p6-C-1-a9b38f97",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.543,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T20:07:17.597135028",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T120713Z-p6-C-2-ad2766a1",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.483,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T20:10:22.813881798",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T121018Z-p6-C-3-bea8cdfa",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T20:15:29.470348816",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T121524Z-p6-C-4-8623a241",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.563,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-15T20:17:51.23617779",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p6",
+   "run": "20261115T121745Z-p6-C-5-14840ae1",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.483,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T21:08:13.187111248",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7dry",
+   "run": "20261121T130806Z-p7dry-p4-S2-d94cbdf7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.201,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T21:11:31.44982095",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7dry",
+   "run": "20261121T131125Z-p7dry-p5-S2-97a1db5f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.303,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T21:29:22.95432748",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T132917Z-p7-p5-p7p-5000010-2ce73d50",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.504,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T21:32:34.206512543",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T133229Z-p7-p4-p7p-5000010-ca37da0a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.626,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T21:35:50.230696531",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T133544Z-p7-p5-p7p-5000013-64b2c3ab",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.363,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T21:39:28.738363561",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T133923Z-p7-p4-p7p-5000013-19f26451",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.686,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T21:42:39.406545251",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T134234Z-p7-p4-p7p-5000016-d7f7dd1f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.646,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T21:45:31.621797576",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T134526Z-p7-p5-p7p-5000016-0706459a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.73,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:06:00.926521594",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T140556Z-p7-p5-p7p-5000010-692a5544",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.507,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:08:40.625731689",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T140835Z-p7-p4-p7p-5000010-57f3b14a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.605,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:11:48.710668993",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T141143Z-p7-p5-p7p-5000013-5de0ece6",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 1.246,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:15:32.408648325",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T141526Z-p7-p4-p7p-5000013-c03924e3",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.705,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:18:49.144212955",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T141844Z-p7-p4-p7p-5000016-f908b9c0",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.587,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:21:49.638426573",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T142144Z-p7-p5-p7p-5000016-b357f143",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.587,
+   "v2_world": null
+  },
+  {
+   "exit_code": -9,
+   "forced": true,
+   "gz_log": "2026-11-21T22:24:50.17310432",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "main_loop_returned",
+    "sensors_stop",
+    "render_stopped"
+   ],
+   "phase": "p7",
+   "run": "20261121T142444Z-p7-p4-p7p-5000001-3bf0012f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 15.191,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:28:11.778909113",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T142806Z-p7-p5-p7p-5000001-7384e1b0",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.747,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:31:23.448562248",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T143118Z-p7-p5-p7p-5000008-ec83f859",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.566,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:34:35.439788241",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T143430Z-p7-p4-p7p-5000008-e89246e9",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.648,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:38:05.722505737",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T143800Z-p7-p4-p7p-5000013-23625265",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.688,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:41:31.582779158",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T144126Z-p7-p5-p7p-5000013-5b3a9d7f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.628,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:44:57.282314450",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T144452Z-p7-p5-p7p-5000001-6ce92362",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.768,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:48:08.579497972",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T144803Z-p7-p4-p7p-5000001-7c973048",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.628,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:51:17.449410311",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T145112Z-p7-p4-p7p-5000004-3dc8491e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.696,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:54:25.227672917",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T145420Z-p7-p5-p7p-5000004-fa991910",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.686,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T22:58:03.88937555",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T145758Z-p7-p5-p7p-5000012-438c53df",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.585,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:01:13.746094527",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T150108Z-p7-p4-p7p-5000012-99ff0092",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.627,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:04:20.2575632",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T150415Z-p7-p5-p7p-5000016-4f75b2a2",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.649,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:07:18.489929913",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T150713Z-p7-p4-p7p-5000016-a2ec1edf",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.585,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:10:14.525399396",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T151009Z-p7-p4-p7p-5000002-12c586c7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.707,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:13:03.587030865",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T151258Z-p7-p5-p7p-5000002-c2a77f3e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.606,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:16:12.472455957",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T151607Z-p7-p4-p7p-5000005-44c16a22",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.711,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:19:30.803992428",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T151925Z-p7-p5-p7p-5000005-1f140144",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.686,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:22:54.415599607",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T152249Z-p7-p5-p7p-5000006-204c98c2",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.63,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:26:06.522273302",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T152601Z-p7-p4-p7p-5000006-cf8f4e84",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.666,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:29:14.58781083",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T152909Z-p7-p4-p7p-5000010-c7219ab7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.726,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:32:21.673009498",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T153216Z-p7-p5-p7p-5000010-81addb13",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.566,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:35:30.887613097",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T153525Z-p7-p5-p7p-5000005-90049070",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.665,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:38:49.726516587",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T153844Z-p7-p4-p7p-5000005-ad8bf816",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.728,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:42:22.125493677",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T154216Z-p7-p5-p7p-5000004-ab27b1b0",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.746,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:45:35.59724765",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T154530Z-p7-p4-p7p-5000004-c4b7f268",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.807,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:48:47.807144861",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T154842Z-p7-p4-p7p-5000006-23f63f0e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.645,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:51:57.201285921",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T155152Z-p7-p5-p7p-5000006-9c92e761",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.708,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:55:11.596084995",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T155506Z-p7-p5-p7p-5000002-5e7ab6ab",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.564,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-21T23:57:56.120343185",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T155751Z-p7-p4-p7p-5000002-20e31541",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.548,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-22T00:00:38.201654894",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T160033Z-p7-p4-p7p-5000012-5ceed96c",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.649,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-22T00:03:42.3947552",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T160337Z-p7-p5-p7p-5000012-b35b8b0c",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.589,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-22T00:06:47.601068832",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T160642Z-p7-p4-p7p-5000008-d4ce54fa",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.567,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-22T00:10:09.609795145",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7",
+   "run": "20261121T161004Z-p7-p5-p7p-5000008-7a4ca9e3",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.666,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-22T15:19:28.152815238",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7edry",
+   "run": "20261122T071921Z-p7edry-p4-S2-e87f7cc7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.482,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-22T15:22:49.530835104",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7edry",
+   "run": "20261122T072244Z-p7edry-p5-S2-ff61de6e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.584,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-22T16:01:14.81344708",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261122T080108Z-p7e-p4-p7c-4000351-ce7909e5",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.262,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-22T16:04:34.94851792",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261122T080429Z-p7e-p5-p7c-4000351-884f1857",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.563,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-22T16:07:40.545882802",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261122T080735Z-p7e-p4-p7c-4000367-65260acf",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.282,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:00:14.902857235",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T130009Z-p7e-p4-p7c-4000351-94254eca",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.526,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:03:19.925558312",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T130315Z-p7e-p5-p7c-4000351-bda9f5db",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.526,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:06:22.866269215",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T130618Z-p7e-p4-p7c-4000367-8fcf9efc",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.604,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:09:35.878688096",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T130931Z-p7e-p5-p7c-4000367-7dc882ab",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.545,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:12:43.928857110",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T131239Z-p7e-p5-p7c-4000355-bdfaa278",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.646,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:15:51.459225323",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T131546Z-p7e-p4-p7c-4000355-254d15cf",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.628,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:19:03.528013864",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T131858Z-p7e-p5-p7c-4000398-0a4e1ed0",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.585,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:22:16.341184400",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T132211Z-p7e-p4-p7c-4000398-a16a0a33",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.567,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:25:28.914503046",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T132524Z-p7e-p5-p7c-4000394-7f7f366b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.504,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:28:34.351507153",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T132829Z-p7e-p4-p7c-4000394-7e306b3d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:31:35.952990439",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T133131Z-p7e-p4-p7c-4000396-d4b67e6c",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.566,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:34:22.472885465",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T133417Z-p7e-p5-p7c-4000396-1cb357c1",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.585,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:37:08.866720767",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T133704Z-p7e-p5-p7c-4000381-4e9454e8",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:40:15.957901165",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T134011Z-p7e-p4-p7c-4000381-3fafaa68",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.523,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:43:03.340029115",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T134258Z-p7e-p4-p7c-4000373-391fce64",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.586,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:46:06.305915536",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T134601Z-p7e-p5-p7c-4000373-eecacdc6",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.545,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:49:09.229473098",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T134904Z-p7e-p5-p7c-4000377-41904daf",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.545,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:52:10.369079287",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T135206Z-p7e-p4-p7c-4000377-3fb83808",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.616,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T21:55:22.224934335",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T135517Z-p7e-p4-p7c-4000349-191bfc9e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.464,
+   "v2_world": null
+  },
+  {
+   "exit_code": -9,
+   "forced": true,
+   "gz_log": "2026-11-27T21:58:29.242871302",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "main_loop_returned",
+    "sensors_stop",
+    "render_stopped"
+   ],
+   "phase": "p7e",
+   "run": "20261127T135824Z-p7e-p5-p7c-4000349-581f55cf",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 15.163,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:11:23.355036301",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T141118Z-p7e-p5-p7c-4000357-54b8e6ef",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.604,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:14:31.973966586",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T141427Z-p7e-p4-p7c-4000357-79da0662",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.545,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:17:33.999859715",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T141729Z-p7e-p5-p7c-4000375-86eb97b9",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.525,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:21:59.13297419",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T142154Z-p7e-p4-p7c-4000375-73a8b562",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.506,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:25:07.285213000",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T142502Z-p7e-p5-p7c-4000374-38c2dc51",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.465,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:28:27.633993201",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T142823Z-p7e-p4-p7c-4000374-31e21ca3",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:31:36.682109754",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T143132Z-p7e-p4-p7c-4000379-c9bb5e81",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.509,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:34:25.849574474",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T143421Z-p7e-p5-p7c-4000379-75ed4ffa",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.606,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:37:17.922281991",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T143713Z-p7e-p4-p7c-4000385-51fb0e2b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.544,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:40:48.234210610",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T144043Z-p7e-p5-p7c-4000385-64889843",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.586,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:43:59.993048516",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T144355Z-p7e-p4-p7c-4000363-acb42a3c",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.605,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:47:28.294627193",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T144723Z-p7e-p5-p7c-4000363-15006e59",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.464,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:50:33.634231813",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T145028Z-p7e-p4-p7c-4000359-e858f700",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.626,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:53:40.721248060",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T145336Z-p7e-p5-p7c-4000359-12012861",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.766,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T22:56:48.338188789",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T145643Z-p7e-p4-p7c-4000360-10b0b237",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.545,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:00:12.765164575",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T150007Z-p7e-p5-p7c-4000360-e42ee413",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.525,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:03:37.874344506",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T150333Z-p7e-p5-p7c-4000382-998f6d1e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.605,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:06:45.702721633",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T150640Z-p7e-p4-p7c-4000382-ca6304df",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.503,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:09:49.66668622",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T150944Z-p7e-p5-p7c-4000354-0ea88d72",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.544,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:12:56.25286102",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T151251Z-p7e-p4-p7c-4000354-2713c57a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.645,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:21:00.315648289",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T152055Z-p7e-p5-p7c-4000364-c5825ec2",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.546,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:24:03.277124724",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T152358Z-p7e-p4-p7c-4000364-b1473b38",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:27:04.666337855",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T152700Z-p7e-p5-p7c-4000388-87fa0bb1",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.565,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:30:08.106282663",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T153003Z-p7e-p4-p7c-4000388-673c282d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.466,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:33:09.728338265",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T153305Z-p7e-p4-p7c-4000366-92cc2bfa",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.544,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:36:33.407108508",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T153628Z-p7e-p5-p7c-4000366-0a5df47d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.525,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:39:54.988105247",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T153950Z-p7e-p5-p7c-4000368-3d749ecf",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.466,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:42:57.756134999",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T154253Z-p7e-p4-p7c-4000368-42112895",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.483,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:45:59.561389176",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T154555Z-p7e-p4-p7c-4000378-45b3b79a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.605,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:49:05.637704063",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T154900Z-p7e-p5-p7c-4000378-ae01465c",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.606,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:52:14.975635288",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T155210Z-p7e-p5-p7c-4000356-d42393a0",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:55:25.851593756",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T155521Z-p7e-p4-p7c-4000356-3b6e09ef",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.646,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-27T23:58:39.662665068",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T155834Z-p7e-p4-p7c-4000352-8ae0dc7d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 3.549,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T00:02:06.802340453",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T160202Z-p7e-p5-p7c-4000352-3807524a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.585,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T00:05:19.183957060",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T160514Z-p7e-p4-p7c-4000358-1a9e443f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.545,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T00:08:27.962638047",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T160823Z-p7e-p5-p7c-4000358-3d8d3c23",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.565,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T00:11:36.165528846",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T161131Z-p7e-p5-p7c-4000389-d4e2d37e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.584,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T00:14:42.545363391",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T161437Z-p7e-p4-p7c-4000389-d79a64df",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.463,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T00:17:47.291546886",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T161742Z-p7e-p4-p7c-4000365-0521970e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.486,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T00:20:55.906828473",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p7e",
+   "run": "20261127T162051Z-p7e-p5-p7c-4000365-da46370b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.605,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T10:53:07.391318464",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8dry",
+   "run": "20261128T025302Z-p8dry-p8_p4r-p7c-4000360-b9b69b45",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.483,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T10:56:38.600763936",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8dry",
+   "run": "20261128T025633Z-p8dry-p8_p5r-p7c-4000375-3b109641",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.587,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T15:23:15.311009576",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T072310Z-p8-p8_p5r-p7c-4000355-196c094b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.583,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T15:26:56.706612291",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T072652Z-p8-p8_p4r-p7c-4000355-255598b1",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.543,
+   "v2_world": null
+  },
+  {
+   "exit_code": -9,
+   "forced": true,
+   "gz_log": "2026-11-28T15:30:03.222372767",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "main_loop_returned",
+    "sensors_stop",
+    "render_stopped"
+   ],
+   "phase": "p8",
+   "run": "20261128T072958Z-p8-p8_p5r-p7c-4000381-5f1a825f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 15.15,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T15:33:28.992248969",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T073324Z-p8-p8_p4r-p7c-4000381-f295fafd",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.525,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T15:36:21.93004920",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T073616Z-p8-p8_p5r-p7c-4000396-aaed11d6",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.525,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T15:39:10.746122405",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T073906Z-p8-p8_p4r-p7c-4000396-d5788c15",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.567,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T15:42:04.841891630",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T074200Z-p8-p8_p4r-p7c-4000375-9630d3b7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.606,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T15:47:17.142890622",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T074712Z-p8-p8_p5r-p7c-4000375-ea62ec1d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.625,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T15:51:32.513721270",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T075127Z-p8-p8_p4r-p7c-4000377-05cc06d9",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.566,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T15:56:34.695176326",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T075629Z-p8-p8_p5r-p7c-4000377-b36053df",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.564,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T16:01:43.566929568",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T080138Z-p8-p8_p5r-p7c-4000363-826e631d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.685,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T16:04:55.623315182",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T080450Z-p8-p8_p4r-p7c-4000363-39da3b9d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.645,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T16:08:38.799145673",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T080833Z-p8-p8_p4r-p7c-4000366-9ed6403e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.566,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T16:13:45.999128008",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T081341Z-p8-p8_p5r-p7c-4000366-a9298e10",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.665,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T16:17:35.623989617",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T081730Z-p8-p8_p4r-p7c-4000360-10ef6384",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.545,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T16:21:13.15755416",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T082108Z-p8-p8_p5r-p7c-4000360-8dd65c1d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.645,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T16:24:35.241051073",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T082430Z-p8-p8_p5r-p7c-4000379-3ad87a84",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.644,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T16:28:25.231267746",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T082820Z-p8-p8_p4r-p7c-4000379-19528637",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.563,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T16:31:48.603855218",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T083144Z-p8-p8_p4r-p7c-4000385-d0b3ef82",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.564,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T16:35:24.149994132",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T083519Z-p8-p8_p5r-p7c-4000385-ac3d3045",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.545,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T17:17:14.276301645",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T091709Z-p8-p8_p5r-p8h-6000027-c84f91a9",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.564,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T17:20:50.264181845",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T092045Z-p8-p8_p4r-p8h-6000027-1842b4ab",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.886,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T17:23:49.609199986",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T092345Z-p8-p8_p4r-p8h-6000023-66aecff3",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.564,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T17:27:16.364228078",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T092711Z-p8-p8_p5r-p8h-6000023-84a87dca",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.503,
+   "v2_world": null
+  },
+  {
+   "exit_code": -9,
+   "forced": true,
+   "gz_log": "2026-11-28T17:30:25.413485928",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "main_loop_returned",
+    "sensors_stop",
+    "render_stopped"
+   ],
+   "phase": "p8",
+   "run": "20261128T093020Z-p8-p8_p5r-p8h-6000038-20ac175d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 15.172,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T17:35:47.549559030",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T093542Z-p8-p8_p4r-p8h-6000038-a94d80ab",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.547,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T17:40:53.423502335",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T094048Z-p8-p8_p4r-p8h-6000033-d5fee5c8",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.485,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T17:43:59.853424862",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T094355Z-p8-p8_p5r-p8h-6000033-44f39765",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.465,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T17:45:31.724032995",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T094527Z-p8-p8_p5r-p8h-6000019-15768b71",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.485,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T17:48:35.280600953",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T094830Z-p8-p8_p4r-p8h-6000019-d094a8d8",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T17:51:46.134512479",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T095141Z-p8-p8_p5r-p8h-6000050-31b0a571",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.646,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T17:55:17.332975306",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T095512Z-p8-p8_p4r-p8h-6000050-fc8f5536",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T17:58:15.385937395",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T095810Z-p8-p8_p4r-p8h-6000039-0b9533ef",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.544,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T18:01:08.789310625",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T100104Z-p8-p8_p5r-p8h-6000039-2aa8ea66",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.587,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T18:04:04.542229398",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T100359Z-p8-p8_p4r-p8h-6000057-365531a9",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.606,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T18:07:14.446960433",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T100709Z-p8-p8_p5r-p8h-6000057-eb367a7a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.526,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T18:10:23.832178955",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T101019Z-p8-p8_p5r-p8h-6000014-3e9a696e",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.563,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T18:13:54.921461358",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T101350Z-p8-p8_p4r-p8h-6000014-6b5994a7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T18:17:18.429905117",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T101713Z-p8-p8_p4r-p8h-6000065-01c7a70d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.604,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T18:20:43.942388248",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T102039Z-p8-p8_p5r-p8h-6000065-2cfd17a5",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.584,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T18:51:12.702966130",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T105108Z-p8-p8_p4r-p7c-4000351-4e029132",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.546,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T18:54:20.738199875",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T105416Z-p8-p8_p5r-p7c-4000351-a011dcc6",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.505,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T18:57:29.759516978",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T105725Z-p8-p8_p4r-p7c-4000357-527d5807",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.604,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:00:36.679316807",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T110032Z-p8-p8_p5r-p7c-4000357-96b5a600",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.547,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:03:44.510191395",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T110339Z-p8-p8_p5r-p7c-4000374-9422931d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.564,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:07:07.655098116",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T110703Z-p8-p8_p4r-p7c-4000374-c942a8fd",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.566,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:10:17.416237817",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T111012Z-p8-p8_p5r-p7c-4000354-3df650d9",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.564,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:13:25.18401304",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T111320Z-p8-p8_p4r-p7c-4000354-8cf98fba",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.548,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:16:31.89249090",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T111626Z-p8-p8_p5r-p7c-4000359-57f0a14b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.526,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:19:39.130029613",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T111934Z-p8-p8_p4r-p7c-4000359-b5e925bc",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.567,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:22:47.44650152",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T112242Z-p8-p8_p5r-p7c-4000394-ba4671e1",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.564,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:25:54.759602814",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T112550Z-p8-p8_p4r-p7c-4000394-e7e489ae",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:29:00.686624610",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T112856Z-p8-p8_p5r-p7c-4000373-b127db8a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.584,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:32:08.526424413",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T113203Z-p8-p8_p4r-p7c-4000373-cd57cc6d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.483,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:35:14.163683286",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T113509Z-p8-p8_p4r-p7c-4000398-cccff31a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.565,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:38:28.339793787",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T113823Z-p8-p8_p5r-p7c-4000398-417034fa",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.583,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:41:38.225819498",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T114133Z-p8-p8_p4r-p7c-4000349-090ea5f8",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.443,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:44:48.785940347",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T114444Z-p8-p8_p5r-p7c-4000349-da80d23f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.585,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:47:59.142652328",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T114754Z-p8-p8_p4r-p7c-4000367-3a31fb1f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.584,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-28T19:51:14.79456576",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p8",
+   "run": "20261128T115109Z-p8-p8_p5r-p7c-4000367-230ac708",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.566,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T13:28:17.33507154",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0",
+   "run": "20261129T052813Z-p9v0-C0-00-1a096ff3",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.504,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T13:31:43.618657479",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0",
+   "run": "20261129T053140Z-p9v0-C1-01-5788db8d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.544,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T13:35:13.860502208",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0",
+   "run": "20261129T053511Z-p9v0-C2-02-558eaaa7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.523,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T13:38:57.95693359",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0",
+   "run": "20261129T053855Z-p9v0-C1-03-d6df0696",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.362,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T13:42:25.443150783",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0",
+   "run": "20261129T054223Z-p9v0-C2-04-964b39f5",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.482,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T13:46:09.556450810",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0",
+   "run": "20261129T054607Z-p9v0-C0-05-337c78f4",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.443,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T13:49:32.320519866",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0",
+   "run": "20261129T054930Z-p9v0-C2-06-3aef2d7d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.504,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T13:53:14.888477966",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0",
+   "run": "20261129T055312Z-p9v0-C0-07-1d15761d",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.463,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T13:56:38.728869609",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0",
+   "run": "20261129T055636Z-p9v0-C1-08-397dc39f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.424,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T14:58:52.283294456",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0b",
+   "run": "20261129T065850Z-p9v0b-C0-00-2127cc48",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.564,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T15:02:17.257087976",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0b",
+   "run": "20261129T070215Z-p9v0b-C3-01-50526c59",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.543,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T15:05:46.230517348",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0b",
+   "run": "20261129T070544Z-p9v0b-C4-02-ee75d65b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.402,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T15:09:29.257031152",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0b",
+   "run": "20261129T070925Z-p9v0b-C5-03-a8af1a72",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T15:12:59.643567931",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0b",
+   "run": "20261129T071257Z-p9v0b-C3-04-7ebb401b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.342,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T15:16:26.64781026",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0b",
+   "run": "20261129T071624Z-p9v0b-C5-05-c85ea7a4",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.483,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T15:19:54.204692291",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0b",
+   "run": "20261129T071952Z-p9v0b-C0-06-be0df8a7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.442,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T15:23:17.873685294",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0b",
+   "run": "20261129T072316Z-p9v0b-C4-07-0dcc7e0a",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.343,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T15:26:46.225512594",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0b",
+   "run": "20261129T072644Z-p9v0b-C5-08-efd23509",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.502,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T15:30:17.707570912",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0b",
+   "run": "20261129T073015Z-p9v0b-C4-09-5a513181",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.342,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T15:33:47.12649270",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0b",
+   "run": "20261129T073344Z-p9v0b-C3-10-a3bfb485",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.523,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-11-29T15:37:18.80372452",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v0b",
+   "run": "20261129T073716Z-p9v0b-C0-11-77471106",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.444,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T10:46:10.715742788",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9c6",
+   "run": "20261205T024607Z-p9c6-M1-00-7b8c2150",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.569,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T10:47:49.471524852",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9c6",
+   "run": "20261205T024747Z-p9c6-M1-01-685cde73",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.57,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T10:49:29.346076172",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9c6",
+   "run": "20261205T024927Z-p9c6-M2-02-cb9709c0",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.445,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T11:22:59.459628612",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9c6b",
+   "run": "20261205T032257Z-p9c6b-N1-00-feee138b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.365,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T11:24:38.724789692",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9c6b",
+   "run": "20261205T032436Z-p9c6b-N1-01-9953a334",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.364,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T11:26:17.167900820",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9c6b",
+   "run": "20261205T032615Z-p9c6b-N2-02-68c4e406",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.342,
+   "v2_world": null
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T17:51:26.209349805",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261205T095121Z-p9v2-V2-D1-3f333347",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": "V2-D1"
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T17:56:11.55308535",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261205T095606Z-p9v2-V2-D2-7ed4d0ab",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.464,
+   "v2_world": "V2-D2"
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T18:00:56.315543759",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261205T100051Z-p9v2-V2-D3-230a22d9",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.647,
+   "v2_world": "V2-D3"
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T18:05:41.361092008",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261205T100536Z-p9v2-V2-D4-59a5a37c",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.423,
+   "v2_world": "V2-D4"
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T18:10:27.347275595",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261205T101022Z-p9v2-V2-D5-b9c1480b",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.504,
+   "v2_world": "V2-D5"
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T21:15:22.749060244",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261205T131517Z-p9v2-V2-D1-e4f6a58f",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.687,
+   "v2_world": "V2-D1"
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T21:20:20.776705804",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261205T132016Z-p9v2-V2-D2-5b45a023",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": "V2-D2"
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T21:25:10.794008738",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261205T132506Z-p9v2-V2-D3-8a21f1d0",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.524,
+   "v2_world": "V2-D3"
+  },
+  {
+   "exit_code": -9,
+   "forced": true,
+   "gz_log": "2026-12-05T21:29:58.168366134",
+   "order": [
+    "signal",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261205T132953Z-p9v2-V2-D4-9595ba11",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 15.35,
+   "v2_world": "V2-D4"
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-05T21:34:58.3975722",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261205T133453Z-p9v2-V2-D5-da27de20",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.523,
+   "v2_world": "V2-D5"
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-06T08:41:19.798406043",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261206T004114Z-p9v2-V2-D1-a5904d57",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.406,
+   "v2_world": "V2-D1"
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-06T10:51:31.605432428",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261206T025126Z-p9v2-V2-D1-2d6fd4bd",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.484,
+   "v2_world": "V2-D1"
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-06T10:56:38.857605877",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261206T025634Z-p9v2-V2-D2-5c9ecd69",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.402,
+   "v2_world": "V2-D2"
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-06T11:01:40.419831745",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261206T030135Z-p9v2-V2-D3-94a98405",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.544,
+   "v2_world": "V2-D3"
+  },
+  {
+   "exit_code": -9,
+   "forced": true,
+   "gz_log": "2026-12-06T11:06:42.181304962",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "main_loop_returned",
+    "sensors_stop",
+    "render_stopped"
+   ],
+   "phase": "p9v2",
+   "run": "20261206T030637Z-p9v2-V2-D4-df8f8e54",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 15.193,
+   "v2_world": "V2-D4"
+  },
+  {
+   "exit_code": 0,
+   "forced": false,
+   "gz_log": "2026-12-06T11:11:54.537998244",
+   "order": [
+    "signal",
+    "sensors_stop",
+    "render_stopped",
+    "main_loop_returned",
+    "postupdate_exit",
+    "sensors_stop"
+   ],
+   "phase": "p9v2",
+   "run": "20261206T031149Z-p9v2-V2-D5-360282f7",
+   "stop_signal": "SIGINT",
+   "stop_to_exit_s": 0.463,
+   "v2_world": "V2-D5"
+  }
+ ],
+ "summary": {
+  "five_flight_chance_of_a_kill": 0.082,
+  "forced_kill_rate": 0.0169,
+  "forced_kills": 7,
+  "graceful_with_a_log": 407,
+  "graceful_with_normal_order": 406,
+  "kills": [
+   {
+    "exit_code": -9,
+    "gz_log": "2026-11-14T16:43:58.123026392",
+    "order": "no_signal_logged",
+    "phase": "p6dry",
+    "run": "20261114T084352Z-p6dry-C-4-4f6802b1",
+    "stop_to_exit_s": 15.294,
+    "v2_world": null
+   },
+   {
+    "exit_code": -9,
+    "gz_log": "2026-11-21T22:24:50.17310432",
+    "order": [
+     "signal",
+     "sensors_stop",
+     "main_loop_returned",
+     "sensors_stop",
+     "render_stopped"
+    ],
+    "phase": "p7",
+    "run": "20261121T142444Z-p7-p4-p7p-5000001-3bf0012f",
+    "stop_to_exit_s": 15.191,
+    "v2_world": null
+   },
+   {
+    "exit_code": -9,
+    "gz_log": "2026-11-27T21:58:29.242871302",
+    "order": [
+     "signal",
+     "sensors_stop",
+     "main_loop_returned",
+     "sensors_stop",
+     "render_stopped"
+    ],
+    "phase": "p7e",
+    "run": "20261127T135824Z-p7e-p5-p7c-4000349-581f55cf",
+    "stop_to_exit_s": 15.163,
+    "v2_world": null
+   },
+   {
+    "exit_code": -9,
+    "gz_log": "2026-11-28T15:30:03.222372767",
+    "order": [
+     "signal",
+     "sensors_stop",
+     "main_loop_returned",
+     "sensors_stop",
+     "render_stopped"
+    ],
+    "phase": "p8",
+    "run": "20261128T072958Z-p8-p8_p5r-p7c-4000381-5f1a825f",
+    "stop_to_exit_s": 15.15,
+    "v2_world": null
+   },
+   {
+    "exit_code": -9,
+    "gz_log": "2026-11-28T17:30:25.413485928",
+    "order": [
+     "signal",
+     "sensors_stop",
+     "main_loop_returned",
+     "sensors_stop",
+     "render_stopped"
+    ],
+    "phase": "p8",
+    "run": "20261128T093020Z-p8-p8_p5r-p8h-6000038-20ac175d",
+    "stop_to_exit_s": 15.172,
+    "v2_world": null
+   },
+   {
+    "exit_code": -9,
+    "gz_log": "2026-12-05T21:29:58.168366134",
+    "order": [
+     "signal",
+     "sensors_stop"
+    ],
+    "phase": "p9v2",
+    "run": "20261205T132953Z-p9v2-V2-D4-9595ba11",
+    "stop_to_exit_s": 15.35,
+    "v2_world": "V2-D4"
+   },
+   {
+    "exit_code": -9,
+    "gz_log": "2026-12-06T11:06:42.181304962",
+    "order": [
+     "signal",
+     "sensors_stop",
+     "main_loop_returned",
+     "sensors_stop",
+     "render_stopped"
+    ],
+    "phase": "p9v2",
+    "run": "20261206T030637Z-p9v2-V2-D4-df8f8e54",
+    "stop_to_exit_s": 15.193,
+    "v2_world": "V2-D4"
+   }
+  ],
+  "kills_with_normal_order": 0,
+  "orders": [
+   {
+    "forced": false,
+    "order": [
+     "signal",
+     "sensors_stop",
+     "render_stopped",
+     "main_loop_returned",
+     "postupdate_exit",
+     "sensors_stop"
+    ],
+    "runs": 406
+   },
+   {
+    "forced": true,
+    "order": [
+     "signal",
+     "sensors_stop",
+     "main_loop_returned",
+     "sensors_stop",
+     "render_stopped"
+    ],
+    "runs": 5
+   },
+   {
+    "forced": false,
+    "order": "no_signal_logged",
+    "runs": 1
+   },
+   {
+    "forced": true,
+    "order": "no_signal_logged",
+    "runs": 1
+   },
+   {
+    "forced": true,
+    "order": [
+     "signal",
+     "sensors_stop"
+    ],
+    "runs": 1
+   }
+  ],
+  "runs_by_phase": {
+   "p3": 12,
+   "p4": 14,
+   "p5": 30,
+   "p5diag": 3,
+   "p6": 26,
+   "p6dry": 111,
+   "p7": 46,
+   "p7dry": 2,
+   "p7e": 63,
+   "p7edry": 2,
+   "p8": 60,
+   "p8dry": 2,
+   "p9c6": 3,
+   "p9c6b": 3,
+   "p9v0": 9,
+   "p9v0b": 12,
+   "p9v2": 16
+  },
+  "runs_with_a_gazebo_record": 414,
+  "v2_chance_all_kills_in_V2-D4": 0.025,
+  "v2_chance_all_kills_in_one_world": 0.15,
+  "v2_flights_by_world": {
+   "V2-D1": 4,
+   "V2-D2": 3,
+   "V2-D3": 3,
+   "V2-D4": 3,
+   "V2-D5": 3
+  },
+  "v2_kills_by_world": {
+   "V2-D4": 2
+  }
+ },
+ "tool_sha256": "359ffac291056a20a209b6bc269c85a094f5cdc539485042fe3e32a5ffa4b6d0"
+}
